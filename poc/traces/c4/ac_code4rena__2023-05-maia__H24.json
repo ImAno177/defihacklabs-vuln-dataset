@@ -1,0 +1,14 @@
+{
+  "sample_id": "ac_code4rena/2023-05-maia__H24",
+  "safe_id": "ac_code4rena__2023-05-maia__H24",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2023-05-maia__H24/CoreBranchRouter_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "addLocalToken"
+  ],
+  "poc_trace_note": "Confirmed in c4logs/ac_code4rena__2023-05-maia__H24.log (lines 86, 103, 136): unauthorized caller 0xbEEF calls CoreBranchRouter::addLocalToken with an arbitrary token, deploying a new ERC20hTokenBranch and triggering MockBranchBridgeAgent::performCallOut with funcId 0x02."
+}

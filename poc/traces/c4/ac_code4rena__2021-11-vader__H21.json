@@ -1,0 +1,17 @@
+{
+  "sample_id": "ac_code4rena/2021-11-vader__H21",
+  "safe_id": "ac_code4rena__2021-11-vader__H21",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2021-11-vader__H21/VaderPoolV2_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "initialize",
+    "setTokenSupport",
+    "mintFungible",
+    "mintSynth"
+  ],
+  "poc_trace_note": "Confirmed in c4logs/ac_code4rena__2021-11-vader__H21.log (lines 107-193): attacker calls VaderPoolV2.mintFungible() (line 107) and VaderPoolV2.mintSynth() (line 170) with from=victim and to=attacker, draining victim's approved tokens and minting LP/synth tokens to attacker."
+}

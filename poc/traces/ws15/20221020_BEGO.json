@@ -1,0 +1,23 @@
+{
+  "incident": "20221020_BEGO",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0xc342774492b54ce5f8ac662113ed702fc1b34972",
+      "address": "0xc342774492b54ce5f8ac662113ed702fc1b34972",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "mint",
+        "approve",
+        "transferFrom",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221020_BEGO.log L77: BEGO::mint(1e30, \"t\", ContractTest, [], [], []) called by attacker; in BGeoToken.sol L1210-1259, mint() executes modifier isSigned() which internally calls isSigners()."
+    }
+  ],
+  "notes": ""
+}

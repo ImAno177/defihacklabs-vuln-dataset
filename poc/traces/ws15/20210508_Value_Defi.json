@@ -1,0 +1,18 @@
+{
+  "incident": "20210508_Value_Defi",
+  "agent": "h2",
+  "poc_status": "fork_error",
+  "fail_reason": "vm.createSelectFork: could not instantiate forked environment with provider 172.17.0.1; failed to retrieve chain ID from fork endpoint; MPP HTTP request to http://172.17.0.1:18541/ failed: tcp connect error: Connection refused (os error 111)",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xedc4050be30300e366f6a742e9ee7902e72d5d96",
+      "address": "0xedc4050be30300e366f6a742e9ee7902e72d5d96",
+      "poc_trace_check": "unclear_poc_not_passed",
+      "trace_entry_functions": [],
+      "poc_trace_note": "logs/20210508_Value_Defi.log L68: PoC failed at setUp() with fork_error (connection refused to 172.17.0.1:18541); initial run also reverted due to RPC error before reaching 0xedc4050be30300e366f6a742e9ee7902e72d5d96."
+    }
+  ],
+  "notes": ""
+}

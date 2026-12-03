@@ -1,0 +1,22 @@
+{
+  "incident": "20220809_ANCH",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xa4f5d4afd6b9226b3004dd276a9f778eb75f2e9e",
+      "address": "0xa4f5d4afd6b9226b3004dd276a9f778eb75f2e9e",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer(address,uint256)",
+        "approve(address,uint256)",
+        "balanceOf(address)"
+      ],
+      "poc_trace_note": "logs/20220809_ANCH.log L99-101, L127: 0xA4f5d4aFd6b9226b3004dD276A9F778EB75f2e9e::transfer(...) executes from pair 0xaD0dA05b9C20fa541012eE2e89AC99A864CC68Bb, invoking private _transfer and _tokenBuyTransferReward (ANCHToken.sol L760-812)."
+    }
+  ],
+  "notes": ""
+}

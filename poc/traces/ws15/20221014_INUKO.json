@@ -1,0 +1,18 @@
+{
+  "incident": "20221014_INUKO",
+  "agent": "h3",
+  "poc_status": "timeout",
+  "fail_reason": "Failed to send/recv storage for 0xf0B7eA20b67106938c8E2Ee9Aa8902A66976e48f: operation timed out (and text trace run exceeded 9m)",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x09beddae85a9b5ada57a5bd7979bb7b3dd08b538",
+      "address": "0x09beddae85a9b5ada57a5bd7979bb7b3dd08b538",
+      "poc_trace_check": "unclear_poc_not_passed",
+      "trace_entry_functions": [],
+      "poc_trace_note": "logs/20221014_INUKO.log L63-64: forge test failed/timed out on RPC storage fetch for 0xf0B7eA20b67106938c8E2Ee9Aa8902A66976e48f; partial JSON trace only shows WBNB/USDT/INUKO approvals, swaps, and addLiquidity before aborting, never reaching 0x09beddae85a9b5ada57a5bd7979bb7b3dd08b538."
+    }
+  ],
+  "notes": ""
+}

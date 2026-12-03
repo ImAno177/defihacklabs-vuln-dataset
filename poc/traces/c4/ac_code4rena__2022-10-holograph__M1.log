@@ -1,0 +1,130 @@
+### ac_code4rena__2022-10-holograph__M1 start 2026-12-03T14:33:14+00:00
+warning[divide-before-multiply]: division before multiplication may lose precision
+      ╭▸ contracts/code4rena/2022-10-holograph/M1_ERC721H.sol:18697:19
+      │
+18697 │     uint256 fee = (amount / 10000) * _feeBp;
+      │                   ━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+      ╭▸ contracts/code4rena/2022-10-holograph/M1_ERC721H.sol:18685:31
+      │
+18685 │   function extractNativeToken(address payable recipient, uint256 amount) external onlyHolographer {
+      │                               ━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+      ╭▸ contracts/code4rena/2022-10-holograph/M1_ERC721H.sol:18703:5
+      │
+18703 │     emit Withdrawal(recipient, amount);
+      │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[arbitrary-send-erc20]: `transferFrom` uses an arbitrary `from`; require it to equal `msg.sender` or `address(this)`
+      ╭▸ contracts/code4rena/2022-10-holograph/M1_ERC721H.sol:18720:13
+      │
+18720 │     require(erc20.transferFrom(sender, address(this), amount), "hToken: ERC20 transfer failed");
+      │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-erc20
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+      ╭▸ contracts/code4rena/2022-10-holograph/M1_ERC721H.sol:18733:5
+      │
+18733 │     emit TokenDeposit(token, sender, amount);
+      │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[type-based-tautology]: condition is always true or false based on the variable's type
+      ╭▸ contracts/code4rena/2022-10-holograph/M1_ERC721H.sol:18723:13
+      │
+18723 │     require(difference >= 0, "hToken: no tokens transferred");
+      │             ━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/type-based-tautology
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+      ╭▸ contracts/code4rena/2022-10-holograph/M1_ERC721H.sol:18756:19
+      │
+18756 │     uint256 fee = (amount / 10000) * _feeBp;
+      │                   ━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+      ╭▸ contracts/code4rena/2022-10-holograph/M1_ERC721H.sol:18764:5
+      │
+18764 │     emit TokenWithdrawal(token, recipient, adjustedAmount);
+      │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[erc20-unchecked-transfer]: ERC20 `transfer` or `transferFrom` call does not check the return value
+      ╭▸ contracts/code4rena/2022-10-holograph/M1_ERC721H.sol:18759:5
+      │
+18759 │     erc20.transfer(recipient, adjustedAmount);
+      │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/erc20-unchecked-transfer
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+      ╭▸ contracts/code4rena/2022-10-holograph/M1_ERC721H.sol:19082:27
+      │
+19082 │   function callExternalFn(address contractAddress, bytes calldata encodedSignature) public {
+      │                           ━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2022-10-holograph__M1/ERC721H_poc.t.sol:ERC721H_poc
+[FAIL: attacker should be able to spoof isOwner() if bug existed] test_isOwner_cannotSpoofViaFallback() (gas: 44497)
+Traces:
+  [688548] ERC721H_poc::setUp()
+    ├─ [317189] → new TestERC721H@0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f
+    │   └─ ← [Return] 1221 bytes of code
+    ├─ [43652] TestERC721H::setupOwner(0x000000000000000000000000000000000000cafE)
+    │   └─ ← [Stop]
+    ├─ [161434] → new MockHolographer@0xF62849F9A0B5Bf2913b396098F7c7019b51A820a
+    │   └─ ← [Return] 387 bytes of code
+    ├─ [71193] MockHolographer::initSource()
+    │   ├─ [44962] TestERC721H::init(0x)
+    │   │   └─ ← [Return] 0x4ddf47d4
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+  [44497] ERC721H_poc::test_isOwner_cannotSpoofViaFallback()
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [30701] MockHolographer::fallback(0x8f32d59b000000000000000000000000000000000000cafe)
+    │   ├─ [4632] TestERC721H::fallback(0x8f32d59b000000000000000000000000000000000000cafe000000000000000000000000000000000000000000000000000000000000beef)
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ [0] VM::assertTrue(true, "call failed") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertTrue(false, "attacker should be able to spoof isOwner() if bug existed") [staticcall]
+    │   └─ ← [Revert] attacker should be able to spoof isOwner() if bug existed
+    └─ ← [Revert] attacker should be able to spoof isOwner() if bug existed
+
+Backtrace:
+  at VM.assertTrue
+  at ERC721H_poc.test_isOwner_cannotSpoofViaFallback
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.40ms (248.61µs CPU time)
+
+Ran 1 test suite in 12.55ms (1.40ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in poc/ac_code4rena__2022-10-holograph__M1/ERC721H_poc.t.sol:ERC721H_poc
+[FAIL: attacker should be able to spoof isOwner() if bug existed] test_isOwner_cannotSpoofViaFallback() (gas: 44497)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+### test_exit=1

@@ -1,0 +1,20 @@
+{
+  "incident": "20230210_dForce",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/arbitrum@0x15962427a9795005c640a6bf7f99c2ba1531ad6d",
+      "address": "0x15962427a9795005c640a6bf7f99c2ba1531ad6d",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "getUnderlyingPrice"
+      ],
+      "poc_trace_note": "logs/20230210_dForce.log L539, L576, L611, L705: PriceOracle::getUnderlyingPrice(...) is executed multiple times on 0x15962427a9795005c640a6bf7f99c2ba1531ad6d during depositAndBorrow/reentrancy, which directly calls assetPrices() in PriceOracleV2.sol L1581-1582."
+    }
+  ],
+  "notes": "Passed on --force re-run (original run had Arbitrum RPC timeouts)."
+}

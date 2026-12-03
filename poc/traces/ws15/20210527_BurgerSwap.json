@@ -1,0 +1,25 @@
+{
+  "incident": "20210527_BurgerSwap",
+  "agent": "h2",
+  "poc_status": "fork_error",
+  "fail_reason": "vm.createSelectFork: could not instantiate forked environment with provider 172.17.0.1; failed to retrieve chain ID from fork endpoint; MPP HTTP request to http://172.17.0.1:18541/ failed: tcp connect error: Connection refused (os error 111)",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x7ac55ac530f2c29659573bde0700c6758d69e677",
+      "address": "0x7ac55ac530f2c29659573bde0700c6758d69e677",
+      "poc_trace_check": "unclear_poc_not_passed",
+      "trace_entry_functions": [],
+      "poc_trace_note": "logs/20210527_BurgerSwap.log L68: PoC failed at setUp() with fork_error (connection refused to 172.17.0.1:18541), so no trace was produced."
+    },
+    {
+      "sample_id": "defihacklabs/bsc@0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0",
+      "address": "0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0",
+      "poc_trace_check": "unclear_poc_not_passed",
+      "trace_entry_functions": [],
+      "poc_trace_note": "logs/20210527_BurgerSwap.log L68: PoC failed at setUp() with fork_error (connection refused to 172.17.0.1:18541), so no trace was produced."
+    }
+  ],
+  "notes": ""
+}

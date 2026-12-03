@@ -1,0 +1,144 @@
+### ac_code4rena__2022-05-backd__H1 start 2026-12-03T14:18:34+00:00
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1656:41:
+     |
+1656 |     function assertTrue(bool condition, string calldata error) external pure;
+     |                                         ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (4591): There are more than 256 warnings. Ignoring the rest.
+warning[controlled-delegatecall]: `delegatecall` target is not provably trusted
+    ╭▸ contracts/code4rena/2022-05-backd/H1_Minter.sol:277:51
+    │
+277 │         (bool success, bytes memory returndata) = target.delegatecall(data);
+    │                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/controlled-delegatecall
+
+warning[uninitialized-local]: local variable is read before being initialized
+    ╭▸ contracts/code4rena/2022-05-backd/H1_Minter.sol:819:9
+    │
+819 │         value |= meta.freezable ? 1 : 0;
+    │         ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2022-05-backd/H1_Minter.sol:1904:9
+     │
+1904 │         address _minter
+     │         ━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-no-eth]: external call can be reentered before `lastInflationDecay` is updated
+     ╭▸ contracts/code4rena/2022-05-backd/H1_Minter.sol:2213:13
+     │
+2213 │             controller.inflationManager().checkpointAllGauges();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `totalAvailableToNow` is updated
+     ╭▸ contracts/code4rena/2022-05-backd/H1_Minter.sol:2225:9
+     │
+2225 │         token.mint(beneficiary, amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2022-05-backd/H1_Minter.sol:2158:9
+     │
+2158 │         emit TokensMinted(beneficiary, amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2022-05-backd/H1_Minter.sol:2192:13
+     │
+2192 │         if (block.timestamp >= lastInflationDecay + _INFLATION_DECAY_PERIOD) {
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2022-05-backd/H1_Minter.sol:2213:13
+     │
+2213 │             controller.inflationManager().checkpointAllGauges();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2022-05-backd/H1_Minter.sol:2227:9
+     │
+2227 │         emit TokensMinted(beneficiary, amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2022-05-backd__H1/Minter_poc.t.sol:MinterPocTest
+[PASS] test_executeInflationRateUpdate_bypassesStartInflationAndInflatesRewards() (gas: 262109)
+Traces:
+  [262109] MinterPocTest::test_executeInflationRateUpdate_bypassesStartInflationAndInflatesRewards()
+    ├─ [2384] Minter::lastEvent() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2362] Minter::lastInflationDecay() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2340] Minter::totalAvailableToNow() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2377] Minter::initialPeriodEnded() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [139428] Minter::executeInflationRateUpdate()
+    │   ├─ [2324] MockController::inflationManager() [staticcall]
+    │   │   └─ ← [Return] MockInflationManager: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]
+    │   ├─ [148] MockInflationManager::checkpointAllGauges()
+    │   │   └─ ← [Return] true
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2384] Minter::lastEvent() [staticcall]
+    │   └─ ← [Return] 1700000000 [1.7e9]
+    ├─ [0] VM::assertEq(1700000000 [1.7e9], 1700000000 [1.7e9]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2362] Minter::lastInflationDecay() [staticcall]
+    │   └─ ← [Return] 1700000000 [1.7e9]
+    ├─ [0] VM::assertEq(1700000000 [1.7e9], 1700000000 [1.7e9]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2377] Minter::initialPeriodEnded() [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2340] Minter::totalAvailableToNow() [staticcall]
+    │   └─ ← [Return] 8500000000000000000000000000 [8.5e27]
+    ├─ [0] VM::assertGt(8500000000000000000000000000 [8.5e27], 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(Inflation has already started.)
+    │   └─ ← [Return]
+    ├─ [29016] Minter::startInflation()
+    │   ├─ [2489] MockRoleManager::hasRole(0x676f7665726e616e636500000000000000000000000000000000000000000000, 0x00000000000000000000000000000000000A11cE) [staticcall]
+    │   │   └─ ← [Return] true
+    │   └─ ← [Revert] Inflation has already started.
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.01ms (251.20µs CPU time)
+
+Ran 1 test suite in 7.73ms (1.01ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

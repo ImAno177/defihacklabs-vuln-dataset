@@ -1,0 +1,21 @@
+{
+  "incident": "20220428_DEUS_DAO",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/fantom@0x8129026c585bcfa530445a6267f9389057761a00",
+      "address": "0x8129026c585bcfa530445a6267f9389057761a00",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "getPrice",
+        "getOnChainPrice"
+      ],
+      "poc_trace_note": "logs/20220428_DEUS_DAO.log L325: 0x8129026c585bCfA530445a6267f9389057761A00::getOnChainPrice() [staticcall] is called during borrow(), followed by getPrice(...) at L341."
+    }
+  ],
+  "notes": ""
+}

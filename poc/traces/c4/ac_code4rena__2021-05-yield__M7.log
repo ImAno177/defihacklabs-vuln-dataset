@@ -1,0 +1,129 @@
+### ac_code4rena__2021-05-yield__M7 start 2026-12-03T13:48:12+00:00
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-05-yield/M7_JoinFactory.sol:1279:33
+     │
+1279 │     function _burn(address src, uint wad) internal virtual returns (bool) {
+     │                                 ━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-05-yield/M7_JoinFactory.sol:2879:9
+     │
+2879 │         uint wad = allowed ? type(uint256).max : 0;
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-05-yield/M7_JoinFactory.sol:2977:18
+     │
+2977 │     function set(uint price_) external override {// We provide prices with 18 decimals, which will be scaled Chainlink's decimals
+     │                  ━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-05-yield/M7_JoinFactory.sol:3425:69
+     │
+3425 │     function _peek(bytes6 base, bytes6 quote) private view returns (uint price, uint updateTime) {
+     │                                                                     ━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-05-yield/M7_JoinFactory.sol:3425:81
+     │
+3425 │     function _peek(bytes6 base, bytes6 quote) private view returns (uint price, uint updateTime) {
+     │                                                                                 ━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-05-yield/M7_JoinFactory.sol:3526:68
+     │
+3526 │     function _peek(bytes6 base, bytes6 kind) private view returns (uint price, uint updateTime) {
+     │                                                                    ━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-05-yield/M7_JoinFactory.sol:3526:80
+     │
+3526 │     function _peek(bytes6 base, bytes6 kind) private view returns (uint price, uint updateTime) {
+     │                                                                                ━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-05-yield/M7_JoinFactory.sol:4943:7
+     │
+4943 │       uint b = x;
+     │       ━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-05-yield/M7_JoinFactory.sol:4945:7
+     │
+4945 │       uint l = 0xFE000000000000000000000000000000;
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-05-yield/M7_JoinFactory.sol:5090:7
+     │
+5090 │       uint r = 0x80000000000000000000000000000000;
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-05-yield__M7/JoinFactory_poc.t.sol:JoinFactory_poc
+[PASS] test_createJoin_dosSubsequentDeployments() (gas: 1040451820)
+Traces:
+  [1040491620] JoinFactory_poc::test_createJoin_dosSubsequentDeployments()
+    ├─ [5985] JoinFactory::getJoin(0x00000000000000000000000000000000000a55E7) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [1245166] JoinFactory::createJoin(0x00000000000000000000000000000000000a55E7)
+    │   ├─ [1131789] → new Join@0x87e1f969914582dE9659215CF54046fe68f202c3
+    │   │   ├─ emit RoleGranted(role: 0x00000000, account: JoinFactory: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], sender: JoinFactory: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   │   ├─ emit RoleAdminChanged(role: 0xffffffff, newAdminRole: 0xffffffff)
+    │   │   ├─ [318] JoinFactory::nextAsset() [staticcall]
+    │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000a55E7
+    │   │   └─ ← [Return] 5406 bytes of code
+    │   ├─ [262] Join::ROOT() [staticcall]
+    │   │   └─ ← [Return] 0x00000000
+    │   ├─ [27617] Join::grantRole(0x00000000, 0x0000000000000000000000000000000000000Bad)
+    │   │   ├─ emit RoleGranted(role: 0x00000000, account: 0x0000000000000000000000000000000000000Bad, sender: JoinFactory: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   │   └─ ← [Stop]
+    │   ├─ [262] Join::ROOT() [staticcall]
+    │   │   └─ ← [Return] 0x00000000
+    │   ├─ [3137] Join::renounceRole(0x00000000, JoinFactory: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   │   ├─ emit RoleRevoked(role: 0x00000000, account: JoinFactory: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], sender: JoinFactory: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   │   └─ ← [Stop]
+    │   ├─ emit JoinCreated(asset: 0x00000000000000000000000000000000000a55E7, pool: Join: [0x87e1f969914582dE9659215CF54046fe68f202c3])
+    │   └─ ← [Return] Join: [0x87e1f969914582dE9659215CF54046fe68f202c3]
+    ├─ [5981] JoinFactory::getJoin(0x00000000000000000000000000000000000a55E7) [staticcall]
+    │   └─ ← [Return] Join: [0x87e1f969914582dE9659215CF54046fe68f202c3]
+    ├─ [262] Join::ROOT() [staticcall]
+    │   └─ ← [Return] 0x00000000
+    ├─ [2822] Join::hasRole(0x00000000, 0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000001111)
+    │   └─ ← [Return]
+    ├─ [1039193855] JoinFactory::createJoin(0x00000000000000000000000000000000000a55E7)
+    │   ├─ [1039115224] → new Join@0x87e1f969914582dE9659215CF54046fe68f202c3
+    │   │   └─ ← [CreateCollision]
+    │   └─ ← [Revert] EvmError: Revert
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.06ms (346.18µs CPU time)
+
+Ran 1 test suite in 6.15ms (1.06ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

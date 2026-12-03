@@ -1,0 +1,21 @@
+{
+  "incident": "20220409_GYMNetwork",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x1befe6f3f0e8edd2d4d15cae97baee01e51ea4a4",
+      "address": "0x1befe6f3f0e8edd2d4d15cae97baee01e51ea4a4",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "migrate",
+        "receive"
+      ],
+      "poc_trace_note": "logs/20220409_GYMNetwork.log L138: 0x1BEfe6f3f0E8edd2D4D15Cae97BAEe01E51ea4A4::migrate(47428731589486658506294) is called directly by the attacker."
+    }
+  ],
+  "notes": ""
+}

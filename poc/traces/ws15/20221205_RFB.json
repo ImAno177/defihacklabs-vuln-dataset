@@ -1,0 +1,24 @@
+{
+  "incident": "20221205_RFB",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x26f1457f067bf26881f311833391b52ca871a4b5",
+      "address": "0x26f1457f067bf26881f311833391b52ca871a4b5",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "transferFrom",
+        "approve",
+        "receive",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221205_RFB.log L107, L216: RFB::transfer is called by the pair during swaps, invoking _transferFrom -> internal randMod (RFB.sol:294-296, 417-445)."
+    }
+  ],
+  "notes": ""
+}

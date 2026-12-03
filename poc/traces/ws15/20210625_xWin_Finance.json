@@ -1,0 +1,22 @@
+{
+  "incident": "20210625_xWin_Finance",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x1bf7fe7568211ecff68b6bc7ccad31ecd8fe8092",
+      "address": "0x1bf7fe7568211ecff68b6bc7ccad31ecd8fe8092",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "Subscribe",
+        "Redeem",
+        "WithdrawReward"
+      ],
+      "poc_trace_note": "logs/20210625_xWin_Finance.log L96, L179: Attacker calls 0x1Bf7fe7568211ecfF68B6bC7CCAd31eCd8fe8092::Subscribe(...) 21 times, directly executing the labeled Subscribe() function (which calls internal _updateReferralReward at xWinDefi.sol L1065)."
+    }
+  ],
+  "notes": ""
+}

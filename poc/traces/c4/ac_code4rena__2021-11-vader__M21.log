@@ -1,0 +1,124 @@
+### ac_code4rena__2021-11-vader__M21 start 2026-12-03T13:57:38+00:00
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2021-11-vader/M21_VaderPoolV2/VaderPoolV2.sol:8671:9
+     │
+8671 │         require(h < d, "FullMath: FULLDIV_OVERFLOW");
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2021-11-vader/M21_VaderPoolV2/VaderPoolV2.sol:8830:13
+     │
+8830 │ ┏             require(
+8831 │ ┃                 result <= type(uint224).max,
+8832 │ ┃                 "FixedPoint::fraction: overflow"
+8833 │ ┃             );
+     │ ┗━━━━━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+      ╭▸ contracts/code4rena/2021-11-vader/M21_VaderPoolV2/VaderPoolV2.sol:13396:17
+      │
+13396 │ ┏                 require(
+13397 │ ┃                     timeElapsed >= _updatePeriod,
+13398 │ ┃                     "TwapOracle::update: Period not elapsed"
+13399 │ ┃                 );
+      │ ┗━━━━━━━━━━━━━━━━━┛
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+      ╭▸ contracts/code4rena/2021-11-vader/M21_VaderPoolV2/VaderPoolV2.sol:13403:21
+      │
+13403 │ ┏                     uint224(
+13404 │ ┃                         (price0Cumulative - pairData.price0CumulativeLast) /
+13405 │ ┃                             timeElapsed
+13406 │ ┃                     )
+      │ ┗━━━━━━━━━━━━━━━━━━━━━┛
+      │
+      ├ note: consider disabling this lint if you're certain the cast is safe
+      │       
+      │       // casting to 'uint224' is safe because [explain why]
+      │       // forge-lint: disable-next-line(unsafe-typecast)
+      │       
+      │       
+      ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+      ╭▸ contracts/code4rena/2021-11-vader/M21_VaderPoolV2/VaderPoolV2.sol:13409:21
+      │
+13409 │ ┏                     uint224(
+13410 │ ┃                         (price1Cumulative - pairData.price1CumulativeLast) /
+13411 │ ┃                             timeElapsed
+13412 │ ┃                     )
+      │ ┗━━━━━━━━━━━━━━━━━━━━━┛
+      │
+      ├ note: consider disabling this lint if you're certain the cast is safe
+      │       
+      │       // casting to 'uint224' is safe because [explain why]
+      │       // forge-lint: disable-next-line(unsafe-typecast)
+      │       
+      │       
+      ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2021-11-vader/M21_VaderPoolV2/BasePoolV2.sol:11369:9
+      │
+11369 │         uint vaderAmount = (_shares * vader.balanceOf(address(this))) / totalSupply();
+      │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2021-11-vader/M21_VaderPoolV2/VaderPoolV2.sol:11369:9
+      │
+11369 │         uint vaderAmount = (_shares * vader.balanceOf(address(this))) / totalSupply();
+      │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-11-vader__M21/VaderPoolV2_poc.t.sol:VaderPoolV2_poc
+[PASS] test_rescue_siphonUnaccountedTokens() (gas: 204369)
+Traces:
+  [213969] VaderPoolV2_poc::test_rescue_siphonUnaccountedTokens()
+    ├─ [44065] PocERC20::mint(0x0000000000000000000000000000000000001111, 250000000000000000000 [2.5e20])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000001111)
+    │   └─ ← [Return]
+    ├─ [49751] PocERC20::transfer(VaderPoolV2: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 250000000000000000000 [2.5e20])
+    │   └─ ← [Return] true
+    ├─ [2566] PocERC20::balanceOf(VaderPoolV2: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]) [staticcall]
+    │   └─ ← [Return] 250000000000000000000 [2.5e20]
+    ├─ [0] VM::assertEq(250000000000000000000 [2.5e20], 250000000000000000000 [2.5e20]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2566] PocERC20::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [57333] VaderPoolV2::rescue(PocERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b])
+    │   ├─ [2566] PocERC20::balanceOf(VaderPoolV2: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]) [staticcall]
+    │   │   └─ ← [Return] 250000000000000000000 [2.5e20]
+    │   ├─ [26107] PocERC20::transfer(0x000000000000000000000000000000000000bEEF, 250000000000000000000 [2.5e20])
+    │   │   └─ ← [Return] true
+    │   └─ ← [Stop]
+    ├─ [2566] PocERC20::balanceOf(VaderPoolV2: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2566] PocERC20::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 250000000000000000000 [2.5e20]
+    ├─ [0] VM::assertEq(250000000000000000000 [2.5e20], 250000000000000000000 [2.5e20]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.52ms (311.98µs CPU time)
+
+Ran 1 test suite in 11.37ms (1.52ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

@@ -1,0 +1,20 @@
+{
+  "incident": "20230405_Sentiment",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/arbitrum@0x16f3ae9c1727ee38c98417ca08ba785bb7641b5b",
+      "address": "0x16f3ae9c1727ee38c98417ca08ba785bb7641b5b",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "getPrice"
+      ],
+      "poc_trace_note": "logs/20230405_Sentiment.log L303, L423, L511, L643, L842: WeightedBalancerLPOracle::getPrice(balancerToken) is executed via staticcall during the exploit."
+    }
+  ],
+  "notes": ""
+}

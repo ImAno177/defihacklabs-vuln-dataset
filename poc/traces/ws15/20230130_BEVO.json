@@ -1,0 +1,22 @@
+{
+  "incident": "20230130_BEVO",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xc6cb12df4520b7bf83f64c79c585b8462e18b6aa",
+      "address": "0xc6cb12df4520b7bf83f64c79c585b8462e18b6aa",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "deliver",
+        "transfer",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20230130_BEVO.log L112, L130: BEVO::deliver(...) is called directly by the attacker (BEVO is 0xc6Cb12df4520B7Bf83f64C79c585b8462e18B6Aa)."
+    }
+  ],
+  "notes": ""
+}

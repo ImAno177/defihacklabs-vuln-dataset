@@ -1,0 +1,23 @@
+{
+  "incident": "20221006_RES-Token",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xeccd8b08ac3b587b7175d40fb9c60a20990f8d21",
+      "address": "0xeccd8b08ac3b587b7175d40fb9c60a20990f8d21",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "thisAToB",
+        "transferFrom",
+        "transfer",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221006_RES-Token.log L596: RES_TOKEN::thisAToB() is called directly by the attacker, which invokes internal _thisAToB() (BEP20TokenA.sol L675-692)."
+    }
+  ],
+  "notes": ""
+}

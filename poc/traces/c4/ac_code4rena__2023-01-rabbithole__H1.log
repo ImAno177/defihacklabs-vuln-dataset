@@ -1,0 +1,131 @@
+### ac_code4rena__2023-01-rabbithole__H1 start 2026-12-03T14:45:36+00:00
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-01-rabbithole/H1_RabbitHoleReceipt/RabbitHoleReceipt.sol:2901:14
+     │
+2901 │         for (uint i = 0; i < msgSenderBalance; i++) {
+     │              ━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-01-rabbithole/H1_RabbitHoleReceipt/RabbitHoleReceipt.sol:2902:13
+     │
+2902 │             uint tokenId = tokenOfOwnerByIndex(claimingAddress_, i);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-01-rabbithole/H1_RabbitHoleReceipt/RabbitHoleReceipt.sol:2909:9
+     │
+2909 │         uint[] memory filteredTokens = new uint[](foundTokens);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-01-rabbithole/H1_RabbitHoleReceipt/RabbitHoleReceipt.sol:2910:9
+     │
+2910 │         uint filterTokensIndexTracker = 0;
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-01-rabbithole/H1_RabbitHoleReceipt/RabbitHoleReceipt.sol:2912:14
+     │
+2912 │         for (uint i = 0; i < msgSenderBalance; i++) {
+     │              ━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-01-rabbithole/H1_RabbitHoleReceipt/RabbitHoleReceipt.sol:2943:9
+     │
+2943 │         uint tokenId_
+     │         ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-01-rabbithole/H1_RabbitHoleReceipt/RabbitHoleReceipt.sol:2949:32
+     │
+2949 │         (address questAddress, uint totalParticipants, ) = QuestFactoryContract.questInfo(questId);
+     │                                ━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-01-rabbithole/H1_RabbitHoleReceipt/RabbitHoleReceipt.sol:2953:9
+     │
+2953 │         uint rewardAmount = questContract.getRewardAmount();
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-01-rabbithole/H1_RabbitHoleReceipt/RabbitHoleTickets.sol:1997:9
+     │
+1997 │         uint royaltyFee_
+     │         ━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-01-rabbithole/H1_RabbitHoleReceipt/RabbitHoleTickets.sol:2063:18
+     │
+2063 │     function uri(uint tokenId_) public view virtual override(ERC1155Upgradeable) returns (string memory) {
+     │                  ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-01-rabbithole__H1/RabbitHoleReceipt_poc.t.sol:RabbitHoleReceipt_poc
+[PASS] test_mint_unauthorizedCallerCanMint() (gas: 286607)
+Traces:
+  [286607] RabbitHoleReceipt_poc::test_mint_unauthorizedCallerCanMint()
+    ├─ [5412] SimpleProxy::fallback(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   ├─ [2669] RabbitHoleReceipt::balanceOf(0x000000000000000000000000000000000000bEEF) [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [5188] SimpleProxy::fallback() [staticcall]
+    │   ├─ [2448] RabbitHoleReceipt::minterAddress() [delegatecall]
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000001111
+    │   └─ ← [Return] 0x0000000000000000000000000000000000001111
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [211091] SimpleProxy::fallback(0x000000000000000000000000000000000000bEEF, "quest-1")
+    │   ├─ [186628] RabbitHoleReceipt::mint(0x000000000000000000000000000000000000bEEF, "quest-1") [delegatecall]
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x000000000000000000000000000000000000bEEF, tokenId: 1)
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return]
+    ├─ [5412] SimpleProxy::fallback(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   ├─ [2669] RabbitHoleReceipt::balanceOf(0x000000000000000000000000000000000000bEEF) [delegatecall]
+    │   │   └─ ← [Return] 1
+    │   └─ ← [Return] 1
+    ├─ [0] VM::assertEq(1, 1) [staticcall]
+    │   └─ ← [Return]
+    ├─ [5321] SimpleProxy::fallback(1) [staticcall]
+    │   ├─ [2578] RabbitHoleReceipt::ownerOf(1) [delegatecall]
+    │   │   └─ ← [Return] 0x000000000000000000000000000000000000bEEF
+    │   └─ ← [Return] 0x000000000000000000000000000000000000bEEF
+    ├─ [0] VM::assertEq(0x000000000000000000000000000000000000bEEF, 0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return]
+    ├─ [6123] SimpleProxy::fallback(1) [staticcall]
+    │   ├─ [3374] RabbitHoleReceipt::questIdForTokenId(1) [delegatecall]
+    │   │   └─ ← [Return] "quest-1"
+    │   └─ ← [Return] "quest-1"
+    ├─ [0] VM::assertEq("quest-1", "quest-1") [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.28ms (2.63ms CPU time)
+
+Ran 1 test suite in 10.09ms (3.28ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

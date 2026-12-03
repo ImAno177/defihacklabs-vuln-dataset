@@ -1,0 +1,27 @@
+{
+  "incident": "20230411_Paribus",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/arbitrum@0x375ae76f0450293e50876d0e5bdc3022cab23198",
+      "address": "0x375ae76f0450293e50876d0e5bdc3022cab23198",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "redeem",
+        "borrow",
+        "receive",
+        "balanceOf",
+        "getAccountSnapshot",
+        "isPToken",
+        "borrowIndex",
+        "borrowBalanceStored"
+      ],
+      "poc_trace_note": "logs/20230411_Paribus.log L378-379, L760-761: pETH::redeem(499999973671) delegatecalls to impl 0x5B0ec471565E36E5A33C35b861dd752E16f3A8e7::redeem, which calls internal redeemFresh in PToken.sol (L516, L549)."
+    }
+  ],
+  "notes": ""
+}

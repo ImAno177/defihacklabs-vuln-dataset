@@ -1,0 +1,23 @@
+{
+  "incident": "20221017_Uerii_Token",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/ethereum@0x418c24191ae947a78c99fdc0e45a1f96afb254be",
+      "address": "0x418c24191ae947a78c99fdc0e45a1f96afb254be",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "mint",
+        "approve",
+        "transferFrom",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221017_Uerii_Token.log L77: UERII_TOKEN::mint() (0x418c24191ae947a78c99fdc0e45a1f96afb254be) is called directly by ContractTest, followed by approve() (L80) and Uniswap swap."
+    }
+  ],
+  "notes": ""
+}

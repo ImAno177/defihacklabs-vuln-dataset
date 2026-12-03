@@ -1,0 +1,21 @@
+{
+  "incident": "20221210_MU_MUG",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/avalanche@0x4aa679402c6afce1e0f7eb99ca4f09a30ce228ab",
+      "address": "0x4aa679402c6afce1e0f7eb99ca4f09a30ce228ab",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "mu_bond",
+        "mu_gold_bond"
+      ],
+      "poc_trace_note": "logs/20221210_MU_MUG.log L119, L143: 0x4aA679402c6afcE1E0F7Eb99cA4f09a30ce228ab::mu_bond(...) and mu_gold_bond(...) are directly called by the attacker."
+    }
+  ],
+  "notes": ""
+}

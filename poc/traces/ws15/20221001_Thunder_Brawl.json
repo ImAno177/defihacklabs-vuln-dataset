@@ -1,0 +1,32 @@
+{
+  "incident": "20221001_Thunder_Brawl",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xae191ca19f0f8e21d754c6cab99107ed62b6fe53",
+      "address": "0xae191ca19f0f8e21d754c6cab99107ed62b6fe53",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "claimReward",
+        "shoot",
+        "winners"
+      ],
+      "poc_trace_note": "logs/20221001_Thunder_Brawl.log L77: House_Wallet::shoot(...) called by attacker; L83, L93, L103, L113, L123: House_Wallet::claimReward(...) called by attacker (reentered 5 times via onERC721Received)."
+    },
+    {
+      "sample_id": "defihacklabs/bsc@0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c",
+      "address": "0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "reward",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221001_Thunder_Brawl.log L88, L98, L108, L118, L128: THB_Roulette::reward(...) called by House_Wallet::claimReward(...), which invokes ContractTest::onERC721Received(...)."
+    }
+  ],
+  "notes": ""
+}

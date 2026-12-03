@@ -1,0 +1,33 @@
+{
+  "incident": "20221107_MooCAKECTX",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x489afbaed0ea796712c9a6d366c16ca3876d8184",
+      "address": "0x489afbaed0ea796712c9a6d366c16ca3876d8184",
+      "poc_trace_check": "confirmed_rootcause_via_entry",
+      "trace_entry_functions": [
+        "depositAll",
+        "withdrawAll"
+      ],
+      "poc_trace_note": "logs/20221107_MooCAKECTX.log L306, L504: 0x489afbAED0Ea796712c9A6d366C16CA3876D8184::depositAll() and withdrawAll() are called by the attacker, which in MooVault.sol L883-884 and L921-922 directly call the labeled public functions deposit() (L891) and withdraw() (L930)."
+    },
+    {
+      "sample_id": "defihacklabs/bsc@0xc2562dd7e4caee53df0f9cd7d4dddaa53bcd3d9b",
+      "address": "0xc2562dd7e4caee53df0f9cd7d4dddaa53bcd3d9b",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "deposit",
+        "harvest",
+        "withdraw",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221107_MooCAKECTX.log L392: 0xC2562DD7E4CAeE53DF0f9cD7d4dDDAa53bcD3D9b::harvest() is called directly by the attacker (along with deposit() at L331 and withdraw() at L516 from MooVault)."
+    }
+  ],
+  "notes": ""
+}

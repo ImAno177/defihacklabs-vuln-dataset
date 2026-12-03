@@ -1,0 +1,21 @@
+{
+  "incident": "20221230_DFS",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x2b806e6d78d8111dd09c58943b9855910bade005",
+      "address": "0x2b806e6d78d8111dd09c58943b9855910bade005",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221230_DFS.log L117, L141: dfs::transfer executes on 0x2b806e6d78d8111dd09c58943b9855910bade005, invoking internal _transfer (0x2b806e6d78d8111dd09c58943b9855910bade005_DFS.sol L818-853)."
+    }
+  ],
+  "notes": ""
+}

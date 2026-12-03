@@ -1,0 +1,21 @@
+{
+  "incident": "20220303_TreasureDAO",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/arbitrum@0x812cda2181ed7c45a35a691e0c85e231d218e273",
+      "address": "0x812cda2181ed7c45a35a691e0c85e231d218e273",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "buyItem",
+        "onERC721Received"
+      ],
+      "poc_trace_note": "logs/20220303_TreasureDAO.log L77: 0x812cdA2181ed7c45a35a691E0C85E231D218E273::buyItem(...) is called by ContractTest with quantity 0, purchasing the NFT via marketplace.buyItem (L99) and transferring it to the attacker (L153)."
+    }
+  ],
+  "notes": ""
+}

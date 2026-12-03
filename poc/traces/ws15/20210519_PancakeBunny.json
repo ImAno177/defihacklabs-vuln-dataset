@@ -1,0 +1,22 @@
+{
+  "incident": "20210519_PancakeBunny",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x8cb88701790f650f273c8bb2cc4c5f439cd65219",
+      "address": "0x8cb88701790f650f273c8bb2cc4c5f439cd65219",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "mintForV2",
+        "isMinter",
+        "performanceFee"
+      ],
+      "poc_trace_note": "logs/20210519_PancakeBunny.log L587-588: Proxy 0x8cB88701790F650F273c8BB2Cc4c5f439cd65219::mintForV2(...) delegatecalls to impl_at_hack 0x819EEA71D3F93bb604816F1797D4828c90219B5D::mintForV2(...), which executes _zapAssetsToBunnyBNB and calls priceCalculator.valueOfAsset (L799-800)."
+    }
+  ],
+  "notes": ""
+}

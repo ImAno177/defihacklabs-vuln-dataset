@@ -1,0 +1,23 @@
+{
+  "incident": "20230217_Starlink",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x518281f34dbf5b76e6cdd3908a6972e8ec49e345",
+      "address": "0x518281f34dbf5b76e6cdd3908a6972e8ec49e345",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "transferFrom",
+        "approve",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20230217_Starlink.log L159, L168: 0x518281F34dbf5B76e6cdd3908a6972E8EC49e345::transfer(...) is called repeatedly (internal _transfer at StarlinkCoin.sol:1131 is called by ERC20 transfer)."
+    }
+  ],
+  "notes": ""
+}

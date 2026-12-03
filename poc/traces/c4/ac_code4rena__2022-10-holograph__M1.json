@@ -1,0 +1,12 @@
+{
+  "sample_id": "ac_code4rena/2022-10-holograph__M1",
+  "safe_id": "ac_code4rena__2022-10-holograph__M1",
+  "agent": "h1",
+  "poc_status": "fail",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2022-10-holograph__M1/ERC721H_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "mismatch_function",
+  "trace_entry_functions": ["isOwner"],
+  "poc_trace_note": "ERC721H.isOwner() cannot be spoofed via HolographERC721.fallback() because fallback() always appends caller() at the end of calldata, so msgSender() reads attacker rather than any spoofed address and returns false (c4logs/ac_code4rena__2022-10-holograph__M1.log:105-118). The underlying C4 #464 issue affects implemented enforcer calls that omit appending caller(), not fallback calls to isOwner()."
+}

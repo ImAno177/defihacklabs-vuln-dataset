@@ -1,0 +1,15 @@
+{
+  "sample_id": "ac_code4rena/2021-09-yaxis__M13",
+  "safe_id": "ac_code4rena__2021-09-yaxis__M13",
+  "agent": "h1",
+  "poc_status": "fail",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2021-09-yaxis__M13/Controller_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "mismatch_function",
+  "trace_entry_functions": [
+    "addStrategy",
+    "removeStrategy"
+  ],
+  "poc_trace_note": "The dataset copy M13_Controller.sol already includes `require(manager.allowedVaults(_vault), \"!_vault\")` in both addStrategy (line 822) and removeStrategy (line 894); calling both with an unallowed vault reverts with `!_vault` as confirmed in c4logs/ac_code4rena__2021-09-yaxis__M13.log lines 97-118."
+}

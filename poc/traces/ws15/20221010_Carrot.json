@@ -1,0 +1,23 @@
+{
+  "incident": "20221010_Carrot",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0xcff086ead392ccb39c49ecda8c974ad5238452ac",
+      "address": "0xcff086ead392ccb39c49ecda8c974ad5238452ac",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "transReward",
+        "transferFrom",
+        "approve",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221010_Carrot.log L77: CARROT_TOKEN::transReward(...) called directly by attacker, followed by CARROT_TOKEN::transferFrom(...) at L81."
+    }
+  ],
+  "notes": ""
+}

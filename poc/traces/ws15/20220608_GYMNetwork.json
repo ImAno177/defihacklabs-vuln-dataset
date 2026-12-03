@@ -1,0 +1,21 @@
+{
+  "incident": "20220608_GYMNetwork",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xa8987285e100a8b557f06a7889f79e0064b359f2",
+      "address": "0xa8987285e100a8b557f06a7889f79e0064b359f2",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "depositFromOtherContract",
+        "withdraw"
+      ],
+      "poc_trace_note": "logs/20220608_GYMNetwork.log L73-74: attacker calls depositFromOtherContract on proxy 0xA8987285E100A8b557F06A7889F79E0064b359f2 which delegatecalls impl 0x0288FBA0BF19072d30490A0F3C81cD9B0634258a::depositFromOtherContract; L91-92: attacker then calls withdraw(0) to drain tokens."
+    }
+  ],
+  "notes": ""
+}

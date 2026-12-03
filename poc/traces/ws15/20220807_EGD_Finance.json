@@ -1,0 +1,23 @@
+{
+  "incident": "20220807_EGD_Finance",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x34bd6dba456bc31c2b3393e499fa10bed32a9370",
+      "address": "0x34bd6dba456bc31c2b3393e499fa10bed32a9370",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "bond(address)",
+        "stake(uint256)",
+        "claimAllReward()",
+        "getEGDPrice()"
+      ],
+      "poc_trace_note": "logs/20220807_EGD_Finance.log L291-292: EGD_Finance::claimAllReward() delegatecalls 0x93c175439726797DcEe24D08e4ac9164E88e7Aee::claimAllReward(), and L243-244, L280-281 show getEGDPrice() executing via delegatecall."
+    }
+  ],
+  "notes": ""
+}

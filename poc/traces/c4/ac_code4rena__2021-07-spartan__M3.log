@@ -1,0 +1,120 @@
+### ac_code4rena__2021-07-spartan__M3 start 2026-12-03T13:52:16+00:00
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-07-spartan/M3_Dao.sol:2858:9
+     │
+2858 │         uint _baseAmount = iPOOL(pool).baseAmount();
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-07-spartan/M3_Dao.sol:2859:9
+     │
+2859 │         uint _tokenAmount = iPOOL(pool).tokenAmount();
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-07-spartan/M3_Dao.sol:2863:57
+     │
+2863 │     function calcSwapValueInTokenWithPool(address pool, uint amount) public view returns (uint _output){
+     │                                                         ━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-07-spartan/M3_Dao.sol:2863:91
+     │
+2863 │     function calcSwapValueInTokenWithPool(address pool, uint amount) public view returns (uint _output){
+     │                                                                                           ━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-07-spartan/M3_Dao.sol:2864:9
+     │
+2864 │         uint _baseAmount = iPOOL(pool).baseAmount();
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-07-spartan/M3_Dao.sol:2865:9
+     │
+2865 │         uint _tokenAmount = iPOOL(pool).tokenAmount();
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-07-spartan/M3_Dao.sol:2869:35
+     │
+2869 │     function calcActualSynthUnits(uint amount, address synth) external view returns (uint _output) {
+     │                                   ━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-07-spartan/M3_Dao.sol:2869:86
+     │
+2869 │     function calcActualSynthUnits(uint amount, address synth) external view returns (uint _output) {
+     │                                                                                      ━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-07-spartan/M3_Dao.sol:2872:9
+     │
+2872 │         uint _baseAmount = iPOOL(pool).baseAmount();
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-07-spartan/M3_Dao.sol:2873:9
+     │
+2873 │         uint _tokenAmount = iPOOL(pool).tokenAmount();
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-07-spartan__M3/Dao_poc.t.sol:Dao_poc
+[PASS] test_claimAllForMember_permissionless() (gas: 119997)
+Traces:
+  [124797] Dao_poc::test_claimAllForMember_permissionless()
+    ├─ [2610] MockBondVault::memberWeight(0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    ├─ [0] VM::assertEq(1000000000000000000000 [1e21], 1000000000000000000000 [1e21]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2520] MockBondVault::claimedFor(0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [65772] Dao::claimAllForMember(0x0000000000000000000000000000000000001111)
+    │   ├─ [2625] MockBondVault::calcBondedLP(0x0000000000000000000000000000000000001111, 0x000000000000000000000000000000000000AaA1)
+    │   │   └─ ← [Return] 100000000000000000000 [1e20]
+    │   ├─ [30842] MockBondVault::claimForMember(0x000000000000000000000000000000000000AaA1, 0x0000000000000000000000000000000000001111)
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2520] MockBondVault::claimedFor(0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2610] MockBondVault::memberWeight(0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return] 900000000000000000000 [9e20]
+    ├─ [0] VM::assertEq(900000000000000000000 [9e20], 900000000000000000000 [9e20]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.23ms (204.74µs CPU time)
+
+Ran 1 test suite in 7.13ms (1.23ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

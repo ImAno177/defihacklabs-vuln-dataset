@@ -1,0 +1,15 @@
+{
+  "sample_id": "ac_code4rena/2023-06-stader__H1",
+  "safe_id": "ac_code4rena__2023-06-stader__H1",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2023-06-stader__H1/VaultProxy_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "VaultProxy.initialise",
+    "VaultProxy.fallback"
+  ],
+  "poc_trace_note": "An unauthorized attacker calls VaultProxy.initialise with a malicious StaderConfig, setting owner to attacker and staderConfig to the malicious contract, then triggers fallback delegatecall to MaliciousImpl.pwn(999) to overwrite VaultProxy.id (c4logs/ac_code4rena__2023-06-stader__H1.log lines 99-131)."
+}

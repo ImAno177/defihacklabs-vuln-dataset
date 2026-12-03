@@ -1,0 +1,14 @@
+{
+  "sample_id": "ac_code4rena/2021-06-gro__H3",
+  "safe_id": "ac_code4rena__2021-06-gro__H3",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2021-06-gro__H3/Controller_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "distributeStrategyGainLoss"
+  ],
+  "poc_trace_note": "An unauthorized caller (vaultIndexes == 0) passes the `index > 0 || index <= N_COINS + 1` check in Controller.distributeStrategyGainLoss and forwards a 1000e18 gain to PnL; confirmed in c4logs/ac_code4rena__2021-06-gro__H3.log lines 86-111."
+}

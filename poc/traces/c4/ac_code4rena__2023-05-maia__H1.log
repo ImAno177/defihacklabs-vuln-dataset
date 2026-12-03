@@ -1,0 +1,122 @@
+### ac_code4rena__2023-05-maia__H1 start 2026-12-03T14:46:43+00:00
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H1_BranchPort/UlyssesRouter.sol:4450:43
+     │
+4450 │         if (address(asset) == address(0)) revert InvalidAsset();
+     │                                           ━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H1_BranchPort/UlyssesRouter.sol:4474:46
+     │
+4474 │             if (length != weights[i].length) revert ParameterLengthError();
+     │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-05-maia/H1_BranchPort/UlyssesRouter.sol:4477:50
+     │
+4477 │                 if (j != i && weights[i][j] > 0) pools[poolIds[i]].addNewBandwidth(poolIds[j], weights[i][j]);
+     │                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H1_BranchPort/UlyssesRouter.sol:4514:44
+     │
+4514 │             if (destination == address(0)) revert InvalidPoolId();
+     │                                            ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[reentrancy-no-eth]: external call can be reentered before `pools` is updated
+     ╭▸ contracts/code4rena/2023-05-maia/H1_BranchPort/UlyssesRouter.sol:4710:22
+     │
+4710 │             amount = getUlyssesLP(routes[i].from).swapIn(amount, routes[i].to);
+     │                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H1_BranchPort/UlyssesRouter.sol:4665:23
+     │
+4665 │             ulysses = ulyssesFactory.pools(id);
+     │                       ━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H1_BranchPort/UlyssesRouter.sol:4671:21
+     │
+4671 │             address(ulysses.asset()).safeApprove(address(ulysses), type(uint256).max);
+     │                     ━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H1_BranchPort/UlyssesRouter.sol:4710:22
+     │
+4710 │             amount = getUlyssesLP(routes[i].from).swapIn(amount, routes[i].to);
+     │                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H1_BranchPort/UlyssesRouter.sol:4667:49
+     │
+4667 │             if (address(ulysses) == address(0)) revert UnrecognizedUlyssesLP();
+     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H1_BranchPort/UlyssesRouter.sol:1728:17
+     │
+1728 │                 revert(0x1c, 0x04)
+     │                 ━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-05-maia__H1/BranchPort_poc.t.sol:BranchPort_poc
+[PASS] test_manage_disabledStrategyTokenStillWithdrawable() (gas: 239631)
+Traces:
+  [244431] BranchPort_poc::test_manage_disabledStrategyTokenStillWithdrawable()
+    ├─ [0] VM::prank(0x00000000000000000000000000000000000000A2)
+    │   └─ ← [Return]
+    ├─ [30275] BranchPort::toggleStrategyToken(MockToken: [0x2e234DAe75C793f67A35089C9d99245E1C58470b])
+    │   ├─ emit StrategyTokenToggled(_token: MockToken: [0x2e234DAe75C793f67A35089C9d99245E1C58470b])
+    │   └─ ← [Stop]
+    ├─ [2642] BranchPort::isStrategyToken(MockToken: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2508] MockToken::balanceOf(0x00000000000000000000000000000000000000B1) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::prank(0x00000000000000000000000000000000000000B1)
+    │   └─ ← [Return]
+    ├─ [152858] BranchPort::manage(MockToken: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 100000000000000000000 [1e20])
+    │   ├─ [2508] MockToken::balanceOf(BranchPort: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [26085] MockToken::transfer(0x00000000000000000000000000000000000000B1, 100000000000000000000 [1e20])
+    │   │   └─ ← [Return] true
+    │   ├─ emit DebtCreated(_strategy: 0x00000000000000000000000000000000000000B1, _token: MockToken: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], _amount: 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [2508] MockToken::balanceOf(0x00000000000000000000000000000000000000B1) [staticcall]
+    │   └─ ← [Return] 100000000000000000000 [1e20]
+    ├─ [0] VM::assertEq(100000000000000000000 [1e20], 100000000000000000000 [1e20]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2565] BranchPort::getStrategyTokenDebt(MockToken: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   └─ ← [Return] 100000000000000000000 [1e20]
+    ├─ [0] VM::assertEq(100000000000000000000 [1e20], 100000000000000000000 [1e20]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.56ms (241.41µs CPU time)
+
+Ran 1 test suite in 15.02ms (1.56ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

@@ -1,0 +1,113 @@
+### ac_code4rena__2021-07-connext__H1 start 2026-12-03T13:51:23+00:00
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-07-connext/H1_TransactionManager.sol:1565:5
+     │
+1565 │     emit LiquidityRemoved(msg.sender, assetId, amount, recipient);
+     │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2021-07-connext/H1_TransactionManager.sol:1622:13
+     │
+1622 │     require((expiry - block.timestamp) >= MIN_TIMEOUT, "prepare: TIMEOUT_TOO_LOW");
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-07-connext/H1_TransactionManager.sol:1714:5
+     │
+1714 │     emit TransactionPrepared(txData.user, txData.router, txData.transactionId, txData, msg.sender, encryptedCallData, encodedBid, bidSignature);
+     │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+     ╭▸ contracts/code4rena/2021-07-connext/H1_TransactionManager.sol:1830:13
+     │
+1830 │ ┏             IFulfillHelper(txData.callTo).addFunds{ value: LibAsset.isEther(txData.receivingAssetId) ? toSend : 0}(
+1831 │ ┃               txData.user,
+1832 │ ┃               txData.transactionId,
+1833 │ ┃               txData.receivingAssetId,
+1834 │ ┃               toSend
+1835 │ ┃             )
+     │ ┗━━━━━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2021-07-connext/H1_TransactionManager.sol:1752:13
+     │
+1752 │     require(txData.expiry > block.timestamp, "fulfill: EXPIRED");
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-07-connext/H1_TransactionManager.sol:1867:5
+     │
+1867 │     emit TransactionFulfilled(txData.user, txData.router, txData.transactionId, txData, relayerFee, signature, callData, msg.sender);
+     │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2021-07-connext/H1_TransactionManager.sol:1929:11
+     │
+1929 │       if (txData.expiry >= block.timestamp) {
+     │           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2021-07-connext/H1_TransactionManager.sol:1967:11
+     │
+1967 │       if (txData.expiry >= block.timestamp) {
+     │           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-07-connext/H1_TransactionManager.sol:1982:5
+     │
+1982 │     emit TransactionCancelled(txData.user, txData.router, txData.transactionId, txData, relayerFee, msg.sender);
+     │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-07-connext__H1/TransactionManager_poc.t.sol:TransactionManager_poc
+[PASS] test_addLiquidity_pullsOtherRouterTokens() (gas: 130189)
+Traces:
+  [137789] TransactionManager_poc::test_addLiquidity_pullsOtherRouterTokens()
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [89610] TransactionManager::addLiquidity(100000000000000000000 [1e20], MockERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 0x0000000000000000000000000000000000001111)
+    │   ├─ [33719] MockERC20::transferFrom(0x0000000000000000000000000000000000001111, TransactionManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 100000000000000000000 [1e20])
+    │   │   └─ ← [Return] true
+    │   ├─ emit LiquidityAdded(router: 0x0000000000000000000000000000000000001111, assetId: MockERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 100000000000000000000 [1e20], caller: 0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Stop]
+    ├─ [2566] MockERC20::balanceOf(0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2566] MockERC20::balanceOf(TransactionManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 100000000000000000000 [1e20]
+    ├─ [0] VM::assertEq(100000000000000000000 [1e20], 100000000000000000000 [1e20]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2709] TransactionManager::routerBalances(0x0000000000000000000000000000000000001111, MockERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   └─ ← [Return] 100000000000000000000 [1e20]
+    ├─ [0] VM::assertEq(100000000000000000000 [1e20], 100000000000000000000 [1e20]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 942.15µs (156.07µs CPU time)
+
+Ran 1 test suite in 6.46ms (942.15µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

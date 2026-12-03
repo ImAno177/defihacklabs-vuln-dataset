@@ -1,0 +1,20 @@
+{
+  "incident": "20220906_NXUSD",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/avalanche@0xf955a6694c6f5629f5ecd514094b3bd450b59000",
+      "address": "0xf955a6694c6f5629f5ecd514094b3bd450b59000",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "get"
+      ],
+      "poc_trace_note": "logs/20220906_NXUSD.log L186: 0xf955a6694C6F5629f5Ecd514094B3bd450b59000::get(...) is called during updateExchangeRate(), which invokes internal _get() in JLPWAVAXUSDCOracle.sol L34-35."
+    }
+  ],
+  "notes": ""
+}

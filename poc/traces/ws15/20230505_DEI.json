@@ -1,0 +1,24 @@
+{
+  "incident": "20230505_DEI",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/arbitrum@0xde1e704dae0b4051e80dabb26ab6ad6c12262da0",
+      "address": "0xde1e704dae0b4051e80dabb26ab6ad6c12262da0",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "burnFrom",
+        "approve",
+        "transferFrom",
+        "transfer",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20230505_DEI.log L86-87: 0xDE1E704dae0B4051e80DAbB26ab6ad6c12262DA0::burnFrom(0x7DC4...888b, 0) is called directly by the attacker and delegatecalls to impl 0xBC1b62dB243B51dabCd9540473324f36E094EC55::burnFrom, followed by transferFrom at L96-97."
+    }
+  ],
+  "notes": ""
+}

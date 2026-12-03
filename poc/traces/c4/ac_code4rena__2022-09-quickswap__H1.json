@@ -1,0 +1,12 @@
+{
+  "sample_id": "ac_code4rena/2022-09-quickswap__H1",
+  "safe_id": "ac_code4rena__2022-09-quickswap__H1",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2022-09-quickswap__H1/AlgebraPool_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": ["mint", "positions", "burn"],
+  "poc_trace_note": "After victim's liquidity cooldown expires, an unauthorized caller invokes AlgebraPool.mint() with victim as recipient, resetting lastLiquidityAddTimestamp to block.timestamp (13601) and causing victim's subsequent burn() to revert (c4logs/ac_code4rena__2022-09-quickswap__H1.log:42-78)."
+}

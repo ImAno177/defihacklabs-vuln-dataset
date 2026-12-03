@@ -1,0 +1,12 @@
+{
+  "sample_id": "ac_code4rena/2022-04-jpegd__M9",
+  "safe_id": "ac_code4rena__2022-04-jpegd__M9",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2022-04-jpegd__M9/YVault_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": ["deposit"],
+  "poc_trace_note": "Confirmed in c4logs/ac_code4rena__2022-04-jpegd__M9.log lines 86, 94, 118, and 123: a non-whitelisted ContractDepositor bypasses YVault.noContract inside YVault::deposit() during its constructor and receives 100e18 vault shares, whereas post-construction depositAgain() reverts with 'Contracts not allowed'."
+}

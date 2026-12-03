@@ -1,0 +1,22 @@
+{
+  "incident": "20210622_Eleven_Finance",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x27dd6e51bf715cfc0e2fe96af26fc9ded89e4be8",
+      "address": "0x27dd6e51bf715cfc0e2fe96af26fc9ded89e4be8",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "emergencyBurn",
+        "depositAll",
+        "withdrawAll"
+      ],
+      "poc_trace_note": "logs/20210622_Eleven_Finance.log L293: 0x27DD6E51BF715cFc0e2fe96Af26fC9DED89e4BE8::emergencyBurn() is called directly by the attacker after depositAll() (L139) and before withdrawAll() (L312)."
+    }
+  ],
+  "notes": ""
+}

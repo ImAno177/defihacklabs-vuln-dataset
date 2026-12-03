@@ -1,0 +1,21 @@
+{
+  "incident": "20220803_Qixi",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x65f11b2de17c4af7a8f70858d6ccb63aac215697",
+      "address": "0x65f11b2de17c4af7a8f70858d6ccb63aac215697",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer(address,uint256)",
+        "balanceOf(address)"
+      ],
+      "poc_trace_note": "logs/20220803_Qixi.log L84: 0x65F11B2de17c4af7A8f70858D6CcB63AAC215697::transfer(...) executes, which calls internal _transfer and _basicTransfer (Token.sol L102-150)."
+    }
+  ],
+  "notes": ""
+}

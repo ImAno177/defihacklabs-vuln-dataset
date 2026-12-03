@@ -1,0 +1,24 @@
+{
+  "incident": "20221116_SheepFarm",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x4726010da871f4b57b5031e3ea48bde961f122aa",
+      "address": "0x4726010da871f4b57b5031e3ea48bde961f122aa",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "register",
+        "upgradeVillage",
+        "addGems",
+        "sellVillage",
+        "withdrawMoney"
+      ],
+      "poc_trace_note": "logs/20221116_SheepFarm.log L73, L76, L79: 0x4726010da871f4b57b5031E3EA48Bde961F122aA::register(...) is called directly 200 times by the attacker, matching the labeled function register in SheepFarm.sol L107."
+    }
+  ],
+  "notes": ""
+}

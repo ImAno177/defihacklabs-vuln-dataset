@@ -1,0 +1,14 @@
+{
+  "sample_id": "ac_code4rena/2022-08-mimo__H4",
+  "safe_id": "ac_code4rena__2022-08-mimo__H4",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2022-08-mimo__H4/MIMOProxy_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "execute"
+  ],
+  "poc_trace_note": "Envoy without permission for bytes4(0) reverts on normal MIMOProxy.execute(target, 0x) (c4logs/ac_code4rena__2022-08-mimo__H4.log:105-106), then appends safeFn.selector after empty data so calldataload(data.offset) reads the permitted selector, executing MockTarget.fallback() via delegatecall and draining 1e18 wei from MIMOProxy (lines 107-121)."
+}

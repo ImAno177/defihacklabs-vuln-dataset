@@ -1,0 +1,21 @@
+{
+  "incident": "20221027_VTF_Token",
+  "agent": "h2",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 22535101) (gas: 82812384); RPC timeout fetching account 0x825EF6A0f26A06367d6415fD34f9c9174fdF11e1",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xc6548caf18e20f88cc437a52b6d388b0d54d830d",
+      "address": "0xc6548caf18e20f88cc437a52b6d388b0d54d830d",
+      "poc_trace_check": "confirmed_partial_trace",
+      "trace_entry_functions": [
+        "updateUserBalance",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221027_VTF_Token.log L78-1674: 0xc6548caF18e20F88cC437a52B6D388b0D54d830D::updateUserBalance(...) executes 400 times during claimReward deployment before the PoC reverts at L1698 (after RPC timeout on pair 0x825EF6A0f26A06367d6415fD34f9c9174fdF11e1 at L66)."
+    }
+  ],
+  "notes": ""
+}

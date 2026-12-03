@@ -1,0 +1,15 @@
+{
+  "sample_id": "ac_code4rena/2022-01-behodler__M13",
+  "safe_id": "ac_code4rena__2022-01-behodler__M13",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2022-01-behodler__M13/BurnFlashStakeDeposit_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "parameterize",
+    "params"
+  ],
+  "poc_trace_note": "Confirmed: unauthorized caller invokes BurnFlashStakeDeposit::parameterize(...) (c4logs/ac_code4rena__2022-01-behodler__M13.log:103), overwriting all proposal parameters set by the proposer; all assertions pass (line 121)."
+}

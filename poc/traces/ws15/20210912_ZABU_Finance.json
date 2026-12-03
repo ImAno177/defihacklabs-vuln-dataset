@@ -1,0 +1,21 @@
+{
+  "incident": "20210912_ZABU_Finance",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/avalanche@0xf61b4f980a1f34b55bbf3b2ef28213efcc6248c4",
+      "address": "0xf61b4f980a1f34b55bbf3b2ef28213efcc6248c4",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "deposit",
+        "withdraw"
+      ],
+      "poc_trace_note": "logs/20210912_ZABU_Finance.log L127, L157: 0xf61b4f980A1F34B55BBF3b2Ef28213Efcc6248C4::deposit(38, ...) is called by the attacker (7 times total, paired with withdraw at L177, L203, etc.)."
+    }
+  ],
+  "notes": ""
+}

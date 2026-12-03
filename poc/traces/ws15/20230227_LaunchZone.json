@@ -1,0 +1,18 @@
+{
+  "incident": "20230227_LaunchZone",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0x0ccee62efec983f3ec4bad3247153009fb483551",
+      "address": "0x0ccee62efec983f3ec4bad3247153009fb483551",
+      "poc_trace_check": "not_in_trace",
+      "trace_entry_functions": [],
+      "poc_trace_note": "0x0ccee62efec983f3ec4bad3247153009fb483551 (SwapXProxy) never appears in logs/20230227_LaunchZone.log; instead, L93 shows the attacker calling swapXImp 0x6D8981847Eb3cc2234179d0F0e72F6b6b2421a01::4f1f05bc(...) directly, followed by BISWAP Router::swapExactTokensForTokens at L176."
+    }
+  ],
+  "notes": "Passed on --force re-run (original run had BSC RPC connection closed error)."
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "ac_code4rena/2023-05-maia__H30",
+  "safe_id": "ac_code4rena__2023-05-maia__H30",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2023-05-maia__H30/BranchPort_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "UlyssesRouter.addLiquidity"
+  ],
+  "poc_trace_note": "An unauthorized attacker with 0 asset balance calls UlyssesRouter.addLiquidity(100e18, 0, 1), which approves the pool and deposits 100e18 from the router's own asset balance while crediting 100e18 LP shares to the attacker (c4logs/ac_code4rena__2023-05-maia__H30.log lines 103-131)."
+}

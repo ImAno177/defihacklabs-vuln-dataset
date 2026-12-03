@@ -1,0 +1,23 @@
+{
+  "incident": "20220828_DDC",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x443195aa3a4357242a7427fc8ce5f20c1e71fcb1",
+      "address": "0x443195aa3a4357242a7427fc8ce5f20c1e71fcb1",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "handleDeductFee(uint8,uint256,address,address)",
+        "approve(address,uint256)",
+        "calDeductFee(uint8,uint256)",
+        "isWeList(address)"
+      ],
+      "poc_trace_note": "logs/20220828_DDC.log L314, L357, L452: 0x443195AA3a4357242a7427Fc8ce5f20c1E71fcB1::handleDeductFee(...) executes directly, invoking internal distributeFee (BananaSwapToken.sol L159, L228-230)."
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,22 @@
+{
+  "incident": "20230103_GDS",
+  "agent": "h3",
+  "poc_status": "fork_error",
+  "fail_reason": "MPP HTTP request to http://172.17.0.1:18541/ failed: operation timed out",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xc1bb12560468fb255a8e8431bdf883cc4cb3d278",
+      "address": "0xc1bb12560468fb255a8e8431bdf883cc4cb3d278",
+      "poc_trace_check": "confirmed_partial_trace",
+      "trace_entry_functions": [
+        "transfer",
+        "pureUsdtToToken",
+        "approve"
+      ],
+      "poc_trace_note": "json/20230103_GDS.json partial trace (before fork_error in logs/20230103_GDS.log L64) shows GDSToken::transfer (x66) and pureUsdtToToken (x33) executing on 0xc1bb12560468fb255a8e8431bdf883cc4cb3d278; transfer invokes _transfer -> _afterTokenTransfer (GDS.sol L534, L862) -> _refreshDestroyMiningAccount -> _settlementLpMining (L466-470)."
+    }
+  ],
+  "notes": "PoC hit BSC RPC timeout (operation timed out) during forge test; partial arena in json/20230103_GDS.json confirms entry function transfer."
+}

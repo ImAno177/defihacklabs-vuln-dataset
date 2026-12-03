@@ -1,0 +1,21 @@
+{
+  "incident": "20211214_Nerve_Bridge",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xd0fbf0a224563d5ffc8a57e4fda6ae080ebcf3d3",
+      "address": "0xd0fbf0a224563d5ffc8a57e4fda6ae080ebcf3d3",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "swapUnderlying",
+        "swap"
+      ],
+      "poc_trace_note": "logs/20211214_Nerve_Bridge.log L243, L414: 0xd0fBF0A224563D5fFc8A57e4fdA6Ae080EbCf3D3::swapUnderlying(...) is called by the attacker and delegatecalls to impl 0xf642f2A626a8B732619606C493aBFc2433dd2D35::swapUnderlying(...) (L415)."
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "ac_code4rena/2023-01-astaria__M32",
+  "safe_id": "ac_code4rena__2023-01-astaria__M32",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2023-01-astaria__M32/PublicVault_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": ["transferWithdrawReserve", "getWithdrawProxy", "getWithdrawReserve"],
+  "poc_trace_note": "After epoch 0 is processed, an unauthorized caller invokes PublicVault.transferWithdrawReserve() to transfer 100e18 to WithdrawProxy and drain withdrawReserve to 0, and can call it again to trigger a 0-amount ERC20 transfer and emit WithdrawReserveTransferred(0) (c4logs/ac_code4rena__2023-01-astaria__M32.log:107-150)."
+}

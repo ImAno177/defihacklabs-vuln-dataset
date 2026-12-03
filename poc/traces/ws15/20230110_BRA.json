@@ -1,0 +1,21 @@
+{
+  "incident": "20230110_BRA",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x449fea37d339a11efe1b181e5d5462464bba3752",
+      "address": "0x449fea37d339a11efe1b181e5d5462464bba3752",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20230110_BRA.log L133, L163: BRAToken::transfer(...) is called repeatedly (internal _transfer at BRAToken.sol:428 is called by transfer at L389)."
+    }
+  ],
+  "notes": ""
+}

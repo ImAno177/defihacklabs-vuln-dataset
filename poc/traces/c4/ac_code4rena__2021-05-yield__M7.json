@@ -1,0 +1,14 @@
+{
+  "sample_id": "ac_code4rena/2021-05-yield__M7",
+  "safe_id": "ac_code4rena__2021-05-yield__M7",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2021-05-yield__M7/JoinFactory_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "createJoin"
+  ],
+  "poc_trace_note": "An unauthorized attacker calls JoinFactory.createJoin(asset), receives ROOT on the deployed Join, and causes a subsequent Wand createJoin(asset) call to revert with CreateCollision, as shown in c4logs/ac_code4rena__2021-05-yield__M7.log lines 86-126."
+}

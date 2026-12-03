@@ -1,0 +1,57 @@
+### ac_code4rena__2022-05-rubicon__M31 start 2026-12-03T14:19:56+00:00
+Compiling 21 files with Solc 0.7.6
+Solc 0.7.6 finished in 990.69ms
+Compiler run successful with warnings:
+Warning (2462): Visibility for constructor is ignored. If you want the contract to be non-deployable, making it "abstract" is sufficient.
+contracts/code4rena/2022-05-rubicon/M31_RubiconMarket.sol:384:5: Warning: Visibility for constructor is ignored. If you want the contract to be non-deployable, making it "abstract" is sufficient.
+    constructor (string memory name_, string memory symbol_) public {
+    ^ (Relevant source part starts here and spans across multiple lines).
+Warning: AST source not found for /ws/c4/ac_code4rena__2022-05-rubicon__M31/contracts/code4rena/2022-05-rubicon/M31_RubiconMarket.sol
+Warning: AST source not found for /ws/c4/ac_code4rena__2022-05-rubicon__M31/poc/ac_code4rena__2022-05-rubicon__M31/RubiconMarket_poc.t.sol
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2022-05-rubicon__M31/RubiconMarket_poc.t.sol:RubiconMarket_poc
+[PASS] test_offer_and_insert_unauthorized() (gas: 427335)
+Traces:
+  [456835] RubiconMarket_poc::test_offer_and_insert_unauthorized()
+    ├─ [0] VM::startPrank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [46317] MockToken::approve(RubiconMarket: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 100000000000000000000 [1e20])
+    │   ├─ emit Approval(owner: 0x000000000000000000000000000000000000bEEF, spender: RubiconMarket: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amount: 100000000000000000000 [1e20])
+    │   └─ ← [Return] true
+    ├─ [254136] RubiconMarket::offer(100000000000000000000 [1e20], MockToken: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 100000000000000000000 [1e20], MockToken: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9])
+    │   ├─ [37743] MockToken::transferFrom(0x000000000000000000000000000000000000bEEF, RubiconMarket: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 100000000000000000000 [1e20])
+    │   │   ├─ emit Transfer(from: 0x000000000000000000000000000000000000bEEF, to: RubiconMarket: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amount: 100000000000000000000 [1e20])
+    │   │   ├─ emit Approval(owner: 0x000000000000000000000000000000000000bEEF, spender: RubiconMarket: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amount: 0)
+    │   │   └─ ← [Return] true
+    │   ├─ emit LogItemUpdate(id: 1)
+    │   ├─ emit LogMake(id: 0x0000000000000000000000000000000000000000000000000000000000000001, pair: 0x7793e18f0ddcc8d584521edd4d5fedb418ae4ac2e0b0a66f19f50ef602d6ad6e, maker: 0x000000000000000000000000000000000000bEEF, pay_gem: MockToken: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], buy_gem: MockToken: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], pay_amt: 100000000000000000000 [1e20], buy_amt: 100000000000000000000 [1e20], timestamp: 1)
+    │   ├─ emit LogUnsortedOffer(id: 1)
+    │   └─ ← [Return] 1
+    ├─ [2549] RubiconMarket::isActive(1) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [11323] RubiconMarket::isOfferSorted(1) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [91919] RubiconMarket::insert(1, 0)
+    │   ├─ emit LogSortedOffer(id: 1)
+    │   ├─ emit LogInsert(keeper: 0x000000000000000000000000000000000000bEEF, id: 1)
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [11323] RubiconMarket::isOfferSorted(1) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 897.99µs (236.58µs CPU time)
+
+Ran 1 test suite in 7.89ms (897.99µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

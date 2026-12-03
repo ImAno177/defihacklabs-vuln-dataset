@@ -1,0 +1,21 @@
+{
+  "incident": "20220424_Wiener_DOGE",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x46ba8a59f4863bd20a066fd985b163235425b5f9",
+      "address": "0x46ba8a59f4863bd20a066fd985b163235425b5f9",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20220424_Wiener_DOGE.log L86-88, L97-99, L104-106, L121-123: WDOGE::transfer(...) on 0x46bA8a59f4863Bd20a066Fd985B163235425B5F9 executes internal _transfer(), burning tokens (Transfer to 0x0000...0000) and redistributing tokens."
+    }
+  ],
+  "notes": ""
+}

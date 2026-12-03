@@ -1,0 +1,185 @@
+### ac_code4rena__2021-11-malt__M5 start 2026-12-03T13:54:37+00:00
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1584:69:
+     |
+1584 |     function assertNotEq(bytes calldata left, bytes calldata right, string calldata error) external pure;
+     |                                                                     ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1590:71:
+     |
+1590 |     function assertNotEq(bool[] calldata left, bool[] calldata right, string calldata error) external pure;
+     |                                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1596:77:
+     |
+1596 |     function assertNotEq(uint256[] calldata left, uint256[] calldata right, string calldata error) external pure;
+     |                                                                             ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1602:75:
+     |
+1602 |     function assertNotEq(int256[] calldata left, int256[] calldata right, string calldata error) external pure;
+     |                                                                           ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1611:77:
+     |
+1611 |     function assertNotEq(address[] calldata left, address[] calldata right, string calldata error) external pure;
+     |                                                                             ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1617:77:
+     |
+1617 |     function assertNotEq(bytes32[] calldata left, bytes32[] calldata right, string calldata error) external pure;
+     |                                                                             ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1623:75:
+     |
+1623 |     function assertNotEq(string[] calldata left, string[] calldata right, string calldata error) external pure;
+     |                                                                           ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1629:73:
+     |
+1629 |     function assertNotEq(bytes[] calldata left, bytes[] calldata right, string calldata error) external pure;
+     |                                                                         ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1632:55:
+     |
+1632 |     function assertNotEq(uint256 left, uint256 right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1638:53:
+     |
+1638 |     function assertNotEq(int256 left, int256 right, string calldata error) external pure;
+     |                                                     ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1644:55:
+     |
+1644 |     function assertNotEq(address left, address right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1650:55:
+     |
+1650 |     function assertNotEq(bytes32 left, bytes32 right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1656:41:
+     |
+1656 |     function assertTrue(bool condition, string calldata error) external pure;
+     |                                         ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (4591): There are more than 256 warnings. Ignoring the rest.
+Warning: AST source not found for /ws/c4/ac_code4rena__2021-11-malt__M5/contracts/code4rena/2021-11-malt/M5_Bonding.sol
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-11-malt__M5/Bonding_poc.t.sol:Bonding_poc
+[PASS] test_bondToAccount_bypassSameBlock() (gas: 877862)
+Traces:
+  [926562] Bonding_poc::test_bondToAccount_bypassSameBlock()
+    ├─ [44066] MockERC20::mint(0x000000000000000000000000000000000000bEEF, 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [0] VM::startPrank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [44274] MockERC20::approve(Bonding: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 100000000000000000000 [1e20])
+    │   └─ ← [Return] true
+    ├─ [265724] Bonding::bond(100000000000000000000 [1e20])
+    │   ├─ [277] MockMiningService::onBond(0x000000000000000000000000000000000000bEEF, 100000000000000000000 [1e20])
+    │   │   └─ ← [Stop]
+    │   ├─ [33735] MockERC20::transferFrom(0x000000000000000000000000000000000000bEEF, Bonding: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 100000000000000000000 [1e20])
+    │   │   └─ ← [Return] true
+    │   ├─ [201] MockDAO::epoch() [staticcall]
+    │   │   └─ ← [Return] 1
+    │   ├─ [259] MockDAO::getEpochStartTime(0) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [146] MockDAO::epochLength() [staticcall]
+    │   │   └─ ← [Return] 1000
+    │   ├─ [259] MockDAO::getEpochStartTime(1) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [201] MockDAO::epoch() [staticcall]
+    │   │   └─ ← [Return] 1
+    │   ├─ [563] MockERC20::balanceOf(Bonding: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   └─ ← [Return] 100000000000000000000 [1e20]
+    │   ├─ emit Bond(account: 0x000000000000000000000000000000000000bEEF, value: 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [0] VM::expectRevert(Can't carry out actions in the same block)
+    │   └─ ← [Return]
+    ├─ [31617] Bonding::unbond(100000000000000000000 [1e20])
+    │   ├─ [255] MockMiningService::onUnbond(0x000000000000000000000000000000000000bEEF, 100000000000000000000 [1e20])
+    │   │   └─ ← [Stop]
+    │   └─ ← [Revert] Can't carry out actions in the same block
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [0] VM::roll(11)
+    │   └─ ← [Return]
+    ├─ [0] VM::warp(110)
+    │   └─ ← [Return]
+    ├─ [155199] → new BondHelper@0x03A6a84cD762D9707A21605b548aaaB891562aAb
+    │   └─ ← [Return] 471 bytes of code
+    ├─ [44282] MockERC20::mint(BondHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [153785] BondHelper::doBondToAccount(Bonding: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], MockERC20: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 0x000000000000000000000000000000000000bEEF, 100000000000000000000 [1e20])
+    │   ├─ [22630] MockERC20::approve(Bonding: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 100000000000000000000 [1e20])
+    │   │   └─ ← [Return] true
+    │   ├─ [102690] Bonding::bondToAccount(0x000000000000000000000000000000000000bEEF, 100000000000000000000 [1e20])
+    │   │   ├─ [277] MockMiningService::onBond(0x000000000000000000000000000000000000bEEF, 100000000000000000000 [1e20])
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [11835] MockERC20::transferFrom(BondHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], Bonding: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 100000000000000000000 [1e20])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [201] MockDAO::epoch() [staticcall]
+    │   │   │   └─ ← [Return] 1
+    │   │   ├─ [259] MockDAO::getEpochStartTime(1) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [146] MockDAO::epochLength() [staticcall]
+    │   │   │   └─ ← [Return] 1000
+    │   │   ├─ [563] MockERC20::balanceOf(Bonding: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   └─ ← [Return] 200000000000000000000 [2e20]
+    │   │   ├─ emit Bond(account: 0x000000000000000000000000000000000000bEEF, value: 100000000000000000000 [1e20])
+    │   │   └─ ← [Stop]
+    │   └─ ← [Stop]
+    ├─ [2556] Bonding::balanceOfBonded(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 200000000000000000000 [2e20]
+    ├─ [0] VM::assertEq(200000000000000000000 [2e20], 200000000000000000000 [2e20]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2563] MockERC20::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [91338] Bonding::unbond(200000000000000000000 [2e20])
+    │   ├─ [255] MockMiningService::onUnbond(0x000000000000000000000000000000000000bEEF, 200000000000000000000 [2e20])
+    │   │   └─ ← [Stop]
+    │   ├─ [201] MockDAO::epoch() [staticcall]
+    │   │   └─ ← [Return] 1
+    │   ├─ [259] MockDAO::getEpochStartTime(1) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [146] MockDAO::epochLength() [staticcall]
+    │   │   └─ ← [Return] 1000
+    │   ├─ [28114] MockERC20::transfer(0x000000000000000000000000000000000000bEEF, 200000000000000000000 [2e20])
+    │   │   └─ ← [Return] true
+    │   ├─ [563] MockERC20::balanceOf(Bonding: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Unbond(account: 0x000000000000000000000000000000000000bEEF, value: 200000000000000000000 [2e20])
+    │   └─ ← [Stop]
+    ├─ [2556] Bonding::balanceOfBonded(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2563] MockERC20::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 200000000000000000000 [2e20]
+    ├─ [0] VM::assertEq(200000000000000000000 [2e20], 200000000000000000000 [2e20]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.38ms (513.59µs CPU time)
+
+Ran 1 test suite in 6.99ms (1.38ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

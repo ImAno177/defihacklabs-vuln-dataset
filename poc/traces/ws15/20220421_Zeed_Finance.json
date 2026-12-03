@@ -1,0 +1,22 @@
+{
+  "incident": "20220421_Zeed_Finance",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea",
+      "address": "0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "approve",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20220421_Zeed_Finance.log L84-89: attacker calls YEED::transfer(...) on 0xe7748FCe1D1e2f2Fd2dDdB5074bD074745dDa8Ea, which calls private _takeReward() emitting the three reward Transfer events to the pairs (L86-88)."
+    }
+  ],
+  "notes": ""
+}

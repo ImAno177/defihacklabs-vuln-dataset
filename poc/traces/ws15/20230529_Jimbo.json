@@ -1,0 +1,26 @@
+{
+  "incident": "20230529_Jimbo",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/arbitrum@0x271944d9d8ca831f7c0dbcb20c4ee482376d6de7",
+      "address": "0x271944d9d8ca831f7c0dbcb20c4ee482376d6de7",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "shift",
+        "reset",
+        "recycle",
+        "triggerBin",
+        "getTokenX",
+        "token0",
+        "anchorBin"
+      ],
+      "poc_trace_note": "logs/20230529_Jimbo.log L347, L1088: 0x271944d9D8CA831F7c0dBCb20C4ee482376d6DE7::shift() is called directly by the attacker, and reset() is executed at L219 and L5037."
+    }
+  ],
+  "notes": "Passed on --force re-run (original run had RPC storage timeouts)."
+}

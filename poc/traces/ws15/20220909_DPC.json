@@ -1,0 +1,26 @@
+{
+  "incident": "20220909_DPC",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe",
+      "address": "0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "claimStakeLp",
+        "stakeLp",
+        "claimDpcAirdrop",
+        "tokenAirdrop",
+        "transferFrom",
+        "approve",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20220909_DPC.log L190, L199: 0xB75cA3C3e99747d0e2F6e75A9fBD17F5Ac03cebE::stakeLp() and claimStakeLp() (x9) are called directly by attacker."
+    }
+  ],
+  "notes": ""
+}

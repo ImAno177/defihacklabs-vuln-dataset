@@ -1,0 +1,20 @@
+{
+  "incident": "20221119_AnnexFinance",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xe65e970f065643ba80e5822edff483a1d75263e3",
+      "address": "0xe65e970f065643ba80e5822edff483a1d75263e3",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "pancakeCall"
+      ],
+      "poc_trace_note": "logs/20221119_AnnexFinance.log L130: 0xe65E970F065643bA80E5822edfF483A1d75263E3::pancakeCall(...) is called during the attacker's flash swap, matching the labeled function pancakeCall in Liquidator.sol L989."
+    }
+  ],
+  "notes": ""
+}

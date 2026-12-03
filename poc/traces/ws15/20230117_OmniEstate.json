@@ -1,0 +1,22 @@
+{
+  "incident": "20230117_OmniEstate",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x6f40a3d0c89cffdc8a1af212a019c220a295e9bb",
+      "address": "0x6f40a3d0c89cffdc8a1af212a019c220a295e9bb",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "invest",
+        "withdrawAndClaim",
+        "getUserStaking"
+      ],
+      "poc_trace_note": "logs/20230117_OmniEstate.log L110-111: StakingPool proxy::invest(0, 1) delegatecalls impl 0x26bc1245b8476086e85553e60ee5e3e59fed9be0::invest(0, 1), which also calls _Check_reward at StakingPool.sol:111."
+    }
+  ],
+  "notes": ""
+}

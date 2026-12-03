@@ -1,0 +1,23 @@
+{
+  "incident": "20210728_Levyathan_Finance",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xa3fdf7f376f4bfd38d7c4a5cf8aab4de68792fd4",
+      "address": "0xa3fdf7f376f4bfd38d7c4a5cf8aab4de68792fd4",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "emergencyWithdraw",
+        "leaveStaking",
+        "recoverLevOwnership",
+        "transferOwnership"
+      ],
+      "poc_trace_note": "logs/20210728_Levyathan_Finance.log L94, L104: MasterChef (0xA3fDF7F376F4BFD38D7C4A5cf8AAb4dE68792fd4)::emergencyWithdraw(4) executes directly during the exploit, hitting the labeled emergencyWithdraw function."
+    }
+  ],
+  "notes": ""
+}

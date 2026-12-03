@@ -1,0 +1,139 @@
+### ac_code4rena__2021-12-nftx__M15 start 2026-12-03T14:05:41+00:00
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2021-12-nftx/M15_NFTXVaultFactoryUpgradeable.sol:3430:13
+     │
+3430 │             uint64(randomRedeemFee),
+     │             ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2021-12-nftx/M15_NFTXVaultFactoryUpgradeable.sol:3431:13
+     │
+3431 │             uint64(targetRedeemFee),
+     │             ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2021-12-nftx/M15_NFTXVaultFactoryUpgradeable.sol:3432:13
+     │
+3432 │             uint64(randomSwapFee), 
+     │             ━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2021-12-nftx/M15_NFTXVaultFactoryUpgradeable.sol:3433:13
+     │
+3433 │             uint64(targetSwapFee)
+     │             ━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2021-12-nftx/M15_NFTXVaultFactoryUpgradeable.sol:3453:29
+     │
+3453 │     function setZapContract(address _zapContract) public onlyOwner virtual override {
+     │                             ━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2021-12-nftx/M15_NFTXVaultFactoryUpgradeable.sol:3463:36
+     │
+3463 │     function setEligibilityManager(address _eligibilityManager) external onlyOwner virtual override {
+     │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-12-nftx__M15/NFTXVaultFactoryUpgradeable_poc.t.sol:NFTXVaultFactoryUpgradeablePoCTest
+[PASS] test_assignFees_overwritesZeroFactoryFees() (gas: 175330)
+Traces:
+  [175330] NFTXVaultFactoryUpgradeablePoCTest::test_assignFees_overwritesZeroFactoryFees()
+    ├─ [2403] NFTXVaultFactoryUpgradeable::factoryMintFee() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2486] NFTXVaultFactoryUpgradeable::factoryRandomRedeemFee() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2422] NFTXVaultFactoryUpgradeable::factoryTargetRedeemFee() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2442] NFTXVaultFactoryUpgradeable::factoryRandomSwapFee() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2446] NFTXVaultFactoryUpgradeable::factoryTargetSwapFee() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [67948] NFTXVaultFactoryUpgradeable::assignFees()
+    │   ├─ emit UpdateFactoryFees(mintFee: 100000000000000000 [1e17], randomRedeemFee: 50000000000000000 [5e16], targetRedeemFee: 100000000000000000 [1e17], randomSwapFee: 50000000000000000 [5e16], targetSwapFee: 100000000000000000 [1e17])
+    │   └─ ← [Stop]
+    ├─ [2403] NFTXVaultFactoryUpgradeable::factoryMintFee() [staticcall]
+    │   └─ ← [Return] 100000000000000000 [1e17]
+    ├─ [0] VM::assertEq(100000000000000000 [1e17], 100000000000000000 [1e17]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2486] NFTXVaultFactoryUpgradeable::factoryRandomRedeemFee() [staticcall]
+    │   └─ ← [Return] 50000000000000000 [5e16]
+    ├─ [0] VM::assertEq(50000000000000000 [5e16], 50000000000000000 [5e16]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2422] NFTXVaultFactoryUpgradeable::factoryTargetRedeemFee() [staticcall]
+    │   └─ ← [Return] 100000000000000000 [1e17]
+    ├─ [0] VM::assertEq(100000000000000000 [1e17], 100000000000000000 [1e17]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2442] NFTXVaultFactoryUpgradeable::factoryRandomSwapFee() [staticcall]
+    │   └─ ← [Return] 50000000000000000 [5e16]
+    ├─ [0] VM::assertEq(50000000000000000 [5e16], 50000000000000000 [5e16]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2446] NFTXVaultFactoryUpgradeable::factoryTargetSwapFee() [staticcall]
+    │   └─ ← [Return] 100000000000000000 [1e17]
+    ├─ [0] VM::assertEq(100000000000000000 [1e17], 100000000000000000 [1e17]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 956.83µs (214.93µs CPU time)
+
+Ran 1 test suite in 7.19ms (956.83µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

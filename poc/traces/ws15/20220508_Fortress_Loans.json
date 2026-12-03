@@ -1,0 +1,20 @@
+{
+  "incident": "20220508_Fortress_Loans",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xc11b687cd6061a6516e23769e4657b6efa25d78e",
+      "address": "0xc11b687cd6061a6516e23769e4657b6efa25d78e",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "submit(uint32,bytes32,bytes32[],uint256[],uint8[],bytes32[],bytes32[])"
+      ],
+      "poc_trace_note": "logs/20220508_Fortress_Loans.log L270: Chain::submit(...) is called directly on 0xc11b687cd6061a6516e23769e4657b6efa25d78e by the attacker."
+    }
+  ],
+  "notes": ""
+}

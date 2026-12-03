@@ -1,0 +1,22 @@
+{
+  "incident": "20220908_YYDS",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x970a76aea6a0d531096b566340c0de9b027dd39d",
+      "address": "0x970a76aea6a0d531096b566340c0de9b027dd39d",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "withdrawReturnAmountByReferral",
+        "withdrawReturnAmountByMerchant",
+        "withdrawReturnAmountByConsumer"
+      ],
+      "poc_trace_note": "logs/20220908_YYDS.log L92, L119, L121: 0x970A76aEa6a0D531096b566340C0de9B027dd39D::withdrawReturnAmountByReferral(), withdrawReturnAmountByMerchant(), and withdrawReturnAmountByConsumer() are called by attacker."
+    }
+  ],
+  "notes": ""
+}

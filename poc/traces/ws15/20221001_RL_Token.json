@@ -1,0 +1,20 @@
+{
+  "incident": "20221001_RL_Token",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+      "address": "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+      "poc_trace_check": "mismatch_function",
+      "trace_entry_functions": [
+        "transfer"
+      ],
+      "poc_trace_note": "logs/20221001_RL_Token.log L196-197: AirDropRewardContract calls RLToken(0x4bBf...)::transfer(), which calls LpIncentive(0x335d...)::distributeAirdrop(); labeled functions (distributeAirdrop, getUserUnclaimedRewards) belong to LpIncentive (0x335ddcE3f07b0bdaFc03F56c1b30D3b269366666) rather than RLToken (0x4bbfae575dd47bcfd5770ab4bc54eb83db088888)."
+    }
+  ],
+  "notes": ""
+}

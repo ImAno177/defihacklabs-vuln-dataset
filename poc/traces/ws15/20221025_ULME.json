@@ -1,0 +1,21 @@
+{
+  "incident": "20221025_ULME",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xae975a25646e6eb859615d0a147b909c13d31fed",
+      "address": "0xae975a25646e6eb859615d0a147b909c13d31fed",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "approve",
+        "buyMiner"
+      ],
+      "poc_trace_note": "logs/20221025_ULME.log L394, L449, L509: ULME::buyMiner(...) is called directly 100 times by the attacker, matching the labeled vulnerable function buyMiner in UniverseGoldMountain.sol L977."
+    }
+  ],
+  "notes": ""
+}

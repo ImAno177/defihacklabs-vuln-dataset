@@ -1,0 +1,22 @@
+{
+  "incident": "20210603_PancakeHunny",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x109ea28dbdea5e6ec126fbc8c33845dfe812a300",
+      "address": "0x109ea28dbdea5e6ec126fbc8c33845dfe812a300",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "mintFor",
+        "isMinter",
+        "performanceFee"
+      ],
+      "poc_trace_note": "logs/20210603_PancakeHunny.log L168: 0x109Ea28dbDea5E6ec126FbC8c33845DFe812a300::mintFor(...) executes during the exploit, directly hitting the labeled mintFor function."
+    }
+  ],
+  "notes": ""
+}

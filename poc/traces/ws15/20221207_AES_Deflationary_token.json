@@ -1,0 +1,23 @@
+{
+  "incident": "20221207_AES_Deflationary_token",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xddc0cff76bcc0ee14c3e73af630c029fe020f907",
+      "address": "0xddc0cff76bcc0ee14c3e73af630c029fe020f907",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "distributeFee",
+        "transfer",
+        "approve",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221207_AES_Deflationary_token.log L610: 0xdDc0CFF76bcC0ee14c3e73aF630C029fe020F907::distributeFee() is directly called by the attacker, alongside repeated transfer calls (L96, L112-449)."
+    }
+  ],
+  "notes": ""
+}

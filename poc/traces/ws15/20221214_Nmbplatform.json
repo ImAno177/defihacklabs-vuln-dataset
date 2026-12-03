@@ -1,0 +1,32 @@
+{
+  "incident": "20221214_Nmbplatform",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x3aa2b9de4ce397d93e11699c3f07b769b210bbd5",
+      "address": "0x3aa2b9de4ce397d93e11699c3f07b769b210bbd5",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "stake",
+        "getReward"
+      ],
+      "poc_trace_note": "logs/20221214_Nmbplatform.log L139, L396: StakingRewardFixedAPY::stake and labeled getReward execute directly on 0x3aa2b9de4ce397d93e11699c3f07b769b210bbd5."
+    },
+    {
+      "sample_id": "defihacklabs/bsc@0x706065716569f20971f9cf8c66d092824c284584",
+      "address": "0x706065716569f20971f9cf8c66d092824c284584",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "stake",
+        "getReward",
+        "earned"
+      ],
+      "poc_trace_note": "logs/20221214_Nmbplatform.log L208, L444: LockStakingRewardFixedAPY::stake and labeled getReward execute directly on 0x706065716569f20971f9cf8c66d092824c284584."
+    }
+  ],
+  "notes": ""
+}

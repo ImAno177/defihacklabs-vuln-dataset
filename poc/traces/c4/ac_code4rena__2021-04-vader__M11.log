@@ -1,0 +1,162 @@
+### ac_code4rena__2021-04-vader__M11 start 2026-12-03T13:47:38+00:00
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2021-04-vader/M11_Pools.sol:3976:85
+     │
+3976 │     function init(address _vader, address _usdv, address _router, address _factory, address _pool) public {
+     │                                                                                     ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2021-04-vader/M11_Pools.sol:3976:67
+     │
+3976 │     function init(address _vader, address _usdv, address _router, address _factory, address _pool) public {
+     │                                                                   ━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2021-04-vader/M11_Pools.sol:4000:17
+     │
+4000 │         require((block.timestamp - lastGranted) >= minGrantTime, "not too fast");
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[erc20-unchecked-transfer]: ERC20 `transfer` or `transferFrom` call does not check the return value
+     ╭▸ contracts/code4rena/2021-04-vader/M11_Pools.sol:4002:9
+     │
+4002 │         iERC20(USDV).transfer(recipient, amount); 
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/erc20-unchecked-transfer
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-04-vader/M11_Pools.sol:4026:9
+     │
+4026 │         emit MemberDeposits(_synth, _member, _amount, _weight, totalWeight);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-04-vader/M11_Pools.sol:4050:9
+     │
+4050 │         emit MemberHarvests(synth, _member, reward, _weight, totalWeight);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[erc20-unchecked-transfer]: ERC20 `transfer` or `transferFrom` call does not check the return value
+     ╭▸ contracts/code4rena/2021-04-vader/M11_Pools.sol:4039:13
+     │
+4039 │             iERC20(USDV).transfer(POOLS, reward); 
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 `transfer` or `transferFrom` call does not check the return value
+     ╭▸ contracts/code4rena/2021-04-vader/M11_Pools.sol:4043:13
+     │
+4043 │             iERC20(VADER).transfer(POOLS, reward); 
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/erc20-unchecked-transfer
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2021-04-vader/M11_Pools.sol:4064:12
+     │
+4064 │         if(reward >= _reserve) {
+     │            ━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2021-04-vader/M11_Pools.sol:4088:17
+     │
+4088 │ …     require((block.timestamp - mapMemberSynth_lastTime[_member][_synth]) >= minimumDepositTime, "DepositTime");    // stops attacks
+     │               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-04-vader__M11/Pools_poc.t.sol:Pools_poc
+[PASS] test_listAnchor_biasesAnchorPrice() (gas: 459246)
+Traces:
+  [459246] Pools_poc::test_listAnchor_biasesAnchorPrice()
+    ├─ [7837] Router::DAO() [staticcall]
+    │   ├─ [2325] MockVader::DAO() [staticcall]
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000DA0
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000DA0
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [132110] Router::listAnchor(0x000000000000000000000000000000000000bad1)
+    │   ├─ [2522] MockPools::isAnchor(0x000000000000000000000000000000000000bad1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [2303] MockVader::UTILS() [staticcall]
+    │   │   └─ ← [Return] MockUtils: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [2574] MockUtils::calcValueInBase(0x000000000000000000000000000000000000bad1, 1000000000000000000 [1e18]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [303] MockVader::UTILS() [staticcall]
+    │   │   └─ ← [Return] MockUtils: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [574] MockUtils::calcValueInBase(0x000000000000000000000000000000000000bad1, 1000000000000000000 [1e18]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [119740] Router::listAnchor(0x000000000000000000000000000000000000bad1)
+    │   ├─ [2522] MockPools::isAnchor(0x000000000000000000000000000000000000bad1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [2303] MockVader::UTILS() [staticcall]
+    │   │   └─ ← [Return] MockUtils: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [2574] MockUtils::calcValueInBase(0x000000000000000000000000000000000000bad1, 1000000000000000000 [1e18]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [303] MockVader::UTILS() [staticcall]
+    │   │   └─ ← [Return] MockUtils: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [574] MockUtils::calcValueInBase(0x000000000000000000000000000000000000bad1, 1000000000000000000 [1e18]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [303] MockVader::UTILS() [staticcall]
+    │   │   └─ ← [Return] MockUtils: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [574] MockUtils::calcValueInBase(0x000000000000000000000000000000000000bad1, 1000000000000000000 [1e18]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [127270] Router::listAnchor(0x000000000000000000000000000000000000bad1)
+    │   ├─ [2522] MockPools::isAnchor(0x000000000000000000000000000000000000bad1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [2303] MockVader::UTILS() [staticcall]
+    │   │   └─ ← [Return] MockUtils: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [2574] MockUtils::calcValueInBase(0x000000000000000000000000000000000000bad1, 1000000000000000000 [1e18]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [303] MockVader::UTILS() [staticcall]
+    │   │   └─ ← [Return] MockUtils: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [574] MockUtils::calcValueInBase(0x000000000000000000000000000000000000bad1, 1000000000000000000 [1e18]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [303] MockVader::UTILS() [staticcall]
+    │   │   └─ ← [Return] MockUtils: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [574] MockUtils::calcValueInBase(0x000000000000000000000000000000000000bad1, 1000000000000000000 [1e18]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [303] MockVader::UTILS() [staticcall]
+    │   │   └─ ← [Return] MockUtils: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [574] MockUtils::calcValueInBase(0x000000000000000000000000000000000000bad1, 1000000000000000000 [1e18]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   └─ ← [Stop]
+    ├─ [4669] Router::arrayAnchors(2) [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000000000000000bad1
+    ├─ [4669] Router::arrayAnchors(4) [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000000000000000bad1
+    ├─ [30172] Router::getAnchorPrice() [staticcall]
+    │   ├─ [2303] MockVader::UTILS() [staticcall]
+    │   │   └─ ← [Return] MockUtils: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [5208] MockUtils::sortArray([1000000000000000000 [1e18], 1000000000000000000 [1e18], 1000000000000000000000 [1e21], 1000000000000000000000 [1e21], 1000000000000000000000 [1e21]]) [staticcall]
+    │   │   └─ ← [Return] [1000000000000000000 [1e18], 1000000000000000000 [1e18], 1000000000000000000000 [1e21], 1000000000000000000000 [1e21], 1000000000000000000000 [1e21]]
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.26ms (276.25µs CPU time)
+
+Ran 1 test suite in 5.78ms (1.26ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

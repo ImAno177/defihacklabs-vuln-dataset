@@ -1,0 +1,124 @@
+### ac_code4rena__2021-09-yaxis__M13 start 2026-12-03T13:52:57+00:00
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1584:69:
+     |
+1584 |     function assertNotEq(bytes calldata left, bytes calldata right, string calldata error) external pure;
+     |                                                                     ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1590:71:
+     |
+1590 |     function assertNotEq(bool[] calldata left, bool[] calldata right, string calldata error) external pure;
+     |                                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1596:77:
+     |
+1596 |     function assertNotEq(uint256[] calldata left, uint256[] calldata right, string calldata error) external pure;
+     |                                                                             ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1602:75:
+     |
+1602 |     function assertNotEq(int256[] calldata left, int256[] calldata right, string calldata error) external pure;
+     |                                                                           ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1611:77:
+     |
+1611 |     function assertNotEq(address[] calldata left, address[] calldata right, string calldata error) external pure;
+     |                                                                             ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1617:77:
+     |
+1617 |     function assertNotEq(bytes32[] calldata left, bytes32[] calldata right, string calldata error) external pure;
+     |                                                                             ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1623:75:
+     |
+1623 |     function assertNotEq(string[] calldata left, string[] calldata right, string calldata error) external pure;
+     |                                                                           ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1629:73:
+     |
+1629 |     function assertNotEq(bytes[] calldata left, bytes[] calldata right, string calldata error) external pure;
+     |                                                                         ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1632:55:
+     |
+1632 |     function assertNotEq(uint256 left, uint256 right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1638:53:
+     |
+1638 |     function assertNotEq(int256 left, int256 right, string calldata error) external pure;
+     |                                                     ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1644:55:
+     |
+1644 |     function assertNotEq(address left, address right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1650:55:
+     |
+1650 |     function assertNotEq(bytes32 left, bytes32 right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1656:41:
+     |
+1656 |     function assertTrue(bool condition, string calldata error) external pure;
+     |                                         ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (4591): There are more than 256 warnings. Ignoring the rest.
+Warning: AST source not found for /ws/c4/ac_code4rena__2021-09-yaxis__M13/contracts/code4rena/2021-09-yaxis/M13_Controller.sol
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-09-yaxis__M13/Controller_poc.t.sol:Controller_poc
+[PASS] test_addStrategy_removeStrategy_alreadyProtected() (gas: 91726)
+Traces:
+  [91726] Controller_poc::test_addStrategy_removeStrategy_alreadyProtected()
+    ├─ [2616] MockManager::allowedVaults(0x000000000000000000000000000000000000bad1) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000575A)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(!_vault)
+    │   └─ ← [Return]
+    ├─ [33996] Controller::addStrategy(0x000000000000000000000000000000000000bad1, 0x00000000000000000000000000000000000057a7, 100000000000000000000 [1e20], 0)
+    │   ├─ [240] MockManager::halted() [staticcall]
+    │   │   └─ ← [Return] false
+    │   ├─ [2302] MockManager::strategist() [staticcall]
+    │   │   └─ ← [Return] 0x000000000000000000000000000000000000575A
+    │   ├─ [2550] MockManager::allowedStrategies(0x00000000000000000000000000000000000057a7) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [2616] MockManager::allowedVaults(0x000000000000000000000000000000000000bad1) [staticcall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Revert] !_vault
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000575A)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(!_vault)
+    │   └─ ← [Return]
+    ├─ [30831] Controller::removeStrategy(0x000000000000000000000000000000000000bad1, 0x00000000000000000000000000000000000057a7, 0)
+    │   ├─ [240] MockManager::halted() [staticcall]
+    │   │   └─ ← [Return] false
+    │   ├─ [2302] MockManager::strategist() [staticcall]
+    │   │   └─ ← [Return] 0x000000000000000000000000000000000000575A
+    │   ├─ [2616] MockManager::allowedVaults(0x000000000000000000000000000000000000bad1) [staticcall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Revert] !_vault
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 755.96µs (194.70µs CPU time)
+
+Ran 1 test suite in 6.57ms (755.96µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

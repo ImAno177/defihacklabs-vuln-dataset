@@ -1,0 +1,20 @@
+{
+  "incident": "20221105_BDEX",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xb2b1dc3204ee8899d6575f419e72b53e370f6b20",
+      "address": "0xb2b1dc3204ee8899d6575f419e72b53e370f6b20",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "convertDustToEarned"
+      ],
+      "poc_trace_note": "logs/20221105_BDEX.log L98: 0xB2B1DC3204ee8899d6575F419e72B53E370F6B20::convertDustToEarned() is called directly by the attacker, and internally invokes _vswapSwapToken (BvaultsStrategy.sol L1077, L1085, L1091, L1185-1187)."
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,128 @@
+### ac_code4rena__2021-11-unlock__M8 start 2026-12-03T13:55:26+00:00
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-11-unlock/M8_PublicLock.sol:3450:5
+     │
+3450 │     uint _value
+     │     ━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-11-unlock/M8_PublicLock.sol:3454:5
+     │
+3454 │     uint maxTimeToSend = _value * expirationDuration;
+     │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-11-unlock/M8_PublicLock.sol:3456:5
+     │
+3456 │     uint timeRemaining = fromKey.expirationTimestamp - block.timestamp;
+     │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-11-unlock/M8_PublicLock.sol:3481:5
+     │
+3481 │     uint _tokenId
+     │     ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-11-unlock/M8_PublicLock.sol:3502:5
+     │
+3502 │     uint _tokenId,
+     │     ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-11-unlock/M8_PublicLock.sol:3516:5
+     │
+3516 │     uint _transferFeeBasisPoints
+     │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-11-unlock/M8_PublicLock.sol:3535:5
+     │
+3535 │     uint _time
+     │     ━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-11-unlock/M8_PublicLock.sol:3538:14
+     │
+3538 │     returns (uint)
+     │              ━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-11-unlock/M8_PublicLock.sol:3544:7
+     │
+3544 │       uint timeToTransfer;
+     │       ━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2021-11-unlock/M8_PublicLock.sol:3545:7
+     │
+3545 │       uint fee;
+     │       ━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-11-unlock__M8/PublicLock_poc.t.sol:PublicLock_poc
+[PASS] test_initialize_hijackAndBrickReinit() (gas: 481908)
+Traces:
+  [481908] PublicLock_poc::test_initialize_hijackAndBrickReinit()
+    ├─ [2780] PublicLock::isLockManager(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2780] PublicLock::isLockManager(0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [390174] PublicLock::initialize(0x000000000000000000000000000000000000bEEF, 31536000 [3.153e7], 0x0000000000000000000000000000000000000000, 100000000000000000 [1e17], 100, "HijackedLock")
+    │   ├─ emit RoleAdminChanged(role: 0xb89cdd26cddd51301940bf2715f765b626b8a5a9e2681ac62dc83cc2db2530c0, previousAdminRole: 0x0000000000000000000000000000000000000000000000000000000000000000, newAdminRole: 0xb89cdd26cddd51301940bf2715f765b626b8a5a9e2681ac62dc83cc2db2530c0)
+    │   ├─ emit RoleAdminChanged(role: 0xb309c40027c81d382c3b58d8de24207a34b27e1db369b1434e4a11311f154b5e, previousAdminRole: 0x0000000000000000000000000000000000000000000000000000000000000000, newAdminRole: 0xb89cdd26cddd51301940bf2715f765b626b8a5a9e2681ac62dc83cc2db2530c0)
+    │   ├─ emit RoleGranted(role: 0xb89cdd26cddd51301940bf2715f765b626b8a5a9e2681ac62dc83cc2db2530c0, account: 0x000000000000000000000000000000000000bEEF, sender: 0x000000000000000000000000000000000000bEEF)
+    │   ├─ emit RoleGranted(role: 0xb309c40027c81d382c3b58d8de24207a34b27e1db369b1434e4a11311f154b5e, account: 0x000000000000000000000000000000000000bEEF, sender: 0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Stop]
+    ├─ [2780] PublicLock::isLockManager(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [3235] PublicLock::name() [staticcall]
+    │   └─ ← [Return] "HijackedLock"
+    ├─ [0] VM::assertEq("HijackedLock", "HijackedLock") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000001111)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(Initializable: contract is already initialized)
+    │   └─ ← [Return]
+    ├─ [25571] PublicLock::initialize(0x0000000000000000000000000000000000001111, 2592000 [2.592e6], 0x0000000000000000000000000000000000000000, 1000000000000000000 [1e18], 10, "LegitLock")
+    │   └─ ← [Revert] Initializable: contract is already initialized
+    ├─ [2780] PublicLock::isLockManager(0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 923.41µs (234.73µs CPU time)
+
+Ran 1 test suite in 7.81ms (923.41µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

@@ -1,0 +1,35 @@
+{
+  "incident": "20221129_MBC_ZZSH",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+      "address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "swapAndLiquifyStepv1",
+        "approve",
+        "transfer",
+        "transferFrom"
+      ],
+      "poc_trace_note": "logs/20221129_MBC_ZZSH.log L110: 0x4E87880A72f6896E7e0a635A5838fFc89b13bd17::swapAndLiquifyStepv1() is called directly by the attacker, along with transfer (L97, L145) and transferFrom (L122)."
+    },
+    {
+      "sample_id": "defihacklabs/bsc@0xee04a3f9795897fd74b7f04bb299ba25521606e6",
+      "address": "0xee04a3f9795897fd74b7f04bb299ba25521606e6",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "swapAndLiquifyStepv1",
+        "approve",
+        "transfer",
+        "transferFrom"
+      ],
+      "poc_trace_note": "logs/20221129_MBC_ZZSH.log L201: 0xeE04a3f9795897fd74b7F04Bb299Ba25521606e6::swapAndLiquifyStepv1() is called directly by the attacker, along with transfer (L188, L246) and transferFrom (L213)."
+    }
+  ],
+  "notes": ""
+}

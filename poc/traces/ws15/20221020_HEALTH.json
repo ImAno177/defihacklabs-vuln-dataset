@@ -1,0 +1,22 @@
+{
+  "incident": "20221020_HEALTH",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x32b166e082993af6598a89397e82e123ca44e74e",
+      "address": "0x32b166e082993af6598a89397e82e123ca44e74e",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "approve",
+        "transfer",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221020_HEALTH.log L101, L116: HEALTH::transfer(...) is called repeatedly (1000x with 0 amount), which in token.sol L926-928 invokes the private _transfer(...) function (L780-820) that burns pair tokens and calls WBNB_HEALTH_PAIR::sync() (L118)."
+    }
+  ],
+  "notes": ""
+}

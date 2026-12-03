@@ -1,0 +1,21 @@
+{
+  "incident": "20221012_ATK",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x9cb928bf50ed220ac8f703bce35be5ce7f56c99c",
+      "address": "0x9cb928bf50ed220ac8f703bce35be5ce7f56c99c",
+      "poc_trace_check": "mismatch_function",
+      "trace_entry_functions": [
+        "transfer",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221012_ATK.log L119-126: ATK_TOKEN::balanceOf(...) and ATK_TOKEN::transfer(...) execute, but neither reaches labeled function getPrice() (ATK.sol L706-711); the price-dependent claim is in EXPLOIT_AUX_CONTRACT::claimToken1() at L118."
+    }
+  ],
+  "notes": ""
+}

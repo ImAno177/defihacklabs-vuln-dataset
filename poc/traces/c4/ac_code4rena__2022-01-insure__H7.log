@@ -1,0 +1,139 @@
+### ac_code4rena__2022-01-insure__H7 start 2026-12-03T14:16:45+00:00
+warning[missing-events-access-control]: `attributions` is changed without an event but is used for access control
+     ╭▸ contracts/code4rena/2022-01-insure/H7_Vault/Registry.sol:7993:9
+     │
+7993 │         attributions[msg.sender] -= _attribution;
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `totalAttributions` is changed without an event but is used for access control
+     ╭▸ contracts/code4rena/2022-01-insure/H7_Vault/Registry.sol:7994:9
+     │
+7994 │         totalAttributions -= _attribution;
+     │         ━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `attributions` is changed without an event but is used for access control
+     ╭▸ contracts/code4rena/2022-01-insure/H7_Vault/Registry.sol:8021:9
+     │
+8021 │         attributions[msg.sender] -= _amount;
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[arbitrary-send-erc20]: `transferFrom` uses an arbitrary `from`; require it to equal `msg.sender` or `address(this)`
+     ╭▸ contracts/code4rena/2022-01-insure/H7_Vault/Registry.sol:7792:9
+     │
+7792 │         IERC20(token).safeTransferFrom(_from, address(this), _amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-erc20
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+     ╭▸ contracts/code4rena/2022-01-insure/H7_Vault/Registry.sol:7797:35
+     │
+7797 │             uint256 _allocation = (_shares[i] * _attributions) / MAGIC_SCALE_1E6;
+     │                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[arbitrary-send-erc20]: `transferFrom` uses an arbitrary `from`; require it to equal `msg.sender` or `address(this)`
+     ╭▸ contracts/code4rena/2022-01-insure/H7_Vault/Registry.sol:7823:9
+     │
+7823 │         IERC20(token).safeTransferFrom(_from, address(this), _amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-erc20
+
+warning[reentrancy-no-eth]: external call can be reentered before `balance` is updated
+     ╭▸ contracts/code4rena/2022-01-insure/H7_Vault/Registry.sol:8119:9
+     │
+8119 │         controller.withdraw(address(this), _amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `controller` is updated
+     ╭▸ contracts/code4rena/2022-01-insure/H7_Vault/Registry.sol:8176:13
+     │
+8176 │             controller.migrate(address(_controller));
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2022-01-insure/H7_Vault/Registry.sol:8182:9
+     │
+8182 │         emit ControllerSet(_controller);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2022-01-insure/H7_Vault/Registry.sol:8189:24
+     │
+8189 │     function setKeeper(address _keeper) external override onlyOwner {
+     │                        ━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2022-01-insure__H7/Vault_poc.t.sol:VaultPocTest
+[PASS] test_supportMarket_arbitraryMarketCanPullApprovedUserFunds() (gas: 376199)
+Traces:
+  [401220] VaultPocTest::test_supportMarket_arbitraryMarketCanPullApprovedUserFunds()
+    ├─ [2617] Registry::isListed(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertEq(false, false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2563] MockToken::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    ├─ [0] VM::assertEq(1000000000000000000000 [1e21], 1000000000000000000000 [1e21]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2563] MockToken::balanceOf(0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Return]
+    ├─ [98931] Registry::supportMarket(0x000000000000000000000000000000000000bEEF)
+    │   ├─ [2301] MockOwnership::owner() [staticcall]
+    │   │   └─ ← [Return] 0x00000000000000000000000000000000000A11cE
+    │   ├─ emit NewMarketRegistered(market: 0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Stop]
+    ├─ [2617] Registry::isListed(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertEq(true, true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [135752] Vault::addValue(1000000000000000000000 [1e21], 0x000000000000000000000000000000000000cafE, 0x0000000000000000000000000000000000000Bad)
+    │   ├─ [2617] Registry::isListed(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [33279] MockToken::transferFrom(0x000000000000000000000000000000000000cafE, Vault: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 1000000000000000000000 [1e21])
+    │   │   └─ ← [Return] true
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [77107] Vault::withdrawValue(1000000000000000000000 [1e21], 0x0000000000000000000000000000000000000Bad)
+    │   ├─ [27924] MockToken::transfer(0x0000000000000000000000000000000000000Bad, 1000000000000000000000 [1e21])
+    │   │   └─ ← [Return] true
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    ├─ [2563] MockToken::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2563] MockToken::balanceOf(0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    ├─ [0] VM::assertEq(1000000000000000000000 [1e21], 1000000000000000000000 [1e21]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.96ms (529.46µs CPU time)
+
+Ran 1 test suite in 12.26ms (1.96ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

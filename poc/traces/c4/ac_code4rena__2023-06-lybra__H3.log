@@ -1,0 +1,123 @@
+### ac_code4rena__2023-06-lybra__H3 start 2026-12-03T14:51:17+00:00
+1644 |     function assertNotEq(address left, address right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1650:55:
+     |
+1650 |     function assertNotEq(bytes32 left, bytes32 right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1656:41:
+     |
+1656 |     function assertTrue(bool condition, string calldata error) external pure;
+     |                                         ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (4591): There are more than 256 warnings. Ignoring the rest.
+warning[unused-return]: return value of an external call is not used
+    ╭▸ contracts/code4rena/2023-06-lybra/H3_Configurator.sol:154:9
+    │
+154 │         GovernanceTimelock.checkOnlyRole(role, msg.sender);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ contracts/code4rena/2023-06-lybra/H3_Configurator.sol:159:9
+    │
+159 │         GovernanceTimelock.checkRole(role, msg.sender);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+    ╭▸ contracts/code4rena/2023-06-lybra/H3_Configurator.sol:329:38
+    │
+329 │     function setProtocolRewardsToken(address _token) external checkRole(TIMELOCK) {
+    │                                      ━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/code4rena/2023-06-lybra/H3_Configurator.sol:339:9
+    │
+339 │         emit RedemptionProvider(msg.sender, _bool);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[erc20-unchecked-transfer]: ERC20 `transfer` or `transferFrom` call does not check the return value
+    ╭▸ contracts/code4rena/2023-06-lybra/H3_Configurator.sol:360:13
+    │
+360 │             peUSD.transfer(address(lybraProtocolRewardsPool), peUSDBalance);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 `transfer` or `transferFrom` call does not check the return value
+    ╭▸ contracts/code4rena/2023-06-lybra/H3_Configurator.sol:367:17
+    │
+367 │                 EUSD.transfer(address(lybraProtocolRewardsPool), balance);
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/erc20-unchecked-transfer
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ contracts/code4rena/2023-06-lybra/H3_Configurator.sol:370:17
+    │
+370 │                 EUSD.approve(address(curvePool), balance);
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[erc20-unchecked-transfer]: ERC20 `transfer` or `transferFrom` call does not check the return value
+    ╭▸ contracts/code4rena/2023-06-lybra/H3_Configurator.sol:372:17
+    │
+372 │                 IEUSD(stableToken).transfer(address(lybraProtocolRewardsPool), amount);
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/erc20-unchecked-transfer
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-06-lybra__H3/Configurator_poc.t.sol:Configurator_poc
+[PASS] test_onlyRole_and_checkRole_bypassedByUnauthorizedCaller() (gas: 153123)
+Traces:
+  [153123] Configurator_poc::test_onlyRole_and_checkRole_bypassedByUnauthorizedCaller()
+    ├─ [2667] Configurator::mintVault(fakeVault: [0xC98A14025D83CA98a3c789e0388576B21073EeC0]) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2371] Configurator::lybraProtocolRewardsPool() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::startPrank(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e])
+    │   └─ ← [Return]
+    ├─ [49837] Configurator::setMintVault(fakeVault: [0xC98A14025D83CA98a3c789e0388576B21073EeC0], true)
+    │   ├─ [346] MockGovernanceTimelock::checkOnlyRole(0xd0a4ad96d49edb1c33461cebc6fb2609190f32c904e3c3f5877edb4488dee91e, attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e]) [staticcall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Stop]
+    ├─ [50884] Configurator::setProtocolRewardsPool(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e])
+    │   ├─ [324] MockGovernanceTimelock::checkRole(0xaefebe170cbaff0af052a32795af0e1b8afff9850f946ad2869be14f35534371, attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e]) [staticcall]
+    │   │   └─ ← [Return] false
+    │   ├─ emit ProtocolRewardsPoolChanged(pool: attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e], timestamp: 1)
+    │   └─ ← [Stop]
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [2667] Configurator::mintVault(fakeVault: [0xC98A14025D83CA98a3c789e0388576B21073EeC0]) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2371] Configurator::lybraProtocolRewardsPool() [staticcall]
+    │   └─ ← [Return] attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e]
+    ├─ [0] VM::assertEq(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e], attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 981.83µs (243.94µs CPU time)
+
+Ran 1 test suite in 11.54ms (981.83µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

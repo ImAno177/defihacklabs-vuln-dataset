@@ -1,0 +1,23 @@
+{
+  "incident": "20210204_Yearn_YDai",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/ethereum@0xacd43e627e64355f1861cec6d3a6688b31a6f952",
+      "address": "0xacd43e627e64355f1861cec6d3a6688b31a6f952",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "deposit",
+        "earn",
+        "withdrawAll",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20210204_Yearn_YDai.log L174, L604: 0xACd43E627e64355f1861cEC6d3a6688B31a6F952::earn() is called directly by the exploit contract after deposit() (L136, L566) and before withdrawAll() (L324, L754)."
+    }
+  ],
+  "notes": ""
+}

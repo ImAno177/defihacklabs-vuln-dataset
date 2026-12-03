@@ -1,0 +1,102 @@
+### ac_code4rena__2023-05-maia__M19 start 2026-12-03T14:50:49+00:00
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/M19_BranchPort/UlyssesRouter.sol:4450:43
+     │
+4450 │         if (address(asset) == address(0)) revert InvalidAsset();
+     │                                           ━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/M19_BranchPort/UlyssesRouter.sol:4474:46
+     │
+4474 │             if (length != weights[i].length) revert ParameterLengthError();
+     │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-05-maia/M19_BranchPort/UlyssesRouter.sol:4477:50
+     │
+4477 │                 if (j != i && weights[i][j] > 0) pools[poolIds[i]].addNewBandwidth(poolIds[j], weights[i][j]);
+     │                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/M19_BranchPort/UlyssesRouter.sol:4514:44
+     │
+4514 │             if (destination == address(0)) revert InvalidPoolId();
+     │                                            ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[reentrancy-no-eth]: external call can be reentered before `pools` is updated
+     ╭▸ contracts/code4rena/2023-05-maia/M19_BranchPort/UlyssesRouter.sol:4710:22
+     │
+4710 │             amount = getUlyssesLP(routes[i].from).swapIn(amount, routes[i].to);
+     │                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/M19_BranchPort/UlyssesRouter.sol:4665:23
+     │
+4665 │             ulysses = ulyssesFactory.pools(id);
+     │                       ━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/M19_BranchPort/UlyssesRouter.sol:4671:21
+     │
+4671 │             address(ulysses.asset()).safeApprove(address(ulysses), type(uint256).max);
+     │                     ━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/M19_BranchPort/UlyssesRouter.sol:4710:22
+     │
+4710 │             amount = getUlyssesLP(routes[i].from).swapIn(amount, routes[i].to);
+     │                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/M19_BranchPort/UlyssesRouter.sol:4667:49
+     │
+4667 │             if (address(ulysses) == address(0)) revert UnrecognizedUlyssesLP();
+     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/M19_BranchPort/UlyssesRouter.sol:1728:17
+     │
+1728 │                 revert(0x1c, 0x04)
+     │                 ━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-05-maia__M19/BranchPort_poc.t.sol:BranchPort_poc
+[PASS] test_restakeToken_blockedForNonOwnerAfterEndTime() (gas: 37835)
+Traces:
+  [37835] BranchPort_poc::test_restakeToken_blockedForNonOwnerAfterEndTime()
+    ├─ [0] VM::warp(1857601 [1.857e6])
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(keeper: [0xC3f2c61C4836Afeb9Ae601c91F6FE661df3D634E])
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(NotCalledByOwner())
+    │   └─ ← [Return]
+    ├─ [26853] UniswapV3Staker::restakeToken(1)
+    │   └─ ← [Revert] NotCalledByOwner()
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.48ms (140.93µs CPU time)
+
+Ran 1 test suite in 9.55ms (1.48ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

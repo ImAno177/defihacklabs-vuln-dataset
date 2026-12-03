@@ -1,0 +1,141 @@
+### ac_code4rena__2021-12-maple__H1 start 2026-12-03T14:05:13+00:00
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-12-maple/H1_MapleLoan.sol:1507:9
+     │
+1507 │         emit PaymentMade(principal_, interest_);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-12-maple/H1_MapleLoan.sol:1517:9
+     │
+1517 │         emit CollateralPosted(collateralPosted_ = _postCollateral());
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-12-maple/H1_MapleLoan.sol:1538:9
+     │
+1538 │         emit FundsReturned(fundsReturned_ = _returnFunds());
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2021-12-maple/H1_MapleLoan.sol:1541:33
+     │
+1541 │     function setPendingBorrower(address pendingBorrower_) external override {
+     │                                 ━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-12-maple/H1_MapleLoan.sol:1565:9
+     │
+1565 │         emit NewTermsAccepted(_acceptNewTerms(refinancer_, calls_), refinancer_, calls_);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-12-maple/H1_MapleLoan.sol:1571:13
+     │
+1571 │             emit FundsRedirected(extra, _lender);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-12-maple/H1_MapleLoan.sol:1590:13
+     │
+1590 │             emit Funded(lender_, fundsLent_ = _fundLoan(lender_), _nextPaymentDueDate);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-12-maple/H1_MapleLoan.sol:1598:13
+     │
+1598 │             emit FundsRedirected(extra, _lender);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2021-12-maple/H1_MapleLoan.sol:1608:9
+     │
+1608 │         emit Repossessed(collateralRepossessed_, fundsRepossessed_, destination_);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2021-12-maple/H1_MapleLoan.sol:1611:31
+     │
+1611 │     function setPendingLender(address pendingLender_) external override {
+     │                               ━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-12-maple__H1/MapleLoan_poc.t.sol:MapleLoanPoCTest
+[PASS] test_makePayment_drainsDrawableFundsToClaimable() (gas: 183782)
+Traces:
+  [183782] MapleLoanPoCTest::test_makePayment_drainsDrawableFundsToClaimable()
+    ├─ [7206] SimpleMapleProxy::fallback() [staticcall]
+    │   ├─ [2413] MapleLoan::drawableFunds() [delegatecall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    ├─ [7205] SimpleMapleProxy::fallback() [staticcall]
+    │   ├─ [2412] MapleLoan::claimableFunds() [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [7131] SimpleMapleProxy::fallback() [staticcall]
+    │   ├─ [2338] MapleLoan::paymentsRemaining() [delegatecall]
+    │   │   └─ ← [Return] 4
+    │   └─ ← [Return] 4
+    ├─ [0] VM::assertEq(1000000000000000000000 [1e21], 1000000000000000000000 [1e21]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(4, 4) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [94168] SimpleMapleProxy::fallback(0)
+    │   ├─ [68177] MapleLoan::makePayment(0) [delegatecall]
+    │   │   ├─ [2563] MockERC20::balanceOf(SimpleMapleProxy: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211]) [staticcall]
+    │   │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   │   ├─ emit PaymentMade(principalPaid_: 246938832437993008103 [2.469e20], interestPaid_: 8219178082191780000 [8.219e18])
+    │   │   └─ ← [Return] 246938832437993008103 [2.469e20], 8219178082191780000 [8.219e18]
+    │   └─ ← [Return] 246938832437993008103 [2.469e20], 8219178082191780000 [8.219e18]
+    ├─ [0] VM::assertGt(255158010520184788103 [2.551e20], 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [7206] SimpleMapleProxy::fallback() [staticcall]
+    │   ├─ [2413] MapleLoan::drawableFunds() [delegatecall]
+    │   │   └─ ← [Return] 744841989479815211897 [7.448e20]
+    │   └─ ← [Return] 744841989479815211897 [7.448e20]
+    ├─ [0] VM::assertEq(744841989479815211897 [7.448e20], 744841989479815211897 [7.448e20]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [7205] SimpleMapleProxy::fallback() [staticcall]
+    │   ├─ [2412] MapleLoan::claimableFunds() [delegatecall]
+    │   │   └─ ← [Return] 255158010520184788103 [2.551e20]
+    │   └─ ← [Return] 255158010520184788103 [2.551e20]
+    ├─ [0] VM::assertEq(255158010520184788103 [2.551e20], 255158010520184788103 [2.551e20]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [7131] SimpleMapleProxy::fallback() [staticcall]
+    │   ├─ [2338] MapleLoan::paymentsRemaining() [delegatecall]
+    │   │   └─ ← [Return] 3
+    │   └─ ← [Return] 3
+    ├─ [0] VM::assertEq(3, 3) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.14ms (248.18µs CPU time)
+
+Ran 1 test suite in 9.01ms (1.14ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

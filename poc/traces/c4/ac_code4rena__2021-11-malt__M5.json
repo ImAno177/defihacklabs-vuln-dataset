@@ -1,0 +1,18 @@
+{
+  "sample_id": "ac_code4rena/2021-11-malt__M5",
+  "safe_id": "ac_code4rena__2021-11-malt__M5",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2021-11-malt__M5/Bonding_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "initialize",
+    "bond",
+    "bondToAccount",
+    "unbond",
+    "balanceOfBonded"
+  ],
+  "poc_trace_note": "Confirmed in c4logs/ac_code4rena__2021-11-malt__M5.log (lines 95-182): direct bond()+unbond() in the same block reverts (lines 95-116), whereas BondHelper calling bondToAccount(attacker, amount) (line 133) followed by attacker calling unbond() in the same block (line 157) succeeds because _notSameBlock() keys on msg.sender rather than account."
+}

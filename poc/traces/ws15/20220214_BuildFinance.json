@@ -1,0 +1,24 @@
+{
+  "incident": "20220214_BuildFinance",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": true,
+  "patch_note": "Replaced hardcoded legacy Foundry test address 0xb4c79daB8f259C7Aee6E5b2Aa729821864227e84 in approve calldata with abi.encodeWithSelector(0x095ea7b3, address(this), type(uint256).max) in propose() and execute().",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/ethereum@0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583",
+      "address": "0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "propose",
+        "vote",
+        "execute",
+        "proposalCount",
+        "state"
+      ],
+      "poc_trace_note": "logs/20220214_BuildFinance.log L90, L130: 0x5A6eBeB61A80B2a2a5e0B4D893D731358d888583::propose(...) and execute(...) are called directly by ContractTest to approve and drain BUILD from Governance."
+    }
+  ],
+  "notes": ""
+}

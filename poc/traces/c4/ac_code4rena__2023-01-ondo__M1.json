@@ -1,0 +1,15 @@
+{
+  "sample_id": "ac_code4rena/2023-01-ondo__M1",
+  "safe_id": "ac_code4rena__2023-01-ondo__M1",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2023-01-ondo__M1/CashManager_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "requestRedemption",
+    "completeRedemptions"
+  ],
+  "poc_trace_note": "Confirmed in c4logs/ac_code4rena__2023-01-ondo__M1.log (lines 86, 106-119): after user requests redemption while KYC'd and then loses KYC status, admin calls to CashManager::completeRedemptions for either redeemers or refundees revert with KYCCheckFailed(), locking the user's funds."
+}

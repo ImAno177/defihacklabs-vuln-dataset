@@ -1,0 +1,14 @@
+{
+  "sample_id": "ac_code4rena/2021-11-vader__M21",
+  "safe_id": "ac_code4rena__2021-11-vader__M21",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2021-11-vader__M21/VaderPoolV2_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "rescue"
+  ],
+  "poc_trace_note": "Confirmed in c4logs/ac_code4rena__2021-11-vader__M21.log (lines 105-121): an unprivileged attacker calls VaderPoolV2.rescue() (line 105) and transfers all 250e18 unaccounted foreignAsset tokens from the pool to attacker."
+}

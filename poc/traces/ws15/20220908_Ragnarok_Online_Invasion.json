@@ -1,0 +1,29 @@
+{
+  "incident": "20220908_Ragnarok_Online_Invasion",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c",
+      "address": "0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "transferOwnership",
+        "setTaxFeePercent",
+        "setBuyFee",
+        "setSellFee",
+        "setLiquidityFeePercent",
+        "excludeFromReward",
+        "includeInReward",
+        "transfer",
+        "approve",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20220908_Ragnarok_Online_Invasion.log L151: ROI(0xE48b...)::transferOwnership(Attacker) called directly by attacker, followed by setTaxFeePercent/excludeFromReward/etc."
+    }
+  ],
+  "notes": ""
+}

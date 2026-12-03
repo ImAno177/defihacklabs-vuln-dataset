@@ -1,0 +1,20 @@
+{
+  "incident": "20220804_EtnProduct",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x1292267f726e6f313972ec4e14578735473e1649",
+      "address": "0x1292267f726e6f313972ec4e14578735473e1649",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "newProduct(uint256,uint256,uint256,string,string)"
+      ],
+      "poc_trace_note": "logs/20220804_EtnProduct.log L159: 0x1292267f726e6F313972ec4e14578735473e1649::newProduct(...) executes, which also calls private addLiquidity (logs L178, EtnProduct.sol L114, L118-136)."
+    }
+  ],
+  "notes": ""
+}

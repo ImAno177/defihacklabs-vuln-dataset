@@ -1,0 +1,139 @@
+### ac_code4rena__2023-05-maia__H24 start 2026-12-03T14:47:51+00:00
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H24_BranchPort/UlyssesRouter.sol:4450:43
+     │
+4450 │         if (address(asset) == address(0)) revert InvalidAsset();
+     │                                           ━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H24_BranchPort/UlyssesRouter.sol:4474:46
+     │
+4474 │             if (length != weights[i].length) revert ParameterLengthError();
+     │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-05-maia/H24_BranchPort/UlyssesRouter.sol:4477:50
+     │
+4477 │                 if (j != i && weights[i][j] > 0) pools[poolIds[i]].addNewBandwidth(poolIds[j], weights[i][j]);
+     │                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H24_BranchPort/UlyssesRouter.sol:4514:44
+     │
+4514 │             if (destination == address(0)) revert InvalidPoolId();
+     │                                            ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[reentrancy-no-eth]: external call can be reentered before `pools` is updated
+     ╭▸ contracts/code4rena/2023-05-maia/H24_BranchPort/UlyssesRouter.sol:4710:22
+     │
+4710 │             amount = getUlyssesLP(routes[i].from).swapIn(amount, routes[i].to);
+     │                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H24_BranchPort/UlyssesRouter.sol:4665:23
+     │
+4665 │             ulysses = ulyssesFactory.pools(id);
+     │                       ━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H24_BranchPort/UlyssesRouter.sol:4671:21
+     │
+4671 │             address(ulysses.asset()).safeApprove(address(ulysses), type(uint256).max);
+     │                     ━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H24_BranchPort/UlyssesRouter.sol:4710:22
+     │
+4710 │             amount = getUlyssesLP(routes[i].from).swapIn(amount, routes[i].to);
+     │                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H24_BranchPort/UlyssesRouter.sol:4667:49
+     │
+4667 │             if (address(ulysses) == address(0)) revert UnrecognizedUlyssesLP();
+     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-05-maia/H24_BranchPort/UlyssesRouter.sol:1728:17
+     │
+1728 │                 revert(0x1c, 0x04)
+     │                 ━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-05-maia__H24/CoreBranchRouter_poc.t.sol:CoreBranchRouter_poc
+[PASS] test_addLocalToken_unauthorizedCallerCanRegisterToken() (gas: 1256997)
+Traces:
+  [1256997] CoreBranchRouter_poc::test_addLocalToken_unauthorizedCallerCanRegisterToken()
+    ├─ [2327] CoreBranchRouter::owner() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2315] MockHTokenFactory::createdCount() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2338] MockBranchBridgeAgent::callOutCount() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [1150923] CoreBranchRouter::addLocalToken(MockUnderlying: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a])
+    │   ├─ [3054] MockUnderlying::name() [staticcall]
+    │   │   └─ ← [Return] "FakeToken"
+    │   ├─ [3077] MockUnderlying::symbol() [staticcall]
+    │   │   └─ ← [Return] "FAKE"
+    │   ├─ [899953] MockHTokenFactory::createToken("FakeToken", "FAKE")
+    │   │   ├─ [850741] VM::deployCode("contracts/code4rena/2023-05-maia/H24_BranchPort/CoreBranchRouter.sol:ERC20hTokenBranch", 0x000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f000000000000000000000000000000000000000000000000000000000000000946616b65546f6b656e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000446414b4500000000000000000000000000000000000000000000000000000000)
+    │   │   │   ├─ [818415] → new ERC20hTokenBranch@0x104fBc016F4bb334D775a19E8A6510109AC63E00
+    │   │   │   │   ├─ emit OwnershipTransferred(oldOwner: 0x0000000000000000000000000000000000000000, newOwner: MockHTokenFactory: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   │   │   │   └─ ← [Return] 3734 bytes of code
+    │   │   │   └─ ← [Return] ERC20hTokenBranch: [0x104fBc016F4bb334D775a19E8A6510109AC63E00]
+    │   │   └─ ← [Return] ERC20hTokenBranch: [0x104fBc016F4bb334D775a19E8A6510109AC63E00]
+    │   ├─ [207466] MockBranchBridgeAgent::performCallOut(0x000000000000000000000000000000000000bEEF, 0x02000000000000000000000000f62849f9a0b5bf2913b396098f7c7019b51a820a000000000000000000000000104fbc016f4bb334d775a19e8a6510109ac63e00000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000000946616b65546f6b656e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000446414b4500000000000000000000000000000000000000000000000000000000, 0, 0)
+    │   │   └─ ← [Stop]
+    │   └─ ← [Stop]
+    ├─ [2315] MockHTokenFactory::createdCount() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::assertEq(1, 1) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2338] MockBranchBridgeAgent::callOutCount() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::assertEq(1, 1) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2336] MockBranchBridgeAgent::lastCaller() [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000000000000000bEEF
+    ├─ [0] VM::assertEq(0x000000000000000000000000000000000000bEEF, 0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return]
+    ├─ [22388] MockBranchBridgeAgent::lastData() [staticcall]
+    │   └─ ← [Return] 0x02000000000000000000000000f62849f9a0b5bf2913b396098f7c7019b51a820a000000000000000000000000104fbc016f4bb334d775a19e8a6510109ac63e00000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000000946616b65546f6b656e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000446414b4500000000000000000000000000000000000000000000000000000000
+    ├─ [0] VM::assertEq(0x0200000000000000000000000000000000000000000000000000000000000000, 0x0200000000000000000000000000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.42ms (368.69µs CPU time)
+
+Ran 1 test suite in 11.46ms (1.42ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

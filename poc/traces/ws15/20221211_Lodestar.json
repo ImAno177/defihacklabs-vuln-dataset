@@ -1,0 +1,20 @@
+{
+  "incident": "20221211_Lodestar",
+  "agent": "h2",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 45121903) (gas: 14061); sharedbackend RPC timeout fetching storage for 0x489ee077994B6658eAfA855C308275EAd8097C4A",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/arbitrum@0xba46f854a5b099fcea178c6e7ed047baffece5ac",
+      "address": "0xba46f854a5b099fcea178c6e7ed047baffece5ac",
+      "poc_trace_check": "confirmed_partial_trace",
+      "trace_entry_functions": [
+        "getPlvGLPPrice"
+      ],
+      "poc_trace_note": "logs/20221211_Lodestar.log L413: 0xBa46F854A5B099fceA178C6e7ed047BaffECe5Ac::getPlvGLPPrice() is called via staticcall from 0x5947189d2D7765e4f629C803581FfD06bc57dE9B::getUnderlyingPrice during lplvGLP::borrow, executing PlvGlpToken::totalAssets/totalSupply (from getPlutusExchangeRate) before reverting on RPC timeout in getAum."
+    }
+  ],
+  "notes": "Re-ran with --force; still failed due to upstream Arbitrum RPC storage timeout."
+}

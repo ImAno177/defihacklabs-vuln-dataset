@@ -1,0 +1,124 @@
+### ac_code4rena__2022-01-behodler__M13 start 2026-12-03T14:07:15+00:00
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2022-01-behodler/M13_FlashGovernanceArbiter/FlashGovernanceArbiter.sol:1686:45
+     │
+1686 │     function log(address p0, bool p1, bool p2, uint p3) internal view {
+     │                                                ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2022-01-behodler/M13_FlashGovernanceArbiter/FlashGovernanceArbiter.sol:1702:48
+     │
+1702 │     function log(address p0, bool p1, address p2, uint p3) internal view {
+     │                                                   ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2022-01-behodler/M13_FlashGovernanceArbiter/FlashGovernanceArbiter.sol:1718:39
+     │
+1718 │     function log(address p0, address p1, uint p2, uint p3) internal view {
+     │                                          ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2022-01-behodler/M13_FlashGovernanceArbiter/FlashGovernanceArbiter.sol:1718:48
+     │
+1718 │     function log(address p0, address p1, uint p2, uint p3) internal view {
+     │                                                   ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2022-01-behodler/M13_FlashGovernanceArbiter/FlashGovernanceArbiter.sol:1722:39
+     │
+1722 │     function log(address p0, address p1, uint p2, string memory p3) internal view {
+     │                                          ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2022-01-behodler/M13_FlashGovernanceArbiter/FlashGovernanceArbiter.sol:1726:39
+     │
+1726 │     function log(address p0, address p1, uint p2, bool p3) internal view {
+     │                                          ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2022-01-behodler/M13_FlashGovernanceArbiter/FlashGovernanceArbiter.sol:1730:39
+     │
+1730 │     function log(address p0, address p1, uint p2, address p3) internal view {
+     │                                          ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2022-01-behodler/M13_FlashGovernanceArbiter/FlashGovernanceArbiter.sol:1734:57
+     │
+1734 │     function log(address p0, address p1, string memory p2, uint p3) internal view {
+     │                                                            ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2022-01-behodler/M13_FlashGovernanceArbiter/FlashGovernanceArbiter.sol:1750:48
+     │
+1750 │     function log(address p0, address p1, bool p2, uint p3) internal view {
+     │                                                   ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2022-01-behodler/M13_FlashGovernanceArbiter/FlashGovernanceArbiter.sol:1766:51
+     │
+1766 │     function log(address p0, address p1, address p2, uint p3) internal view {
+     │                                                      ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2022-01-behodler__M13/BurnFlashStakeDeposit_poc.t.sol:BurnFlashStakeDepositPoCTest
+[PASS] test_parameterize_overwritesProposalParamsByUnauthorizedCaller() (gas: 111160)
+Traces:
+  [111160] BurnFlashStakeDepositPoCTest::test_parameterize_overwritesProposalParamsByUnauthorizedCaller()
+    ├─ [10918] BurnFlashStakeDeposit::params() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000001111, 0x0000000000000000000000000000000000002222, 100000000000000000000 [1e20], 0x0000000000000000000000000000000000003333, 0x0000000000000000000000000000000000004444
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000001111, 0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000002222, 0x0000000000000000000000000000000000002222) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(100000000000000000000 [1e20], 100000000000000000000 [1e20]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000003333, 0x0000000000000000000000000000000000003333) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000004444, 0x0000000000000000000000000000000000004444) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [55294] BurnFlashStakeDeposit::parameterize(0x0000000000000000000000000000000000000Bad, 0x000000000000000000000000000000000000dEaD, 1, 0x000000000000000000000000000000000000bEEF, 0x000000000000000000000000000000000000cafE)
+    │   ├─ [2383] MockLimboDAO::currentProposalState() [staticcall]
+    │   │   └─ ← [Return] 0, 0, 0x0000000000000000000000000000000000000000, 0, 0x0000000000000000000000000000000000000000
+    │   └─ ← [Stop]
+    ├─ [10918] BurnFlashStakeDeposit::params() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000Bad, 0x000000000000000000000000000000000000dEaD, 1, 0x000000000000000000000000000000000000bEEF, 0x000000000000000000000000000000000000cafE
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000Bad, 0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0x000000000000000000000000000000000000dEaD, 0x000000000000000000000000000000000000dEaD) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(1, 1) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0x000000000000000000000000000000000000bEEF, 0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0x000000000000000000000000000000000000cafE, 0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 848.03µs (154.77µs CPU time)
+
+Ran 1 test suite in 7.20ms (848.03µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

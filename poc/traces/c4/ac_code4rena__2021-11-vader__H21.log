@@ -1,0 +1,196 @@
+### ac_code4rena__2021-11-vader__H21 start 2026-12-03T13:57:05+00:00
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2021-11-vader/H21_VaderPoolV2/VaderPoolV2.sol:8671:9
+     │
+8671 │         require(h < d, "FullMath: FULLDIV_OVERFLOW");
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2021-11-vader/H21_VaderPoolV2/VaderPoolV2.sol:8830:13
+     │
+8830 │ ┏             require(
+8831 │ ┃                 result <= type(uint224).max,
+8832 │ ┃                 "FixedPoint::fraction: overflow"
+8833 │ ┃             );
+     │ ┗━━━━━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+      ╭▸ contracts/code4rena/2021-11-vader/H21_VaderPoolV2/VaderPoolV2.sol:13396:17
+      │
+13396 │ ┏                 require(
+13397 │ ┃                     timeElapsed >= _updatePeriod,
+13398 │ ┃                     "TwapOracle::update: Period not elapsed"
+13399 │ ┃                 );
+      │ ┗━━━━━━━━━━━━━━━━━┛
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+      ╭▸ contracts/code4rena/2021-11-vader/H21_VaderPoolV2/VaderPoolV2.sol:13403:21
+      │
+13403 │ ┏                     uint224(
+13404 │ ┃                         (price0Cumulative - pairData.price0CumulativeLast) /
+13405 │ ┃                             timeElapsed
+13406 │ ┃                     )
+      │ ┗━━━━━━━━━━━━━━━━━━━━━┛
+      │
+      ├ note: consider disabling this lint if you're certain the cast is safe
+      │       
+      │       // casting to 'uint224' is safe because [explain why]
+      │       // forge-lint: disable-next-line(unsafe-typecast)
+      │       
+      │       
+      ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+      ╭▸ contracts/code4rena/2021-11-vader/H21_VaderPoolV2/VaderPoolV2.sol:13409:21
+      │
+13409 │ ┏                     uint224(
+13410 │ ┃                         (price1Cumulative - pairData.price1CumulativeLast) /
+13411 │ ┃                             timeElapsed
+13412 │ ┃                     )
+      │ ┗━━━━━━━━━━━━━━━━━━━━━┛
+      │
+      ├ note: consider disabling this lint if you're certain the cast is safe
+      │       
+      │       // casting to 'uint224' is safe because [explain why]
+      │       // forge-lint: disable-next-line(unsafe-typecast)
+      │       
+      │       
+      ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2021-11-vader/H21_VaderPoolV2/BasePoolV2.sol:11369:9
+      │
+11369 │         uint vaderAmount = (_shares * vader.balanceOf(address(this))) / totalSupply();
+      │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2021-11-vader/H21_VaderPoolV2/VaderPoolV2.sol:11369:9
+      │
+11369 │         uint vaderAmount = (_shares * vader.balanceOf(address(this))) / totalSupply();
+      │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 2 tests for poc/ac_code4rena__2021-11-vader__H21/VaderPoolV2_poc.t.sol:VaderPoolV2_poc
+[PASS] test_mintFungible_stealApprovedFunds() (gas: 431775)
+Traces:
+  [444175] VaderPoolV2_poc::test_mintFungible_stealApprovedFunds()
+    ├─ [44065] PocERC20::mint(0x0000000000000000000000000000000000001111, 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [44065] PocERC20::mint(0x0000000000000000000000000000000000001111, 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [0] VM::startPrank(0x0000000000000000000000000000000000001111)
+    │   └─ ← [Return]
+    ├─ [44558] PocERC20::approve(VaderPoolV2: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [44558] PocERC20::approve(VaderPoolV2: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [2566] PocERC20::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [186369] VaderPoolV2::mintFungible(PocERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 100000000000000000000 [1e20], 100000000000000000000 [1e20], 0x0000000000000000000000000000000000001111, 0x000000000000000000000000000000000000bEEF)
+    │   ├─ [2543] PocLPWrapper::tokens(PocERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   │   └─ ← [Return] PocERC20: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]
+    │   ├─ [33719] PocERC20::transferFrom(0x0000000000000000000000000000000000001111, VaderPoolV2: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 100000000000000000000 [1e20])
+    │   │   └─ ← [Return] true
+    │   ├─ [33719] PocERC20::transferFrom(0x0000000000000000000000000000000000001111, VaderPoolV2: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 100000000000000000000 [1e20])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Sync(foreignAsset: PocERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], reserve0: 100000000000000000000 [1e20], reserve1: 100000000000000000000 [1e20])
+    │   ├─ [22637] PocERC20::mint(0x000000000000000000000000000000000000bEEF, 100000000000000000000 [1e20])
+    │   │   └─ ← [Stop]
+    │   ├─ emit Mint(sender: 0x0000000000000000000000000000000000001111, to: 0x000000000000000000000000000000000000bEEF, amount0: 100000000000000000000 [1e20], amount1: 100000000000000000000 [1e20])
+    │   └─ ← [Return] 100000000000000000000 [1e20]
+    ├─ [0] VM::assertGt(100000000000000000000 [1e20], 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2566] PocERC20::balanceOf(0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2566] PocERC20::balanceOf(0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2566] PocERC20::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 100000000000000000000 [1e20]
+    ├─ [0] VM::assertEq(100000000000000000000 [1e20], 100000000000000000000 [1e20]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+[PASS] test_mintSynth_stealApprovedFunds() (gas: 600940)
+Traces:
+  [620940] VaderPoolV2_poc::test_mintSynth_stealApprovedFunds()
+    ├─ [44281] PocERC20::mint(VaderPoolV2_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [44281] PocERC20::mint(VaderPoolV2_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [44558] PocERC20::approve(VaderPoolV2: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [44558] PocERC20::approve(VaderPoolV2: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [186801] VaderPoolV2::mintFungible(PocERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 1000000000000000000000 [1e21], 1000000000000000000000 [1e21], VaderPoolV2_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], VaderPoolV2_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496])
+    │   ├─ [2543] PocLPWrapper::tokens(PocERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   │   └─ ← [Return] PocERC20: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]
+    │   ├─ [33719] PocERC20::transferFrom(VaderPoolV2_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], VaderPoolV2: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 1000000000000000000000 [1e21])
+    │   │   └─ ← [Return] true
+    │   ├─ [33719] PocERC20::transferFrom(VaderPoolV2_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], VaderPoolV2: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 1000000000000000000000 [1e21])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Sync(foreignAsset: PocERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], reserve0: 1000000000000000000000 [1e21], reserve1: 1000000000000000000000 [1e21])
+    │   ├─ [22637] PocERC20::mint(VaderPoolV2_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 1000000000000000000000 [1e21])
+    │   │   └─ ← [Stop]
+    │   ├─ emit Mint(sender: VaderPoolV2_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: VaderPoolV2_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount0: 1000000000000000000000 [1e21], amount1: 1000000000000000000000 [1e21])
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    ├─ [44065] PocERC20::mint(0x0000000000000000000000000000000000001111, 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000001111)
+    │   └─ ← [Return]
+    ├─ [44558] PocERC20::approve(VaderPoolV2: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [2566] PocERC20::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [95717] VaderPoolV2::mintSynth(PocERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 100000000000000000000 [1e20], 0x0000000000000000000000000000000000001111, 0x000000000000000000000000000000000000bEEF)
+    │   ├─ [16619] PocERC20::transferFrom(0x0000000000000000000000000000000000001111, VaderPoolV2: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], 100000000000000000000 [1e20])
+    │   │   └─ ← [Return] true
+    │   ├─ [2521] PocSynthFactory::synths(PocERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   │   └─ ← [Return] PocERC20: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9]
+    │   ├─ [867] VaderMath::calculateSwap(100000000000000000000 [1e20], 1000000000000000000000 [1e21], 1000000000000000000000 [1e21]) [delegatecall]
+    │   │   └─ ← [Return] 82644628099173553719 [8.264e19]
+    │   ├─ emit Sync(foreignAsset: PocERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], reserve0: 1100000000000000000000 [1.1e21], reserve1: 1000000000000000000000 [1e21])
+    │   ├─ [22637] PocERC20::mint(0x000000000000000000000000000000000000bEEF, 82644628099173553719 [8.264e19])
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return] 82644628099173553719 [8.264e19]
+    ├─ [0] VM::assertGt(82644628099173553719 [8.264e19], 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2566] PocERC20::balanceOf(0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2566] PocERC20::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 82644628099173553719 [8.264e19]
+    ├─ [0] VM::assertEq(82644628099173553719 [8.264e19], 82644628099173553719 [8.264e19]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 5.08ms (1.03ms CPU time)
+
+Ran 1 test suite in 13.35ms (5.08ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+### test_exit=0

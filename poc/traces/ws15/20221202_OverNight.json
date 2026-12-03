@@ -1,0 +1,21 @@
+{
+  "incident": "20221202_OverNight",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/avalanche@0x73cb180bf0521828d8849bc8cf2b920918e23032",
+      "address": "0x73cb180bf0521828d8849bc8cf2b920918e23032",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "buy",
+        "redeem"
+      ],
+      "poc_trace_note": "logs/20221202_OverNight.log L985-986, L2514-2515: 0x73cb180bf0521828d8849bc8CF2B920918e23032::buy (which calls internal _buy) and redeem execute via delegatecall to impl_at_hack 0x7dc48fec48cfd5448a54915AE0B1c30A3CE57502."
+    }
+  ],
+  "notes": ""
+}

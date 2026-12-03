@@ -1,0 +1,22 @@
+{
+  "incident": "20210817_XSURGE",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21",
+      "address": "0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "sell",
+        "receive",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20210817_XSURGE.log L92, L102, L112, L122, L132, L142, L152: 0xE1E1Aa58983F6b8eE8E4eCD206ceA6578F036c21::sell(...) is called 7 times with reentrant receive() calls (L94, L104, L114, L124, L134, L144)."
+    }
+  ],
+  "notes": ""
+}

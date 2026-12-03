@@ -1,0 +1,17 @@
+{
+  "sample_id": "ac_code4rena/2021-12-maple__H1",
+  "safe_id": "ac_code4rena__2021-12-maple__H1",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2021-12-maple__H1/MapleLoan_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "makePayment",
+    "drawableFunds",
+    "claimableFunds",
+    "paymentsRemaining"
+  ],
+  "poc_trace_note": "Confirmed: unauthorized caller invokes MapleLoan::makePayment(0) (c4logs/ac_code4rena__2021-12-maple__H1.log:110), draining 255158010520184788103 from borrower's drawableFunds into lender's claimableFunds and decrementing paymentsRemaining from 4 to 3; all assertions pass (line 138)."
+}

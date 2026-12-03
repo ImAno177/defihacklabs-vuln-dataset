@@ -1,0 +1,23 @@
+{
+  "incident": "20220529_NOVO_Protocol",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0xa0787daad6062349f63b7c228cbfd5d8a3db08f1",
+      "address": "0xa0787daad6062349f63b7c228cbfd5d8a3db08f1",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "transferFrom",
+        "transfer",
+        "approve",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20220529_NOVO_Protocol.log L148-149: attacker calls transferFrom on proxy 0x6Fb2020C236BBD5a7DDEb07E14c9298642253333, which delegatecalls NOVO impl 0xa0787DaAD6062349f63b7c228CBFd5d8A3dB08F1::transferFrom to drain NOVO from the LP without allowance."
+    }
+  ],
+  "notes": ""
+}

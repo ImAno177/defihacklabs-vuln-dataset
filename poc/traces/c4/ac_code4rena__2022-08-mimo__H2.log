@@ -1,0 +1,131 @@
+### ac_code4rena__2022-08-mimo__H2 start 2026-12-03T14:20:59+00:00
+warning[unprotected-initializer]: upgradeable initializer is not protected against direct implementation calls
+    ╭▸ contracts/code4rena/2022-08-mimo/H2_MIMOAutoAction/MIMOProxyFactory.sol:703:12
+    │
+703 │   function initialize() external initializer {
+    │            ━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unprotected-initializer
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+    ╭▸ contracts/code4rena/2022-08-mimo/H2_MIMOAutoAction/MIMOProxyFactory.sol:728:20
+    │
+728 │   function execute(address target, bytes calldata data) public payable override returns (bytes memory response) {
+    │                    ━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/code4rena/2022-08-mimo/H2_MIMOAutoAction/MIMOProxyFactory.sol:761:5
+    │
+761 │     emit Execute(target, data, response);
+    │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[return-bomb]: external call with a gas limit may copy unbounded return data
+    ╭▸ contracts/code4rena/2022-08-mimo/H2_MIMOAutoAction/MIMOProxyFactory.sol:753:27
+    │
+753 │     (success, response) = target.delegatecall{ gas: stipend }(data);
+    │                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/return-bomb
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+    ╭▸ contracts/code4rena/2022-08-mimo/H2_MIMOAutoAction/MIMOProxyFactory.sol:791:30
+    │
+791 │   function transferOwnership(address newOwner) external override {
+    │                              ━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/code4rena/2022-08-mimo/H2_MIMOAutoAction/MIMOProxyFactory.sol:807:47
+    │
+807 │       (bool success, bytes memory response) = targets[i].call(data[i]);
+    │                                               ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2022-08-mimo/H2_MIMOAutoAction/MIMOProxyFactory.sol:812:13
+    │
+812 │             revert(add(32, response), returndata_size)
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2022-08-mimo/H2_MIMOAutoAction/MIMOProxyFactory.sol:815:11
+    │
+815 │           revert CustomErrors.LOW_LEVEL_CALL_FAILED();
+    │           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+    ╭▸ contracts/code4rena/2022-08-mimo/H2_MIMOAutoAction/MIMOProxyFactory.sol:847:15
+    │
+847 │   constructor(address _mimoProxyBase) {
+    │               ━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/code4rena/2022-08-mimo/H2_MIMOAutoAction/MIMOProxyFactory.sol:877:5
+    │
+877 │     emit DeployProxy(msg.sender, owner, address(proxy));
+    │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2022-08-mimo__H2/MIMOAutoAction_poc.t.sol:MIMOAutoAction_poc
+[PASS] test_setAutomation_nonExistentVault() (gas: 276836)
+Traces:
+  [276836] MIMOAutoAction_poc::test_setAutomation_nonExistentVault()
+    ├─ [2303] MockAddressProvider::vaultsData() [staticcall]
+    │   └─ ← [Return] MockVaultsData: [0x104fBc016F4bb334D775a19E8A6510109AC63E00]
+    ├─ [261] MockVaultsData::vaultOwner(42) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Return]
+    ├─ [307] MockProxyRegistry::getCurrentProxy(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Return]
+    ├─ [15774] MIMOAutoAction::getAutomatedVault(42) [staticcall]
+    │   └─ ← [Return] AutomatedVault({ isAutomated: false, toCollateral: 0x0000000000000000000000000000000000000000, allowedVariation: 0, targetRatio: 0, triggerRatio: 0, mcrBuffer: 0, fixedFee: 0, varFee: 0 })
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [200341] MIMOAutoAction::setAutomation(42, AutomatedVault({ isAutomated: true, toCollateral: 0x0000000000000000000000000000000000001111, allowedVariation: 50000000000000000 [5e16], targetRatio: 2000000000000000000 [2e18], triggerRatio: 1600000000000000000 [1.6e18], mcrBuffer: 100000000000000000 [1e17], fixedFee: 1000000000000000000 [1e18], varFee: 10000000000000000 [1e16] }))
+    │   ├─ [2303] MockAddressProvider::vaultsData() [staticcall]
+    │   │   └─ ← [Return] MockVaultsData: [0x104fBc016F4bb334D775a19E8A6510109AC63E00]
+    │   ├─ [261] MockVaultsData::vaultOwner(42) [staticcall]
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    │   ├─ [307] MockProxyRegistry::getCurrentProxy(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    │   ├─ [2325] MockAddressProvider::config() [staticcall]
+    │   │   └─ ← [Return] MockConfig: [0x037eDa3aDB1198021A9b2e88C22B464fD38db3f3]
+    │   ├─ [286] MockConfig::collateralMinCollateralRatio(0x0000000000000000000000000000000000001111) [staticcall]
+    │   │   └─ ← [Return] 1500000000000000000 [1.5e18]
+    │   ├─ emit AutomationSet(vaultId: 42, autoVault: AutomatedVault({ isAutomated: true, toCollateral: 0x0000000000000000000000000000000000001111, allowedVariation: 50000000000000000 [5e16], targetRatio: 2000000000000000000 [2e18], triggerRatio: 1600000000000000000 [1.6e18], mcrBuffer: 100000000000000000 [1e17], fixedFee: 1000000000000000000 [1e18], varFee: 10000000000000000 [1e16] }))
+    │   └─ ← [Stop]
+    ├─ [15774] MIMOAutoAction::getAutomatedVault(42) [staticcall]
+    │   └─ ← [Return] AutomatedVault({ isAutomated: true, toCollateral: 0x0000000000000000000000000000000000001111, allowedVariation: 50000000000000000 [5e16], targetRatio: 2000000000000000000 [2e18], triggerRatio: 1600000000000000000 [1.6e18], mcrBuffer: 100000000000000000 [1e17], fixedFee: 1000000000000000000 [1e18], varFee: 10000000000000000 [1e16] })
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000001111, 0x0000000000000000000000000000000000001111) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(2000000000000000000 [2e18], 2000000000000000000 [2e18]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.04ms (306.61µs CPU time)
+
+Ran 1 test suite in 8.61ms (1.04ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

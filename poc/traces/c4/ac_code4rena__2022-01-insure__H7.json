@@ -1,0 +1,12 @@
+{
+  "sample_id": "ac_code4rena/2022-01-insure__H7",
+  "safe_id": "ac_code4rena__2022-01-insure__H7",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2022-01-insure__H7/Vault_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": ["supportMarket", "addValue", "withdrawValue"],
+  "poc_trace_note": "Confirmed in c4logs/ac_code4rena__2022-01-insure__H7.log lines 86, 103, 114, 122, and 136: Registry owner registers an arbitrary address via Registry::supportMarket(), which then calls Vault::addValue() to pull 1000e18 approved tokens from victim and lets attacker withdraw them via Vault::withdrawValue()."
+}

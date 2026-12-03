@@ -1,0 +1,123 @@
+### ac_code4rena__2023-01-ondo__M1 start 2026-12-03T14:37:53+00:00
+     ╭▸ contracts/code4rena/2023-01-ondo/M1_CashManager.sol:5330:7
+     │
+5330 │       cash.mint(refundee, cashAmountBurned);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2023-01-ondo/M1_CashManager.sol:5332:7
+     │
+5332 │       emit RefundIssued(refundee, cashAmountBurned, epochToService);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2023-01-ondo/M1_CashManager.sol:5343:5
+     │
+5343 │     address newAssetSender
+     │     ━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-01-ondo/M1_CashManager.sol:2967:12
+     │
+2967 │     return kycRegistry.getKYCStatus(kycRequirementGroup, account);
+     │            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-01-ondo/M1_CashManager.sol:5460:7
+     │
+5460 │       revert KYCCheckFailed();
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+     ╭▸ contracts/code4rena/2023-01-ondo/M1_CashManager.sol:5501:42
+     │
+5501 │         (bool success, bytes memory ret) = address(exCallData[i].target).call{
+     │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+5502 │ ┃         value: exCallData[i].value
+5503 │ ┃       }(exCallData[i].data);
+     │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `_status` is updated
+     ╭▸ contracts/code4rena/2023-01-ondo/M1_CashManager.sol:5501:42
+     │
+5501 │         (bool success, bytes memory ret) = address(exCallData[i].target).call{
+     │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+5502 │ ┃         value: exCallData[i].value
+5503 │ ┃       }(exCallData[i].data);
+     │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-01-ondo/M1_CashManager.sol:5501:42
+     │
+5501 │         (bool success, bytes memory ret) = address(exCallData[i].target).call{
+     │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+5502 │ ┃         value: exCallData[i].value
+5503 │ ┃       }(exCallData[i].data);
+     │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-01-ondo/M1_CashManager.sol:5504:7
+     │
+5504 │       require(success, "Call Failed");
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-01-ondo__M1/CashManager_poc.t.sol:CashManager_poc
+[PASS] test_completeRedemptions_sanctionedUserLocked() (gas: 341037)
+Traces:
+  [358237] CashManager_poc::test_completeRedemptions_sanctionedUserLocked()
+    ├─ [0] VM::prank(0x00000000000000000000000000000000000000B1)
+    │   └─ ← [Return]
+    ├─ [132770] CashManager::requestRedemption(100000000000000000000 [1e20])
+    │   ├─ [2634] MockKYCRegistry::getKYCStatus(1, 0x00000000000000000000000000000000000000B1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [11334] MockCash::burnFrom(0x00000000000000000000000000000000000000B1, 100000000000000000000 [1e20])
+    │   │   └─ ← [Stop]
+    │   ├─ emit RedemptionRequested(user: 0x00000000000000000000000000000000000000B1, cashAmountIn: 100000000000000000000 [1e20], epoch: 0)
+    │   └─ ← [Stop]
+    ├─ [0] VM::warp(86401 [8.64e4])
+    │   └─ ← [Return]
+    ├─ [27057] MockKYCRegistry::setKYC(1, 0x00000000000000000000000000000000000000B1, false)
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x00000000000000000000000000000000000000A1)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(KYCCheckFailed())
+    │   └─ ← [Return]
+    ├─ [89592] CashManager::completeRedemptions([0x00000000000000000000000000000000000000B1], [], 100000000 [1e8], 0, 0)
+    │   ├─ [2634] MockKYCRegistry::getKYCStatus(1, 0x00000000000000000000000000000000000000B1) [staticcall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Revert] KYCCheckFailed()
+    ├─ [0] VM::prank(0x00000000000000000000000000000000000000A1)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(KYCCheckFailed())
+    │   └─ ← [Return]
+    ├─ [89626] CashManager::completeRedemptions([], [0x00000000000000000000000000000000000000B1], 0, 0, 0)
+    │   ├─ [2634] MockKYCRegistry::getKYCStatus(1, 0x00000000000000000000000000000000000000B1) [staticcall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Revert] KYCCheckFailed()
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 923.24µs (237.10µs CPU time)
+
+Ran 1 test suite in 10.76ms (923.24µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

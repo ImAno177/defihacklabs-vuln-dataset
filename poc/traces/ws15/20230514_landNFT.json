@@ -1,0 +1,20 @@
+{
+  "incident": "20230514_landNFT",
+  "agent": "h2",
+  "poc_status": "fork_error",
+  "fail_reason": "vm.createSelectFork: could not instantiate forked environment with provider 172.17.0.1; Connection refused (os error 111)",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0x1a62fe088f46561be92bb5f6e83266289b94c154",
+      "address": "0x1a62fe088f46561be92bb5f6e83266289b94c154",
+      "poc_trace_check": "confirmed_partial_trace",
+      "trace_entry_functions": [
+        "mint"
+      ],
+      "poc_trace_note": "json/20230514_landNFT.json (from the --json pass of the --force run) shows Miner::mint calling 0x1a62fe088f46561be92bb5f6e83266289b94c154::mint(address,uint256) and emitting logs before failing on BSC RPC storage timeout (logs/20230514_landNFT.log L64); the subsequent text-trace pass hit fork_error at L68."
+    }
+  ],
+  "notes": "Initial run failed on BSC RPC storage timeout after executing landNFT::mint; --force re-run JSON pass also hit RPC storage error and text pass hit Connection refused."
+}

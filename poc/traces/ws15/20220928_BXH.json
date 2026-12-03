@@ -1,0 +1,20 @@
+{
+  "incident": "20220928_BXH",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x27539b1dee647b38e1b987c41c5336b1a8dce663",
+      "address": "0x27539b1dee647b38e1b987c41c5336b1a8dce663",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "deposit"
+      ],
+      "poc_trace_note": "logs/20220928_BXH.log L131: 0x27539B1DEe647b38e1B987c41C5336b1A8DcE663::deposit(0, 0) is called during the exploit."
+    }
+  ],
+  "notes": ""
+}

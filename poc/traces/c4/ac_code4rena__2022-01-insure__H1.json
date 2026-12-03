@@ -1,0 +1,12 @@
+{
+  "sample_id": "ac_code4rena/2022-01-insure__H1",
+  "safe_id": "ac_code4rena__2022-01-insure__H1",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2022-01-insure__H1/Vault_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": ["utilize"],
+  "poc_trace_note": "Confirmed in c4logs/ac_code4rena__2022-01-insure__H1.log lines 86, 103-110, and 125: unauthorized attacker calls Vault::utilize() while keeper is address(0), transferring 1000e18 tokens from Vault to controller and updating Vault balance to 0."
+}

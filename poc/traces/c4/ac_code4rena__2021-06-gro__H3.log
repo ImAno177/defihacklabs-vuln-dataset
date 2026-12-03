@@ -1,0 +1,129 @@
+### ac_code4rena__2021-06-gro__H3 start 2026-12-03T13:50:51+00:00
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4053:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        address _referral
+        ^---------------^
+Warning (2072): Unused local variable.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4063:9: Warning: Unused local variable.
+        bool invest = false;
+        ^---------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4100:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        uint256[3] memory minAmount
+        ^-------------------------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4150:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        uint256 minAmount
+        ^---------------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4202:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        uint256 bonus
+        ^-----------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4311:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        bool pwrd,
+        ^-------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4312:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        bool deposit,
+        ^----------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4313:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        uint256 amount
+        ^------------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4342:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        bool all,
+        ^------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4343:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        address account,
+        ^-------------^
+Warning (2072): Unused local variable.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4376:9: Warning: Unused local variable.
+        uint256[N_COINS] memory amounts = ILifeGuard(lifeGuard).distributeCurveVault(amount, delta);
+        ^-----------------------------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4714:39: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+    function getStrategiesTargetRatio(uint256 utilRatio) external view override returns (uint256[] memory result) {
+                                      ^---------------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4731:32: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+    function sortVaultsByDelta(bool bigFirst) external view override returns (uint256[3] memory) {
+                               ^-----------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4793:54: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+    function _stableToLp(uint256[] memory inAmounts, bool _deposit) private view returns (uint256) {
+                                                     ^-----------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4813:28: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+    function depositStable(bool curve) external override returns (uint256) {
+                           ^--------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4845:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        uint256 minAmount,
+        ^---------------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4857:9: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+        uint256 minAmount,
+        ^---------------^
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4867:49: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+    function invest(uint256 whaleDepositAmount, uint256[3] calldata delta) external override returns (uint256) {
+                                                ^-----------------------^
+Warning (2018): Function state mutability can be restricted to pure
+contracts/code4rena/2021-06-gro/H3_Controller.sol:3822:5: Warning: Function state mutability can be restricted to pure
+    function _lpToUsd(uint256 inAmount) private view returns (uint256) {
+    ^ (Relevant source part starts here and spans across multiple lines).
+Warning (2018): Function state mutability can be restricted to pure
+contracts/code4rena/2021-06-gro/H3_Controller.sol:4897:5: Warning: Function state mutability can be restricted to pure
+    function usdToLp(uint256 inAmount) private view returns (uint256) {
+    ^ (Relevant source part starts here and spans across multiple lines).
+Warning: AST source not found for /ws/c4/ac_code4rena__2021-06-gro__H3/contracts/code4rena/2021-06-gro/H3_Controller.sol
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2021-06-gro__H3/Controller_poc.t.sol:Controller_poc
+[PASS] test_distributeStrategyGainLoss_unauthorizedCaller() (gas: 118104)
+Traces:
+  [118104] Controller_poc::test_distributeStrategyGainLoss_unauthorizedCaller()
+    ├─ [2662] Controller::vaultIndexes(0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [84214] Controller::distributeStrategyGainLoss(1000000000000000000000 [1e21], 0)
+    │   ├─ [234] PocBuoy::lpToUsd(1000000000000000000000 [1e21]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [46770] PocPnL::distributeStrategyGainLoss(1000000000000000000000 [1e21], 0, 0x000000000000000000000000000000000000bEEF)
+    │   │   └─ ← [Stop]
+    │   ├─ [175] PocBuoy::updateRatios()
+    │   │   └─ ← [Return] false
+    │   └─ ← [Stop]
+    ├─ [2275] PocPnL::called() [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2294] PocPnL::lastGain() [staticcall]
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    ├─ [0] VM::assertEq(1000000000000000000000 [1e21], 1000000000000000000000 [1e21]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.25ms (156.65µs CPU time)
+
+Ran 2 tests for contracts/code4rena/2021-06-gro/H3_Controller.sol:MockStruct4Test
+[PASS] test1((uint256[],(uint256,uint256[],bool,address))) (runs: 256, μ: 20662, ~: 13078)
+Traces:
+  [11472] MockStruct4Test::test1(Struct1({ aUIA: [18188738574404175830026526610903649317546841209021166348101794639802961 [1.818e70], 115792089237316195423570985008687907853269984665640564039457584007913129639934 [1.157e77], 53126093393 [5.312e10], 40492416404809588 [4.049e16], 36379820765 [3.637e10], 6249975913227340014358615328955017503648926112800 [6.249e48], 1, 3, 273368408228669385978327512471572411491807840895087930141401173 [2.733e62], 1138774201604582719972367253187203529 [1.138e36], 1427050772158614016 [1.427e18], 201987390501766731545041877481656981790391595 [2.019e44], 13604570426996 [1.36e13], 0, 16371443326320382037900727948410466893572061806579670363343660425221 [1.637e67], 1213944776085442989475198122390811789807412364996 [1.213e48], 2826016469081531435885846933673320181572093 [2.826e42], 3, 103880 [1.038e5]], bS2: Struct2({ aUI: 934383291726307385678599265598850669493891 [9.343e41], bUIA: [1221358597781724358676683124777344 [1.221e33]], cB: true, dA: 0xC2717c6d4203389F8fF954b085d8E8F8d1E0C101 }) }))
+    └─ ← [Return] Struct1({ aUIA: [18188738574404175830026526610903649317546841209021166348101794639802962 [1.818e70], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77], 53126093394 [5.312e10], 40492416404809589 [4.049e16], 36379820766 [3.637e10], 6249975913227340014358615328955017503648926112801 [6.249e48], 2, 4, 273368408228669385978327512471572411491807840895087930141401174 [2.733e62], 1138774201604582719972367253187203530 [1.138e36], 1427050772158614017 [1.427e18], 201987390501766731545041877481656981790391596 [2.019e44], 13604570426997 [1.36e13], 1, 16371443326320382037900727948410466893572061806579670363343660425222 [1.637e67], 1213944776085442989475198122390811789807412364997 [1.213e48], 2826016469081531435885846933673320181572094 [2.826e42], 4, 103881 [1.038e5]], bS2: Struct2({ aUI: 1868766583452614771357198531197701338987782 [1.868e42], bUIA: [1221358597781724358676683124777345 [1.221e33]], cB: false, dA: 0x0000000000000000000000000000000000000000 }) })
+
+[PASS] test2((uint256[],(uint256,uint256[],bool,address))) (runs: 256, μ: 22106, ~: 14497)
+Traces:
+  [12651] MockStruct4Test::test2(Struct1({ aUIA: [18188738574404175830026526610903649317546841209021166348101794639802961 [1.818e70], 115792089237316195423570985008687907853269984665640564039457584007913129639934 [1.157e77], 53126093393 [5.312e10], 40492416404809588 [4.049e16], 36379820765 [3.637e10], 6249975913227340014358615328955017503648926112800 [6.249e48], 1, 3, 273368408228669385978327512471572411491807840895087930141401173 [2.733e62], 1138774201604582719972367253187203529 [1.138e36], 1427050772158614016 [1.427e18], 201987390501766731545041877481656981790391595 [2.019e44], 13604570426996 [1.36e13], 0, 16371443326320382037900727948410466893572061806579670363343660425221 [1.637e67], 1213944776085442989475198122390811789807412364996 [1.213e48], 2826016469081531435885846933673320181572093 [2.826e42], 3, 103880 [1.038e5]], bS2: Struct2({ aUI: 934383291726307385678599265598850669493891 [9.343e41], bUIA: [1221358597781724358676683124777344 [1.221e33]], cB: true, dA: 0xC2717c6d4203389F8fF954b085d8E8F8d1E0C101 }) }))
+    └─ ← [Return] Struct1({ aUIA: [18188738574404175830026526610903649317546841209021166348101794639802962 [1.818e70], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77], 53126093394 [5.312e10], 40492416404809589 [4.049e16], 36379820766 [3.637e10], 6249975913227340014358615328955017503648926112801 [6.249e48], 2, 4, 273368408228669385978327512471572411491807840895087930141401174 [2.733e62], 1138774201604582719972367253187203530 [1.138e36], 1427050772158614017 [1.427e18], 201987390501766731545041877481656981790391596 [2.019e44], 13604570426997 [1.36e13], 1, 16371443326320382037900727948410466893572061806579670363343660425222 [1.637e67], 1213944776085442989475198122390811789807412364997 [1.213e48], 2826016469081531435885846933673320181572094 [2.826e42], 4, 103881 [1.038e5]], bS2: Struct2({ aUI: 1868766583452614771357198531197701338987782 [1.868e42], bUIA: [1221358597781724358676683124777345 [1.221e33]], cB: false, dA: 0x0000000000000000000000000000000000000000 }) })
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 16.93ms (31.65ms CPU time)
+
+Ran 2 test suites in 17.88ms (18.19ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+### test_exit=0

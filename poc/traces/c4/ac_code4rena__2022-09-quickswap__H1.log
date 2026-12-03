@@ -1,0 +1,81 @@
+### ac_code4rena__2022-09-quickswap__H1 start 2026-12-03T14:32:17+00:00
+Compiling 21 files with Solc 0.7.6
+Solc 0.7.6 finished in 5.05s
+Compiler run successful!
+Warning: AST source not found for /ws/c4/ac_code4rena__2022-09-quickswap__H1/contracts/code4rena/2022-09-quickswap/H1_AlgebraPool.sol
+Warning: AST source not found for /ws/c4/ac_code4rena__2022-09-quickswap__H1/poc/ac_code4rena__2022-09-quickswap__H1/AlgebraPool_poc.t.sol
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2022-09-quickswap__H1/AlgebraPool_poc.t.sol:AlgebraPool_poc
+[PASS] test_mint_resetsVictimCooldownAndDosBurn() (gas: 545952)
+Traces:
+  [551552] AlgebraPool_poc::test_mint_resetsVictimCooldownAndDosBurn()
+    ├─ [320868] PoolHelper::doMint(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c], PoolHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], -60, 60, 1000000000000 [1e12])
+    │   ├─ [294163] AlgebraPool::mint(PoolHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], PoolHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], -60, 60, 1000000000000 [1e12], 0x)
+    │   │   ├─ [2555] MockERC20::balanceOf(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c]) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [2555] MockERC20::balanceOf(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c]) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [57745] PoolHelper::algebraMintCallback(2995354956 [2.995e9], 2995354956 [2.995e9], 0x)
+    │   │   │   ├─ [25917] MockERC20::transfer(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c], 2995354956 [2.995e9])
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   ├─ [25917] MockERC20::transfer(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c], 2995354956 [2.995e9])
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [555] MockERC20::balanceOf(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c]) [staticcall]
+    │   │   │   └─ ← [Return] 2995354956 [2.995e9]
+    │   │   ├─ [555] MockERC20::balanceOf(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c]) [staticcall]
+    │   │   │   └─ ← [Return] 2995354956 [2.995e9]
+    │   │   ├─ [837] MockDataStorage::getSingleTimepoint(10000 [1e4], 0, 0, 0, 0) [staticcall]
+    │   │   │   └─ ← [Return] 0, 0, 0, 0
+    │   │   ├─ [753] MockDataStorage::write(0, 10000 [1e4], 0, 0, 0)
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ emit Mint(sender: PoolHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], owner: PoolHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], bottomTick: -60, topTick: 60, liquidityAmount: 1000000000000 [1e12], amount0: 2995354956 [2.995e9], amount1: 2995354956 [2.995e9])
+    │   │   └─ ← [Return] 2995354956 [2.995e9], 2995354956 [2.995e9], 1000000000000 [1e12]
+    │   └─ ← [Stop]
+    ├─ [0] VM::warp(13601 [1.36e4])
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [128363] PoolHelper::doMint(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c], PoolHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], -60, 60, 1000)
+    │   ├─ [101682] AlgebraPool::mint(PoolHelper: [0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF], PoolHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], -60, 60, 1000, 0x)
+    │   │   ├─ [2555] MockERC20::balanceOf(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c]) [staticcall]
+    │   │   │   └─ ← [Return] 2995354956 [2.995e9]
+    │   │   ├─ [2555] MockERC20::balanceOf(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c]) [staticcall]
+    │   │   │   └─ ← [Return] 2995354956 [2.995e9]
+    │   │   ├─ [23545] PoolHelper::algebraMintCallback(3, 3, 0x)
+    │   │   │   ├─ [8817] MockERC20::transfer(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c], 3)
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   ├─ [8817] MockERC20::transfer(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c], 3)
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [555] MockERC20::balanceOf(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c]) [staticcall]
+    │   │   │   └─ ← [Return] 2995354959 [2.995e9]
+    │   │   ├─ [555] MockERC20::balanceOf(AlgebraPool: [0xa38D17ef017A314cCD72b8F199C0e108EF7Ca04c]) [staticcall]
+    │   │   │   └─ ← [Return] 2995354959 [2.995e9]
+    │   │   ├─ [837] MockDataStorage::getSingleTimepoint(13601 [1.36e4], 0, 0, 0, 1000000000000 [1e12]) [staticcall]
+    │   │   │   └─ ← [Return] 0, 0, 0, 0
+    │   │   ├─ [753] MockDataStorage::write(0, 13601 [1.36e4], 0, 1000000000000 [1e12], 0)
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ emit Mint(sender: PoolHelper: [0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF], owner: PoolHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb], bottomTick: -60, topTick: 60, liquidityAmount: 1000, amount0: 3, amount1: 3)
+    │   │   └─ ← [Return] 3, 3, 1000
+    │   └─ ← [Stop]
+    ├─ [9122] AlgebraPool::positions(0x00000000000003a6a84cd762d9707a21605b548aaab891562aabffffc400003c) [staticcall]
+    │   └─ ← [Return] 1000000001000 [1e12], 13601 [1.36e4], 0, 0, 0, 0
+    ├─ [0] VM::assertEq(13601 [1.36e4], 13601 [1.36e4], "lastLiquidityAddTimestamp should be reset") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(PoolHelper: [0x03A6a84cD762D9707A21605b548aaaB891562aAb])
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [64343] AlgebraPool::burn(-60, 60, 1000000000000 [1e12])
+    │   ├─ [837] MockDataStorage::getSingleTimepoint(13601 [1.36e4], 0, 0, 0, 1000000001000 [1e12]) [staticcall]
+    │   │   └─ ← [Return] 0, 0, 0, 0
+    │   └─ ← [Revert] EvmError: Revert
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.33ms (364.76µs CPU time)
+
+Ran 1 test suite in 9.88ms (1.33ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

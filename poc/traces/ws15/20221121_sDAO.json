@@ -1,0 +1,26 @@
+{
+  "incident": "20221121_sDAO",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x6666625ab26131b490e7015333f97306f05bf816",
+      "address": "0x6666625ab26131b490e7015333f97306f05bf816",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "approve",
+        "transfer",
+        "transferFrom",
+        "stakeLP",
+        "withdrawTeam",
+        "getReward",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20221121_sDAO.log L176, L188: 0x6666625Ab26131B490E7015333F97306F05Bf816::withdrawTeam(...) is called directly (draining LP from sDAO) and getReward() is called (invoking getPerTokenReward in sDAO.sol L230-248)."
+    }
+  ],
+  "notes": ""
+}

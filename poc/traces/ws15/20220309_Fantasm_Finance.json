@@ -1,0 +1,21 @@
+{
+  "incident": "20220309_Fantasm_Finance",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/fantom@0x880672ab1d46d987e5d663fc7476cd8df3c9f937",
+      "address": "0x880672ab1d46d987e5d663fc7476cd8df3c9f937",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "mint",
+        "collect"
+      ],
+      "poc_trace_note": "logs/20220309_Fantasm_Finance.log L89: 0x880672AB1d46D987E5d663Fc7476CD8df3C9f937::mint(...) is called by ContractTest (which invokes calcMint internally in Pool.sol L1387), followed by collect() at L121."
+    }
+  ],
+  "notes": ""
+}
