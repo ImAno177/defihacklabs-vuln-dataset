@@ -1,0 +1,108 @@
+### ac_cve_extra__ethereum_0x8c069c70e265a36738753e1707a8999111f655db start 2026-12-03T16:01:06+00:00
+     |
+1602 |     function assertNotEq(int256[] calldata left, int256[] calldata right, string calldata error) external pure;
+     |                                                                           ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1611:77:
+     |
+1611 |     function assertNotEq(address[] calldata left, address[] calldata right, string calldata error) external pure;
+     |                                                                             ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1617:77:
+     |
+1617 |     function assertNotEq(bytes32[] calldata left, bytes32[] calldata right, string calldata error) external pure;
+     |                                                                             ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1623:75:
+     |
+1623 |     function assertNotEq(string[] calldata left, string[] calldata right, string calldata error) external pure;
+     |                                                                           ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1629:73:
+     |
+1629 |     function assertNotEq(bytes[] calldata left, bytes[] calldata right, string calldata error) external pure;
+     |                                                                         ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1632:55:
+     |
+1632 |     function assertNotEq(uint256 left, uint256 right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1638:53:
+     |
+1638 |     function assertNotEq(int256 left, int256 right, string calldata error) external pure;
+     |                                                     ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1644:55:
+     |
+1644 |     function assertNotEq(address left, address right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1650:55:
+     |
+1650 |     function assertNotEq(bytes32 left, bytes32 right, string calldata error) external pure;
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+    --> lib/forge-std/src/Vm.sol:1656:41:
+     |
+1656 |     function assertTrue(bool condition, string calldata error) external pure;
+     |                                         ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (4591): There are more than 256 warnings. Ignoring the rest.
+Warning: Using contract member "balance" inherited from the address type is deprecated. Convert the contract to "address" type to access the member, for example use "address(contract).balance" instead.
+contracts/ethereum/cve_access_control/0x8c069c70e265a36738753e1707a8999111f655db_EtherCartel/EtherCartel.sol:51:69: Warning: Using contract member "balance" inherited from the address type is deprecated. Convert the contract to "address" type to access the member, for example use "address(contract).balance" instead.
+        uint256 drugsBought=calculateDrugBuy(msg.value,SafeMath.sub(this.balance,msg.value));
+                                                                    ^----------^
+Warning: Using contract member "balance" inherited from the address type is deprecated. Convert the contract to "address" type to access the member, for example use "address(contract).balance" instead.
+contracts/ethereum/cve_access_control/0x8c069c70e265a36738753e1707a8999111f655db_EtherCartel/EtherCartel.sol:62:49: Warning: Using contract member "balance" inherited from the address type is deprecated. Convert the contract to "address" type to access the member, for example use "address(contract).balance" instead.
+        return calculateTrade(drugs,marketDrugs,this.balance);
+                                                ^----------^
+Warning: Using contract member "balance" inherited from the address type is deprecated. Convert the contract to "address" type to access the member, for example use "address(contract).balance" instead.
+contracts/ethereum/cve_access_control/0x8c069c70e265a36738753e1707a8999111f655db_EtherCartel/EtherCartel.sol:68:37: Warning: Using contract member "balance" inherited from the address type is deprecated. Convert the contract to "address" type to access the member, for example use "address(contract).balance" instead.
+        return calculateDrugBuy(eth,this.balance);
+                                    ^----------^
+Warning: Using contract member "balance" inherited from the address type is deprecated. Convert the contract to "address" type to access the member, for example use "address(contract).balance" instead.
+contracts/ethereum/cve_access_control/0x8c069c70e265a36738753e1707a8999111f655db_EtherCartel/EtherCartel.sol:85:16: Warning: Using contract member "balance" inherited from the address type is deprecated. Convert the contract to "address" type to access the member, for example use "address(contract).balance" instead.
+        return this.balance;
+               ^----------^
+Warning: Function state mutability can be restricted to pure
+contracts/ethereum/cve_access_control/0x8c069c70e265a36738753e1707a8999111f655db_EtherCartel/EtherCartel.sol:70:5: Warning: Function state mutability can be restricted to pure
+    function devFee(uint256 amount) public view returns(uint256){
+    ^ (Relevant source part starts here and spans across multiple lines).
+Warning: AST source not found for /ws/c4/ac_cve_extra__ethereum_0x8c069c70e265a36738753e1707a8999111f655db/contracts/ethereum/cve_access_control/0x8c069c70e265a36738753e1707a8999111f655db_EtherCartel/EtherCartel.sol
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_cve_extra__ethereum_0x8c069c70e265a36738753e1707a8999111f655db/EtherCartel_poc.t.sol:EtherCartel_poc
+[PASS] test_DrugDealer_attackerBecomesCeo() (gas: 70703)
+Traces:
+  [70703] EtherCartel_poc::test_DrugDealer_attackerBecomesCeo()
+    ├─ [2446] EtherCartel::ceoAddress() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [43631] EtherCartel::DrugDealer()
+    │   └─ ← [Stop]
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2446] EtherCartel::ceoAddress() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000Bad
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000Bad, 0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 658.21µs (147.68µs CPU time)
+
+Ran 1 test suite in 7.24ms (658.21µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

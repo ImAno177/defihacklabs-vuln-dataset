@@ -1,0 +1,22 @@
+{
+ "incident": "20240814_YodlRouter",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e",
+   "address": "0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "transferFee"
+   ],
+   "poc_trace_note": "logs/20240814_YodlRouter.log L87,94: labeled transferFee() executes on 0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e."
+  }
+ ],
+ "notes": ""
+}

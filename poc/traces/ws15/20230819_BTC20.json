@@ -1,0 +1,24 @@
+{
+ "incident": "20230819_BTC20",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x1f006f43f57c45ceb3659e543352b4fae4662df7",
+   "address": "0x1f006f43f57c45ceb3659e543352b4fae4662df7",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "directTotalTokensSold",
+    "maxTokensToSell",
+    "buyWithEthDynamic"
+   ],
+   "poc_trace_note": "logs/20230819_BTC20.log L135,136: labeled buyWithEthDynamic() executes on 0x1f006f43f57c45ceb3659e543352b4fae4662df7 via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

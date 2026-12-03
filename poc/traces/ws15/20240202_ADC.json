@@ -1,0 +1,24 @@
+{
+ "incident": "20240202_ADC",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xde46fcf6ab7559e4355b8ee3d7fba0f2730cddd8",
+   "address": "0xde46fcf6ab7559e4355b8ee3d7fba0f2730cddd8",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "joinGame",
+    "calcStepIncome",
+    "withdraw"
+   ],
+   "poc_trace_note": "logs/20240202_ADC.log L109: labeled calcStepIncome() executes on 0xde46fcf6ab7559e4355b8ee3d7fba0f2730cddd8."
+  }
+ ],
+ "notes": ""
+}

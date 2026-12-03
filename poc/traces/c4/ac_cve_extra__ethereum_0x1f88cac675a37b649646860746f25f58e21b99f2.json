@@ -1,0 +1,13 @@
+{
+ "sample_id": "ac_cve_extra/ethereum@0x1f88cac675a37b649646860746f25f58e21b99f2",
+ "safe_id": "ac_cve_extra__ethereum_0x1f88cac675a37b649646860746f25f58e21b99f2",
+ "agent": "x1",
+ "model": "researchx-executor (hand-written unit PoC, no external LLM)",
+ "poc_status": "pass",
+ "poc_kind": "unit_test",
+ "poc_file": "poc/ac_cve_extra__ethereum_0x1f88cac675a37b649646860746f25f58e21b99f2/NewIntelTechMedia_poc.t.sol",
+ "source_edits": "",
+ "poc_trace_check": "not_demonstrable",
+ "trace_entry_functions": [],
+ "poc_trace_note": "c4logs/ac_cve_extra__ethereum_0x1f88cac675a37b649646860746f25f58e21b99f2.log L86: labeled NewIntelTechMedia(address) is the 0.4.25 constructor (same name as the contract); the test shows it is not callable after deploy and owner stays the deployer. CVE-2018-19832 describes a different NETM() setter, not this labeled function."
+}

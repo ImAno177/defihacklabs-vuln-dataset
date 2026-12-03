@@ -1,0 +1,23 @@
+{
+ "incident": "20250330_LeverageSIR",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testPoC() (block: 22157899) (gas: 38238511)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xb91ae2c8365fd45030aba84a4666c4db074e53e7",
+   "address": "0xb91ae2c8365fd45030aba84a4666c4db074e53e7",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "initialize",
+    "d1c790ba"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testPoC() (block: 22157899) (gas: 38238511)); partial trace shows only initialize, d1c790ba on 0xb91ae2c8365fd45030aba84a4666c4db074e53e7, none reaching mint, uniswapV3SwapCallback."
+  }
+ ],
+ "notes": ""
+}

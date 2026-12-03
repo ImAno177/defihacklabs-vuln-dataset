@@ -1,0 +1,23 @@
+{
+ "incident": "20240828_AAVE",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 20624703) (gas: 122682)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3",
+   "address": "0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "ORACLE",
+    "POOL"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 20624703) (gas: 122682)); partial trace shows only ORACLE, POOL on 0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3, none reaching _buyOnParaSwap, swapAndRepay."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,26 @@
+{
+ "incident": "20240905_HANAToken",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xb3912b20b3abc78c15e85e13ec0bf334fbb924f7",
+   "address": "0xb3912b20b3abc78c15e85e13ec0bf334fbb924f7",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "transferFrom",
+    "receive",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240905_HANAToken.log L88,126: transfer() executes on 0xb3912b20b3abc78c15e85e13ec0bf334fbb924f7; in the labeled source it calls _transfer (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

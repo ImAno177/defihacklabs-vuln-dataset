@@ -1,0 +1,27 @@
+{
+ "incident": "20230809_EarningFram",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 17875885) (gas: 247616)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x863e572b215fd67c855d973f870266cf827aea5e",
+   "address": "0x863e572b215fd67c855d973f870266cf827aea5e",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "totalAssets",
+    "approve",
+    "deposit",
+    "balanceOf",
+    "totalSupply",
+    "mint"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 17875885) (gas: 247616)); partial trace shows only totalAssets, approve, deposit, balanceOf, totalSupply, mint on 0x863e572b215fd67c855d973f870266cf827aea5e, none reaching withdraw."
+  }
+ ],
+ "notes": ""
+}

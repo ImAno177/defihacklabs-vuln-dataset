@@ -1,0 +1,15 @@
+{
+ "sample_id": "ac_cve_extra/ethereum@0xf084d5bc3e35e3d903260267ebd545c49c6013d0",
+ "safe_id": "ac_cve_extra__ethereum_0xf084d5bc3e35e3d903260267ebd545c49c6013d0",
+ "agent": "x1",
+ "model": "researchx-executor (hand-written unit PoC, no external LLM)",
+ "poc_status": "pass",
+ "poc_kind": "unit_test",
+ "poc_file": "poc/ac_cve_extra__ethereum_0xf084d5bc3e35e3d903260267ebd545c49c6013d0/DimonCoin_poc.t.sol",
+ "source_edits": "",
+ "poc_trace_check": "confirmed",
+ "trace_entry_functions": [
+  "transferFrom"
+ ],
+ "poc_trace_note": "c4logs/ac_cve_extra__ethereum_0xf084d5bc3e35e3d903260267ebd545c49c6013d0.log L86: test_transferFrom_zeroAllowanceOverflow passed; labeled transferFrom executes / is exercised and the unauthorized impact is asserted."
+}

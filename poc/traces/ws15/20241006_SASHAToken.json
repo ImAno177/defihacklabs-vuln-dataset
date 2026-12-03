@@ -1,0 +1,25 @@
+{
+ "incident": "20241006_SASHAToken",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xd1456d1b9ceb59abd4423a49d40942a9485ceef6",
+   "address": "0xd1456d1b9ceb59abd4423a49d40942a9485ceef6",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "approve",
+    "transfer",
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20241006_SASHAToken.log L119,132: transfer() executes on 0xd1456d1b9ceb59abd4423a49d40942a9485ceef6; in the labeled source it calls _transfer, swapBack (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

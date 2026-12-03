@@ -1,0 +1,22 @@
+{
+ "incident": "20240228_Seneca",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x65c210c59b43eb68112b7a4f75c8393c36491f06",
+   "address": "0x65c210c59b43eb68112b7a4f75c8393c36491f06",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "performOperations"
+   ],
+   "poc_trace_note": "logs/20240228_Seneca.log L82,83: labeled performOperations() executes on 0x65c210c59b43eb68112b7a4f75c8393c36491f06 via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

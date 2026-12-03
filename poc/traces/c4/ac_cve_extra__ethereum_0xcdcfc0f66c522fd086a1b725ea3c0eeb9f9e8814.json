@@ -1,0 +1,15 @@
+{
+ "sample_id": "ac_cve_extra/ethereum@0xcdcfc0f66c522fd086a1b725ea3c0eeb9f9e8814",
+ "safe_id": "ac_cve_extra__ethereum_0xcdcfc0f66c522fd086a1b725ea3c0eeb9f9e8814",
+ "agent": "x1",
+ "model": "researchx-executor (hand-written unit PoC, no external LLM)",
+ "poc_status": "pass",
+ "poc_kind": "unit_test",
+ "poc_file": "poc/ac_cve_extra__ethereum_0xcdcfc0f66c522fd086a1b725ea3c0eeb9f9e8814/AURA_poc.t.sol",
+ "source_edits": "",
+ "poc_trace_check": "confirmed",
+ "trace_entry_functions": [
+  "setOwner"
+ ],
+ "poc_trace_note": "c4logs/ac_cve_extra__ethereum_0xcdcfc0f66c522fd086a1b725ea3c0eeb9f9e8814.log L86: test_setOwner_attackerTakesOwnership passed; labeled setOwner executes / is exercised and the unauthorized impact is asserted."
+}

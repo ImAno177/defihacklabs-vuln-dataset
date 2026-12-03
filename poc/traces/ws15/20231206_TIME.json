@@ -1,0 +1,36 @@
+{
+ "incident": "20231206_TIME",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29",
+   "address": "0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29",
+   "poc_trace_check": "mismatch_function",
+   "trace_entry_functions": [
+    "approve",
+    "balanceOf",
+    "transfer",
+    "multicall",
+    "burn",
+    "transferFrom"
+   ],
+   "poc_trace_note": "logs/20231206_TIME.log L129,130: on 0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29 the trace executes multicall, burn; none is or (by name-level call graph) reaches labeled _msgSender."
+  },
+  {
+   "sample_id": "ac_helayliu/ethereum@0xc82bbe41f2cf04e3a8efa18f7032bdd7f6d98a81",
+   "address": "0xc82bbe41f2cf04e3a8efa18f7032bdd7f6d98a81",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "execute"
+   ],
+   "poc_trace_note": "logs/20231206_TIME.log L126: labeled execute() executes on 0xc82bbe41f2cf04e3a8efa18f7032bdd7f6d98a81."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+ "incident": "20240208_Pandora",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 19184577) (gas: 20589)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xddadf1bf44363d07e750c20219c2347ed7d826b9",
+   "address": "0xddadf1bf44363d07e750c20219c2347ed7d826b9",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240208_Pandora.log L85: labeled transferFrom() executes on 0xddadf1bf44363d07e750c20219c2347ed7d826b9; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

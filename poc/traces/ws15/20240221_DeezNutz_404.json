@@ -1,0 +1,25 @@
+{
+ "incident": "20240221_DeezNutz_404",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xb57e874082417b66877429481473cf9fcd8e0b8a",
+   "address": "0xb57e874082417b66877429481473cf9fcd8e0b8a",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240221_DeezNutz_404.log L109,129: transfer() executes on 0xb57e874082417b66877429481473cf9fcd8e0b8a; in the labeled source it calls _transfer (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

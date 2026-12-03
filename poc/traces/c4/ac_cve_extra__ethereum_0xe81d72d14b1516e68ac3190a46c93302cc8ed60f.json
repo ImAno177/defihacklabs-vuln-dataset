@@ -1,0 +1,13 @@
+{
+ "sample_id": "ac_cve_extra/ethereum@0xe81d72d14b1516e68ac3190a46c93302cc8ed60f",
+ "safe_id": "ac_cve_extra__ethereum_0xe81d72d14b1516e68ac3190a46c93302cc8ed60f",
+ "agent": "x1",
+ "model": "researchx-executor (hand-written unit PoC, no external LLM)",
+ "poc_status": "pass",
+ "poc_kind": "unit_test",
+ "poc_file": "poc/ac_cve_extra__ethereum_0xe81d72d14b1516e68ac3190a46c93302cc8ed60f/Coinlancer_poc.t.sol",
+ "source_edits": "added missing pragma solidity ^0.4.13;",
+ "poc_trace_check": "not_demonstrable",
+ "trace_entry_functions": [],
+ "poc_trace_note": "c4logs/ac_cve_extra__ethereum_0xe81d72d14b1516e68ac3190a46c93302cc8ed60f.log L86: Coinlancer deploys and the inverted onlyOwner (require msg.sender != owner) is present in source, but no function applies the modifier, so no privilege impact can be shown through a call."
+}

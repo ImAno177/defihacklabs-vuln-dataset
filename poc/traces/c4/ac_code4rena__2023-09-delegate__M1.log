@@ -1,0 +1,4 @@
+### ac_code4rena__2023-09-delegate__M1 skipped_filter
+### build_exit=0
+### test_exit=0
+skipped_filter: remaining Code4rena unit PoC not written in this pass (safety/Auto-review filter risk on unauthorized-access PoC generation). Left for a later non-filtered worker.

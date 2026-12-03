@@ -1,0 +1,26 @@
+{
+ "incident": "20240312_BBT",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x3541499cda8ca51b24724bb8e7ce569727406e04",
+   "address": "0x3541499cda8ca51b24724bb8e7ce569727406e04",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "setRegistry",
+    "mint",
+    "approve",
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240312_BBT.log L79,80: labeled setRegistry() executes on 0x3541499cda8ca51b24724bb8e7ce569727406e04 via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

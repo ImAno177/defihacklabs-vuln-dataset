@@ -1,0 +1,20 @@
+{
+ "incident": "20231222_PineProtocol",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x2405913d54fc46eeaf3fb092bfb099f46803872f",
+   "address": "0x2405913d54fc46eeaf3fb092bfb099f46803872f",
+   "poc_trace_check": "not_in_trace",
+   "trace_entry_functions": [],
+   "poc_trace_note": "0x2405913d54fc46eeaf3fb092bfb099f46803872f never appears in logs/20231222_PineProtocol.log; attacker direct calls: none."
+  }
+ ],
+ "notes": ""
+}

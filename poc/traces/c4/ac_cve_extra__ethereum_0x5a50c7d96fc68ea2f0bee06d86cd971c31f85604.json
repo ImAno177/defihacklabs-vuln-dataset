@@ -1,0 +1,13 @@
+{
+ "sample_id": "ac_cve_extra/ethereum@0x5a50c7d96fc68ea2f0bee06d86cd971c31f85604",
+ "safe_id": "ac_cve_extra__ethereum_0x5a50c7d96fc68ea2f0bee06d86cd971c31f85604",
+ "agent": "x1",
+ "model": "researchx-executor (hand-written unit PoC / honest skip, no external LLM)",
+ "poc_status": "skip",
+ "poc_kind": "none",
+ "poc_file": "",
+ "source_edits": "",
+ "poc_trace_check": "not_demonstrable",
+ "trace_entry_functions": [],
+ "poc_trace_note": "addMeByRC authorizes msg.sender when tx.origin==owner (phishing via a contract the owner calls), but RC requires a large ICOEngine/KYC constructor (tokenSale, thresholds, signers). Not demonstrated with a minimal unit setup."
+}

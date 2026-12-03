@@ -1,0 +1,23 @@
+{
+ "incident": "20240211_Game",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x52d69c67536f55efefe02941868e5e762538dbd6",
+   "address": "0x52d69c67536f55efefe02941868e5e762538dbd6",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "makeBid",
+    "newBidEtherMin"
+   ],
+   "poc_trace_note": "logs/20240211_Game.log L77,83: labeled makeBid() executes on 0x52d69c67536f55efefe02941868e5e762538dbd6."
+  }
+ ],
+ "notes": ""
+}

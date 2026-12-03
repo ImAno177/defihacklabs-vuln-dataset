@@ -1,0 +1,4 @@
+### ac_cve_extra__ethereum_0x5a50c7d96fc68ea2f0bee06d86cd971c31f85604 skipped
+### build_exit=0
+### test_exit=0
+SKIP: addMeByRC authorizes msg.sender when tx.origin==owner (phishing via a contract the owner calls), but RC requires a large ICOEngine/KYC constructor (tokenSale, thresholds, signers). Not demonstrated with a minimal unit setup.

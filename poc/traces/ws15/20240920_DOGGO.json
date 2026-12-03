@@ -1,0 +1,27 @@
+{
+ "incident": "20240920_DOGGO",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x240cd7b53d364a208ed41f8ced4965d11f571b7a",
+   "address": "0x240cd7b53d364a208ed41f8ced4965d11f571b7a",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "transferFrom",
+    "receive",
+    "fallback/receive",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240920_DOGGO.log L89,127: transfer() executes on 0x240cd7b53d364a208ed41f8ced4965d11f571b7a; in the labeled source it calls _transfer, swapTokensForEth (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

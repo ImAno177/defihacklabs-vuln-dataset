@@ -1,0 +1,13 @@
+{
+ "sample_id": "ac_cve_extra/ethereum@0x4b89f8996892d137c3de1312d1dd4e4f4ffca171",
+ "safe_id": "ac_cve_extra__ethereum_0x4b89f8996892d137c3de1312d1dd4e4f4ffca171",
+ "agent": "x1",
+ "model": "researchx-executor (hand-written unit PoC / honest skip, no external LLM)",
+ "poc_status": "skip",
+ "poc_kind": "none",
+ "poc_file": "",
+ "source_edits": "",
+ "poc_trace_check": "not_demonstrable",
+ "trace_entry_functions": [],
+ "poc_trace_note": "sellTokenForLRC is external with no caller check and transfers vault tokens/ETH to tokenSellerAddress/owner, but ProtocolFeeVault pulls in Ownable/Claimable/ReentrancyGuard/ITokenSeller and a multi-arg constructor; a faithful local unit deploy exceeds a reasonable stub. Not demonstrated."
+}

@@ -1,0 +1,23 @@
+{
+ "incident": "20231213_HYPR",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x40c31236b228935b0329eff066b1ad96e319595e",
+   "address": "0x40c31236b228935b0329eff066b1ad96e319595e",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "initialize",
+    "finalizeERC20Withdrawal"
+   ],
+   "poc_trace_note": "logs/20231213_HYPR.log L83,86: labeled initialize() executes on 0x40c31236b228935b0329eff066b1ad96e319595e via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

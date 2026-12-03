@@ -1,0 +1,23 @@
+{
+ "incident": "20250104_SorStaking",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50",
+   "address": "0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "poc_trace_note": "logs/20250104_SorStaking.log L94,101: labeled withdraw() executes on 0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50."
+  }
+ ],
+ "notes": ""
+}

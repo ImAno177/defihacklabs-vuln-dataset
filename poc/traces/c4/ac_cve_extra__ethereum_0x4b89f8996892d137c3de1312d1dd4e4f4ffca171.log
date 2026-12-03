@@ -1,0 +1,4 @@
+### ac_cve_extra__ethereum_0x4b89f8996892d137c3de1312d1dd4e4f4ffca171 skipped
+### build_exit=0
+### test_exit=0
+SKIP: sellTokenForLRC is external with no caller check and transfers vault tokens/ETH to tokenSellerAddress/owner, but ProtocolFeeVault pulls in Ownable/Claimable/ReentrancyGuard/ITokenSeller and a multi-arg constructor; a faithful local unit deploy exceeds a reasonable stub. Not demonstrated.
