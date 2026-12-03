@@ -1,0 +1,20 @@
+{
+ "incident": "20260315_Venus_THE",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testTraceDrivenPoC() (block: 86731940) (gas: 53468027)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x86e06eafa6a1ea631eab51de500e3d474933739f",
+   "address": "0x86e06eafa6a1ea631eab51de500e3d474933739f",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testTraceDrivenPoC() (block: 86731940) (gas: 53468027)); 0x86e06eafa6a1ea631eab51de500e3d474933739f has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

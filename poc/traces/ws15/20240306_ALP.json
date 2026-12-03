@@ -1,0 +1,22 @@
+{
+ "incident": "20240306_ALP",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xd188492217f09d18f2b0ece3f8948015981e961a",
+   "address": "0xd188492217f09d18f2b0ece3f8948015981e961a",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "_swap"
+   ],
+   "poc_trace_note": "logs/20240306_ALP.log L81,82: labeled _swap() executes on 0xd188492217f09d18f2b0ece3f8948015981e961a via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,25 @@
+{
+ "incident": "20240616_Crb2",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 39651175) (gas: 168737)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xee6de822159765daf0fd72d71529d7ab026ec2f2",
+   "address": "0xee6de822159765daf0fd72d71529d7ab026ec2f2",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "approve",
+    "transfer",
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240616_Crb2.log L127,340: transfer() executes on 0xee6de822159765daf0fd72d71529d7ab026ec2f2; in the labeled source it calls _transfer, destroyPoolToken, sellToken (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

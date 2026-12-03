@@ -1,0 +1,20 @@
+{
+ "incident": "20240321_SSS",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "could not instantiate forked environment with provider 172.17.0.1; server returned an error response: error code -32603: We are not able to process your request at this time. Please contact thirdweb support 6591b73e-315b-457e-b763-738e3f59e",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/blast@0xdfdcdbc789b56f99b0d0692d14dbc61906d9deed",
+   "address": "0xdfdcdbc789b56f99b0d0692d14dbc61906d9deed",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (could not instantiate forked environment with provider 172.17.0.1; server returned an error response: error code -32603:); 0xdfdcdbc789b56f99b0d0692d14dbc61906d9deed has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

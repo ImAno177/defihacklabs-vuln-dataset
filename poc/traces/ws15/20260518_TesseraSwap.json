@@ -1,0 +1,22 @@
+{
+ "incident": "20260518_TesseraSwap",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/base@0x55555522005bcae1c2424d474bfd5ed477749e3e",
+   "address": "0x55555522005bcae1c2424d474bfd5ed477749e3e",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "tesseraSwapWithCallback"
+   ],
+   "poc_trace_note": "logs/20260518_TesseraSwap.log L108,188: labeled tesseraSwapWithCallback() executes on 0x55555522005bcae1c2424d474bfd5ed477749e3e."
+  }
+ ],
+ "notes": ""
+}

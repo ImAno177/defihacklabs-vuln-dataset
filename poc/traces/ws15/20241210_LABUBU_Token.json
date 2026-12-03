@@ -1,0 +1,27 @@
+{
+ "incident": "20241210_LABUBU_Token",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x2ff960f1d9af1a6368c2866f79080c1e0b253997",
+   "address": "0x2ff960f1d9af1a6368c2866f79080c1e0b253997",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "getPool",
+    "verifyCallback",
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20241210_LABUBU_Token.log L85,89: transfer() executes on 0x2ff960f1d9af1a6368c2866f79080c1e0b253997; in the labeled source it calls _transfer (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

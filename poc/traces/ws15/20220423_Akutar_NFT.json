@@ -1,0 +1,24 @@
+{
+ "incident": "20220423_Akutar_NFT",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xf42c318dbfbaab0eee040279c6a2588fa01a961d",
+   "address": "0xf42c318dbfbaab0eee040279c6a2588fa01a961d",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "bid",
+    "processRefunds",
+    "claimProjectFunds"
+   ],
+   "poc_trace_note": "logs/20220423_Akutar_NFT.log L153: labeled claimProjectFunds() executes on 0xf42c318dbfbaab0eee040279c6a2588fa01a961d."
+  }
+ ],
+ "notes": ""
+}

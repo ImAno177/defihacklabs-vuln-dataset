@@ -1,0 +1,22 @@
+{
+ "incident": "20220320_Umbrella_Network",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xb3fb1d01b07a706736ca175f827e4f56021b85de",
+   "address": "0xb3fb1d01b07a706736ca175f827e4f56021b85de",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "withdraw"
+   ],
+   "poc_trace_note": "logs/20220320_Umbrella_Network.log L77: withdraw() executes on 0xb3fb1d01b07a706736ca175f827e4f56021b85de; in the labeled source it calls _withdraw (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

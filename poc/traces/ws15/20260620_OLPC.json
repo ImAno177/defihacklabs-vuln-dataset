@@ -1,0 +1,26 @@
+{
+ "incident": "20260620_OLPC",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x58815cdf9955121a6274680ab396a36fc9e00000",
+   "address": "0x58815cdf9955121a6274680ab396a36fc9e00000",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "transferFrom",
+    "approve",
+    "balanceOf",
+    "decimalsValue"
+   ],
+   "poc_trace_note": "logs/20260620_OLPC.log L83,125: transfer() executes on 0x58815cdf9955121a6274680ab396a36fc9e00000; in the labeled source it calls _update (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

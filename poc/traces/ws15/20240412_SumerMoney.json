@@ -1,0 +1,33 @@
+{
+ "incident": "20240412_SumerMoney",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/base@0x23811c17bac40500decd5fb92d4feb972ae1e607",
+   "address": "0x23811c17bac40500decd5fb92d4feb972ae1e607",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "exchangeRateCurrent",
+    "mint",
+    "getAccountSnapshot",
+    "balanceOf",
+    "totalSupply",
+    "borrow",
+    "totalBorrows",
+    "decimals",
+    "getDiscountRate",
+    "isCToken",
+    "borrowIndex",
+    "borrowBalanceStored"
+   ],
+   "poc_trace_note": "logs/20240412_SumerMoney.log L214: borrow() executes on 0x23811c17bac40500decd5fb92d4feb972ae1e607; in the labeled source it calls doTransferOut (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

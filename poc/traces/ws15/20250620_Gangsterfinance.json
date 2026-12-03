@@ -1,0 +1,26 @@
+{
+ "incident": "20250620_Gangsterfinance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xe968d2e4adc89609773571301abec3399d163c3b",
+   "address": "0xe968d2e4adc89609773571301abec3399d163c3b",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "donate",
+    "depositTo",
+    "resolve",
+    "harvest",
+    "myTokens"
+   ],
+   "poc_trace_note": "logs/20250620_Gangsterfinance.log L96: labeled depositTo() executes on 0xe968d2e4adc89609773571301abec3399d163c3b."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,24 @@
+{
+ "incident": "20250418_BTNFT",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testPoC() (block: 48472355) (gas: 401420)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x0fc91b6fea2e7a827a8c99c91101ed36c638521b",
+   "address": "0x0fc91b6fea2e7a827a8c99c91101ed36c638521b",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "transferFrom",
+    "totalSupply",
+    "ownerOf"
+   ],
+   "poc_trace_note": "logs/20250418_BTNFT.log L86,94: transferFrom() executes on 0x0fc91b6fea2e7a827a8c99c91101ed36c638521b; in the labeled source it calls _update, claimReward (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,24 @@
+{
+ "incident": "20220618_SNOOD",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xd45740ab9ec920bedbd9bab2e863519e59731941",
+   "address": "0xd45740ab9ec920bedbd9bab2e863519e59731941",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "balanceOf",
+    "transferFrom",
+    "transfer"
+   ],
+   "poc_trace_note": "logs/20220618_SNOOD.log L88,89: transferFrom() executes on 0xd45740ab9ec920bedbd9bab2e863519e59731941; in the labeled source it calls _spendAllowance (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

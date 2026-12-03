@@ -1,0 +1,25 @@
+{
+ "incident": "20260222_LAXO_Token",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x62951cad7659393bf07fbe790cf898a3b6d317cb",
+   "address": "0x62951cad7659393bf07fbe790cf898a3b6d317cb",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20260222_LAXO_Token.log L102,167: transfer() executes on 0x62951cad7659393bf07fbe790cf898a3b6d317cb; in the labeled source it calls _transfer (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

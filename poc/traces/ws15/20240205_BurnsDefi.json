@@ -1,0 +1,25 @@
+{
+ "incident": "20240205_BurnsDefi",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x4fb9657ac5d311dd54b37a75cfb873b127eb21fd",
+   "address": "0x4fb9657ac5d311dd54b37a75cfb873b127eb21fd",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "burnToHolder",
+    "receive",
+    "receiveRewards",
+    "fallback/receive"
+   ],
+   "poc_trace_note": "logs/20240205_BurnsDefi.log L160,187: labeled burnToHolder() executes on 0x4fb9657ac5d311dd54b37a75cfb873b127eb21fd."
+  }
+ ],
+ "notes": ""
+}

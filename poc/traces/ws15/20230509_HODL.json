@@ -1,0 +1,29 @@
+{
+ "incident": "20230509_HODL",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xeda47e13fd1192e32226753dc2261c4a14908fb7",
+   "address": "0xeda47e13fd1192e32226753dc2261c4a14908fb7",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "transfer",
+    "transferFrom",
+    "receive",
+    "reflectionFromToken",
+    "tokenFromReflection",
+    "deliver",
+    "approve",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20230509_HODL.log L173,247: labeled deliver() executes on 0xeda47e13fd1192e32226753dc2261c4a14908fb7."
+  }
+ ],
+ "notes": ""
+}

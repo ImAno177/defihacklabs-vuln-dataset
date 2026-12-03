@@ -1,0 +1,30 @@
+{
+ "incident": "20220710_Omni_NFT",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 15114361) (gas: 19639)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xebe72cdafebc1abf26517dd64b28762df77912a9",
+   "address": "0xebe72cdafebc1abf26517dd64b28762df77912a9",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "supplyERC721",
+    "12cc89d9"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 15114361) (gas: 19639)); partial trace shows only supplyERC721, 12cc89d9 on 0xebe72cdafebc1abf26517dd64b28762df77912a9, none reaching executeWithdrawERC721."
+  },
+  {
+   "sample_id": "defihacklabs/ethereum@0x4e21f48add00e579b774cdad1656c6625c280381",
+   "address": "0x4e21f48add00e579b774cdad1656c6625c280381",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 15114361) (gas: 19639)); 0x4e21f48add00e579b774cdad1656c6625c280381 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

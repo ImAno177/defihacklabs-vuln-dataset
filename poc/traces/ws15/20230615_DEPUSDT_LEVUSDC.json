@@ -1,0 +1,31 @@
+{
+ "incident": "20230615_DEPUSDT_LEVUSDC",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x2a2b195558cf89aa617979ce28880bbf7e17bc45",
+   "address": "0x2a2b195558cf89aa617979ce28880bbf7e17bc45",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "approveToken"
+   ],
+   "poc_trace_note": "logs/20230615_DEPUSDT_LEVUSDC.log L91,92: labeled approveToken() executes on 0x2a2b195558cf89aa617979ce28880bbf7e17bc45 via delegatecall to impl."
+  },
+  {
+   "sample_id": "defihacklabs/ethereum@0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f",
+   "address": "0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "approveToken"
+   ],
+   "poc_trace_note": "logs/20230615_DEPUSDT_LEVUSDC.log L75,76: labeled approveToken() executes on 0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

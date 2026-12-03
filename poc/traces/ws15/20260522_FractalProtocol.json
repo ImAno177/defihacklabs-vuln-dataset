@@ -1,0 +1,20 @@
+{
+ "incident": "20260522_FractalProtocol",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get storage for 0x5243b94fEFB79Bd7A2D67A13eB91aB1747887991 at 0: MPP HTTP request to http://172.17.0.1:18542/ failed: HTTP request failed: error sending request: error sending request: operation timed ou",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/arbitrum@0x80e1a981285181686a3951b05ded454734892a09",
+   "address": "0x80e1a981285181686a3951b05ded454734892a09",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get storage for 0x5243b94fEFB79Bd7A2D67A13eB91aB1747887991 at 0: MPP HTTP request to http://172.17.0.1:18542/ ); 0x80e1a981285181686a3951b05ded454734892a09 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

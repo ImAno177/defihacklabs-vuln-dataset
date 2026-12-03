@@ -1,0 +1,23 @@
+{
+ "incident": "20240606_MineSTM",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xb7d0a1adafa3e9e8d8e244c20b6277bee17a09b6",
+   "address": "0xb7d0a1adafa3e9e8d8e244c20b6277bee17a09b6",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "updateAllowance",
+    "sell"
+   ],
+   "poc_trace_note": "logs/20240606_MineSTM.log L133,168: labeled sell() executes on 0xb7d0a1adafa3e9e8d8e244c20b6277bee17a09b6."
+  }
+ ],
+ "notes": ""
+}

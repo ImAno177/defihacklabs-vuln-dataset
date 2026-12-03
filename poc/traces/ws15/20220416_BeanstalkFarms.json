@@ -1,0 +1,20 @@
+{
+ "incident": "20220416_BeanstalkFarms",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get account for 0x6B175474E89094C44Da98b954EedeAC495271d0F: MPP HTTP request to http://172.17.0.1:18540/ failed: HTTP request failed: error sending request: error sending request: operation timed out] te",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xc1e088fc1323b20bcbee9bd1b9fc9546db5624c5",
+   "address": "0xc1e088fc1323b20bcbee9bd1b9fc9546db5624c5",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get account for 0x6B175474E89094C44Da98b954EedeAC495271d0F: MPP HTTP request to http://172.17.0.1:18540/ faile); 0xc1e088fc1323b20bcbee9bd1b9fc9546db5624c5 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

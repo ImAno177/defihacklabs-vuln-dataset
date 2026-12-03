@@ -1,0 +1,31 @@
+{
+ "incident": "20221225_Rubic",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x3335a88bb18fd3b6824b59af62b50ce494143333",
+   "address": "0x3335a88bb18fd3b6824b59af62b50ce494143333",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "routerCallNative"
+   ],
+   "poc_trace_note": "logs/20221225_Rubic.log L81,101: labeled routerCallNative() executes on 0x3335a88bb18fd3b6824b59af62b50ce494143333."
+  },
+  {
+   "sample_id": "defihacklabs/ethereum@0x33388cf69e032c6f60a420b37e44b1f5443d3333",
+   "address": "0x33388cf69e032c6f60a420b37e44b1f5443d3333",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "routerCallNative"
+   ],
+   "poc_trace_note": "logs/20221225_Rubic.log L241,261: labeled routerCallNative() executes on 0x33388cf69e032c6f60a420b37e44b1f5443d3333."
+  }
+ ],
+ "notes": ""
+}

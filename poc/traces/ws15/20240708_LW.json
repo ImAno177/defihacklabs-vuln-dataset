@@ -1,0 +1,36 @@
+{
+ "incident": "20240708_LW",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x7b8c378df8650373d82ceb1085a18fe34031784f",
+   "address": "0x7b8c378df8650373d82ceb1085a18fe34031784f",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "transfer",
+    "transferFrom",
+    "receive",
+    "approve",
+    "fallback/receive",
+    "balanceOf",
+    "thanPrice",
+    "getTokenPrice"
+   ],
+   "poc_trace_note": "logs/20240708_LW.log L113,258: labeled getTokenPrice() executes on 0x7b8c378df8650373d82ceb1085a18fe34031784f (staticcall only)."
+  },
+  {
+   "sample_id": "defihacklabs/bsc@0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8",
+   "address": "0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8",
+   "poc_trace_check": "not_in_trace",
+   "trace_entry_functions": [],
+   "poc_trace_note": "0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8 never appears in logs/20240708_LW.log; attacker direct calls: 0x7b8c378df8650373d82ceb1085a18fe34031784f::transfer(address,uint256); 0x6d2d124acfe01c2d2adb438e37561a0269c6eabb::skim(address); 0x7b8c378df8650373d82ceb1085a18fe34031784f::fallback/receive; 0x10ed43c718714eb63d5aa57b78b54704e256024e::swapExactTokensForTokensSupportingFeeOnTransferTokens(uint256,uint256,address[],address,uint256)."
+  }
+ ],
+ "notes": ""
+}

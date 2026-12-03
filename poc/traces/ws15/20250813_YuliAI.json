@@ -1,0 +1,22 @@
+{
+ "incident": "20250813_YuliAI",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x8262325bf1d8c3be83eb99f5a74b8458ebb96282",
+   "address": "0x8262325bf1d8c3be83eb99f5a74b8458ebb96282",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "sellToken"
+   ],
+   "poc_trace_note": "logs/20250813_YuliAI.log L119,164: labeled sellToken() executes on 0x8262325bf1d8c3be83eb99f5a74b8458ebb96282."
+  }
+ ],
+ "notes": ""
+}

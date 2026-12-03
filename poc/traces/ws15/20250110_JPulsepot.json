@@ -1,0 +1,24 @@
+{
+ "incident": "20250110_JPulsepot",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x384b9fb6e42dab87f3023d87ea1575499a69998e",
+   "address": "0x384b9fb6e42dab87f3023d87ea1575499a69998e",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "swapProfitFees",
+    "receive",
+    "fallback/receive"
+   ],
+   "poc_trace_note": "logs/20250110_JPulsepot.log L117: labeled swapProfitFees() executes on 0x384b9fb6e42dab87f3023d87ea1575499a69998e."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,27 @@
+{
+ "incident": "20220626_XCarnival",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xb14b3b9682990ccc16f52eb04146c3ceab01169a",
+   "address": "0xb14b3b9682990ccc16f52eb04146c3ceab01169a",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "pledgeAndBorrow",
+    "onERC721Received",
+    "counter",
+    "withdrawNFT",
+    "getOrderDetail",
+    "isOrderLiquidated"
+   ],
+   "poc_trace_note": "logs/20220626_XCarnival.log L122,123: labeled withdrawNFT() executes on 0xb14b3b9682990ccc16f52eb04146c3ceab01169a via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

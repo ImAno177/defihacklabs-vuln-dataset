@@ -1,0 +1,26 @@
+{
+ "incident": "20250306_PTM",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x2e13771622b967e9afbf0dc6c7736c6b7544b0b7",
+   "address": "0x2e13771622b967e9afbf0dc6c7736c6b7544b0b7",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "approve",
+    "transfer",
+    "addLiquidity",
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20250306_PTM.log L213: labeled addLiquidity() executes on 0x2e13771622b967e9afbf0dc6c7736c6b7544b0b7."
+  }
+ ],
+ "notes": ""
+}

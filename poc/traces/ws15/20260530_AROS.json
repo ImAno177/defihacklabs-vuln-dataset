@@ -1,0 +1,20 @@
+{
+ "incident": "20260530_AROS",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 101353585) (gas: 47792838)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xfec7d27525cc4efde5b785eeb5e37df90e9cd1d5",
+   "address": "0xfec7d27525cc4efde5b785eeb5e37df90e9cd1d5",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 101353585) (gas: 47792838)); 0xfec7d27525cc4efde5b785eeb5e37df90e9cd1d5 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

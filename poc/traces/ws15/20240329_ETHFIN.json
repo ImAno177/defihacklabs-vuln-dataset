@@ -1,0 +1,25 @@
+{
+ "incident": "20240329_ETHFIN",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 37400484) (gas: 76285218)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x17bd2e09fa4585c15749f40bb32a6e3db58522ba",
+   "address": "0x17bd2e09fa4585c15749f40bb32a6e3db58522ba",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "transfer",
+    "balanceOf",
+    "N_holders",
+    "NextBuybackMemberCount"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 37400484) (gas: 76285218)); partial trace shows only transfer, balanceOf, N_holders, NextBuybackMemberCount on 0x17bd2e09fa4585c15749f40bb32a6e3db58522ba, none reaching doBuyback."
+  }
+ ],
+ "notes": ""
+}

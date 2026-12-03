@@ -1,0 +1,20 @@
+{
+ "incident": "20230531_ERC20TokenBank",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get storage for 0x5777d92f208679DB4b9778590Fa3CAB3aC9e2168 at 0: MPP HTTP request to http://172.17.0.1:18540/ failed: HTTP request failed: error sending request: error sending request: operation timed ou",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x765b8d7cd8ff304f796f4b6fb1bcf78698333f6d",
+   "address": "0x765b8d7cd8ff304f796f4b6fb1bcf78698333f6d",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get storage for 0x5777d92f208679DB4b9778590Fa3CAB3aC9e2168 at 0: MPP HTTP request to http://172.17.0.1:18540/ ); 0x765b8d7cd8ff304f796f4b6fb1bcf78698333f6d has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

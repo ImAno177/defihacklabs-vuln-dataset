@@ -1,0 +1,22 @@
+{
+ "incident": "20231216_GoodDollar",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+   "address": "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "collectInterest"
+   ],
+   "poc_trace_note": "logs/20231216_GoodDollar.log L360,361: labeled collectInterest() executes on 0x0c6c80d2061afa35e160f3799411d83bdeea0a5a via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

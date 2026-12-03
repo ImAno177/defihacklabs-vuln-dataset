@@ -1,0 +1,23 @@
+{
+ "incident": "20221027_Team_Finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x48d118c9185e4dbafe7f3813f8f29ec8a6248359",
+   "address": "0x48d118c9185e4dbafe7f3813f8f29ec8a6248359",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "migrate",
+    "receive"
+   ],
+   "poc_trace_note": "logs/20221027_Team_Finance.log L94,216: labeled migrate() executes on 0x48d118c9185e4dbafe7f3813f8f29ec8a6248359."
+  }
+ ],
+ "notes": ""
+}

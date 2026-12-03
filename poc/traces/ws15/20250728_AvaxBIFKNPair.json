@@ -1,0 +1,20 @@
+{
+ "incident": "20250728_AvaxBIFKNPair",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get account for 0x0100000000000000000000000000000000000000: server returned an error response: error code -32000: block not found: hash 0xdd4943419846836a9b85305a77cbf13d10ad23d05b718ab8bfb4b64931f87fa2]",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/avalanche@0x5b5913eec2031c9d8383e3afcfd269217e481ce1",
+   "address": "0x5b5913eec2031c9d8383e3afcfd269217e481ce1",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get account for 0x0100000000000000000000000000000000000000: server returned an error response: error code -320); 0x5b5913eec2031c9d8383e3afcfd269217e481ce1 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

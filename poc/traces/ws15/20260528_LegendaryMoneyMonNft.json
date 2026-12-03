@@ -1,0 +1,23 @@
+{
+ "incident": "20260528_LegendaryMoneyMonNft",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6",
+   "address": "0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "cliamRewred",
+    "admin"
+   ],
+   "poc_trace_note": "logs/20260528_LegendaryMoneyMonNft.log L110: labeled cliamRewred() executes on 0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6."
+  }
+ ],
+ "notes": ""
+}

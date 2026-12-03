@@ -1,0 +1,28 @@
+{
+ "incident": "20240313_IT",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x1ac5fac863c0a026e029b173f2ae4d33938ab473",
+   "address": "0x1ac5fac863c0a026e029b173f2ae4d33938ab473",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "balanceOf",
+    "getIncomingInflationCoefficient",
+    "min",
+    "max",
+    "getOutgoingInflationCoefficient",
+    "getUsdtRate"
+   ],
+   "poc_trace_note": "logs/20240313_IT.log L149,233: transfer() executes on 0x1ac5fac863c0a026e029b173f2ae4d33938ab473; in the labeled source it calls _transfer, mintToPoolIfNeeded (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

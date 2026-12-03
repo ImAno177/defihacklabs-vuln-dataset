@@ -1,0 +1,25 @@
+{
+ "incident": "20240415_GFA",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/bsc@0xbcbcb0e7e28414e084c4a40c1ccc30b75629a7de",
+   "address": "0xbcbcb0e7e28414e084c4a40c1ccc30b75629a7de",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "setReward",
+    "generateReward",
+    "releaseCoin",
+    "getWaitReleaseCoin"
+   ],
+   "poc_trace_note": "logs/20240415_GFA.log L114: labeled setReward() executes on 0xbcbcb0e7e28414e084c4a40c1ccc30b75629a7de."
+  }
+ ],
+ "notes": ""
+}

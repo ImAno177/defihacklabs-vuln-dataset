@@ -1,0 +1,26 @@
+{
+ "incident": "20230118_UPSToken",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x35a254223960c18b69c0526c46b013d022e93902",
+   "address": "0x35a254223960c18b69c0526c46b013d022e93902",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "transferFrom",
+    "balanceOf",
+    "myPressure"
+   ],
+   "poc_trace_note": "logs/20230118_UPSToken.log L114,131: transfer() executes on 0x35a254223960c18b69c0526c46b013d022e93902; in the labeled source it calls _transfer, releasePressure (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+ "incident": "20260412_SubQuerySettings",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/base@0xf282737992da4217bf5f8b6ae621181e84d7d3b9",
+   "address": "0xf282737992da4217bf5f8b6ae621181e84d7d3b9",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "getContractAddress",
+    "setBatchAddress"
+   ],
+   "poc_trace_note": "logs/20260412_SubQuerySettings.log L109,153: labeled setBatchAddress() executes on 0xf282737992da4217bf5f8b6ae621181e84d7d3b9."
+  }
+ ],
+ "notes": ""
+}

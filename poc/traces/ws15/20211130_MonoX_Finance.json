@@ -1,0 +1,25 @@
+{
+ "incident": "20211130_MonoX_Finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "could not instantiate forked environment with provider 172.17.0.1; failed to retrieve chain ID from fork endpoint; MPP HTTP request to http://172.17.0.1:18540/ failed: HTTP request failed: error sending request: error sending request: opera",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xc36a7887786389405ea8da0b87602ae3902b88a1",
+   "address": "0xc36a7887786389405ea8da0b87602ae3902b88a1",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "addLiquidity",
+    "removeLiquidity",
+    "swapExactTokenForToken",
+    "swapTokenForExactToken"
+   ],
+   "poc_trace_note": "logs/20211130_MonoX_Finance.log arena json: labeled swapExactTokenForToken() executes on 0xc36a7887786389405ea8da0b87602ae3902b88a1; PoC status fork_error."
+  }
+ ],
+ "notes": ""
+}

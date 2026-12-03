@@ -1,0 +1,23 @@
+{
+ "incident": "20230409_SushiSwap",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x044b75f554b886a065b9567891e45c79542d7357",
+   "address": "0x044b75f554b886a065b9567891e45c79542d7357",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "processRoute",
+    "uniswapV3SwapCallback"
+   ],
+   "poc_trace_note": "logs/20230409_SushiSwap.log L82: labeled uniswapV3SwapCallback() executes on 0x044b75f554b886a065b9567891e45c79542d7357."
+  }
+ ],
+ "notes": ""
+}

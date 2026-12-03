@@ -1,0 +1,22 @@
+{
+ "incident": "20240420_Rico",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/arbitrum@0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+   "address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "flash"
+   ],
+   "poc_trace_note": "logs/20240420_Rico.log L67,68: labeled flash() executes on 0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

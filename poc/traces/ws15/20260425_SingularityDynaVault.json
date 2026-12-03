@@ -1,0 +1,33 @@
+{
+ "incident": "20260425_SingularityDynaVault",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/base@0x67b93f6676bd1911c5fae7ffa90fff5f35e14dcd",
+   "address": "0x67b93f6676bd1911c5fae7ffa90fff5f35e14dcd",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "deposit",
+    "manager",
+    "referenceAssetOracle",
+    "issueSharesForFeeAmount",
+    "totalSupply",
+    "asset",
+    "feeTransfer",
+    "onlyManager",
+    "balanceOf",
+    "previewDeposit",
+    "beforeMint",
+    "0fec8c92"
+   ],
+   "poc_trace_note": "logs/20260425_SingularityDynaVault.log L119,120: labeled deposit() executes on 0x67b93f6676bd1911c5fae7ffa90fff5f35e14dcd via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

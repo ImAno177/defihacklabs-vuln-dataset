@@ -1,0 +1,22 @@
+{
+ "incident": "20230715_USDTStakingContract28",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x800cfd4a2ba8ce93ea2cc814fce26c3635169017",
+   "address": "0x800cfd4a2ba8ce93ea2cc814fce26c3635169017",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "tokenAllowAll"
+   ],
+   "poc_trace_note": "logs/20230715_USDTStakingContract28.log L80: labeled tokenAllowAll() executes on 0x800cfd4a2ba8ce93ea2cc814fce26c3635169017."
+  }
+ ],
+ "notes": ""
+}

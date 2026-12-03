@@ -1,0 +1,24 @@
+{
+ "incident": "20250918_NGP",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xd2f26200cd524db097cf4ab7cc2e5c38ab6ae5c9",
+   "address": "0xd2f26200cd524db097cf4ab7cc2e5c38ab6ae5c9",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "approve",
+    "transfer",
+    "transferFrom"
+   ],
+   "poc_trace_note": "logs/20250918_NGP.log arena json: transfer() executes on 0xd2f26200cd524db097cf4ab7cc2e5c38ab6ae5c9; in the labeled source it calls _update (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

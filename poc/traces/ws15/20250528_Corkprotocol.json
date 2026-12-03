@@ -1,0 +1,23 @@
+{
+ "incident": "20250528_Corkprotocol",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testPoC() (block: 22581019) (gas: 38022235)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x5287e8915445aee78e10190559d8dd21e0e9ea88",
+   "address": "0x5287e8915445aee78e10190559d8dd21e0e9ea88",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "getReserves",
+    "swap"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testPoC() (block: 22581019) (gas: 38022235)); partial trace shows only getReserves, swap on 0x5287e8915445aee78e10190559d8dd21e0e9ea88, none reaching beforeSwap."
+  }
+ ],
+ "notes": ""
+}

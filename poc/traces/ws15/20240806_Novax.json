@@ -1,0 +1,24 @@
+{
+ "incident": "20240806_Novax",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x55c9eebd368873494c7d06a4900e8f5674b11bd2",
+   "address": "0x55c9eebd368873494c7d06a4900e8f5674b11bd2",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "stake",
+    "stakeIndex",
+    "withdraw"
+   ],
+   "poc_trace_note": "logs/20240806_Novax.log L119: labeled stake() executes on 0x55c9eebd368873494c7d06a4900e8f5674b11bd2."
+  }
+ ],
+ "notes": ""
+}

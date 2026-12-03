@@ -1,0 +1,36 @@
+{
+ "incident": "20240401_ATM",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x986058ec93756e57b4e55b406dd0bee24bcd95e3",
+   "address": "0x986058ec93756e57b4e55b406dd0bee24bcd95e3",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "approve",
+    "transferFrom",
+    "marketingAddress",
+    "dividendAddress",
+    "balanceOf",
+    "presale",
+    "swapAtAmount",
+    "numTokensSellRate"
+   ],
+   "poc_trace_note": "logs/20240401_ATM.log L98,109: transferFrom() executes on 0x986058ec93756e57b4e55b406dd0bee24bcd95e3; in the labeled source it calls _swapTokenForUsdt, _transfer (name-level call graph, not path-checked)."
+  },
+  {
+   "sample_id": "defihacklabs/bsc@0xa5957e0e2565dc93880da7be32abcbdf55788888",
+   "address": "0xa5957e0e2565dc93880da7be32abcbdf55788888",
+   "poc_trace_check": "not_in_trace",
+   "trace_entry_functions": [],
+   "poc_trace_note": "0xa5957e0e2565dc93880da7be32abcbdf55788888 never appears in logs/20240401_ATM.log; attacker direct calls: none."
+  }
+ ],
+ "notes": ""
+}

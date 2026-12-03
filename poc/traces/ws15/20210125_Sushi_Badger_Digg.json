@@ -1,0 +1,22 @@
+{
+ "incident": "20210125_Sushi_Badger_Digg",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: BentoBox: Transfer failed] testHack() (block: 11720049) (gas: 1040513300)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50",
+   "address": "0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "convert"
+   ],
+   "poc_trace_note": "logs/20210125_Sushi_Badger_Digg.log L157: convert() executes on 0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50; in the labeled source it calls _swap (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

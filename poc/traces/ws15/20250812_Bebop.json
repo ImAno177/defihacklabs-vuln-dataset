@@ -1,0 +1,22 @@
+{
+ "incident": "20250812_Bebop",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/arbitrum@0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6",
+   "address": "0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "settle"
+   ],
+   "poc_trace_note": "logs/20250812_Bebop.log L87: labeled settle() executes on 0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6."
+  }
+ ],
+ "notes": ""
+}

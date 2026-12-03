@@ -1,0 +1,24 @@
+{
+ "incident": "20231216_NFTTrader",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xc310e760778ecbca4c65b6c559874757a4c4ece0",
+   "address": "0xc310e760778ecbca4c65b6c559874757a4c4ece0",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "createSwapIntent",
+    "closeSwapIntent",
+    "editCounterPart"
+   ],
+   "poc_trace_note": "logs/20231216_NFTTrader.log L140,181: labeled closeSwapIntent() executes on 0xc310e760778ecbca4c65b6c559874757a4c4ece0."
+  }
+ ],
+ "notes": ""
+}

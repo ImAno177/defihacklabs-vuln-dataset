@@ -1,0 +1,27 @@
+{
+ "incident": "20240130_MIMSpell",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x7259e152103756e1616a77ae982353c3751a6a90",
+   "address": "0x7259e152103756e1616a77ae982353c3751a6a90",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "totalBorrow",
+    "repayForAll",
+    "userBorrowPart",
+    "repay",
+    "addCollateral",
+    "borrow"
+   ],
+   "poc_trace_note": "logs/20240130_MIMSpell.log L122,123: labeled repayForAll() executes on 0x7259e152103756e1616a77ae982353c3751a6a90 via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

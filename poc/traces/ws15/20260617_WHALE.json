@@ -1,0 +1,20 @@
+{
+ "incident": "20260617_WHALE",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 104744230) (gas: 53174961)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xabc79b7c5a0f1fe0ac55fcb7e659d5817e530123",
+   "address": "0xabc79b7c5a0f1fe0ac55fcb7e659d5817e530123",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 104744230) (gas: 53174961)); 0xabc79b7c5a0f1fe0ac55fcb7e659d5817e530123 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

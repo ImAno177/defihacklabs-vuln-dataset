@@ -1,0 +1,22 @@
+{
+ "incident": "20240127_CitadelFinance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/arbitrum@0x34b666992fcce34669940ab6b017fe11e5750799",
+   "address": "0x34b666992fcce34669940ab6b017fe11e5750799",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "redeem"
+   ],
+   "poc_trace_note": "logs/20240127_CitadelFinance.log L239: labeled redeem() executes on 0x34b666992fcce34669940ab6b017fe11e5750799."
+  }
+ ],
+ "notes": ""
+}

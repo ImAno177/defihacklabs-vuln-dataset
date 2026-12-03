@@ -1,0 +1,26 @@
+{
+ "incident": "20240507_SATURN",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x9bdf251435cbc6774c7796632e9c80b233055b93",
+   "address": "0x9bdf251435cbc6774c7796632e9c80b233055b93",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "approve",
+    "setEnableSwitch",
+    "transfer",
+    "everyTimeSellLimitAmount",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240507_SATURN.log L91,124: transfer() executes on 0x9bdf251435cbc6774c7796632e9c80b233055b93; in the labeled source it calls _transfer, autoLiquidityPairTokens (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,22 @@
+{
+ "incident": "20230218_RevertFinance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x531110418d8591c92e9cbbfc722db8ffb604fafd",
+   "address": "0x531110418d8591c92e9cbbfc722db8ffb604fafd",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "swap"
+   ],
+   "poc_trace_note": "logs/20230218_RevertFinance.log L81,121: labeled swap() executes on 0x531110418d8591c92e9cbbfc722db8ffb604fafd."
+  }
+ ],
+ "notes": ""
+}

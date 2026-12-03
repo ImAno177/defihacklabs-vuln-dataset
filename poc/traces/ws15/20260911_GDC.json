@@ -1,0 +1,27 @@
+{
+ "incident": "20260911_GDC",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822",
+   "address": "0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "receive",
+    "transfer",
+    "transferFrom",
+    "bindReferrer",
+    "fallback/receive",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20260911_GDC.log L95,188: receive() executes on 0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822; in the labeled source it calls _burnSellAgainstPair, _sendBNB, _update, swapSellAward (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

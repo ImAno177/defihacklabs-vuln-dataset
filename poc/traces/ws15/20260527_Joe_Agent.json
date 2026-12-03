@@ -1,0 +1,29 @@
+{
+ "incident": "20260527_Joe_Agent",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xef0f12d08d66e76e1866e60f30a0daa578e00c04",
+   "address": "0xef0f12d08d66e76e1866e60f30a0daa578e00c04",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "zapNativeForLP",
+    "balanceOf",
+    "transfer",
+    "transferFrom",
+    "lpInfo",
+    "removeLiquidityViaContract",
+    "receive",
+    "fallback/receive"
+   ],
+   "poc_trace_note": "logs/20260527_Joe_Agent.log L261,262: removeLiquidityViaContract() executes on 0xef0f12d08d66e76e1866e60f30a0daa578e00c04; in the labeled source it calls _removeLiquidityViaContract (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

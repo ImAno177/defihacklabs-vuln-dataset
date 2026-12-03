@@ -1,0 +1,25 @@
+{
+ "incident": "20240130_XSIJ",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x31bfa137c76561ef848c2af9ca301b60451caac0",
+   "address": "0x31bfa137c76561ef848c2af9ca301b60451caac0",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "transferFrom",
+    "approve",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240130_XSIJ.log L100,329: transfer() executes on 0x31bfa137c76561ef848c2af9ca301b60451caac0; in the labeled source it calls _transfer, autoBurnLiquidityPairTokens (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,20 @@
+{
+ "incident": "20231125_TheNFTV2",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x79a7d3559d73ea032120a69e59223d4375deb595",
+   "address": "0x79a7d3559d73ea032120a69e59223d4375deb595",
+   "poc_trace_check": "not_in_trace",
+   "trace_entry_functions": [],
+   "poc_trace_note": "0x79a7d3559d73ea032120a69e59223d4375deb595 never appears in logs/20231125_TheNFTV2.log; attacker direct calls: none."
+  }
+ ],
+ "notes": ""
+}

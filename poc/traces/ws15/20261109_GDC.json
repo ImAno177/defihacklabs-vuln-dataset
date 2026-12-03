@@ -1,0 +1,42 @@
+{
+ "incident": "20261109_GDC",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: vm.signAndAttachDelegation: delegations are not supported before the Prague hard fork; see EIP-7702: https://eips.ethereum.org/EIPS/eip-7702] testExploit() (block: 132546182) (gas: 5085326)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x39a90d082e19bd2ac30da6964d3d2fda50077777",
+   "address": "0x39a90d082e19bd2ac30da6964d3d2fda50077777",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "transfer",
+    "transferFrom",
+    "balanceOf",
+    "transferWhitelist",
+    "blacklist",
+    "lastTradeBlock",
+    "companyAccount",
+    "rewardAccount"
+   ],
+   "poc_trace_note": "logs/20261109_GDC.log L171,304: transfer() executes on 0x39a90d082e19bd2ac30da6964d3d2fda50077777; in the labeled source it calls _applyReserveFloorDistribution, _distributeSellTax, _transfer (name-level call graph, not path-checked); PoC status fail."
+  },
+  {
+   "sample_id": "defihacklabs/bsc@0x8955be303f033a837f7c3c407e0b2b3f9bc4fd5c",
+   "address": "0x8955be303f033a837f7c3c407e0b2b3f9bc4fd5c",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "receive",
+    "fallback/receive",
+    "token0",
+    "token1",
+    "effectiveReferralCount"
+   ],
+   "poc_trace_note": "logs/20261109_GDC.log L138,221: receive() executes on 0x8955be303f033a837f7c3c407e0b2b3f9bc4fd5c; in the labeled source it calls _distributeReferralBNB, _sendBNB (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

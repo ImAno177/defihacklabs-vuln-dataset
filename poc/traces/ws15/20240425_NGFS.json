@@ -1,0 +1,27 @@
+{
+ "incident": "20240425_NGFS",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/bsc@0xa608985f5b40cdf6862bec775207f84280a91e3a",
+   "address": "0xa608985f5b40cdf6862bec775207f84280a91e3a",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "delegateCallReserves",
+    "setProxySync",
+    "reserveMultiSync",
+    "approve",
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240425_NGFS.log L85: labeled reserveMultiSync() executes on 0xa608985f5b40cdf6862bec775207f84280a91e3a."
+  }
+ ],
+ "notes": ""
+}

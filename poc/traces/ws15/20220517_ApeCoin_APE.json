@@ -1,0 +1,22 @@
+{
+ "incident": "20220517_ApeCoin_APE",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x025c6da5bd0e6a5dd1350fda9e3b6a614b205a1f",
+   "address": "0x025c6da5bd0e6a5dd1350fda9e3b6a614b205a1f",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "claimTokens"
+   ],
+   "poc_trace_note": "logs/20220517_ApeCoin_APE.log L302: labeled claimTokens() executes on 0x025c6da5bd0e6a5dd1350fda9e3b6a614b205a1f."
+  }
+ ],
+ "notes": ""
+}

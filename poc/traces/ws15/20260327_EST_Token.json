@@ -1,0 +1,25 @@
+{
+ "incident": "20260327_EST_Token",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: vm.signAndAttachDelegation: delegations are not supported before the Prague hard fork; see EIP-7702: https://eips.ethereum.org/EIPS/eip-7702] testExploit() (block: 89060336) (gas: 915339)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xd4524be41cd452576ab9ff7b68a0b89af8498a91",
+   "address": "0xd4524be41cd452576ab9ff7b68a0b89af8498a91",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "transfer",
+    "uniswapV2Pair",
+    "depositContract",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20260327_EST_Token.log L105: transfer() executes on 0xd4524be41cd452576ab9ff7b68a0b89af8498a91; in the labeled source it calls _transfer (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

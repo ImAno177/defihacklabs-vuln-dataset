@@ -1,0 +1,22 @@
+{
+ "incident": "20261017_TIPMine",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 128188933) (gas: 1056957085)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993",
+   "address": "0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "mine"
+   ],
+   "poc_trace_note": "logs/20261017_TIPMine.log L203: labeled mine() executes on 0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

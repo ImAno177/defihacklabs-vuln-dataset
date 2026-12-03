@@ -1,0 +1,22 @@
+{
+ "incident": "20250123_ODOS",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/base@0xb6333e994fd02a9255e794c177efbdeb1fe779c7",
+   "address": "0xb6333e994fd02a9255e794c177efbdeb1fe779c7",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "isValidSigImpl"
+   ],
+   "poc_trace_note": "logs/20250123_ODOS.log L83: labeled isValidSigImpl() executes on 0xb6333e994fd02a9255e794c177efbdeb1fe779c7."
+  }
+ ],
+ "notes": ""
+}

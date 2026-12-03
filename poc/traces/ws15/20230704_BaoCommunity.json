@@ -1,0 +1,27 @@
+{
+ "incident": "20230704_BaoCommunity",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e",
+   "address": "0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "mint",
+    "balanceOf",
+    "redeem",
+    "getAccountSnapshot",
+    "redeemUnderlying",
+    "delegateToImplementation"
+   ],
+   "poc_trace_note": "logs/20230704_BaoCommunity.log L449,451: getAccountSnapshot() executes on 0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e; in the labeled source it calls exchangeRateStoredInternal (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

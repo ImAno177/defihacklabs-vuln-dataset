@@ -1,0 +1,24 @@
+{
+ "incident": "20231211_GoodCompound",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x7b7246c78e2f900d17646ff0cb2ec47d6ba10754",
+   "address": "0x7b7246c78e2f900d17646ff0cb2ec47d6ba10754",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "collectUBIInterest",
+    "f10a60ab",
+    "getRouter"
+   ],
+   "poc_trace_note": "logs/20231211_GoodCompound.log L257,258: labeled collectUBIInterest() executes on 0x7b7246c78e2f900d17646ff0cb2ec47d6ba10754 via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

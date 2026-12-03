@@ -1,0 +1,27 @@
+{
+ "incident": "20250307_UNI",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700",
+   "address": "0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "balanceOf",
+    "transfer",
+    "approve",
+    "transferFrom",
+    "msgReceive",
+    "msgSend"
+   ],
+   "poc_trace_note": "logs/20250307_UNI.log L98,129: transfer() executes on 0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700; in the labeled source it calls _transfer, marketAndTIFFs (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+ "incident": "20260929_LPBonus",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 124759920) (gas: 38096)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x52272524a22f941f5489c1233732797314bb054b",
+   "address": "0x52272524a22f941f5489c1233732797314bb054b",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "BonusSEND",
+    "userAddLP"
+   ],
+   "poc_trace_note": "logs/20260929_LPBonus.log L114,313: BonusSEND() executes on 0x52272524a22f941f5489c1233732797314bb054b; in the labeled source it calls AddMSNFee, CalcPendingUser (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

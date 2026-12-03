@@ -1,0 +1,26 @@
+{
+ "incident": "20250705_RANT",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xc321ac21a07b3d593b269acdace69c3762ca2dd0",
+   "address": "0xc321ac21a07b3d593b269acdace69c3762ca2dd0",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "transferFrom",
+    "balanceOf",
+    "totalSupply"
+   ],
+   "poc_trace_note": "logs/20250705_RANT.log L93,126: transfer() executes on 0xc321ac21a07b3d593b269acdace69c3762ca2dd0; in the labeled source it calls _sellBurnLiquidityPairTokens, _transfer (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+ "incident": "20181007_SpankChain",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xf91546835f756da0c10cfa0cda95b15577b84aa7",
+   "address": "0xf91546835f756da0c10cfa0cda95b15577b84aa7",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "createChannel",
+    "LCOpenTimeout"
+   ],
+   "poc_trace_note": "logs/20181007_SpankChain.log L88,92: labeled LCOpenTimeout() executes on 0xf91546835f756da0c10cfa0cda95b15577b84aa7."
+  }
+ ],
+ "notes": ""
+}

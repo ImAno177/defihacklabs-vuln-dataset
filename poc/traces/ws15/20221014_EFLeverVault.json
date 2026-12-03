@@ -1,0 +1,30 @@
+{
+ "incident": "20221014_EFLeverVault",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xe39fd820b58f83205db1d9225f28105971c3d309",
+   "address": "0xe39fd820b58f83205db1d9225f28105971c3d309",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "deposit",
+    "safeSub",
+    "safeMul",
+    "safeDiv",
+    "safeAdd",
+    "receiveFlashLoan",
+    "receive",
+    "withdraw",
+    "fallback/receive"
+   ],
+   "poc_trace_note": "logs/20221014_EFLeverVault.log L497,857: labeled receiveFlashLoan() executes on 0xe39fd820b58f83205db1d9225f28105971c3d309."
+  }
+ ],
+ "notes": ""
+}

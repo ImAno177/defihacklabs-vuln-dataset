@@ -1,0 +1,24 @@
+{
+ "incident": "20250608_TokenFactory",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xe4997f98e84c1891e7b57069e177fccf5f4f6094",
+   "address": "0xe4997f98e84c1891e7b57069e177fccf5f4f6094",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "createTokenAndAddLiquidity",
+    "transferPair",
+    "fee"
+   ],
+   "poc_trace_note": "logs/20250608_TokenFactory.log L88: labeled createTokenAndAddLiquidity() executes on 0xe4997f98e84c1891e7b57069e177fccf5f4f6094."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,25 @@
+{
+ "incident": "20240529_MetaDragon",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/bsc@0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f",
+   "address": "0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240529_MetaDragon.log L79,84: labeled transfer() executes on 0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f."
+  }
+ ],
+ "notes": ""
+}

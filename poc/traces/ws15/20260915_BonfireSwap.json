@@ -1,0 +1,25 @@
+{
+ "incident": "20260915_BonfireSwap",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x17e801e17cefc6334059189c178d4783830e03d3",
+   "address": "0x17e801e17cefc6334059189c178d4783830e03d3",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "transfer",
+    "sell",
+    "receive",
+    "fallback/receive"
+   ],
+   "poc_trace_note": "logs/20260915_BonfireSwap.log L114,171: labeled transfer() executes on 0x17e801e17cefc6334059189c178d4783830e03d3."
+  }
+ ],
+ "notes": ""
+}

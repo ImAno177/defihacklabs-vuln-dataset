@@ -1,0 +1,20 @@
+{
+ "incident": "20261002_GoldPesa",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 52078501) (gas: 381551319)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/base@0x4519e2b040ff1b64fa03abe2aef0bc99d7cceaa8",
+   "address": "0x4519e2b040ff1b64fa03abe2aef0bc99d7cceaa8",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 52078501) (gas: 381551319)); 0x4519e2b040ff1b64fa03abe2aef0bc99d7cceaa8 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,20 @@
+{
+ "incident": "20260728_LULA",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get account for 0xd9C500DfF816a1Da21A48A732d3498Bf09dc9AEB: MPP HTTP request to http://172.17.0.1:18541/ failed: HTTP request failed: error sending request: error sending request: operation timed out] setUp() (gas: 0) [FAIL: vm.createSelectFork: backend: failed replaying transaction; EVM e",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xf5d7029eb6751d170dcf0bb1c87af6f93d5a2e9a",
+   "address": "0xf5d7029eb6751d170dcf0bb1c87af6f93d5a2e9a",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get account for 0xd9C500DfF816a1Da21A48A732d3498Bf09dc9AEB: MPP HTTP request to http://172.17.0.1:18541/ faile); 0xf5d7029eb6751d170dcf0bb1c87af6f93d5a2e9a has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,22 @@
+{
+ "incident": "20231205_BEARNDAO",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x21125d94cfe886e7179c8d2fe8c1ea8d57c73e0e",
+   "address": "0x21125d94cfe886e7179c8d2fe8c1ea8d57c73e0e",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "convertDustToEarned"
+   ],
+   "poc_trace_note": "logs/20231205_BEARNDAO.log L172: labeled convertDustToEarned() executes on 0x21125d94cfe886e7179c8d2fe8c1ea8d57c73e0e."
+  }
+ ],
+ "notes": ""
+}

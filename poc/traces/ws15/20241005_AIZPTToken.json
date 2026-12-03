@@ -1,0 +1,24 @@
+{
+ "incident": "20241005_AIZPTToken",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xbe779d420b7d573c08eee226b9958737b6218888",
+   "address": "0xbe779d420b7d573c08eee226b9958737b6218888",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "receive",
+    "transfer",
+    "fallback/receive"
+   ],
+   "poc_trace_note": "logs/20241005_AIZPTToken.log L94: receive() executes on 0xbe779d420b7d573c08eee226b9958737b6218888; in the labeled source it calls buy (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

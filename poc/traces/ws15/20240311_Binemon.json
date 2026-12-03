@@ -1,0 +1,26 @@
+{
+ "incident": "20240311_Binemon",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xe56842ed550ff2794f010738554db45e60730371",
+   "address": "0xe56842ed550ff2794f010738554db45e60730371",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "approve",
+    "sweepTokenForMarketing",
+    "transferFrom",
+    "transfer",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240311_Binemon.log L146,182: labeled sweepTokenForMarketing() executes on 0xe56842ed550ff2794f010738554db45e60730371."
+  }
+ ],
+ "notes": ""
+}

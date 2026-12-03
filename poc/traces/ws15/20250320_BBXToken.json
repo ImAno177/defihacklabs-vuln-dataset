@@ -1,0 +1,25 @@
+{
+ "incident": "20250320_BBXToken",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x67ca347e7b9387af4e81c36cca4eaf080dcb33e9",
+   "address": "0x67ca347e7b9387af4e81c36cca4eaf080dcb33e9",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "transferFrom",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20250320_BBXToken.log L110,133: transfer() executes on 0x67ca347e7b9387af4e81c36cca4eaf080dcb33e9; in the labeled source it calls _transfer (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

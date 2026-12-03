@@ -1,0 +1,27 @@
+{
+ "incident": "20241218_SlurpyCoin",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x72c114a1a4abc65be2be3e356eede296dbb8ba4c",
+   "address": "0x72c114a1a4abc65be2be3e356eede296dbb8ba4c",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "transferFrom",
+    "receive",
+    "approve",
+    "fallback/receive",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20241218_SlurpyCoin.log L97,112: transfer() executes on 0x72c114a1a4abc65be2be3e356eede296dbb8ba4c; in the labeled source it calls BuyOrSell, _transfer, swapEthForTokens (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,22 @@
+{
+ "incident": "20260324_XocolatlLiquidator",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/base@0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c",
+   "address": "0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "liquidateUser"
+   ],
+   "poc_trace_note": "logs/20260324_XocolatlLiquidator.log L160,251: labeled liquidateUser() executes on 0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c."
+  }
+ ],
+ "notes": ""
+}

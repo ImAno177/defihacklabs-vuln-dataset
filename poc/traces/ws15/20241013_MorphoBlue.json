@@ -1,0 +1,22 @@
+{
+ "incident": "20241013_MorphoBlue",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101",
+   "address": "0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "price"
+   ],
+   "poc_trace_note": "logs/20241013_MorphoBlue.log L151: labeled price() executes on 0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101 (staticcall only)."
+  }
+ ],
+ "notes": ""
+}

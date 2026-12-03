@@ -1,0 +1,24 @@
+{
+ "incident": "20200912_bzx",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xde744d544a9d768e96c21b5f087fc54b776e9b25",
+   "address": "0xde744d544a9d768e96c21b5f087fc54b776e9b25",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "mintWithEther",
+    "transfer",
+    "burnToEther"
+   ],
+   "poc_trace_note": "logs/20200912_bzx.log L106,119: transfer() executes on 0xde744d544a9d768e96c21b5f087fc54b776e9b25; in the labeled source it calls _internalTransferFrom (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

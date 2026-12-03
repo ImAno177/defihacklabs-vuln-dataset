@@ -1,0 +1,23 @@
+{
+ "incident": "20260918_Likwid",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x6bec0c1dc4898484b7f094566ddf8bc82ed7abe8",
+   "address": "0x6bec0c1dc4898484b7f094566ddf8bc82ed7abe8",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "addMargin",
+    "unlockCallback"
+   ],
+   "poc_trace_note": "logs/20260918_Likwid.log L102,169: labeled addMargin() executes on 0x6bec0c1dc4898484b7f094566ddf8bc82ed7abe8."
+  }
+ ],
+ "notes": ""
+}

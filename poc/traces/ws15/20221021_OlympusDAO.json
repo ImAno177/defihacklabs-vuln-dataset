@@ -1,0 +1,22 @@
+{
+ "incident": "20221021_OlympusDAO",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x007fe7c498a2cf30971ad8f2cbc36bd14ac51156",
+   "address": "0x007fe7c498a2cf30971ad8f2cbc36bd14ac51156",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "redeem"
+   ],
+   "poc_trace_note": "logs/20221021_OlympusDAO.log L85: labeled redeem() executes on 0x007fe7c498a2cf30971ad8f2cbc36bd14ac51156."
+  }
+ ],
+ "notes": ""
+}

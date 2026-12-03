@@ -1,0 +1,23 @@
+{
+ "incident": "20250518_KRC",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x1814a8443f37ddd7930a9d8bc4b48353fe589b58",
+   "address": "0x1814a8443f37ddd7930a9d8bc4b48353fe589b58",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20250518_KRC.log L115,156: transfer() executes on 0x1814a8443f37ddd7930a9d8bc4b48353fe589b58; in the labeled source it calls _transfer (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

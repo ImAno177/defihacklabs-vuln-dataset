@@ -1,0 +1,30 @@
+{
+ "incident": "20240813_VOW",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb",
+   "address": "0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb",
+   "poc_trace_check": "mismatch_function",
+   "trace_entry_functions": [
+    "transfer",
+    "b750dc46",
+    "transferFrom",
+    "2e6a5609",
+    "burn",
+    "24394467",
+    "balanceOf",
+    "decimals",
+    "usdRate"
+   ],
+   "poc_trace_note": "logs/20240813_VOW.log L102,113: on 0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb the trace executes b750dc46, 2e6a5609, burn, 24394467, usdRate; none is or (by name-level call graph) reaches labeled doSetUSDRate, setUSDRate."
+  }
+ ],
+ "notes": ""
+}

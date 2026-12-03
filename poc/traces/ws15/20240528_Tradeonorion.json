@@ -1,0 +1,28 @@
+{
+ "incident": "20240528_Tradeonorion",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xe9d1d2a27458378dd6c6f0b2c390807aed2217ca",
+   "address": "0xe9d1d2a27458378dd6c6f0b2c390807aed2217ca",
+   "poc_trace_check": "confirmed_rootcause_via_entry",
+   "trace_entry_functions": [
+    "depositAssetTo",
+    "lockStake",
+    "redeemAtomic",
+    "947caa4e",
+    "f127baa1",
+    "requestReleaseStake",
+    "withdrawTo"
+   ],
+   "poc_trace_note": "logs/20240528_Tradeonorion.log L198,199: depositAssetTo() executes on 0xe9d1d2a27458378dd6c6f0b2c390807aed2217ca; in the labeled source it calls removeLiability (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

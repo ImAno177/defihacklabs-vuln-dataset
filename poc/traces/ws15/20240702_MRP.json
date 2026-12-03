@@ -1,0 +1,25 @@
+{
+ "incident": "20240702_MRP",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x35f5cef517317694df8c50c894080caa8c92af7d",
+   "address": "0x35f5cef517317694df8c50c894080caa8c92af7d",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "receive",
+    "transfer",
+    "handle",
+    "fallback/receive"
+   ],
+   "poc_trace_note": "logs/20240702_MRP.log L76,100: labeled receive() executes on 0x35f5cef517317694df8c50c894080caa8c92af7d."
+  }
+ ],
+ "notes": ""
+}

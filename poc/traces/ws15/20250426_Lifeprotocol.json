@@ -1,0 +1,23 @@
+{
+ "incident": "20250426_Lifeprotocol",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x42e2773508e2ae8ff9434bea599812e28449e2cd",
+   "address": "0x42e2773508e2ae8ff9434bea599812e28449e2cd",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "buy",
+    "sell"
+   ],
+   "poc_trace_note": "logs/20250426_Lifeprotocol.log L1033,1046: labeled sell() executes on 0x42e2773508e2ae8ff9434bea599812e28449e2cd."
+  }
+ ],
+ "notes": ""
+}

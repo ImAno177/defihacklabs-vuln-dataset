@@ -1,0 +1,22 @@
+{
+ "incident": "20240415_ChaingeFinance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/bsc@0x80a0d7a6fd2a22982ce282933b384568e5c852bf",
+   "address": "0x80a0d7a6fd2a22982ce282933b384568e5c852bf",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "swap"
+   ],
+   "poc_trace_note": "logs/20240415_ChaingeFinance.log L100,133: labeled swap() executes on 0x80a0d7a6fd2a22982ce282933b384568e5c852bf."
+  }
+ ],
+ "notes": ""
+}

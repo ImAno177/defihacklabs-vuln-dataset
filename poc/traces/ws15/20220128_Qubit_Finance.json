@@ -1,0 +1,24 @@
+{
+ "incident": "20220128_Qubit_Finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x17b7163cf1dbd286e262ddc68b553d899b93f526",
+   "address": "0x17b7163cf1dbd286e262ddc68b553d899b93f526",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "resourceIDToTokenContractAddress",
+    "contractWhitelist",
+    "deposit"
+   ],
+   "poc_trace_note": "logs/20220128_Qubit_Finance.log L92,93: labeled deposit() executes on 0x17b7163cf1dbd286e262ddc68b553d899b93f526 via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

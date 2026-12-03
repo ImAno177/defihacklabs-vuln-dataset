@@ -1,0 +1,26 @@
+{
+ "incident": "20240412_FIL314",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af",
+   "address": "0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "receive",
+    "hourBurn",
+    "getAmountOut",
+    "transfer",
+    "fallback/receive"
+   ],
+   "poc_trace_note": "logs/20240412_FIL314.log L83,86: labeled hourBurn() executes on 0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af."
+  }
+ ],
+ "notes": ""
+}

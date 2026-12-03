@@ -1,0 +1,25 @@
+{
+ "incident": "20250111_RoulettePotV2",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xf573748637e0576387289f1914627d716927f90f",
+   "address": "0xf573748637e0576387289f1914627d716927f90f",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "finishRound",
+    "swapProfitFees",
+    "receive",
+    "fallback/receive"
+   ],
+   "poc_trace_note": "logs/20250111_RoulettePotV2.log L113: labeled swapProfitFees() executes on 0xf573748637e0576387289f1914627d716927f90f."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,20 @@
+{
+ "incident": "20210702_Chainswap",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x373ce6da1aeb73a9bca412f2d3b7ed07af3ad490",
+   "address": "0x373ce6da1aeb73a9bca412f2d3b7ed07af3ad490",
+   "poc_trace_check": "not_in_trace",
+   "trace_entry_functions": [],
+   "poc_trace_note": "0x373ce6da1aeb73a9bca412f2d3b7ed07af3ad490 (impl unknown) never appears in logs/20210702_Chainswap.log; attacker direct calls: 0x7fe68fc06e1a870dcbee0acae8720396dc12fc86::0x6c648fca."
+  }
+ ],
+ "notes": ""
+}

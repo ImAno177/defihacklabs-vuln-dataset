@@ -1,0 +1,20 @@
+{
+ "incident": "20260328_VTSwapHook",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: Failed to call token function] testExploit() (block: 446382719) (gas: 1056944355)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/arbitrum@0xbf4b4a83708474528a93c123f817e7f2a0637a88",
+   "address": "0xbf4b4a83708474528a93c123f817e7f2a0637a88",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: Failed to call token function] testExploit() (block: 446382719) (gas: 1056944355)); 0xbf4b4a83708474528a93c123f817e7f2a0637a88 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

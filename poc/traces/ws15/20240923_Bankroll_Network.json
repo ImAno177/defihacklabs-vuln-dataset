@@ -1,0 +1,26 @@
+{
+ "incident": "20240923_Bankroll_Network",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x564d4126af2b195ffaa7fb470ed658b1d9d07a54",
+   "address": "0x564d4126af2b195ffaa7fb470ed658b1d9d07a54",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "buyFor",
+    "sell",
+    "withdraw",
+    "myTokens",
+    "dividendsOf"
+   ],
+   "poc_trace_note": "logs/20240923_Bankroll_Network.log L95,113: labeled buyFor() executes on 0x564d4126af2b195ffaa7fb470ed658b1d9d07a54."
+  }
+ ],
+ "notes": ""
+}

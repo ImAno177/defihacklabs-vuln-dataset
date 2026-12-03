@@ -1,0 +1,20 @@
+{
+ "incident": "20200618_Bancor_Protocol",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/ethereum@0x5f58058c0ec971492166763c8c22632b583f667f",
+   "address": "0x5f58058c0ec971492166763c8c22632b583f667f",
+   "poc_trace_check": "not_in_trace",
+   "trace_entry_functions": [],
+   "poc_trace_note": "0x5f58058c0ec971492166763c8c22632b583f667f never appears in logs/20200618_Bancor_Protocol.log; attacker direct calls: 0x0eee3e3828a45f7601d5f54bf49bb01d1a9df5ea::supply(address,uint256); 0x0eee3e3828a45f7601d5f54bf49bb01d1a9df5ea::withdraw(address,uint256); 0x3212b29e33587a00fb1c83346f5dbfa69a458923::approve(address,uint256); 0x1820a4b7618bde71dce8cdc73aab6c95905fad24::setInterfaceImplementer(address,bytes32,address)."
+  }
+ ],
+ "notes": ""
+}

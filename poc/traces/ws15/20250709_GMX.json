@@ -1,0 +1,62 @@
+{
+ "incident": "20250709_GMX",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 355878384) (gas: 15437954)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/arbitrum@0x09f77e8a13de9a35a7231028187e9fd5db8a2acb",
+   "address": "0x09f77e8a13de9a35a7231028187e9fd5db8a2acb",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "createIncreaseOrder",
+    "executeIncreaseOrder",
+    "receive",
+    "createDecreaseOrder",
+    "executeDecreaseOrder",
+    "fallback/receive",
+    "minExecutionFee",
+    "increaseOrdersIndex",
+    "getIncreaseOrder",
+    "decreaseOrdersIndex",
+    "getDecreaseOrder"
+   ],
+   "poc_trace_note": "logs/20250709_GMX.log L839,1436: labeled executeDecreaseOrder() executes on 0x09f77e8a13de9a35a7231028187e9fd5db8a2acb; PoC status fail."
+  },
+  {
+   "sample_id": "defihacklabs/arbitrum@0x489ee077994b6658eafa855c308275ead8097c4a",
+   "address": "0x489ee077994b6658eafa855c308275ead8097c4a",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "setIsLeverageEnabled",
+    "setFees",
+    "increasePosition",
+    "decreasePosition",
+    "tokenToUsdMin",
+    "guaranteedUsd",
+    "gov",
+    "getMaxPrice",
+    "taxBasisPoints",
+    "stableTaxBasisPoints",
+    "mintBurnFeeBasisPoints",
+    "swapFeeBasisPoints"
+   ],
+   "poc_trace_note": "logs/20250709_GMX.log L357,608: labeled increasePosition() executes on 0x489ee077994b6658eafa855c308275ead8097c4a; PoC status fail."
+  },
+  {
+   "sample_id": "defihacklabs/arbitrum@0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c",
+   "address": "0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "executeIncreaseOrder",
+    "executeDecreaseOrder"
+   ],
+   "poc_trace_note": "logs/20250709_GMX.log L794,1391: labeled executeDecreaseOrder() executes on 0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

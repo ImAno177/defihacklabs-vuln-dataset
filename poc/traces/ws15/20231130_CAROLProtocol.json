@@ -1,0 +1,26 @@
+{
+ "incident": "20231130_CAROLProtocol",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/base@0x26fe408bbd7a490feb056da8e2d1e007938e5685",
+   "address": "0x26fe408bbd7a490feb056da8e2d1e007938e5685",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "buy",
+    "receive",
+    "stake",
+    "sell",
+    "userBalance"
+   ],
+   "poc_trace_note": "logs/20231130_CAROLProtocol.log L312: labeled sell() executes on 0x26fe408bbd7a490feb056da8e2d1e007938e5685."
+  }
+ ],
+ "notes": ""
+}

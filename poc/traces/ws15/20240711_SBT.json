@@ -1,0 +1,24 @@
+{
+ "incident": "20240711_SBT",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x2b45dd1d909c01aad96fa6b67108d691b432f351",
+   "address": "0x2b45dd1d909c01aad96fa6b67108d691b432f351",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "_Start",
+    "Buy_SBT",
+    "Loan_Get"
+   ],
+   "poc_trace_note": "logs/20240711_SBT.log L112: labeled Loan_Get() executes on 0x2b45dd1d909c01aad96fa6b67108d691b432f351."
+  }
+ ],
+ "notes": ""
+}

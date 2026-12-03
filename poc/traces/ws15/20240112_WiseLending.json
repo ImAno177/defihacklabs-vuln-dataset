@@ -1,0 +1,33 @@
+{
+ "incident": "20240112_WiseLending",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] test_poc() (block: 18983652) (gas: 10707988)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x37e49bf3749513a02fa535f0cbc383796e8107e4",
+   "address": "0x37e49bf3749513a02fa535f0cbc383796e8107e4",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "depositExactAmount",
+    "withdrawExactShares",
+    "withdrawExactAmount",
+    "borrowExactAmount",
+    "lendingPoolData",
+    "getPositionLendingShares",
+    "verifiedIsolationPool",
+    "positionLocked",
+    "isUncollateralized",
+    "getPositionBorrowTokenLength",
+    "getPositionLendingTokenLength",
+    "getPositionLendingTokenByIndex"
+   ],
+   "poc_trace_note": "logs/20240112_WiseLending.log L185,248: depositExactAmount() executes on 0x37e49bf3749513a02fa535f0cbc383796e8107e4; in the labeled source it calls _calculateShares, calculateLendingShares (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

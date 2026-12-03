@@ -1,0 +1,29 @@
+{
+ "incident": "20260911_ORB",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 121296109) (gas: 62267559)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x24b6308ab84b182d0598b73d21a42f4c2bb33c18",
+   "address": "0x24b6308ab84b182d0598b73d21a42f4c2bb33c18",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 121296109) (gas: 62267559)); 0x24b6308ab84b182d0598b73d21a42f4c2bb33c18 has no executed functions in the partial trace."
+  },
+  {
+   "sample_id": "defihacklabs/bsc@0xc4d27261c06407053cad16cb825ecc0eee7ee7d7",
+   "address": "0xc4d27261c06407053cad16cb825ecc0eee7ee7d7",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "approve"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 121296109) (gas: 62267559)); partial trace shows only approve on 0xc4d27261c06407053cad16cb825ecc0eee7ee7d7, none reaching burnLP, receive."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,22 @@
+{
+ "incident": "20260627_CookFinanceIssuance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x7db3cbaf736c049933a3af28dbed4a4442aa89d0",
+   "address": "0x7db3cbaf736c049933a3af28dbed4a4442aa89d0",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "issueWithSingleToken2"
+   ],
+   "poc_trace_note": "logs/20260627_CookFinanceIssuance.log arena json: labeled issueWithSingleToken2() executes on 0x7db3cbaf736c049933a3af28dbed4a4442aa89d0."
+  }
+ ],
+ "notes": ""
+}

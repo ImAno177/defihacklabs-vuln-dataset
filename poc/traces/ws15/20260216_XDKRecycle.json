@@ -1,0 +1,29 @@
+{
+ "incident": "20260216_XDKRecycle",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x02739be625f7a1cb196f42dceee630c394dd9faa",
+   "address": "0x02739be625f7a1cb196f42dceee630c394dd9faa",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "approve",
+    "transfer",
+    "transferFrom",
+    "recycleColdTime",
+    "lastRecycleTime",
+    "balanceOf",
+    "thisRecycleMaxBalance",
+    "thisRecycleBalance"
+   ],
+   "poc_trace_note": "logs/20260216_XDKRecycle.log L113,135: transfer() executes on 0x02739be625f7a1cb196f42dceee630c394dd9faa; in the labeled source it calls _recycleFromBlackHoleOnSell (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

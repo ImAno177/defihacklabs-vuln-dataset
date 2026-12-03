@@ -1,0 +1,23 @@
+{
+ "incident": "20220706_FlippazOne_NFT",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944",
+   "address": "0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "bid",
+    "ownerWithdrawAllTo"
+   ],
+   "poc_trace_note": "logs/20220706_FlippazOne_NFT.log L84: labeled ownerWithdrawAllTo() executes on 0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944."
+  }
+ ],
+ "notes": ""
+}

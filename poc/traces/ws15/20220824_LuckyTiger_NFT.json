@@ -1,0 +1,20 @@
+{
+ "incident": "20220824_LuckyTiger_NFT",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: Not lucky] testExploit() (block: 15403430) (gas: 6910)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967",
+   "address": "0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: Not lucky] testExploit() (block: 15403430) (gas: 6910)); 0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

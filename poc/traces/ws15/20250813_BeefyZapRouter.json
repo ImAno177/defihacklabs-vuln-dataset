@@ -1,0 +1,22 @@
+{
+ "incident": "20250813_BeefyZapRouter",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/arbitrum@0xf49f7bb6f4f50d272a0914a671895c4384696e5a",
+   "address": "0xf49f7bb6f4f50d272a0914a671895c4384696e5a",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "executeOrder"
+   ],
+   "poc_trace_note": "logs/20250813_BeefyZapRouter.log arena json: labeled executeOrder() executes on 0xf49f7bb6f4f50d272a0914a671895c4384696e5a."
+  }
+ ],
+ "notes": ""
+}

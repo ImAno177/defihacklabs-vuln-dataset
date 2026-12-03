@@ -1,0 +1,22 @@
+{
+ "incident": "20221109_BrahTOPG",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xd248b30a3207a766d318c7a87f5cf334a439446d",
+   "address": "0xd248b30a3207a766d318c7a87f5cf334a439446d",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "zapIn"
+   ],
+   "poc_trace_note": "logs/20221109_BrahTOPG.log L113: labeled zapIn() executes on 0xd248b30a3207a766d318c7a87f5cf334a439446d."
+  }
+ ],
+ "notes": ""
+}

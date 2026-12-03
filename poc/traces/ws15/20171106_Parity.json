@@ -1,0 +1,24 @@
+{
+ "incident": "20171106_Parity",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/ethereum@0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4",
+   "address": "0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "initWallet",
+    "kill",
+    "isOwner"
+   ],
+   "poc_trace_note": "logs/20171106_Parity.log L73: labeled initWallet() executes on 0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4."
+  }
+ ],
+ "notes": ""
+}

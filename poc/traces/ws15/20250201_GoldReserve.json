@@ -1,0 +1,26 @@
+{
+ "incident": "20250201_GoldReserve",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0x7c77576a2b48504ebd9ff0810d799651f68742d3",
+   "address": "0x7c77576a2b48504ebd9ff0810d799651f68742d3",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "depositProfit",
+    "mint",
+    "claimProfit",
+    "safeTransferFrom",
+    "mintPrice"
+   ],
+   "poc_trace_note": "logs/20250201_GoldReserve.log L104,119: labeled claimProfit() executes on 0x7c77576a2b48504ebd9ff0810d799651f68742d3."
+  }
+ ],
+ "notes": ""
+}

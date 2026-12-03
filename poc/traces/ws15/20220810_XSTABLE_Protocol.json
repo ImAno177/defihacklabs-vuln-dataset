@@ -1,0 +1,23 @@
+{
+ "incident": "20220810_XSTABLE_Protocol",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xb276647e70cb3b81a1ca302cf8de280ff0ce5799",
+   "address": "0xb276647e70cb3b81a1ca302cf8de280ff0ce5799",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20220810_XSTABLE_Protocol.log L100,145: transfer() executes on 0xb276647e70cb3b81a1ca302cf8de280ff0ce5799; in the labeled source it calls _getTxType, _transfer (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

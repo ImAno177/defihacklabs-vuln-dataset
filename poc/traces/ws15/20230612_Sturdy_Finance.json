@@ -1,0 +1,20 @@
+{
+ "incident": "20230612_Sturdy_Finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 17460609) (gas: 17644)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x46bea99d977f269399fb3a4637077bb35f075516",
+   "address": "0x46bea99d977f269399fb3a4637077bb35f075516",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 17460609) (gas: 17644)); 0x46bea99d977f269399fb3a4637077bb35f075516 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,22 @@
+{
+ "incident": "20250614_TSAggregatorGeneric",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xb6fa6f1dcd686f4a573fd243a6fabb4ba36ba98c",
+   "address": "0xb6fa6f1dcd686f4a573fd243a6fabb4ba36ba98c",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "swapIn"
+   ],
+   "poc_trace_note": "logs/20250614_TSAggregatorGeneric.log L96: labeled swapIn() executes on 0xb6fa6f1dcd686f4a573fd243a6fabb4ba36ba98c."
+  }
+ ],
+ "notes": ""
+}

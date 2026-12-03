@@ -1,0 +1,23 @@
+{
+ "incident": "20210308_DODO",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: FLASH_LOAN_FAILED] testExploit() (block: 12000000) (gas: 276296)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/ethereum@0x051ebd717311350f1684f89335bed4abd083a2b6",
+   "address": "0x051ebd717311350f1684f89335bed4abd083a2b6",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "flashLoan",
+    "init"
+   ],
+   "poc_trace_note": "logs/20210308_DODO.log L92,93: labeled init() executes on 0x051ebd717311350f1684f89335bed4abd083a2b6 via delegatecall to impl; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

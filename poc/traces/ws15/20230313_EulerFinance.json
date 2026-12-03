@@ -1,0 +1,31 @@
+{
+ "incident": "20230313_EulerFinance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xe025e3ca2be02316033184551d4d3aa22024d9dc",
+   "address": "0xe025e3ca2be02316033184551d4d3aa22024d9dc",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "deposit",
+    "e2bbb158",
+    "03ddf252",
+    "mint",
+    "1b2ef1ca",
+    "donateToReserves",
+    "36f022aa",
+    "withdraw",
+    "441a3e70",
+    "0x03ddf252"
+   ],
+   "poc_trace_note": "logs/20230313_EulerFinance.log L202: labeled donateToReserves() executes on 0xe025e3ca2be02316033184551d4d3aa22024d9dc."
+  }
+ ],
+ "notes": ""
+}

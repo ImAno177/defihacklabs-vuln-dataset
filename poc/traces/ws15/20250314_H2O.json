@@ -1,0 +1,24 @@
+{
+ "incident": "20250314_H2O",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: Pancake: TRANSFER_FAILED] testPoC() (block: 47454898) (gas: 130361506)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1",
+   "address": "0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "transfer",
+    "pair",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20250314_H2O.log L140: transfer() executes on 0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1; in the labeled source it calls _calulate, getRandomOnchain (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

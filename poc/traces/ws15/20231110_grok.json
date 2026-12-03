@@ -1,0 +1,27 @@
+{
+ "incident": "20231110_grok",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x8390a1da07e376ef7add4be859ba74fb83aa02d5",
+   "address": "0x8390a1da07e376ef7add4be859ba74fb83aa02d5",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "transferFrom",
+    "receive",
+    "fallback/receive",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20231110_grok.log L93,131: transfer() executes on 0x8390a1da07e376ef7add4be859ba74fb83aa02d5; in the labeled source it calls swapTokensForEth (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

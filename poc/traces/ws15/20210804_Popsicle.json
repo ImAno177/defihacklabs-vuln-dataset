@@ -1,0 +1,30 @@
+{
+ "incident": "20210804_Popsicle",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 12955000) (gas: 153985)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xc4ff55a4329f84f9bf0f5619998ab570481ebb48",
+   "address": "0xc4ff55a4329f84f9bf0f5619998ab570481ebb48",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "deposit",
+    "uniswapV3MintCallback",
+    "collectFees",
+    "transfer",
+    "withdraw",
+    "token0",
+    "token1",
+    "balanceOf",
+    "userInfo"
+   ],
+   "poc_trace_note": "logs/20210804_Popsicle.log L268,300: labeled collectFees() executes on 0xc4ff55a4329f84f9bf0f5619998ab570481ebb48; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

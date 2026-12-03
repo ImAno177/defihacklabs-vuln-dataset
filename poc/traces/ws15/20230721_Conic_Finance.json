@@ -1,0 +1,20 @@
+{
+ "incident": "20230721_Conic_Finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get account for 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2: MPP HTTP request to http://172.17.0.1:18540/ failed: HTTP request failed: error sending request: error sending request: operation timed out] te",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xbb787d6243a8d450659e09ea6fd82f1c859691e9",
+   "address": "0xbb787d6243a8d450659e09ea6fd82f1c859691e9",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get account for 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2: MPP HTTP request to http://172.17.0.1:18540/ faile); 0xbb787d6243a8d450659e09ea6fd82f1c859691e9 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

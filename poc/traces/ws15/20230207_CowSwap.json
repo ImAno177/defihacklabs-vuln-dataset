@@ -1,0 +1,22 @@
+{
+ "incident": "20230207_CowSwap",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xcd07a7695e3372acd2b2077557de93e667b92bd8",
+   "address": "0xcd07a7695e3372acd2b2077557de93e667b92bd8",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "envelope"
+   ],
+   "poc_trace_note": "logs/20230207_CowSwap.log L77: labeled envelope() executes on 0xcd07a7695e3372acd2b2077557de93e667b92bd8."
+  }
+ ],
+ "notes": ""
+}

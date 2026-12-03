@@ -1,0 +1,26 @@
+{
+ "incident": "20230203_Orion_Protocol",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xb5599f568d3f3e6113b286d010d2bca40a7745aa",
+   "address": "0xb5599f568d3f3e6113b286d010d2bca40a7745aa",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "depositAsset",
+    "swapThroughOrionPool",
+    "4729ed3c",
+    "safeAutoTransferFrom",
+    "withdraw"
+   ],
+   "poc_trace_note": "logs/20230203_Orion_Protocol.log L213,214: labeled depositAsset() executes on 0xb5599f568d3f3e6113b286d010d2bca40a7745aa via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

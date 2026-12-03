@@ -1,0 +1,27 @@
+{
+ "incident": "20230427_Silo_finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testAttack() (block: 17139470) (gas: 11720)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xcb3b879ab11f825885d5add8bf3672596d35197c",
+   "address": "0xcb3b879ab11f825885d5add8bf3672596d35197c",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "accrueInterest",
+    "deposit",
+    "borrow",
+    "assetStorage",
+    "utilizationData",
+    "siloRepository"
+   ],
+   "poc_trace_note": "logs/20230427_Silo_finance.log L258: borrow() executes on 0xcb3b879ab11f825885d5add8bf3672596d35197c; in the labeled source it calls _borrow (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

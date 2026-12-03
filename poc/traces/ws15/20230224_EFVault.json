@@ -1,0 +1,23 @@
+{
+ "incident": "20230224_EFVault",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 16696239) (gas: 344310)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xbdb515028a6fa6cd1634b5a9651184494abfd336",
+   "address": "0xbdb515028a6fa6cd1634b5a9651184494abfd336",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "balanceOf",
+    "redeem"
+   ],
+   "poc_trace_note": "logs/20230224_EFVault.log L117,118: labeled redeem() executes on 0xbdb515028a6fa6cd1634b5a9651184494abfd336 via delegatecall to impl; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,32 @@
+{
+ "incident": "20201121_Pickle_Finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 11303122) (gas: 763698)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/ethereum@0x6847259b2b3a4c17e7c43c54409810af48ba5210",
+   "address": "0x6847259b2b3a4c17e7c43c54409810af48ba5210",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "swapExactJarForJar",
+    "add_liquidity"
+   ],
+   "poc_trace_note": "logs/20201121_Pickle_Finance.log L130: labeled swapExactJarForJar() executes on 0x6847259b2b3a4c17e7c43c54409810af48ba5210; PoC status fail."
+  },
+  {
+   "sample_id": "defihacklabs/ethereum@0x6186e99d9cfb05e1fdf1b442178806e81da21dd8",
+   "address": "0x6186e99d9cfb05e1fdf1b442178806e81da21dd8",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "add_liquidity"
+   ],
+   "poc_trace_note": "logs/20201121_Pickle_Finance.log L159: labeled add_liquidity() executes on 0x6186e99d9cfb05e1fdf1b442178806e81da21dd8; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

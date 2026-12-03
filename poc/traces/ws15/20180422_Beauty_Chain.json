@@ -1,0 +1,23 @@
+{
+ "incident": "20180422_Beauty_Chain",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xc5d105e63711398af9bbff092d4b6769c82f793d",
+   "address": "0xc5d105e63711398af9bbff092d4b6769c82f793d",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "batchTransfer",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20180422_Beauty_Chain.log L82: labeled batchTransfer() executes on 0xc5d105e63711398af9bbff092d4b6769c82f793d."
+  }
+ ],
+ "notes": ""
+}

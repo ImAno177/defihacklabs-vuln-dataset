@@ -1,0 +1,22 @@
+{
+ "incident": "20240424_YIEDL",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/bsc@0x4edda16ab4f4cc46b160abc42763ba63885862a4",
+   "address": "0x4edda16ab4f4cc46b160abc42763ba63885862a4",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "redeem"
+   ],
+   "poc_trace_note": "logs/20240424_YIEDL.log L86,783: labeled redeem() executes on 0x4edda16ab4f4cc46b160abc42763ba63885862a4."
+  }
+ ],
+ "notes": ""
+}

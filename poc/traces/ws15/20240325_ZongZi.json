@@ -1,0 +1,24 @@
+{
+ "incident": "20240325_ZongZi",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/bsc@0xb7a254237e05ccca0a756f75fb78ab2df222911b",
+   "address": "0xb7a254237e05ccca0a756f75fb78ab2df222911b",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "burnToHolder",
+    "receive",
+    "receiveRewards"
+   ],
+   "poc_trace_note": "logs/20240325_ZongZi.log L264: labeled burnToHolder() executes on 0xb7a254237e05ccca0a756f75fb78ab2df222911b."
+  }
+ ],
+ "notes": ""
+}
