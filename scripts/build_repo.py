@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Build the GitHub repository tree (vulnerable samples only) from the v9 package.
 usage: build_repo.py <pkg_v9 dir> <out repo dir>"""
 import json, csv, os, re, shutil, sys, glob, collections

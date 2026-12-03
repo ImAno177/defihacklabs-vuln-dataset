@@ -1,0 +1,5 @@
+# Used by scripts/validate.py for function-scope and comment-line checks.
+# The script still runs without these (file existence, line range, categories).
+# Tested with Python 3.13; tree-sitter 0.27 needs Python 3.10+.
+tree-sitter==0.27.0
+tree-sitter-solidity==1.2.13

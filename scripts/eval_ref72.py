@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Agreement with the 72 Notion-marked samples of phuclam1908/DeFiHackLabs-dataset (smartbugs_format/vulnerabilities_notion_marked.json).
 The reference file has no LICENSE, so it is NOT bundled; pass a local copy (or our cleaned ref72_clean.json built from it).
 Compares at function level (the reference marks function declaration lines; we mark root-cause statement lines).

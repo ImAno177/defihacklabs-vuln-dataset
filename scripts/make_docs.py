@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Write AUDIT.md and stats.md from the repo tables. usage: make_docs.py <repo> <audit_section.md>"""
 import csv, json, sys, collections
 R = sys.argv[1].rstrip("/") + "/"

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Overlap of this dataset with CyberChainBench (Huang et al., Findings of EMNLP 2026), counts only.
 CyberChainBench case data is AGPL-3.0 and is NOT bundled; clone https://github.com/... (see eval/README.md) and pass its cases dir.
 usage: eval_ccb_overlap.py <labels/metadata.csv> <CyberChainBench/data/benchmark/cases> > eval/ccb_overlap_summary.md"""

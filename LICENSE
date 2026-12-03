@@ -1,30 +1,53 @@
-Licence note
-============
+Licences
+========
 
-This repository has three kinds of content, under different terms.
+This repository uses different licences for different parts. This file is the
+map. The full legal texts are in LICENSE-CC-BY-4.0 and LICENSE-MIT.
 
-1. Contract source code (everything under contracts/)
-   Each .sol file is verified on-chain source code copied as published on
-   Sourcify / block explorers. It keeps the licence its authors declared in
-   the file's SPDX-License-Identifier line (and in config.json where the
-   explorer records one). Many files are "UNLICENSED" or carry no identifier;
-   those files are included only for research and vulnerability analysis and
-   no licence is granted for them by this repository. Nothing under
-   contracts/ is relicensed here.
+1. Labels, metadata, audit records, evaluation summaries and documentation
+   (labels/, audit/, eval/, CITATION.cff, requirements.txt, and the
+   Markdown/text documentation including README.md, AUDIT.md, stats.md,
+   CONTRIBUTING.md, and this licence map)
 
-2. Third-party material that is referenced, not copied
+   Copyright (c) 2026 Chí Dương
+
+   Licensed under the Creative Commons Attribution 4.0 International Licence
+   (CC BY 4.0). You are free to share and adapt this material, even
+   commercially, provided you give appropriate credit, provide a link to the
+   licence, and indicate if changes were made. See LICENSE-CC-BY-4.0 or
+   https://creativecommons.org/licenses/by/4.0/
+
+2. Scripts (everything under scripts/)
+
+   Copyright (c) 2026 Chí Dương
+
+   Licensed under the MIT Licence. See LICENSE-MIT.
+
+3. Contract source code (everything under contracts/)
+
+   Each .sol file is verified on-chain source copied as published on Sourcify
+   or a block explorer. It keeps the licence its authors declared in the
+   file's SPDX-License-Identifier line (and in config.json where the explorer
+   recorded one). Nothing under contracts/ is relicensed here.
+
+   Files marked UNLICENSED, or that carry no licence identifier, remain the
+   copyright of their authors. They are included only for research and
+   vulnerability analysis; this repository grants no licence to those files.
+
+4. Third-party acknowledgements (referenced, not relicensed)
+
    - DeFiHackLabs (https://github.com/SunWeb3Sec/DeFiHackLabs, commit
      8a2b37f17377c1c7584cfbe63621dbe01200cfaf) is Apache-2.0. Its PoC exploit
      files are NOT included; only incident names, PoC file paths/links and
      facts derived from reading them are used. See its LICENSE for terms.
-   - HelayLiu/AccessControlVulnerabilities (commit a96ad42a1a974b635f9ddecc9025c74f8a9a566f)
-     is MIT; the access-control sample list and type tags come from it.
-   - CyberChainBench case data (AGPL-3.0) and phuclam1908/DeFiHackLabs-dataset
-     (no licence file) are NOT redistributed; eval/ holds only counts and
-     public contract addresses derived from comparing against them.
+   - HelayLiu/AccessControlVulnerabilities (commit
+     a96ad42a1a974b635f9ddecc9025c74f8a9a566f) is MIT; the access-control
+     sample list and type tags come from it.
+   - CyberChainBench case data (AGPL-3.0) and
+     phuclam1908/DeFiHackLabs-dataset (no licence file) are NOT
+     redistributed. eval/ holds only counts and public contract addresses
+     derived from comparing against them.
 
-3. Labels, audit records, documentation and scripts
-   (labels/, audit/, eval/, scripts/, *.md)
-   No licence has been chosen yet for these files; the repository owner
-   decides. Until then, all rights are reserved by the owner, and the
-   attribution obligations of the sources above still apply.
+Attribution for the labels and documentation should name this repository
+and the sources above that you also rely on (in particular DeFiHackLabs
+when you use incident names or PoC links).
