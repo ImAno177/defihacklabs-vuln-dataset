@@ -1,0 +1,2522 @@
+{
+  "ContractName": "ResupplyPair",
+  "CompilerVersion": "v0.8.28+commit.7893614a",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "cancun",
+  "optimize": true,
+  "via-ir": true,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x6e90c85a495d54c6d7e1f3400fef1f6e59f86bd6",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "6670150",
+  "verifiedAt": "2025-06-26T06:51:23Z",
+  "source_files": [
+    "src/protocol/ResupplyPair.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+    "node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol",
+    "src/protocol/pair/ResupplyPairConstants.sol",
+    "src/protocol/pair/ResupplyPairCore.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "src/libraries/VaultAccount.sol",
+    "src/interfaces/IRateCalculator.sol",
+    "src/interfaces/ISwapper.sol",
+    "src/interfaces/IFeeDeposit.sol",
+    "src/interfaces/IResupplyRegistry.sol",
+    "src/interfaces/IConvexStaking.sol",
+    "src/dependencies/EpochTracker.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "node_modules/@openzeppelin/contracts/utils/Context.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "src/interfaces/IOracle.sol",
+    "src/interfaces/ILiquidationHandler.sol",
+    "src/protocol/RewardDistributorMultiEpoch.sol",
+    "src/protocol/WriteOffToken.sol",
+    "src/interfaces/IERC4626.sol",
+    "src/dependencies/CoreOwnable.sol",
+    "src/interfaces/IMintable.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/IERC1363.sol",
+    "src/interfaces/ICore.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/IERC20.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/IERC165.sol",
+    "src/interfaces/IAuthHook.sol",
+    "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_core",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_configData",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "_immutables",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "_customConfigData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "BadSwapper",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "BorrowerSolvent",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "FeesAlreadyDistributed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "IncorrectStakeBalance",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "Insolvent",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "_borrow",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_collateral",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_exchangeRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "InsufficientBorrowAmount",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InsufficientDebtAvailable",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "_assets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_request",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "InsufficientDebtToRedeem",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidLiquidator",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidParameter",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidPath",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "_expected",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_actual",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "InvalidReceiver",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidRedemptionHandler",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "MinimumRedemption",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "OnlyProtocolOrOwner",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "SafeCastOverflowedUintDowncast",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "bits",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "SafeERC20FailedOperation",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "SlippageTooHigh",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "_minOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_actual",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "AddCollateral",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "collateralAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "AddInterest",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "interestEarned",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "rate",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Borrow",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_receiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_borrowAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_sharesAdded",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_mintFees",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LeveragedPosition",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_swapperAddress",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "_borrowAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_borrowShares",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_initialUnderlyingAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_amountCollateralOut",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Liquidate",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_collateralForLiquidator",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_sharesLiquidated",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_amountLiquidatorToRepay",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "NewEpoch",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_epoch",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Redeemed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_caller",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_collateralFreed",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_protocolFee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_debtReduction",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RemoveCollateral",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_collateralAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_receiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Repay",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "payer",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amountToRepay",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "shares",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RepayWithCollateral",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_swapperAddress",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "_collateralToSwap",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_amountAssetOut",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_sharesRepaid",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RewardAdded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_rewardToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RewardInvalidated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_rewardToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RewardPaid",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_rewardToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_receiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_rewardAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RewardRedirected",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_forward",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetBorrowLimit",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "limit",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetConvexPool",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "pid",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetLiquidationFees",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldLiquidationFee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "newLiquidationFee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetMaxLTV",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldMaxLTV",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "newMaxLTV",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetMinimumBorrowAmount",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "min",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetMinimumLeftover",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "min",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetMinimumRedemption",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "min",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetMintFees",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldMintFee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "newMintFee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetOracleInfo",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldOracle",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "newOracle",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetProtocolRedemptionFee",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "fee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetRateCalculator",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldRateCalculator",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "newRateCalculator",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetSwapper",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "swapper",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "approval",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "UpdateExchangeRate",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "exchangeRate",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "UpdateRate",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldRatePerSec",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "oldShares",
+          "type": "uint128",
+          "indexed": false,
+          "internalType": "uint128"
+        },
+        {
+          "name": "newRatePerSec",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "newShares",
+          "type": "uint128",
+          "indexed": false,
+          "internalType": "uint128"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "WithdrawFees",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "recipient",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "interestFees",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "otherFees",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "CRV",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "CVX",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "EXCHANGE_PRECISION",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "LIQ_PRECISION",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "LTV_PRECISION",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "PAIR_DECIMALS",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "RATE_PRECISION",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "SHARE_REFACTOR_PRECISION",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "addCollateral",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_borrower",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "addCollateralVault",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_collateralAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_borrower",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "addExtraReward",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "addInterest",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_returnAccounting",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_interestEarned",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_currentRateInfo",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "lastTimestamp",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "ratePerSec",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "lastShares",
+              "type": "uint128",
+              "internalType": "uint128"
+            }
+          ],
+          "internalType": "struct ResupplyPairCore.CurrentRateInfo"
+        },
+        {
+          "name": "_claimableFees",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_totalBorrow",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "amount",
+              "type": "uint128",
+              "internalType": "uint128"
+            },
+            {
+              "name": "shares",
+              "type": "uint128",
+              "internalType": "uint128"
+            }
+          ],
+          "internalType": "struct VaultAccount"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "borrow",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_borrowAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_underlyingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_receiver",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "borrowLimit",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "claimableFees",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "claimableOtherFees",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "claimable_reward",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "collateral",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IERC20"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "convexBooster",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "convexPid",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "core",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ICore"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "currentRateInfo",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "lastTimestamp",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "ratePerSec",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "lastShares",
+          "type": "uint128",
+          "internalType": "uint128"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "currentRewardEpoch",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "currentUtilization",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "earned",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "claimable",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "token",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct RewardDistributorMultiEpoch.EarnedData[]"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "epochLength",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "exchangeRateInfo",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "oracle",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "lastTimestamp",
+          "type": "uint96",
+          "internalType": "uint96"
+        },
+        {
+          "name": "exchangeRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getConstants",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "_LTV_PRECISION",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_LIQ_PRECISION",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_EXCHANGE_PRECISION",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_RATE_PRECISION",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "getEpoch",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "epoch",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPairAccounting",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "_claimableFees",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_totalBorrowAmount",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "_totalBorrowShares",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "_totalCollateral",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getReward",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_forwardTo",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getReward",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getUserSnapshot",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_address",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_borrowShares",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_collateralBalance",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "global_reward_integral",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "invalidateReward",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "lastFeeEpoch",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "leveragedPosition",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_swapperAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_borrowAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_initialUnderlyingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_amountCollateralOutMin",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_path",
+          "type": "address[]",
+          "internalType": "address[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_totalCollateralBalance",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "liquidate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_borrower",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_collateralForLiquidator",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "liquidationFee",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "maxLTV",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "maxRewards",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "minimumBorrowAmount",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "minimumLeftoverDebt",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "minimumRedemption",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "mintFee",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "name",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "pause",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "previewAddInterest",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "_interestEarned",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_newCurrentRateInfo",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "lastTimestamp",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "ratePerSec",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "lastShares",
+              "type": "uint128",
+              "internalType": "uint128"
+            }
+          ],
+          "internalType": "struct ResupplyPairCore.CurrentRateInfo"
+        },
+        {
+          "name": "_claimableFees",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_totalBorrow",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "amount",
+              "type": "uint128",
+              "internalType": "uint128"
+            },
+            {
+              "name": "shares",
+              "type": "uint128",
+              "internalType": "uint128"
+            }
+          ],
+          "internalType": "struct VaultAccount"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "protocolRedemptionFee",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "rateCalculator",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IRateCalculator"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "redeemCollateral",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_caller",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_totalFeePct",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_receiver",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_collateralToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_collateralFreed",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "redemptionWriteOff",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract WriteOffToken"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "registry",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "removeCollateral",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_collateralAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_receiver",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "removeCollateralVault",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_collateralAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_receiver",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "repay",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_borrower",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_amountToRepay",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "repayWithCollateral",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_swapperAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_collateralToSwap",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_amountOutMin",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_path",
+          "type": "address[]",
+          "internalType": "address[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "rewardLength",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "rewardMap",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "rewardRedirect",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "reward_integral_for",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "rewards",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reward_token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "is_non_claimable",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "reward_remaining",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "setBorrowLimit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_limit",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setConvexPool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pid",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setLiquidationFees",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_newLiquidationFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setMaxLTV",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_newMaxLTV",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setMinimumBorrowAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_min",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setMinimumLeftoverDebt",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_min",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setMinimumRedemption",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_min",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setMintFees",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_newMintFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setOracle",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_newOracle",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setProtocolRedemptionFee",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_fee",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setRateCalculator",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_newRateCalculator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_updateInterest",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setRewardRedirect",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_to",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setSwapper",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_swapper",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_approval",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "startTime",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "swappers",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "toBorrowAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_roundUp",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "_previewInterest",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "toBorrowShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_roundUp",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "_previewInterest",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "totalBorrow",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "amount",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "shares",
+          "type": "uint128",
+          "internalType": "uint128"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "totalCollateral",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "_totalCollateralBalance",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "totalDebtAvailable",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "underlying",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IERC20"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "unpause",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updateExchangeRate",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "_exchangeRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "userBorrowShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "borrowShares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "userCollateralBalance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_collateralAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "userRewardEpoch",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "user_checkpoint",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_epochloops",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "version",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "_major",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_minor",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_patch",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "withdrawFees",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "_fees",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_otherFees",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

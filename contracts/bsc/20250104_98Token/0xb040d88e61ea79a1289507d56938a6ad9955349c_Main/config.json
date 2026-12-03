@@ -1,0 +1,27 @@
+{
+  "ContractName": "Main",
+  "CompilerVersion": "v0.8.25+commit.b61c2a91",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "cancun",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xb040d88e61ea79a1289507d56938a6ad9955349c",
+  "fork_block": 45462897,
+  "slot_read": "skipped",
+  "source_files": [
+    "Context.sol",
+    "IERC1363.sol",
+    "IERC165.sol",
+    "IERC20.sol",
+    "Main.sol",
+    "Ownable.sol",
+    "SafeERC20.sol"
+  ],
+  "implementation_source_files": []
+}

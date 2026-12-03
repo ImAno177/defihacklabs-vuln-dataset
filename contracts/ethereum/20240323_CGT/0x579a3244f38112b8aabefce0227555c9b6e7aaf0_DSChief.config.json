@@ -1,0 +1,21 @@
+{
+  "ContractName": "DSChief",
+  "CompilerVersion": "v0.5.12+commit.7709ece9",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "petersburg",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "routescan",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x579a3244f38112b8aabefce0227555c9b6e7aaf0",
+  "fork_block": 19498910,
+  "slot_read": "skipped",
+  "source_files": [
+    "DSChief.sol"
+  ],
+  "implementation_source_files": []
+}

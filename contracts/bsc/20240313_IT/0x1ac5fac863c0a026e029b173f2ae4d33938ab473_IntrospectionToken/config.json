@@ -1,0 +1,25 @@
+{
+  "ContractName": "IntrospectionToken",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x1ac5fac863c0a026e029b173f2ae4d33938ab473",
+  "fork_block": 36934258,
+  "slot_read": "skipped",
+  "source_files": [
+    "project_/contracts/bsc/BEP20.sol",
+    "project_/contracts/bsc/IBEP20.sol",
+    "project_/contracts/bsc/SafeMath.sol",
+    "project_/contracts/bsc/BEP20Detailed.sol",
+    "project_/contracts/bsc/IntrospectionToken.sol"
+  ],
+  "implementation_source_files": []
+}

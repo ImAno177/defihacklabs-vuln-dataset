@@ -1,0 +1,12 @@
+{
+  "CompilerVersion": "v0.8.19+commit.c7dfd78e",
+  "ContractName": "VirtualAccount",
+  "via-ir": true,
+  "optimize": true,
+  "ContractNames": [
+    "VirtualAccount",
+    "RootPort"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

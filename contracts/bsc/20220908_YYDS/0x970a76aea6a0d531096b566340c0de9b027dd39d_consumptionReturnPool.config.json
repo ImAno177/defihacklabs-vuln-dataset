@@ -1,0 +1,21 @@
+{
+  "ContractName": "consumptionReturnPool",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x970a76aea6a0d531096b566340c0de9b027dd39d",
+  "fork_block": 21157025,
+  "slot_read": "skipped",
+  "source_files": [
+    "consumptionReturnPool.sol"
+  ],
+  "implementation_source_files": []
+}

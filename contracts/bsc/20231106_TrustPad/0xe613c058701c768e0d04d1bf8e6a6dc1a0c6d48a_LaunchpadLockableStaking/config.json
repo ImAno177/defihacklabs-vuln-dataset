@@ -1,0 +1,52 @@
+{
+  "ContractName": "LaunchpadLockableStaking",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x129f4ac88b0446f9b46b176c93531e6cf4687657",
+  "Implementations": [
+    "0x1ae963ca474b80d1f5b16d8ce3a0798590a4ae96"
+  ],
+  "implementation_at_hack": "0x129f4ac88b0446f9b46b176c93531e6cf4687657",
+  "source_origin": "sourcify_full",
+  "implementation_latest": "0x1ae963ca474b80d1f5b16d8ce3a0798590a4ae96",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.2+commit.661d1103",
+  "proxy_source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xe613c058701c768e0d04d1bf8e6a6dc1a0c6d48a",
+  "fork_block": 33260104,
+  "slot_read": "ok",
+  "source_files": [
+    "TransparentUpgradeableProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/IAccessControlUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20PermitUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/introspection/IERC165Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/math/MathUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/math/SignedMathUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts/access/Ownable.sol",
+    "implementation_source/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "implementation_source/@openzeppelin/contracts/utils/Context.sol",
+    "implementation_source/contracts/AdminableUpgradeable.sol",
+    "implementation_source/contracts/interfaces/ILevelManager.sol",
+    "implementation_source/contracts/interfaces/IMigrationPool.sol",
+    "implementation_source/contracts/staking/IStaking.sol",
+    "implementation_source/contracts/staking/IStakingLockable.sol",
+    "implementation_source/contracts/staking/LaunchpadLockableStaking.sol",
+    "implementation_source/contracts/staking/StandaloneTreasury.sol"
+  ]
+}

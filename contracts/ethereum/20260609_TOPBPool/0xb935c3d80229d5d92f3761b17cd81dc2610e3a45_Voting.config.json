@@ -1,0 +1,21 @@
+{
+  "ContractName": "Voting",
+  "CompilerVersion": "v0.4.24+commit.e67f0147",
+  "OptimizationUsed": "1",
+  "Runs": "10000",
+  "EVMVersion": "byzantium",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xb935c3d80229d5d92f3761b17cd81dc2610e3a45",
+  "fork_block": 25279891,
+  "slot_read": "skipped",
+  "source_files": [
+    "Voting.sol"
+  ],
+  "implementation_source_files": []
+}

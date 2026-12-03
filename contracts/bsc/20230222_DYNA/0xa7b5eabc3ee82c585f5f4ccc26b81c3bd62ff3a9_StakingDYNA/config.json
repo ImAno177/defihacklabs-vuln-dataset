@@ -1,0 +1,25 @@
+{
+  "ContractName": "StakingDYNA",
+  "CompilerVersion": "v0.8.13+commit.abaa5c0e",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+  "fork_block": 25879486,
+  "slot_read": "skipped",
+  "source_files": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/utils/math/SafeMath.sol",
+    "contracts/staking/StakingDYNA.sol"
+  ],
+  "implementation_source_files": []
+}

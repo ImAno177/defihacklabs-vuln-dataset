@@ -1,0 +1,21 @@
+{
+  "ContractName": "StrategySyrup",
+  "CompilerVersion": "v0.6.6+commit.6c089d02",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xc2562dd7e4caee53df0f9cd7d4dddaa53bcd3d9b",
+  "fork_block": 22832427,
+  "slot_read": "skipped",
+  "source_files": [
+    "StrategySyrup.sol"
+  ],
+  "implementation_source_files": []
+}

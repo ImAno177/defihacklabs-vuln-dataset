@@ -1,0 +1,44 @@
+{
+  "ContractName": "GymSinglePool",
+  "CompilerVersion": "v0.8.12+commit.f00d7308",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+  "Implementations": [
+    "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3"
+  ],
+  "implementation_at_hack": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+  "source_origin": "sourcify_full",
+  "implementation_latest": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.2+commit.661d1103",
+  "proxy_source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xa8987285e100a8b557f06a7889f79e0064b359f2",
+  "fork_block": 18501049,
+  "slot_read": "ok",
+  "source_files": [
+    "TransparentUpgradeableProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "implementation_source/@quant-finance/solidity-datetime/contracts/DateTime.sol",
+    "implementation_source/contracts/GymSinglePool.sol",
+    "implementation_source/contracts/interfaces/IERC20Burnable.sol",
+    "implementation_source/contracts/interfaces/IGymMLM.sol",
+    "implementation_source/contracts/interfaces/IPancakeFactory.sol",
+    "implementation_source/contracts/interfaces/IPancakePair.sol",
+    "implementation_source/contracts/interfaces/IPancakeRouter01.sol",
+    "implementation_source/contracts/interfaces/IPancakeRouter02.sol",
+    "implementation_source/contracts/interfaces/IWETH.sol"
+  ]
+}

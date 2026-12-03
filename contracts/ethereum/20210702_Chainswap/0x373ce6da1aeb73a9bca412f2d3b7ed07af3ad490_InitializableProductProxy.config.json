@@ -1,0 +1,21 @@
+{
+  "ContractName": "InitializableProductProxy",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "unknown",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x373ce6da1aeb73a9bca412f2d3b7ed07af3ad490",
+  "fork_block": 12751487,
+  "slot_read": "empty",
+  "source_files": [
+    "InitializableProductProxy.sol"
+  ],
+  "implementation_source_files": []
+}

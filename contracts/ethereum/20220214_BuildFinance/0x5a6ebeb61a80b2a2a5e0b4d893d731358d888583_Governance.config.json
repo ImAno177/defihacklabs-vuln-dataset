@@ -1,0 +1,21 @@
+{
+  "ContractName": "Governance",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583",
+  "fork_block": 14235712,
+  "slot_read": "skipped",
+  "source_files": [
+    "Governance.sol"
+  ],
+  "implementation_source_files": []
+}

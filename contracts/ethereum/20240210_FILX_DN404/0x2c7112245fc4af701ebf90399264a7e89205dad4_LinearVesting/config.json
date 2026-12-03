@@ -1,0 +1,116 @@
+{
+  "ContractName": "LinearVesting",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x2c7112245fc4af701ebf90399264a7e89205dad4",
+  "Proxy": "1",
+  "Implementation": "0xe58acb560fc33e283ab70c700a0f2eed0e333e0a",
+  "Implementations": [
+    "0xe58acb560fc33e283ab70c700a0f2eed0e333e0a"
+  ],
+  "proxyType": "EIP1967Proxy",
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "1951422",
+  "verifiedAt": "2024-08-08T14:14:31Z",
+  "source_files": [
+    "@openzeppelin/contracts/proxy/Proxy.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/StorageSlot.sol",
+    "@openzeppelin/contracts/interfaces/IERC1967.sol",
+    "@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+    "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+    "@openzeppelin/contracts/proxy/ERC1967/ERC1967Upgrade.sol",
+    "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/proxy/beacon/BeaconProxy.sol",
+    "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol",
+    "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol",
+    "@openzeppelin/contracts/utils/Context.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_logic",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "admin_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "AdminChanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousAdmin",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "newAdmin",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BeaconUpgraded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "beacon",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Upgraded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "implementation",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "fallback",
+      "stateMutability": "payable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ],
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.9+commit.e5eed63a"
+}

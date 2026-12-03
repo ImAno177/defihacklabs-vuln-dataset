@@ -1,0 +1,11 @@
+{
+  "CompilerVersion": "v0.8.20+commit.c7dfd78e",
+  "ContractName": "WildcatMarketConfig",
+  "via-ir": true,
+  "optimize": true,
+  "ContractNames": [
+    "WildcatMarketConfig"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

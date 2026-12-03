@@ -1,0 +1,53 @@
+{
+  "ContractName": "QBridgeHandler",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x80d1486ef600cc56d4df9ed33baf53c60d5a629b",
+  "Implementations": [
+    "0x80d1486ef600cc56d4df9ed33baf53c60d5a629b"
+  ],
+  "implementation_at_hack": "0x80d1486ef600cc56d4df9ed33baf53c60d5a629b",
+  "source_origin": "sourcify_partial",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.2+commit.661d1103",
+  "proxy_source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x17b7163cf1dbd286e262ddc68b553d899b93f526",
+  "fork_block": 14090169,
+  "slot_read": "ok",
+  "source_files": [
+    "@openzeppelin/contracts/proxy/Proxy.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/StorageSlot.sol",
+    "@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+    "@openzeppelin/contracts/proxy/ERC1967/ERC1967Upgrade.sol",
+    "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+    "contracts/import.sol",
+    "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+    "contracts/test/Proxiable.sol",
+    "@openzeppelin/contracts/proxy/beacon/BeaconProxy.sol",
+    "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/contracts/library/SafeToken.sol",
+    "implementation_source/contracts/bridge/QBridgeToken.sol",
+    "implementation_source/contracts/bridge/QBridgeHandler.sol",
+    "implementation_source/contracts/library/BEP20Upgradeable.sol",
+    "implementation_source/contracts/interfaces/IQBridgeHandler.sol",
+    "implementation_source/@openzeppelin/contracts/math/SafeMath.sol",
+    "implementation_source/contracts/interfaces/IQBridgeDelegator.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/Initializable.sol",
+    "implementation_source/@pancakeswap/pancake-swap-lib/contracts/token/BEP20/IBEP20.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+  ]
+}

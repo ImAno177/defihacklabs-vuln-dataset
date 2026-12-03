@@ -1,0 +1,636 @@
+{
+  "ContractName": "YodlRouter",
+  "CompilerVersion": "v0.8.26+commit.8a97fa7a",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "2830616",
+  "verifiedAt": "2024-08-08T16:39:31Z",
+  "source_files": [
+    "src/AbstractYodlRouter.sol",
+    "src/interfaces/IBeforeHook.sol",
+    "src/interfaces/ICurveRouter.sol",
+    "src/routers/YodlCurveRouter.sol",
+    "src/chains/EthereumYodlRouter.sol",
+    "src/routers/YodlUniswapRouter.sol",
+    "src/routers/YodlTransferRouter.sol",
+    "lib/v3-periphery/contracts/interfaces/IMulticall.sol",
+    "lib/v3-periphery/contracts/interfaces/ISelfPermit.sol",
+    "lib/v3-periphery/contracts/libraries/TransferHelper.sol",
+    "lib/v3-periphery/contracts/interfaces/external/IWETH9.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "lib/swap-router-contracts/contracts/interfaces/ISwapRouter02.sol",
+    "lib/swap-router-contracts/contracts/interfaces/IV2SwapRouter.sol",
+    "lib/swap-router-contracts/contracts/interfaces/IV3SwapRouter.sol",
+    "lib/swap-router-contracts/contracts/interfaces/IApproveAndCall.sol",
+    "lib/v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+    "lib/swap-router-contracts/contracts/interfaces/IMulticallExtended.sol",
+    "lib/chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "Convert",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "priceFeed0",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "priceFeed1",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "exchangeRate0",
+          "type": "int256",
+          "indexed": false,
+          "internalType": "int256"
+        },
+        {
+          "name": "exchangeRate1",
+          "type": "int256",
+          "indexed": false,
+          "internalType": "int256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Yodl",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "receiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "fees",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "memo",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "YodlNativeTokenTransfer",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "receiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "MAX_EXTRA_FEE_BPS",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "NATIVE_TOKEN",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "calculateFee",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "feeBps",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "exchangeRate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "priceFeeds",
+          "type": "address[2]",
+          "internalType": "address[2]"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "converted",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "priceFeedsUsed",
+          "type": "address[2]",
+          "internalType": "address[2]"
+        },
+        {
+          "name": "prices",
+          "type": "int256[2]",
+          "internalType": "int256[2]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "sweep",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferFee",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "feeBps",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "from",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "uniswapRouter",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ISwapRouter02"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "version",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "wrappedNativeToken",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IWETH9"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "yodlFeeBps",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "yodlFeeTreasury",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "yodlWithCurve",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "params",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "sender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "amountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "memo",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "route",
+              "type": "address[9]",
+              "internalType": "address[9]"
+            },
+            {
+              "name": "swapParams",
+              "type": "uint256[3][4]",
+              "internalType": "uint256[3][4]"
+            },
+            {
+              "name": "factoryAddresses",
+              "type": "address[4]",
+              "internalType": "address[4]"
+            },
+            {
+              "name": "priceFeeds",
+              "type": "address[2]",
+              "internalType": "address[2]"
+            },
+            {
+              "name": "extraFeeReceiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "extraFeeBps",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "yd",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "yAppList",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "yApp",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "sessionId",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "payload",
+                  "type": "bytes[]",
+                  "internalType": "bytes[]"
+                }
+              ],
+              "internalType": "struct AbstractYodlRouter.YApp[]"
+            }
+          ],
+          "internalType": "struct YodlCurveRouter.YodlCurveParams"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "yodlWithToken",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "params",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "memo",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "priceFeeds",
+              "type": "address[2]",
+              "internalType": "address[2]"
+            },
+            {
+              "name": "token",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "extraFeeReceiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "extraFeeBps",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "yd",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "yAppList",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "yApp",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "sessionId",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "payload",
+                  "type": "bytes[]",
+                  "internalType": "bytes[]"
+                }
+              ],
+              "internalType": "struct AbstractYodlRouter.YApp[]"
+            }
+          ],
+          "internalType": "struct YodlTransferRouter.YodlTransferParams"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "yodlWithUniswap",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "params",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "sender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "amountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "memo",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "path",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "priceFeeds",
+              "type": "address[2]",
+              "internalType": "address[2]"
+            },
+            {
+              "name": "extraFeeReceiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "extraFeeBps",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "swapType",
+              "type": "uint8",
+              "internalType": "enum YodlUniswapRouter.SwapType"
+            },
+            {
+              "name": "yd",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "yAppList",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "yApp",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "sessionId",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "payload",
+                  "type": "bytes[]",
+                  "internalType": "bytes[]"
+                }
+              ],
+              "internalType": "struct AbstractYodlRouter.YApp[]"
+            }
+          ],
+          "internalType": "struct YodlUniswapRouter.YodlUniswapParams"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}

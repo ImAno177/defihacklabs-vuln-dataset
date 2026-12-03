@@ -1,0 +1,49 @@
+{
+  "ContractName": "BunnyMinterV2",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+  "Implementations": [
+    "0x919b5653602767dda80ff8ccf110938a80f8aa02"
+  ],
+  "implementation_at_hack": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+  "source_origin": "sourcify_partial",
+  "implementation_latest": "0x919b5653602767dda80ff8ccf110938a80f8aa02",
+  "ProxyContractName": "AdminUpgradeabilityProxy",
+  "ProxyCompilerVersion": "v0.6.12+commit.27d51765",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x8cb88701790f650f273c8bb2cc4c5f439cd65219",
+  "fork_block": 7556330,
+  "slot_read": "ok",
+  "source_files": [
+    "AdminUpgradeabilityProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/Initializable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "implementation_source/@pancakeswap/pancake-swap-lib/contracts/GSN/Context.sol",
+    "implementation_source/@pancakeswap/pancake-swap-lib/contracts/access/Ownable.sol",
+    "implementation_source/@pancakeswap/pancake-swap-lib/contracts/math/SafeMath.sol",
+    "implementation_source/@pancakeswap/pancake-swap-lib/contracts/token/BEP20/BEP20.sol",
+    "implementation_source/@pancakeswap/pancake-swap-lib/contracts/token/BEP20/IBEP20.sol",
+    "implementation_source/@pancakeswap/pancake-swap-lib/contracts/token/BEP20/SafeBEP20.sol",
+    "implementation_source/@pancakeswap/pancake-swap-lib/contracts/utils/Address.sol",
+    "implementation_source/contracts/bunny/BunnyMinterV2.sol",
+    "implementation_source/contracts/dashboard/calculator/PriceCalculatorBSC.sol",
+    "implementation_source/contracts/interfaces/AggregatorV3Interface.sol",
+    "implementation_source/contracts/interfaces/IBunnyMinterV2.sol",
+    "implementation_source/contracts/interfaces/IPancakeFactory.sol",
+    "implementation_source/contracts/interfaces/IPancakePair.sol",
+    "implementation_source/contracts/interfaces/IPancakeRouter01.sol",
+    "implementation_source/contracts/interfaces/IPancakeRouter02.sol",
+    "implementation_source/contracts/interfaces/IPriceCalculator.sol",
+    "implementation_source/contracts/interfaces/IStakingRewards.sol",
+    "implementation_source/contracts/zap/ZapBSC.sol"
+  ]
+}

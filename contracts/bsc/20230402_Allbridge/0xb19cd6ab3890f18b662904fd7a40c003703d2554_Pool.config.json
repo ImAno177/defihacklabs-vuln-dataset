@@ -1,0 +1,21 @@
+{
+  "ContractName": "Pool",
+  "CompilerVersion": "v0.8.9+commit.e5eed63a",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xb19cd6ab3890f18b662904fd7a40c003703d2554",
+  "fork_block": 26982067,
+  "slot_read": "skipped",
+  "source_files": [
+    "Pool.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,29 @@
+{
+  "ContractName": "CErc20Delegate",
+  "CompilerVersion": "v0.5.16+commit.9c3226ce",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "default",
+  "Proxy": "1",
+  "Implementation": "0xfcd8570ad81e6c77b8d252bebeba62ed980bd64d",
+  "Implementations": [
+    "0xb426c1b7fabea9ea6a273e8427040568a8c7df13"
+  ],
+  "implementation_at_hack": "0xfcd8570ad81e6c77b8d252bebeba62ed980bd64d",
+  "source_origin": "sourcify_partial",
+  "implementation_latest": "0xb426c1b7fabea9ea6a273e8427040568a8c7df13",
+  "ProxyContractName": "CErc20Delegator",
+  "ProxyCompilerVersion": "v0.5.16+commit.9c3226ce",
+  "proxy_source_origin": "blockscout",
+  "chain": "gnosis",
+  "chainId": 100,
+  "address": "0x243e33aa7f6787154a8e59d3c27a66db3f8818ee",
+  "fork_block": 21120319,
+  "slot_read": "ok",
+  "source_files": [
+    "CErc20Delegator.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/Contract.sol"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "ContractName": "LpMigration",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xb4e47c13db187d54839cd1e08422af57e5348fc1",
+  "fork_block": 28708273,
+  "slot_read": "skipped",
+  "source_files": [
+    "LpMigration.sol"
+  ],
+  "implementation_source_files": []
+}

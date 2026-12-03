@@ -1,0 +1,21 @@
+{
+  "ContractName": "YVCrv3CryptoFeed",
+  "CompilerVersion": "v0.8.13+commit.abaa5c0e",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xe8b3bc58774857732c6c1147bfc9b9e5fb6f427c",
+  "fork_block": 14972418,
+  "slot_read": "skipped",
+  "source_files": [
+    "YVCrv3CryptoFeed.sol"
+  ],
+  "implementation_source_files": []
+}

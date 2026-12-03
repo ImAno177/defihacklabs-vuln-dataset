@@ -1,0 +1,21 @@
+{
+  "ContractName": "VistaFinance",
+  "CompilerVersion": "v0.8.18+commit.87f61d96",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x493361d6164093936c86dcb35ad03b4c0d032076",
+  "fork_block": 43305237,
+  "slot_read": "skipped",
+  "source_files": [
+    "VistaFinance.sol"
+  ],
+  "implementation_source_files": []
+}

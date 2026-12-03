@@ -1,0 +1,28 @@
+{
+  "ContractName": "BonfireSwap",
+  "CompilerVersion": "v0.8.7+commit.e28d00a7",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x17e801e17cefc6334059189c178d4783830e03d3",
+  "fork_block": 122003953,
+  "slot_read": "skipped",
+  "source_files": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@uniswap/v2-core/contracts/interfaces/IUniswapV2Pair.sol",
+    "@uniswap/v2-periphery/contracts/interfaces/IWETH.sol",
+    "contracts/BonfireSwap.sol"
+  ],
+  "implementation_source_files": []
+}

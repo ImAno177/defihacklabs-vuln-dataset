@@ -1,0 +1,30 @@
+{
+  "ContractName": "MasterChef",
+  "CompilerVersion": "v0.8.4+commit.c7e474f2",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xa3fdf7f376f4bfd38d7c4a5cf8aab4de68792fd4",
+  "fork_block": 9545966,
+  "slot_read": "skipped",
+  "source_files": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "contracts/interfaces/IBurnable.sol",
+    "contracts/interfaces/IMintable.sol",
+    "contracts/staking/MasterChef.sol",
+    "contracts/staking/SushiBar.sol",
+    "contracts/tokens/LEVToken.sol",
+    "hardhat/console.sol"
+  ],
+  "implementation_source_files": []
+}

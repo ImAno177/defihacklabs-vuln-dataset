@@ -1,0 +1,21 @@
+{
+  "ContractName": "Wallet",
+  "CompilerVersion": "v0.4.9+commit.364da425",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "default",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "blockscout",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xbec591de75b8699a3ba52f073428822d0bfc0d7e",
+  "fork_block": 4043799,
+  "slot_read": "skipped",
+  "source_files": [
+    "Wallet.sol"
+  ],
+  "implementation_source_files": []
+}

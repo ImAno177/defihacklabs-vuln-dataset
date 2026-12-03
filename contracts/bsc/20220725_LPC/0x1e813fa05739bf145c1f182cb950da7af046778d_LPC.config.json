@@ -1,0 +1,21 @@
+{
+  "ContractName": "LPC",
+  "CompilerVersion": "v0.8.4+commit.c7e474f2",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x1e813fa05739bf145c1f182cb950da7af046778d",
+  "fork_block": 19852596,
+  "slot_read": "skipped",
+  "source_files": [
+    "LPC.sol"
+  ],
+  "implementation_source_files": []
+}

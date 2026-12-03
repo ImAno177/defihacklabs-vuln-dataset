@@ -1,0 +1,7348 @@
+[
+ {
+  "sample_id": "ac_code4rena/2021-04-vader__H14",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "lockUnits",
+   "unlockUnits"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-04-vader__M1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "removeLiquidity"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-04-vader__M11",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "listAnchor"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-05-yield__M7",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "createJoin"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-06-gro__H3",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "distributeStrategyGainLoss"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-07-connext__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addLiquidity"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-07-spartan__M3",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimAllForMember"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-09-yaxis__M13",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addStrategy",
+   "removeStrategy"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-11-malt__M5",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "bondToAccount"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-11-unlock__M8",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initialize"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-11-vader__H21",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mintFungible",
+   "mintSynth"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-11-vader__M21",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "rescue"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-12-maple__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "makePayment"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2021-12-nftx__M15",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "assignFees"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-01-behodler__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "assertGovernanceApproved"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-01-behodler__M13",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "parameterize"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-01-insure__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "utilize"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-01-insure__H7",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "supportMarket"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-04-jpegd__M9",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "noContract"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-05-backd__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "executeInflationRateUpdate"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-05-rubicon__M31",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "insert",
+   "offer"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-06-yieldy__M11",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-08-mimo__H2",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setAutomation"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-08-mimo__H4",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "execute"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-08-mimo__M6",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deployFor"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-09-quickswap__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mint"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2022-10-holograph__M1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "isOwner"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-01-astaria__M32",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferWithdrawReserve"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-01-ondo__M1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "completeRedemptions"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-01-rabbithole__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mint",
+   "mintBatch",
+   "onlyMinter"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-05-maia__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "manage"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-05-maia__H24",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addLocalToken"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-05-maia__H30",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addLiquidity"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-05-maia__M19",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "restakeToken"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-06-lybra__H3",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "checkRole",
+   "onlyRole"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-06-stader__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initialise"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-06-stader__M1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "updateAdmin"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-06-stader__M11",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "distributeRewards"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-07-axelar__M6",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "validateSender"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-07-axelar__M7",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "onlySigners"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-07-lens__M3",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "unfollow"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-07-lens__M4",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burn",
+   "removeFollower"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-07-lens__M8",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "approve"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-07-pooltogether__H4",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mintYieldFee"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-07-pooltogether__M6",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setDrawManager"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-07-tapioca__H19",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "participate"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-08-pooltogether__H2",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "rngComplete"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-08-verwa__H7",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "checkpoint_lender",
+   "checkpoint_market"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-09-asymmetry__M7",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "depositRewards"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-09-delegate__M1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "approve"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-09-maia__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "payableCall"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-09-maia__H2",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "fetchVirtualAccount"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-10-ethena__M1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_withdraw"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-10-ethena__M2",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_withdraw"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2023-10-wildcat__H3",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "closeMarket",
+   "setMaxTotalSupply"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-01-curves__H4",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setCurves"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-01-curves__H5",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "onlyOwner"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-01-decent__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setRouter"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-01-decent__M2",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "bridgeWithPayload"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-01-decent__M3",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "receiveFromBridge"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-01-init-capital-invitational__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "updateOrder"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-01-salty__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "release"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-03-revert-lend__H4",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "execute"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-04-gondi__H3",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "distribute"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-04-gondi__M10",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "validateOffer"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-05-munchables__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "lockOnBehalf"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-05-olas__H2",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "onTokenBridged"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-07-basin__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_authorizeUpgrade"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-07-benddao__H7",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "executeIsolateLiquidate"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-07-traitforge__H6",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initializeAlphaIndices"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-07-traitforge__M17",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "nuke"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-08-superposition__H2",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "ac_code4rena/2024-10-sofa-zenith__H1",
+  "subset": "ac_code4rena",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "onERC1155BatchReceived",
+   "onERC1155Received"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x1f88cac675a37b649646860746f25f58e21b99f2",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "NewIntelTechMedia"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x27f706edde3ad952ef647dd67e24e38cd0803dd6",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x2ef27bf41236bd859a95209e17a43fbd26851f92",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "owned"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x4b15b2d301dd81e05fc404e16bdd138b29dcdefd",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x4b89f8996892d137c3de1312d1dd4e4f4ffca171",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "sellTokenForLRC"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x5a50c7d96fc68ea2f0bee06d86cd971c31f85604",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addMeByRC"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x5abc07d28dcc3b60a164d57e4e3981a090c5d6de",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "quaker"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x6e58b4c41cab75dc0239938bf5455ab8823ee4de",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "owned"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x8810c63470d38639954c6b41aac545848c46484a",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "approveAndCall"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x8c069c70e265a36738753e1707a8999111f655db",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "DrugDealer"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x8e9f6181371013194d48bc031adf7fe179fb37e3",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "ToOwner"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x9924a7e3a2756ab8b9a828485f052b6693aaa33e",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "UBSexToken"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x9ab4fd2234d75cfa894c394b367e48055b531e56",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "owned"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x9b481067ef9773d52efd0fb5b665a5dc0c8e1a68",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "owned"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0x9ef0eb9d97e4e7c8612d4e5aaf9201e35bd3670b",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "EAI_TokenERC20"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0xcc13fc627effd6e35d2d2706ea3c4d7396c610ea",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setOwner"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0xcdcfc0f66c522fd086a1b725ea3c0eeb9f9e8814",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setOwner"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0xd58132f2fbd65f02beee0626542e6ee059009ab4",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "XBornID"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0xe81d72d14b1516e68ac3190a46c93302cc8ed60f",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "onlyOwner"
+  ]
+ },
+ {
+  "sample_id": "ac_cve_extra/ethereum@0xf084d5bc3e35e3d903260267ebd545c49c6013d0",
+  "subset": "ac_cve_extra",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/base@0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "onERC1155Received"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/base@0x94dac4a3ce998143aa119c05460731da80ad90cf",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transferFeesSupportingTaxTokens"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_burn"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x10bc28d2810dd462e16facff18f78783e859351b",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burn"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapAndLiquifyStepv1"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addLiquidity"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x4edda16ab4f4cc46b160abc42763ba63885862a4",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "redeem"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x6844ef18012a383c14e9a76a93602616ee9d6132",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setSwapPairs"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x70678291bddfd95498d1214be368e19e882f7614",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "changeRewardPerNode"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initialize"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x80a0d7a6fd2a22982ce282933b384568e5c852bf",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x8317c460c22a9958c27b4b6403b98d2ef4e2ad32",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapExactTokensForTokens"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x839b0afd0a0528ea184448e890cbaaffd99c1dbf",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "migrate"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0x9a1aef8c9ada4224ad774afdac07c24955c92a54",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mint"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0xa0787daad6062349f63b7c228cbfd5d8a3db08f1",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0xa608985f5b40cdf6862bec775207f84280a91e3a",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "reserveMultiSync"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0xbcbcb0e7e28414e084c4a40c1ccc30b75629a7de",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setReward"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0xc342774492b54ce5f8ac662113ed702fc1b34972",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "isSigned",
+   "isSigners"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0xcff086ead392ccb39c49ecda8c974ad5238452ac",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transReward"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0xd3d4b46db01c006fb165879f343fc13174a1ceeb",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_burn"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setOracleData"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferOwnership"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0xe9bc03ef08e991a99f1bd095a8590499931dcc30",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setToken"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/bsc@0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_update"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0x051ebd717311350f1684f89335bed4abd083a2b6",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "init"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0x354cca2f55dde182d36fe34d673430e226a3cb8c",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "listToken"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0x364f17a23ae4350319b7491224d10df5796190bc",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0x418c24191ae947a78c99fdc0e45a1f96afb254be",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mint"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_burn"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0x5f58058c0ec971492166763c8c22632b583f667f",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "safeTransferFrom"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0x6847259b2b3a4c17e7c43c54409810af48ba5210",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapExactJarForJar"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0x6b7a87899490ece95443e979ca9485cbe7e71522",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "anySwapOutUnderlyingWithPermit"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0x8189afbe7b0e81dae735ef027cd31371b3974feb",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claim"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initWallet"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0xa5564a2d1190a141cac438c9fde686ac48a18a79",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0xb84cbaf116eb90fd445dd5aeadfab3e807d2cbac",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "WhiteListMint"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0xd2869042e12a3506100af1d192b5b04d65137941",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "migrateStake"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/ethereum@0xf0b7de03134857391d8d43ed48e20edf21461097",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "init"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/fantom@0x660184ce8af80e0b1e5a1172a16168b15f4136bf",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "depositFor"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/fantom@0xcda5dea176f2df95082f4dadb96255bdb2bc7c7d",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_withdraw",
+   "redeem",
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "ac_helayliu/optimism@0x065e8a87b8f11aed6facf9447abe5e8c5d7502b6",
+  "subset": "ac_helayliu",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "fillSellOrder"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x09f77e8a13de9a35a7231028187e9fd5db8a2acb",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transferOutETH",
+   "executeDecreaseOrder"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x15962427a9795005c640a6bf7f99c2ba1531ad6d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "assetPrices",
+   "getUnderlyingPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x15a024061c151045ba483e9243291dee6ee5fd8a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x16f3ae9c1727ee38c98417ca08ba785bb7641b5b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x1f1ca4e8236cd13032653391db7e9544a6ad123e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x271944d9d8ca831f7c0dbcb20c4ee482376d6de7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "reset",
+   "shift"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x34b666992fcce34669940ab6b017fe11e5750799",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "redeem"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x375ae76f0450293e50876d0e5bdc3022cab23198",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "redeemFresh"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x3b4ffd93ce5fcf97e61aa8275ec241c76cc01a47",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x489ee077994b6658eafa855c308275ead8097c4a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "increasePosition"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x5039da22e5126e7c4e9284376116716a91782faf",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_scaleSyInput",
+   "reflect"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x58637aaac44e2a2f190d9e1976e236d86d691542",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_processV3Callback",
+   "algebraSwapCallback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "flash"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x62cf82fb0484af382714cd09296260edc1dc0c6c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "claimReward"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x729cf665c09ef112c607290415a566fffa45826f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getInputPositionValue",
+   "getOutputPositionValue"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "executeDecreaseOrder"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x7746872c6892bcfb4254390283719f2bd2d4da76",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "latestAnswer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "callTradeAfterCallback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x80e1a981285181686a3951b05ded454734892a09",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_compute",
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0x812cda2181ed7c45a35a691e0c85e231d218e273",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyItem"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0xb5eff2a863c9b42d823919368a467f26a2648559",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapTokensForExactTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0xba46f854a5b099fcea178c6e7ed047baffece5ac",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "getPlutusExchangeRate",
+   "getPlvGLPPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "runInteractions",
+   "settle"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0xbf4b4a83708474528a93c123f817e7f2a0637a88",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_getUnspecifiedAmount"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0xdbd3d6040f87a9f822839cb31195ad25c2d0d54d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getAmountOut"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0xde1e704dae0b4051e80dabb26ab6ad6c12262da0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burnFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0xeff23b4be1091b53205e35f3afcd9c7182bf3062",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0xf3721d8a2c051643e06bf2646762522fa66100da",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "currentPrice",
+   "latestAnswer",
+   "update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0xf49f7bb6f4f50d272a0914a671895c4384696e5a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_executeSteps",
+   "executeOrder"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/arbitrum@0xf4b1486dd74d07706052a33d31d7c0aafd0659e1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "rayDiv"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0x3f274117f86808d7682bb313fa31a1583c5028aa",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0x4aa679402c6afce1e0f7eb99ca4f09a30ce228ab",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_get_mug_bond_quote",
+   "_mu_bond_quote"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0x4ae1da57f2d6b2e9a23d07e264aa2b3bbcaed19a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "removeLiquidity"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0x5b5913eec2031c9d8383e3afcfd269217e481ce1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addLiquidity",
+   "flashSwap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0x73cb180bf0521828d8849bc8cf2b920918e23032",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_buy"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0x7e1333a39abed9a5664661957b80ba01d2702b1e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "withdrawFromOtherAsset"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0xe5c84c7630a505b6adf69b5594d0ff7fedd5f447",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_withdraw",
+   "_withdrawFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0xf61b4f980a1f34b55bbf3b2ef28213efcc6248c4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0xf955a6694c6f5629f5ecd514094b3bd450b59000",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "_get"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0xff152e21c5a511c478ed23d1b89bb9391be6de96",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_deposit",
+   "flashLoan"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/avalanche@0xff6934aac9c94e1c39358d4fdcf70aeca77d0ab0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "emergencyWithdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x0b326e95e6ea0b50284b3e44b750fda4b4364e82",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_handleFlashLoanRepayment",
+   "cumulateToLiquidityIndex"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x172119155a48de766b126de95c2cb331d3a5c7c2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "DestructionOfLotteryTickets"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x23811c17bac40500decd5fb92d4feb972ae1e607",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "doTransferOut"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x26fe408bbd7a490feb056da8e2d1e007938e5685",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "sell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x4519e2b040ff1b64fa03abe2aef0bc99d7cceaa8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "reBalance"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x55555522005bcae1c2424d474bfd5ed477749e3e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "tesseraSwapWithCallback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x555555555a4161c1c0ba310fc1c993086d3de042",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_executeBondingCurveSwap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x5e30de98d133f956e118233ed8e054e0f5e65781",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "cancelCommitment",
+   "commitToRace",
+   "transferEth"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x67b93f6676bd1911c5fae7ffa90fff5f35e14dcd",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "calcRedeemProportional",
+   "deposit",
+   "redeemProportional"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_burn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x7f12d13b34f5f4f0a9449c16bcd42f0da47af200",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0x837dbabc4f5fa78baf177597edbda09645822032",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapV3",
+   "uniswapV3SwapCallback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xa68f6075ae62ebd514d1600cb5035fa0e2210ef8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getPositionData",
+   "reinvest"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xaa119f7442ecc28b9a8f236707ada8362cff24ff",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "receiveToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xaa8f35183478b8eced5619521ac3eb3886e98c56",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xac531eb26ca1d21b85126de8fb87e80e09002dcf",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "approveAndCall"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xb6333e994fd02a9255e794c177efbdeb1fe779c7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "isValidSigImpl"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xce8d7cd4ddb3fd50baae0cc59dbfd786a7f0e44e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xd08579102fc28355c5839019b730ce58f84e6a4d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "redeem",
+   "totalAssets"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_feeHandler",
+   "splitLock"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xdac30a5e2612206e2756836ed6764ec5817e6fff",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "earned"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "liquidateUser"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xec942be8a8114bfd0396a5052c36027f2ca6a9d0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getChainlinkPrice",
+   "getUnderlyingPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/base@0xf282737992da4217bf5f8b6ae621181e84d7d3b9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setBatchAddress",
+   "setContractAddress"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/blast@0xdfdcdbc789b56f99b0d0692d14dbc61906d9deed",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/blast@0xefb4e3cc438ef2854727a7df0d0baf844484edab",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "exitPool"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x00000047bb99ea4d791bb749d970de71ee0b1a34",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_verifyPool"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_burn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x02739be625f7a1cb196f42dceee630c394dd9faa",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_recycleFromBlackHoleOnSell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x02d841b976298dcd37ed6cc59f75d9dd39a3690c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_addTeamAmount",
+   "claimTeamReward"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x061944c0f3c2d7dabafb50813efb05c4e0c952e1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapTokenU"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x09762e00ce0de8211f7002f70759447b1f2b1892",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "buyToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x09beddae85a9b5ada57a5bd7979bb7b3dd08b538",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "LpToSig",
+   "LpToToken",
+   "buyBond"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x0d116ed40831fef8e21ece57c8455ae3b1e4041b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x0fc91b6fea2e7a827a8c99c91101ed36c638521b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_update",
+   "claimReward"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x109ea28dbdea5e6ec126fbc8c33845dfe812a300",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mintFor"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x11cee747faaf0c0801075253ac28ab503c888888",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1292267f726e6f313972ec4e14578735473e1649",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addLiquidity",
+   "newProduct"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x12b3b6b1055b8ad1ae8f60a0b6c79a9825bcb4bc",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "destory_pair_amount",
+   "isOrLiquidity"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x13b1f2e227ca6f8e08ac80368fd637f5084f10a5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "batchTransferLockToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x16d0a151297a0393915239373897bcc955882110",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyFor",
+   "distribute"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x179aad597399b9ae078acfe2b746c09117799ca0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x17bd2e09fa4585c15749f40bb32a6e3db58522ba",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "doBuyback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x17e801e17cefc6334059189c178d4783830e03d3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1814a8443f37ddd7930a9d8bc4b48353fe589b58",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deliver"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1962b3356122d6a56f978e112d14f5e23a25037d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "exitProgram",
+   "withdrawAll"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1ac5fac863c0a026e029b173f2ae4d33938ab473",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "mintToPoolIfNeeded"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1afa48b74ba7ac0c3c5a2c8b7e24eb71d440846f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_swapBurn",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1bc016c00f8d603c41a582d5da745905b9d034e5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addFixedDay"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1befe6f3f0e8edd2d4d15cae97baee01e51ea4a4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "migrate"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1bf7fe7568211ecff68b6bc7ccad31ecd8fe8092",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "Subscribe",
+   "_updateReferralReward"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1e647faadb05f2124bfccfc003edc06d1a90bf5d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_calculateQuote",
+   "_executeMint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1e813fa05739bf145c1f182cb950da7af046778d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1f415255f7e2a8546559a553e962de7bc60d7942",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x1f8336aef584795e282fece8de356babd7734c59",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_trySettle"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x21125d94cfe886e7179c8d2fe8c1ea8d57c73e0e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "convertDustToEarned"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x21ab8943380b752306abf4d49c203b011a89266b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_incrementUplineTeamCount",
+   "harvestHoney"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x2496b87189d5ae18d4d83b8a7039b0c8a07d98d4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "Rewards"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x24b6308ab84b182d0598b73d21a42f4c2bb33c18",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_sellToken",
+   "addPoolAndSell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x26f1457f067bf26881f311833391b52ca871a4b5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "randMod"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x27539b1dee647b38e1b987c41c5336b1a8dce663",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getITokenBonusAmount"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x27dd6e51bf715cfc0e2fe96af26fc9ded89e4be8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "emergencyBurn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x29b2525e11bc0b0e9e59f705f318601ea6756645",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_tokenTransfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x29ee4526e3a4078ce37762dc864424a089ebba11",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_tokenTransfer",
+   "burnLiquidityPairTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x2b45dd1d909c01aad96fa6b67108d691b432f351",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "Loan_Get",
+   "SBT_Price"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x2b806e6d78d8111dd09c58943b9855910bade005",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x2b9bda587ee04fe51c5431709afbafb295f94bb4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_harvest",
+   "addLiquidity",
+   "harvest"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x2c25aee99ed08a61e7407a5674bc2d1a72b5d8e3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x2e13771622b967e9afbf0dc6c7736c6b7544b0b7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addLiquidity"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x2f3f25046ea518d1e524b8fb6147c656d6722ced",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transactionFee"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x2ff960f1d9af1a6368c2866f79080c1e0b253997",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x31bfa137c76561ef848c2af9ca301b60451caac0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "autoBurnLiquidityPairTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "stake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x32b166e082993af6598a89397e82e123ca44e74e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x33adbf5f1ec364a4ea3a5ca8f310b597b8afdee3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x34bd6dba456bc31c2b3393e499fa10bed32a9370",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimAllReward",
+   "getEGDPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x35f5cef517317694df8c50c894080caa8c92af7d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "receive"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x3612e4cb34617bcac849add27366d8d85c102efd",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "proxyTransfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x37e42b961ae37883bac2fc29207a5f88efa5db66",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x384b9fb6e42dab87f3023d87ea1575499a69998e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "getTokenAmountForLink",
+   "swapProfitFees"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x39a90d082e19bd2ac30da6964d3d2fda50077777",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_applyReserveFloorDistribution",
+   "_distributeSellTax",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x3aa2b9de4ce397d93e11699c3f07b769b210bbd5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "earnedByNonce",
+   "getReward",
+   "getTokenAmountForToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x3da0f00d5c4e544924bc7282e18497c4a4c92046",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "aggregate"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x3da4828640ad831f3301a4597821cc3461b06678",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_swapBurn",
+   "_update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x3de669c4f1f167a8afbc9993e4753b84b576426f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "removeLiquidityForMember"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x404404a845fff0201f3a4d419b4839fc419c99f7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_checkOwner"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mine"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x41a2f9ab325577f92e8653853c12823b35fb35c4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addBNB"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x42981d0bfbaf196529376ee702f2a9eb9092fcb5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x42e2773508e2ae8ff9434bea599812e28449e2cd",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "handleRatio",
+   "sell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x4341bdced3908a45835c67a2dbbde2d2daa6645d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "balanceOf",
+   "giveaway"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x443195aa3a4357242a7427fc8ce5f20c1e71fcb1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "distributeFee",
+   "handleDeductFee"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x449fea37d339a11efe1b181e5d5462464bba3752",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x46280c1a2e17cfc151f50a885363408368bb163a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "revamp"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x46ba8a59f4863bd20a066fd985b163235425b5f9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x4726010da871f4b57b5031e3ea48bde961f122aa",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "register"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x4826e896e39dc96a8504588d21e9d44750435e2d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_swapAndCrossOneInch",
+   "swapAndCrossOneInch"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x489afbaed0ea796712c9a6d366c16ca3876d8184",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit",
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x493361d6164093936c86dcb35ad03b4c0d032076",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "flashLoan"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x4bbb53252b0cee84e6824e85989ea2eddeec25f1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "changeRouterVersion"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getUserUnclaimedRewards"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapAndLiquifyStepv1"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x4fb9657ac5d311dd54b37a75cfb873b127eb21fd",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burnToHolder"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x5021d71859f81b4c905b573591db8f9cc4a0c6fe",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_executeAccumulatedBurn",
+   "_update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x518281f34dbf5b76e6cdd3908a6972e8ec49e345",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x52272524a22f941f5489c1233732797314bb054b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "AddMSNFee",
+   "CalcPendingUser",
+   "UserRemoveLp"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x53fef7d598a2db0920b2a9fdf27e5c401dc9ff85",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getWithdrawOut",
+   "withdrawGOUT"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x55c9eebd368873494c7d06a4900e8f5674b11bd2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "stake",
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x564d4126af2b195ffaa7fb470ed658b1d9d07a54",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyFor"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x566777ed780dbbe17c130ae97b9fbc0a3ab829df",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "placeSellOrder",
+   "settleExpiredPositions"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x570ce7b89c67200721406525e1848bca6ff5a6f3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_burn",
+   "burn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x57db19127617b77c8abd9420b5a35502b59870d6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getToken2Price",
+   "getTokenPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x58815cdf9955121a6274680ab396a36fc9e00000",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x595eac4a0ce9b7175a99094680fbe55a774b5464",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x5abde8b434133c98c36f4b21476791d95d888bf5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "sell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x5d78cfc8732fd328015c9b73699de9556ef06e8e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burnToken",
+   "splitSignature"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x5dfc7f3ebbb9cbfe89bc3fb70f750ee229a59f8c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mintFresh"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x62951cad7659393bf07fbe790cf898a3b6d317cb",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x633fa755a83b015cccdc451f82c57ea0bd32b4b4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "depositByAddLiquidity"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x65f11b2de17c4af7a8f70858d6ccb63aac215697",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_basicTransfer",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x664201579057f50d23820d20558f4b61bd80bdda",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burnToHolder"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x6666625ab26131b490e7015333f97306f05bf816",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getPerTokenReward",
+   "withdrawTeam"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x67ca347e7b9387af4e81c36cca4eaf080dcb33e9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x67cea5e25903c3022ebaf99e67e1898f1de6a75e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initialize"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x684d722ebf8980f49492f631f56765dd4fb302a7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_getPriceFromPair",
+   "claim",
+   "settle"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x6b869795937dd2b6f4e03d5a0ffd07a8ad8c095b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapExactTokensForTokensSupportingFeeOnTransferTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x6bbef6df8db12667ae88519090984e4f871e5feb",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "extractReward",
+   "getCanClaimed",
+   "getRemoveTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x6bc9b4976ba6f8c9574326375204ee469993d038",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x6bec0c1dc4898484b7f094566ddf8bc82ed7abe8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_executeAddCollateralAndBorrow"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x6c60bf5db0670ae94489d3dde2c60f271625db50",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x6f40a3d0c89cffdc8a1af212a019c220a295e9bb",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "invest"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x6f50cffecd4e00ecf7e442774c08c089450b62ca",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_autoBurn",
+   "triggerAutoBurn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x700ee24c350739e323dcf6a50ae3e7a3329c86ae",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x706065716569f20971f9cf8c66d092824c284584",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "earnedByNonce",
+   "getReward",
+   "getTokenAmountForToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x70873211cb64c1d4ec027ea63a399a7d07c4085b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_msgSender",
+   "setTrustedForwarder"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x70ca72bb4a1386439a2a51476f2335a31005ebe8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "bindInviter",
+   "promoteReward",
+   "takeAllFee"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "playGame"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x72c114a1a4abc65be2be3e356eede296dbb8ba4c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "BuyOrSell",
+   "_transfer",
+   "swapEthForTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7314729d691fd074dbba03ca3c6ef3be61b31d34",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "distribute",
+   "donatePool"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x746727fc8212ed49510a2cb81ab0486ee6954444",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setTaxWallet",
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x760c2aaa22220f24b9343b2a91a62dd664953853",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit",
+   "set"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x786fcf76dc44b29845f284b81f5680b6c47302c6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x796c5e8ca10010654dafaef096bd1f4a7ad87672",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buy",
+   "claim"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7ac55ac530f2c29659573bde0700c6758d69e677",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7b2e7cb89824236cb7096cde7a153af30f3ecbaf",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "actDealLPAddBehaviorTrue",
+   "valuePreservationByRemoveLP"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7b8c378df8650373d82ceb1085a18fe34031784f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_transfer",
+   "getTokenPrice",
+   "receive"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7c77576a2b48504ebd9ff0810d799651f68742d3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimProfit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7cedb2e5d7791c7d46c5c9d35eac4775bc887f00",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7d1a69302d2a94620d5185f2d80e065454a35751",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "autoLiquidityPairTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7db3cbaf736c049933a3af28dbed4a4442aa89d0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_createTradeInfo",
+   "_issueWithSpec"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7dda132dd57b773a94e27c5caa97834a73510429",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7eba33c7a0e555d115277ba4af04dfbb4f4fa70c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "controlburn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x7fdff64bf87bad52e6430bda30239bd182389ee3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x80121da952a74c06adc1d7f85a237089b57af347",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_airdrop"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x80df77b2ae5828ff499a735ee823d6cd7cf95f5a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "STAKE",
+   "swapCommision"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x810f4c6ae97bcc66da5ae6383cc31bd3670f6d13",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x8262325bf1d8c3be83eb99f5a74b8458ebb96282",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "sellToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x84be9475051a08ee5364fba44de7fe83a5ecc4f1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "sendMiner"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x8581433150f2c48ff2efe5a22b17c7d405054509",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x86e06eafa6a1ea631eab51de500e3d474933739f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "exchangeRateStoredInternal"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x88886f0fd371dff856291badced45922bc888888",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_harvest",
+   "_settlePendingLpAdd",
+   "_stagePending",
+   "_update",
+   "balanceOf",
+   "notifyCredit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x8955be303f033a837f7c3c407e0b2b3f9bc4fd5c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_distributeReferralBNB",
+   "_sendBNB",
+   "onSellRewards"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x8a6f7834a9d60090668f5db33fec353a7fb4704b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "borrow",
+   "getPriceWBNB",
+   "getUserAccount"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x8b7218cf6ac641382d7c723de8aa173e98a80196",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "sync"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "CreateMassPools",
+   "getArraySum"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x8c7f34436c0037742aecf047e06fd4b27ad01117",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "sell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x8cb88701790f650f273c8bb2cc4c5f439cd65219",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "_zapAssetsToBunnyBNB",
+   "mintForV2",
+   "valueOfAsset"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "cliamRewred",
+   "recoverSigner",
+   "verify"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x94e06c77b02ade8341489ab9a23451f68c13ec1c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x9601313572ecd84b6b42dbc3e47bc54f8177558e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "doReward"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x970a76aea6a0d531096b566340c0de9b027dd39d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getPriceOfUSDT"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x977087422c008233615b572fbc3f209ed300063a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimMultiple"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x986058ec93756e57b4e55b406dd0bee24bcd95e3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_swapTokenForUsdt",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x99855380e5f48db0a6babeae312b80885a816dce",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "cancelSaleOrder",
+   "modifySaleOrder"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x9a7a92240fbac4030b65a6e61239928d6bcc716f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_calculateQuote",
+   "_executeMint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x9b210da482217afc24074e57f6f8337fe07f0124",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_calculateUserEarningByShares"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x9bdf251435cbc6774c7796632e9c80b233055b93",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "autoLiquidityPairTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x9ca66a67dc3d77beb59dc11caf96677843797c08",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "tokenMarketing",
+   "tradingTake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x9cb928bf50ed220ac8f703bce35be5ce7f56c99c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x9d6d817ea5d4a69ff4c4509bea8f9b2534cec108",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "Lock_Token",
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa2268fcc2fe7a2bb755fbe5a7b3ac346ddfedb9b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initialMint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa2b8a15a07385ea933088c6bcbb38b84c1051a58",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "swapETHForTokensToAddress"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa3f5ea945c4970f48e322f1e70f4cc08e70039ee",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "dynamicEarned"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa3fdf7f376f4bfd38d7c4a5cf8aab4de68792fd4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "emergencyWithdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa4f5d4afd6b9226b3004dd276a9f778eb75f2e9e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_tokenBuyTransferReward",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa5957e0e2565dc93880da7be32abcbdf55788888",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "swapTokensForCurrency"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa5f3728767f834c591ee99c8c5854b752f39c385",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "BitallxPayOut"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa79fe386b88fbee6e492eeb76ec48517d1ec759a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "stake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_transfer",
+   "burnPair"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xa8987285e100a8b557f06a7889f79e0064b359f2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "depositFromOtherContract"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xaa217f7bab90100419b99c027adcf5f0a005c192",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xabc79b7c5a0f1fe0ac55fcb7e659d5817e530123",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_classifyAndRoute",
+   "_settlePendingLpAdd",
+   "_stagePending",
+   "_updateImpl"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xac9bf7c320d4ce2d0ac978b83955dd67351897d2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_isLiquidity",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "run"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xae04ae29bdb7ab7eb249d3afa7bc3d37564e8cf9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xae191ca19f0f8e21d754c6cab99107ed62b6fe53",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimReward"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xae975a25646e6eb859615d0a147b909c13d31fed",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyMiner"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xaf0ca21363219c8f3d8050e7b61bb5f04e02f8d4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimTokens",
+   "lockTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb000f121a173d7dd638bb080fee669a2f3af9760",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "transactionFee",
+   "update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb040d88e61ea79a1289507d56938a6ad9955349c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapTokensForTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb192d4a737430aa61cea4ce9bfb6432f7d42592f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_update",
+   "burnLpToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb19cd6ab3890f18b662904fd7a40c003703d2554",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb1afdfd850da168f2cc9f742e11cdda5273973d2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "controlburn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb1da08c472567eb0ec19639b1822f578d39f3333",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_airdrop"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb1de93dae1cddf429eec9db30b78759d17495758",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_distribute",
+   "_update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb2b1dc3204ee8899d6575f419e72b53e370f6b20",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_vswapSwapToken",
+   "convertDustToEarned"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb38c2d2d6a168d41aa8eb4cead47e01badbdcf57",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapAndSendLPFee"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "sellItem"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb47955b5b7eaf49c815ebc389850eb576c460092",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "goDead"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb4e47c13db187d54839cd1e08422af57e5348fc1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "migrate"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb5a0ce3acd6ec557d39afdcbc93b07a1e1a9e3fa",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deliver"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb6fa6f1dcd686f4a573fd243a6fabb4ba36ba98c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapIn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimStakeLp",
+   "getClaimQuota",
+   "stakeLp"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb7a254237e05ccca0a756f75fb78ab2df222911b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burnToHolder"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb7d0a1adafa3e9e8d8e244c20b6277bee17a09b6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "sell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "Invest",
+   "_swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xbe779d420b7d573c08eee226b9958737b6218888",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buy",
+   "getReserves",
+   "sell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xbf5baea5113e9eb7009a6680747f2c7569dfc2d6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "pledge_lp"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapExactTokensForTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc036a13d7a6a84677dfccec483eed124654b7918",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_isAddLiquidity",
+   "_isRemoveLiquidity",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc0afd0e40bb3dcaebd9451aa5c319b745bf792b4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyWithBNB",
+   "fetchPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc10e0319337c7f83342424df72e73a70a29579b2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc11b687cd6061a6516e23769e4657b6efa25d78e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "submit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc1bb12560468fb255a8e8431bdf883cc4cb3d278",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_refreshDestroyMiningAccount",
+   "_settlementLpMining"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc2319e87280c64e2557a51cb324713dd8d1410a3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc2562dd7e4caee53df0f9cd7d4dddaa53bcd3d9b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "harvest"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc321ac21a07b3d593b269acdace69c3762ca2dd0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_sellBurnLiquidityPairTokens",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc3b1b45e5784a8efececfc0be2e28247d3f49963",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_debitFrom",
+   "nonblockingLzReceive1",
+   "sendFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc4d27261c06407053cad16cb825ecc0eee7ee7d7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burnLP",
+   "receive"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc54aaecf5fa1b6c007d019a9d14dfb4a77cc3039",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deliver"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc6548caf18e20f88cc437a52b6d388b0d54d830d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getUserCanMint",
+   "updateUserBalance"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc6cb12df4520b7bf83f64c79c585b8462e18b6aa",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deliver"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc748673057861a797275cd8a068abb95a902e8de",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addLiquidity",
+   "swapTokensForEth"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xc98e183d2e975f0567115cb13af893f0e3c0d0bd",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "setPair",
+   "setSplit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xca49ecf7e7bb9bbc9d1d295384663f6ba5c0e366",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyPublicOffer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xcdb189d377ac1cf9d7b1d1a988f2025b99999999",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xd0fbf0a224563d5ffc8a57e4fda6ae080ebcf3d3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_updateBaseVirtualPrice",
+   "swapUnderlying"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xd188492217f09d18f2b0ece3f8948015981e961a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xd2f26200cd524db097cf4ab7cc2e5c38ab6ae5c9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xd309f0fd5c3b90ecfb7024ede7d329d9582492c5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getMinOut",
+   "sellSwappedTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xd4524be41cd452576ab9ff7b68a0b89af8498a91",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xd511096a73292a7419a94354d4c1c73e8a3cd851",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buy"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xd672b766d66662f5c6fd798a999e1193a7945451",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xd74f28c6e0e2c09881ef2d9445f158833c174775",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_inviteBonus",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xd8791f0c10b831b605c5d48959eb763b266940b9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "join"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xda937ddd1f2bd57f507f5764a4f9550c750f7b31",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_farm",
+   "deposit",
+   "earn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xdb103fd28ca4b18115f5ce908baaeed7e0f1f101",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "tokenTransfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xdc8cb92aa6fc7277e3ec32e3f00ad7b8437ae883",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_receiveReward",
+   "fallback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xdca503449899d5649d32175a255a8835a03e4006",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "emergencyWithdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xdcf0dfe0053677a67610c6d08ea1f5c78df8ca37",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xdd9b223aec6ea56567a62f21ff89585ff125632c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "sync"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xddc0cff76bcc0ee14c3e73af630c029fe020f907",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyTokenAndFees",
+   "distributeFee"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xde698b5bbb4a12ddf2261bbdf8e034af34399999",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "autoBurnLiquidityPairTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xdec12a1dcbc1f741ccd02dfd862ab226f6383003",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "supply"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe1747a23c44f445062078e3c528c9f4c28c50a51",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapETHForTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "sell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_sendBNB",
+   "_update",
+   "swapSellAward"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe4997f98e84c1891e7b57069e177fccf5f4f6094",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "createTokenAndAddLiquidity",
+   "transferPair"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe56842ed550ff2794f010738554db45e60730371",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "sweepTokenForMarketing"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe613c058701c768e0d04d1bf8e6a6dc1a0c6d48a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "receiveUpPool"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe65e970f065643ba80e5822edff483a1d75263e3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "pancakeCall"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe732a7bd6706cbd6834b300d7c56a8d2096723a7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getprice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_takeReward"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "hourBurn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe968d2e4adc89609773571301abec3399d163c3b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "depositTo",
+   "distribute"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_calulate",
+   "getRandomOnchain"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xe9d1d2a27458378dd6c6f0b2c390807aed2217ca",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "removeLiability"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xeab0d46682ac707a06aefb0ac72a91a3fd6fe5d1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_destroy",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xeaf83465025b4bf9020fdf9ea5fb6e71dc8a0779",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claim"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xecbdc0b76142740bb564b8aa1bcd061cb151a666",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "ownerBurnLiquidityPairTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xeccd8b08ac3b587b7175d40fb9c60a20990f8d21",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_thisAToB",
+   "thisAToB"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xed56784bc8f2c036f6b0d8e04cb83c253e4a6a94",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "updatePool"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xedc4050be30300e366f6a742e9ee7902e72d5d96",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "balanceOfPool",
+   "getAlpacaVaultPricePerFullShare"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xedecfa18cae067b2489a2287784a543069f950f4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_burnPool",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xee04a3f9795897fd74b7f04bb299ba25521606e6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapAndLiquifyStepv1"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xee6de822159765daf0fd72d71529d7ab026ec2f2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "destroyPoolToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xef0f12d08d66e76e1866e60f30a0daa578e00c04",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_removeLiquidityViaContract"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xf075c5c7ba59208c0b9c41afccd1f60da9ec9c37",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xf2ca2a3572b26ae7c479dc7ae36d922113b1bdf2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_updatePrice",
+   "sell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xf3f1abae8bfeca054b330c379794a7bf84988228",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "unstake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xf51cbf9f8e089ca48e454eb79731037a405972ce",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xf55dff7898930a2d28cdbc39d615b1624ac86888",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_update"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xf573748637e0576387289f1914627d716927f90f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapProfitFees"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xf5d7029eb6751d170dcf0bb1c87af6f93d5a2e9a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "recycle"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xf6876f6ab2637774804b85aecc17b434a2b57168",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xfadda925e10d07430f5d7461689fd90d3d81bb48",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapXSDForETH"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "destroyPoolToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xfec7d27525cc4efde5b785eeb5e37df90e9cd1d5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimPrincipal"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0xffac2ed69d61cf4a92347dcd394d36e32443d9d7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setAdmin"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x00000000fdac7708d0d360bddc1bc7d097f47439",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "uniswapV3SwapCallback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x000000b8f5f723a680d3d7ee624fe0bc84a6e05a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initializeAccount"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x007fe7c498a2cf30971ad8f2cbc36bd14ac51156",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "redeem"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x0136fecf49e0217bfd2d9551e8e7b05f174ba8ec",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_buyBack",
+   "_closeWindow",
+   "accept"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x025c6da5bd0e6a5dd1350fda9e3b6a614b205a1f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_buyOnParaSwap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x044b75f554b886a065b9567891e45c79542d7357",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapUniV3",
+   "uniswapV3SwapCallback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x04c80bb477890f3021f03b068238836ee20aa0b8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "flash"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x050163597d9905ba66400f7b3ca8f2ef23df702d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buy"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x05641e33fd15baf819729df55500b07b82eb8e89",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "removeLiquidityWhenKIncreases"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x05999eb831ae28ca920ce645a5164fbdb1d74fe9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "rebase",
+   "unstake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x068e3563b1c19590f822c0e13445c4fa1b9eefa5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_englove"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x09a80172ed7335660327cd664876b5df6fe06108",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyBack",
+   "getBuyBackPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "collectInterest"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x0d0e364aa7852291883c162b22d6d81f6355428f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "basicSellToPool"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x0e511aa1a137aad267dfe3a6bfca0b856c1a3682",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "gulp",
+   "swapExactAmountIn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x0eee3e3828a45f7601d5f54bf49bb01d1a9df5ea",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "supply"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x16bb8b912da187870c23ec6756bb3fad061283d8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_start",
+   "_swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x1725577dc9b1ee2d95db49c2193226471594aacc",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "borrow",
+   "noSameBlockSwap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x17b7163cf1dbd286e262ddc68b553d899b93f526",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x186e55c0bebd2f69348d94c4a27556d93c5bd36c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x18775475f50557b96c63e8bbf7d75bfeb412082d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x1880d832aa283d05b8eab68877717e25fbd550bb",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_addTo"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x1a7981d87e3b6a95c1516eb820e223fe979896b3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deliver"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "doSetUSDRate",
+   "setUSDRate"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimMessage"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x1f006f43f57c45ceb3659e543352b4fae4662df7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyWithEthDynamic",
+   "fetchPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x1f1d37a3bf840e35c6a860c7c2da71fe555123ca",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_executeWithToken",
+   "_processPayload",
+   "expressExecuteWithToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2005e0ca201a37694125ff267ae57872bea0a0ce",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "burnQueuedShares",
+   "convertFromStrc"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2257aaac34bcb27900291f7b84ee2565a6cbac57",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "joinswapPoolAmountOut"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2320a28f52334d62622cc2eafa15de55f9987ed9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "depositAdditionalToFNFT",
+   "doMint",
+   "mint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2405913d54fc46eeaf3fb092bfb099f46803872f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "flashLoan"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x240cd7b53d364a208ed41f8ced4965d11f571b7a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x245a551ee0f55005e510b239c917fa34b41b3461",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit",
+   "emergencyWithdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x26267e41ceca7c8e0f143554af707336f27fa051",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "borrowFresh"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x29003dd6b9970ad658314fffb61e42f352c41630",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "hasETHBalance"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2a2b195558cf89aa617979ce28880bbf7e17bc45",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "approveToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2a7fff44c19f39468064ab5e5c304de01d591675",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "ethFromDefund"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2b083beaac310cc5e190b1d2507038ccb03e7606",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimMultipleStaking"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2b9dc65253c035eb21778cb3898eab5a0ada0cce",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "unwrap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2c7112245fc4af701ebf90399264a7e89205dad4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "init"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2d0e64b6bf13660a4c0de42a0b88144a7c10991f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deliver"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x2da253835967d6e721c6c077157f9c9742934aea",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "quorumVotes",
+   "state"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x31a4f372aa891b46ba44dc64be1d8947c889e9c6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deliver"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x32c87193c2cc9961f2283fca3ca11a483d8e426b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_checkBurnAndTransfer",
+   "receive"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x3335a88bb18fd3b6824b59af62b50ce494143333",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "routerCallNative"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x33388cf69e032c6f60a420b37e44b1f5443d3333",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "routerCallNative"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x338eee1f7b89ce6272f302bdc4b952c13b221f1d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "getYvTokenPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x33b860fc7787e9e4813181b227eaffa0cada4c73",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claim",
+   "getClaimableAmount"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "fill"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x3541499cda8ca51b24724bb8e7ce569727406e04",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setRegistry"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x3561081260186e69369e6c32f280836554292e08",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "enter"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x35a254223960c18b69c0526c46b013d022e93902",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "releasePressure"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x35e9d8e0223a75e51a67aa731127c91ea0779fe2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_getFundsFromFutureValueVault",
+   "getMarketUnitPrice",
+   "updateBlockUnitPriceHistory"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x365083717efb17f3895290ba38f20f568c7a4d8a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_distribute"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x369cbc5c6f139b1132d3b91b87241b37fc5b971f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x373ce6da1aeb73a9bca412f2d3b7ed07af3ad490",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "receive"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x37e49bf3749513a02fa535f0cbc383796e8107e4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_calculateShares",
+   "calculateLendingShares"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x37ea5f691bce8459c66ffceeb9cf34ffa32fdadc",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getReserves",
+   "provideLiquidity"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x3d18ad735f949febd59bbfcb5864ee0157607616",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapOnWithdrawal",
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x3d20601ac0ba9cae4564ddf7870825c505b69f1a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_dispatch"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x3f4931a8e9d4cdf8f56e7e8a8cfe3bede0e43657",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "_getPoolBalance",
+   "getBalance"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x40c31236b228935b0329eff066b1ad96e319595e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initialize"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4306b12f8e824ce1fa9604bbd88f2ad4f0fe3c54",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4315990d9eeaffdfafd49958b4851f203fa1126f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getRemainingBalance",
+   "getTotalAssetBalance"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x439cac149b935ae1d726569800972e1669d17094",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_beforeTokenTransfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x46161158b1947d9149e066d6d31af1283b2d377c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "flash"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4622aff8e521a444c9301da0efd05f6b482221b8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_primitiveToBMI",
+   "zapToBMI"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x46bea99d977f269399fb3a4637077bb35f075516",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "setUserUseReserveAsCollateral"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x46f54d434063e5f1a2b2cc6d9aaa657b1b9ff82c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_additionalCookAction",
+   "cook"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x47be3d1def039bd85e7570864bb5148e7491a65f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_checkFirstAction"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x47d748c9babd5cca642f9f98e07442c0b5b04d2f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "assetPrices",
+   "getUnderlyingPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4822d9172e5b76b9db37b75f5552f9988f98a888",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "liquidateBorrow"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x48afbbd342f64ef8a9ab1c143719b63c2ad81710",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_deposit",
+   "mint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x48d118c9185e4dbafe7f3813f8f29ec8a6248359",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "migrate"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4ae2cd1f5b8806a973953b76f9ce6d5fab9cdcfd",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "stake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_msgSender"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4b356dc596dd508836bd9e8fe5acad81f8cf9019",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "loopPositionWithFlashLoan"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4c2c9df4559d80e0a7aa3c7f281704a7992f4ce2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "latestAnswer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4c4564a1fe775d97297f9e3dc2e762e0ed5dda0e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "batch",
+   "commitEth"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_convert"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4d4d05e1205e3a412ae1469c99e0d954113aa76f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_convert",
+   "convertAndBurn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x4e34dd25dbd367b1bf82e1b5527dbbe799fad0d0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "redeemUnderlying",
+   "userBalanceOftoken0"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x50bd66d59911f5e086ec87ae43c811e0d059dd11",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_execute",
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x50ce56a3239671ab62f185704caedf626352741e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getUnderlyingPrice",
+   "priceInternal",
+   "validate"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x5287e8915445aee78e10190559d8dd21e0e9ea88",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "beforeSwap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x52d69c67536f55efefe02941868e5e762538dbd6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "makeBid",
+   "newBidEtherMin"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x531110418d8591c92e9cbbfc722db8ffb604fafd",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x53fbcada1201a465740f2d64ecdf6fac425f9030",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "cumulateToLiquidityIndex",
+   "rayDiv"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x54e8371c1ec43e58fb53d4ef4ed463c17ba8a6be",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "actualizeFee",
+   "calculateNewUnitShares"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x55f93985431fc9304077687a35a1ba103dc1e081",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferProxy"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x56ff4afd909aa66a1530fe69bf94c74e6d44500c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_approve_",
+   "family"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x579a3244f38112b8aabefce0227555c9b6e7aaf0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "lift"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "execute"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x5a9fd7c39a6c488e715437d7b1f3c823d5596ed1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap",
+   "swapAndStartBridgeTokensViaCBridge"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_calculateRewards",
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x5d35809b5558fbd8efa18ae1b202db1973b95ddb",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getVotingStatus",
+   "initialize"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x5f0ad32c00641d1d2bb628ff341e0d4bb4494318",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_validateAuthorization"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x615b0b54e585ab83ba1c94a734cd4499dec1c956",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "earned",
+   "getReward"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x6186e99d9cfb05e1fdf1b442178806e81da21dd8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "add_liquidity"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x63d4026cbc902e538618b9aa51a4d05ef48ef5a4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "borrow"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x641249db01d5c9a04d1a223765ffd15f95167924",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x6518905b5917614383e09bf9e94083f8f679acd1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "multiSwapETHForExactTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x6598dad18bda89a0e58a1f427c8cebc0de90f153",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_handleFlashLoanRepayment",
+   "cumulateToLiquidityIndex"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x65c210c59b43eb68112b7a4f75c8393c36491f06",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_call",
+   "performOperations"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x69422c7f237d70fcd55c218568a67d00dc4ea068",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "rebase",
+   "unstake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x6a06707ab339bee00c6663db17ddb422301ff5e8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapToWETH"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x6b006870c83b1cd49e766ac9209f8d68763df721",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "updateTotalAum"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x6e799758cee75dae3d84e09d40dc416ecf713652",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_harvestBatchMarketRewards",
+   "batchHarvestMarketRewards"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x6e90c85a495d54c6d7e1f3400fef1f6e59f86bd6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_updateExchangeRate"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x70000299ee8910ccacd97b1bb560e34f49c9e4f7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimRewards"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x702696b2aa47fd1d4feaaf03ce273009dc47d901",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_amounts",
+   "_mint",
+   "mint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x7094e706e75e13d1e0ea237f71a7c4511e9d270b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "basicSellToPool"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x7259e152103756e1616a77ae982353c3751a6a90",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "repayForAll"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "escapeHatch",
+   "verifyProofAndUpdateState"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x746b3d7e9953cdaa8c4d4fd3ee24fe133f459f32",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x759c6de5bca9ade8a1a2719a31553c4b7de02539",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "rebase",
+   "stake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x75b7db3e11138134fe4744553b5e5e3d6546d289",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x765277eebeca2e31912c9946eae1021199b39c61",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "anySwapOutUnderlyingWithPermit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x765b8d7cd8ff304f796f4b6fb1bcf78698333f6d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "doExchange"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x79a7d3559d73ea032120a69e59223d4375deb595",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x79f35a33fe2813414851c4ae8daeacd14d822a46",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "applyForSenate",
+   "execute",
+   "propose"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "approveToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x7b3611b0affc27d212a68293831d3b55354b802f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyFor"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x7b7246c78e2f900d17646ff0cb2ec47d6ba10754",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "collectUBIInterest",
+   "redeemUnderlyingToDAI"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x7c687f775a3b73bbab0e15832f24caab5d53bdde",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getUnderlyingBalances",
+   "mint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x7d48d6d775fada207291b37e3eaa68cc865bf9eb",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "depositFromPairedLpToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x800cfd4a2ba8ce93ea2cc814fce26c3635169017",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "tokenAllowAll"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x810b5902cb2ac2fa63dfe4a6935ea32aed975cc8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_decreaseAllowance",
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x8390a1da07e376ef7add4be859ba74fb83aa02d5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapTokensForEth"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x83f798e925bcd4017eb265844fddabb448f1707d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "constructor"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x84524baa1951247b3a2617a843e6ece915bb9674",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_cleanUp",
+   "calculateLendingShares"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x84fe452d9fb495a335c74a225e6ad52c35eb8616",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "quitSystem"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x85018cf6f53c8bbd03c3137e71f4fca226cda92c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "depositAndBorrowApeAndStake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x8584ddbd1e28bca4bc6fb96bafe39f850301940e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "pendingReward",
+   "stake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x85cbed523459b7f6f81c11e710df969703a8a70c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_amountsForLiquidity",
+   "currentTick",
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x863e572b215fd67c855d973f870266cf827aea5e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x879e993e2e37de3b47f38c13858e1f337d51448b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "emergencyWithdrawAll",
+   "withdrawInvestment"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x88a5705156d73f26e552d591c087b5fa901873d0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "releaseLimit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x8ebd6c7d2b79ca4dc5fbdec239a8bb0f214212b8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "rebase",
+   "stake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x8f9036732b9aa9b82d8f35e54b71faeb2f573e2f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addProposal",
+   "addProposalWithNonce",
+   "executeProposalWithIndex"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x9210f1204b5a24742eba12f710636d76240df3d0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getRate"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "collectFees"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x934cbbe5377358e6712b5f041d90313d935c501c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit",
+   "withdrawFinal",
+   "withdrawStart",
+   "withdrawStep"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_swapGivenOut",
+   "_upscale"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x951d51baefb72319d9fbe941e1615938d89abfe2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_exercise",
+   "exercise"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x98c49e13bf99d7cad8069faa2a370933ec9ecf17",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_sumTotalAssets",
+   "totalAssets"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x9a15bb3a8fec8d0d810691bafe36f6e5d42360f7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyWithEth",
+   "getV3Price"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x9ab6b21cdf116f611110b048987e58894786c244",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "liquidate"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x9abd0b8868546105f6f48298eadc1d9c82f7f683",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_convertToETH",
+   "convertBalancesToETH"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x9bdf81e6066d32764b7e75a1b5577237e06d9364",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_getRandom",
+   "publicMint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x9d87ff196646a99bddb16876066aa863900118b4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_redeemable"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x9dc845b500853f17e238c36ba120400dbea1d02a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_urgentRedeemCollateralFromTrove",
+   "urgentRedemption"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deloopAllCollaterals",
+   "flashloanReq"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xa0ff0e694275023f4986dc3ca12a6eb5d6056c62",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xa1ce40702e15d0417a6c74d0bab96772f36f4e99",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimEarned"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xa3d0e72c8a2fe9127a77412bf34bee5e4945bd49",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "scorch"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xa44e79a2c9a8965e7a6fa77bf0ca8faf50e6c73e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xa62f9c5af106feee069f38de51098d9d81b90572",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "rollToNextRound"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xa6447f6156effd23ec3b57d5edd978349e4e192d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "unstake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xa88800cd213da5ae406ce248380802bd53b47647",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_settleOrder"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xa98f06312b7614523d0f5e725e15fd20fb1b99f5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "cancel",
+   "release"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xaaaaaaaaa24eeeb8d57d431224f73832bc34f688",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "clockFeeOdometer",
+   "crossLevel"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xacd43e627e64355f1861cec6d3a6688b31a6f952",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "earn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xad24fc773e125edb223c38a39657cb64bc7c178e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "bucketTake"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xae60ac8e69414c2dc362d0e6a03af643d1d85b92",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "route"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xaf274e912243b19b882f02d731dacd7cd13072d0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb0f34ba1617bb7c2528e570070b8770e544b003e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "stuckToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "exchangeRateStoredInternal"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb14b3b9682990ccc16f52eb04146c3ceab01169a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "withdrawNFT"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb276647e70cb3b81a1ca302cf8de280ff0ce5799",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_getTxType",
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb3912b20b3abc78c15e85e13ec0bf334fbb924f7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb3fb1d01b07a706736ca175f827e4f56021b85de",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb40b6608b2743e691c9b54ddbdee7bf03cd79f1c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "assetPrice",
+   "cacheAssetPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb5599f568d3f3e6113b286d010d2bca40a7745aa",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "depositAsset",
+   "doSwapThroughOrionPool"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb57e874082417b66877429481473cf9fcd8e0b8a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb91ae2c8365fd45030aba84a4666c4db074e53e7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mint",
+   "uniswapV3SwapCallback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb92336759618f55bd0f8313bd843604592e27bd8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "acceptableRoot",
+   "initialize",
+   "process"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb935c3d80229d5d92f3761b17cd81dc2610e3a45",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_canExecute",
+   "_vote"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xb9c7c84a1aa0dd40b5b38aae815ad0cdd2e5f88a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xbaa87546cf87b5de1b0b52353a86792d40b8ba70",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_processWithdrawals",
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xbb02a884621fb8f5bfd263a67f58b65df5b090f3",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "borrow"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xbb787d6243a8d450659e09ea6fd82f1c859691e9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "depositFor",
+   "handleDepeggedCurvePool",
+   "usdExchangeRate"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xbc4191167d4b0251cab5201a527daa8a7d3846b0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "eth4DivsOwing",
+   "fallback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xbc452fdc8f851d7c5b72e1fe74dfb63bb793d511",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "cancelCampaign",
+   "createLockedCampaign"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xbdb515028a6fa6cd1634b5a9651184494abfd336",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "assetsPerShare",
+   "redeem"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xbddc7ef8baceace16dce005102639a4bb86cb8c1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "execute",
+   "state"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xbec591de75b8699a3ba52f073428822d0bfc0d7e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initWallet"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xc1e088fc1323b20bcbee9bd1b9fc9546db5624c5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "emergencyCommit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xc310e760778ecbca4c65b6c559874757a4c4ece0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "closeSwapIntent",
+   "editCounterPart"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xc36a7887786389405ea8da0b87602ae3902b88a1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapIn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xc4ff55a4329f84f9bf0f5619998ab570481ebb48",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xc538d17a6aacc5271be5f51b891e2e92c8187edd",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "extMulticall",
+   "multicall2"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xc5c9fb6223a989208df27dcee33fc59ff5c26fff",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_getTotalPooledApeBalance"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xc5d105e63711398af9bbff092d4b6769c82f793d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "batchTransfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xc86b1e7fa86834cac1468937cdd53ba3ccbc1153",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_amountsForLiquidity",
+   "currentTick",
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xc9fa8f4cfd11559b50c5c7f6672b9eea2757e1bd",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "rebasePlus"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xcb3b879ab11f825885d5add8bf3672596d35197c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_borrow"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xcbee4617abf667830fe3ee7dc8d6f46380829df9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_fillQuote",
+   "openLeveragePosition"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xcc5fda5e3ca925bd0bb428c8b2669496ee43067e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "performAction"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xcc7218100da61441905e0c327749972e3cbee9ee",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "migrateTrove"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xcd07a7695e3372acd2b2077557de93e667b92bd8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "envelope"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xcd6ca2f0d0c182c5049d9a1f65cde51a706ae142",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "receiveFlashLoan"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xd05ace63789ccb35b9ce71d01e4d632a0486da4b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xd1456d1b9ceb59abd4423a49d40942a9485ceef6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xd1a1c248b253f1fc60eacd90777b9a63f8c8c1bc",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_accountForPosition",
+   "accountForPosition"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xd20c245e1224fc2e8652a283a8f5cae1d83b353a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "registerPenpiePool"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xd248b30a3207a766d318c7a87f5cf334a439446d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "zap",
+   "zapIn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xd2933c86216dc0c938ffafeca3c8a2d6e633e2ca",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "proxyDeposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xd3c41c85be295607e8ea5c58487ec5894300ee67",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xd45740ab9ec920bedbd9bab2e863519e59731941",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_spendAllowance"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xd45884b592e316eb816199615a95c182f75dea07",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "solve"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xd5c02bb3e40494d4674778306da43a56138a383e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xda4c9ee8373fd1095379a3dd457a0c78968aaf03",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xdacf5fa19b1f720111609043ac67a9818262850c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_swapGivenOut",
+   "_upscale"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xdbb20a979a92cccce15229e41c9b082d5b5d7e31",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "flash"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "constructor",
+   "price"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xddadf1bf44363d07e750c20219c2347ed7d826b9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "marketAndTIFFs"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xde46fcf6ab7559e4355b8ee3d7fba0f2730cddd8",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "calcStepIncome"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xde59b88abefa5e6c8aa6d742eee0f887dab136ac",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xde744d544a9d768e96c21b5f087fc54b776e9b25",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_internalTransferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe025e3ca2be02316033184551d4d3aa22024d9dc",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "donateToReserves"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe0c218e1633a5c76d57ff4f11149f07bfff16aea",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "liqBurnAt",
+   "transferFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe2910b29252f97bb6f3cc5e66bfa0551821c7461",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimRewards",
+   "mint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe38b72d6595fd3885d1d2f770aa23e94757f91a1",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "burnFrom"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe39fd820b58f83205db1d9225f28105971c3d309",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "receiveFlashLoan"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "transferFee"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe4764f9cd8ecc9659d3abf35259638b20ac536e4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_pushBasedNftSupply",
+   "onERC721Received"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe5c6f5fef89b64f36bfccb063962820136bac42f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer",
+   "swapTokensForEth"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe68c1d72340aeefe5be76eda63ae2f4bc7514110",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe7597f774fd0a15a617894dc39d45a28b97afa4f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_sellACOTokens"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe81c4a73bfddb1ddadf7d64734061be58d4c0b4c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_transfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "ownerWithdrawAllTo"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe8b3bc58774857732c6c1147bfc9b9e5fb6f427c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "latestAnswer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xea10fd3536fce6a5d40d55c790b96df33b26702f",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "initialize"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xebe72cdafebc1abf26517dd64b28762df77912a9",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "executeWithdrawERC721"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xeda47e13fd1192e32226753dc2261c4a14908fb7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deliver"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xf0358e8c3cd5fa238a29301d0bea3d63a17bedbe",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_deposit",
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xf10bc5be84640236c71173d1809038af4ee19002",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "liquidateWithSingleRepay",
+   "liquidateWithSingleRepayFresh"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xf2919d1d80aff2940274014bef534f7791906ff2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "buyJay",
+   "sell"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xf2c8e860ca12cde3f3195423ecf54427a4f30916",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claim",
+   "withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_collateralizedMint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xf42c318dbfbaab0eee040279c6a2588fa01a961d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimProjectFunds",
+   "processRefunds"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xf4a21ac7e51d17a0e1c8b59f7a98bb7a97806f14",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_swapGenericRoute"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xf5140fc35c6f94d02d7466f793feb0216082d7e5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "exchangeRateStoredInternal"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xf7ef0d57277ad6c2babf87ab64ba61abdd2590d2",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "addLiquidityETH"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xf91546835f756da0c10cfa0cda95b15577b84aa7",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "LCOpenTimeout"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xfb60cd0b36ad4bd839b91767a6ad9055ab6ad825",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "launch"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xfd11aba71c06061f446ade4eec057179f19c23c4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "cumulateToLiquidityIndex",
+   "rayDiv"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xfd7b111aa83b9b6f547e617c7601efd997f64703",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "computeSwapStep"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xfdd05552f1377aa488afed744c8024358af02041",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xfe380fe1db07e531e3519b9ae3ea9f7888ce20c6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "targetedPurchase"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "decodeProof",
+   "processDepositsAndWithdrawals"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xffb512b9176d527c5d32189c3e310ed4ab2bb9ec",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "updateMerkleRoot"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/fantom@0x8129026c585bcfa530445a6267f9389057761a00",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getOnChainPrice"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/fantom@0x880672ab1d46d987e5d663fc7476cd8df3c9f937",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "calcMint",
+   "mint"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/flow@0xbc92aac2dbbf42215248b5688eb3d3d2b32f2c8d",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "executeFlashLoan"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/gnosis@0x090a00a2de0ea83def700b5e216f87a5d4f394fe",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "borrowFresh"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/gnosis@0x243e33aa7f6787154a8e59d3c27a66db3f8818ee",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "borrowFresh"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/hyperliquid@0x04edbf3904789d80b0c991e0b66577f2208a2be6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "verifyReport"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/linea@0xb68396dd4230253d27589e2004ac37389836ae17",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "realizePnL"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/mantle@0x5edbd8808f48ffc9e6d4c0d6845e0a0b4711fd5c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "flashLoan",
+   "lendRUSDY"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "vaultManagementAction"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0x16748cb753a68329ca2117a7647aa590317ebf41",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "leverage"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0x5499178919c79086fd580d6c5f332a4253244d91",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "withdrawNft"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "address_not_in_poc"
+  ],
+  "enclosing": [
+   "exchangeRateStoredInternal",
+   "redeemFresh"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0x772f48f073c1f328c264619fc3bba28e3efdefb0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "updateFundingGrowthAndLiquidityCoefficientInFundingPayment"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0x833a17fa29bc2772e4302823b7d39edd7c4bb79a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "balanceOf",
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0xae7b6514af26bcb2332fea53b8dd57bc13a7838e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "borrow"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0xb162f01c5bda7a68292410aaa059e7ce28d77c82",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapAndDeposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0xd9b45e2c389b6ad55dd3631abc1de6f2d2229847",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "executeOperation"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0xdeeb242e045e5827edf526399bd13e7ffeba4281",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swapAndDeposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/optimism@0xe3b81318b1b6776f0877c3770afddff97b9f5fe5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "mintFresh",
+   "redeemFresh"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x048e88311ca84876aea086125825492e2af2e5a0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_withdraw",
+   "reposition"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x13046f513802de93f3fc48f0cdb2cb7df22ec01a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "bridge"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x17684f4d5385fac79e75ceafc93f22d90066ed5c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x56bcadff30680ebb540a84d75c182a5dc61981c0",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "line_not_in_labeled_fn:implementation_source/Wallet.sol:271:fallback",
+   "line_not_in_labeled_fn:implementation_source/Wallet.sol:384:fallback"
+  ],
+  "enclosing": [
+   "fallback"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x57107d02c2b70e09ad77240dbde7ad77fe91ea1c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_updateDueInfo"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x5d53c9f5017198333c625840306d7544516618e4",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_firebirdSwapToken"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x65baf1dc6fa0c7e459a36e2e310836b396d1b1de",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "delegateCallSwap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x8f55d884cad66b79e1a131f6bcb0e66f4fd84d5b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getCurrentValue",
+   "submitValue"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x940ce652a51ebadb5df09d605dbeda95fdcf697b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "multicallWithoutCheck"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x968e1c984a431f3d0299563f15d48c395f70f719",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claim"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x9b58fdadc16e30fba313e044bf9e88689c3f163e",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_executeInternal",
+   "erc20WithTransfersAndExecute"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_deposit",
+   "deposit"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "Withdraw"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0xc97dcb0492412bfbbf47332f1b1b49e177e8f15c",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "forwardRequest"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0xcddc83a34fc9a7b9e6b1df7c14b585cf73283174",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "getPriceUSD",
+   "stakeEFI"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0xd5b297c08d890376b6cbdba6023a39ffbdf65c78",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_beforeTokenTransfer"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0xe7832a036da14dc3bbcec5f73a8193221e9f0da5",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "calcPoolOutGivenSingleIn",
+   "calcSingleOutGivenPoolIn"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/polygon@0xfc604b6fd73a1bc60d31be111f798dd0d4137812",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "claimRewards",
+   "cleanUserMapping"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/sei@0x14bb98581ac1f1a43fd148db7d7d793308dc4d80",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "swap"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/bsc@0x806f709558cdbba39699fbf323c8fda4e364ac7a",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [
+   "label_conflict"
+  ],
+  "enclosing": [
+   "_validateManager",
+   "buyUSDP",
+   "sellUSDP"
+  ]
+ },
+ {
+  "sample_id": "defihacklabs/ethereum@0xe033cb1bb400c0983fa60ce62f8ecdf6a16fce09",
+  "subset": "defihacklabs",
+  "issues": [],
+  "warns": [],
+  "enclosing": [
+   "_convertUSD0ppToTokens",
+   "_executeParaswap"
+  ]
+ }
+]

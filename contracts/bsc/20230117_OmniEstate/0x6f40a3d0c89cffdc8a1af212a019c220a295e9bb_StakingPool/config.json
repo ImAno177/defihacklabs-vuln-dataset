@@ -1,0 +1,43 @@
+{
+  "ContractName": "StakingPool",
+  "CompilerVersion": "v0.8.10+commit.fc410830",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x26bc1245b8476086e85553e60ee5e3e59fed9be0",
+  "Implementations": [
+    "0x26bc1245b8476086e85553e60ee5e3e59fed9be0"
+  ],
+  "implementation_at_hack": "0x26bc1245b8476086e85553e60ee5e3e59fed9be0",
+  "source_origin": "sourcify_full",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.2+commit.661d1103",
+  "proxy_source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x6f40a3d0c89cffdc8a1af212a019c220a295e9bb",
+  "fork_block": 24850696,
+  "slot_read": "ok",
+  "source_files": [
+    "TransparentUpgradeableProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "implementation_source/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "implementation_source/contracts/interfaces/IBEP20.sol",
+    "implementation_source/contracts/interfaces/IERC2612.sol",
+    "implementation_source/contracts/interfaces/IERC677.sol",
+    "implementation_source/contracts/interfaces/IORT.sol",
+    "implementation_source/contracts/interfaces/crosschain/IAnyswapV4ERC20.sol",
+    "implementation_source/contracts/staking/StakingPool.sol"
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "ContractName": "ParaSwapRepayAdapter",
+  "CompilerVersion": "v0.8.10+commit.fc410830",
+  "OptimizationUsed": "1",
+  "Runs": "100000",
+  "EVMVersion": "berlin",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "15586",
+  "verifiedAt": "2024-08-08T10:18:17Z",
+  "source_files": [
+    "@aave/core-v3/contracts/interfaces/IPool.sol",
+    "@aave/core-v3/contracts/interfaces/IERC20WithPermit.sol",
+    "@aave/core-v3/contracts/interfaces/IPriceOracleGetter.sol",
+    "@aave/core-v3/contracts/interfaces/IPoolAddressesProvider.sol",
+    "@aave/core-v3/contracts/protocol/libraries/types/DataTypes.sol",
+    "@aave/core-v3/contracts/protocol/libraries/math/PercentageMath.sol",
+    "@aave/core-v3/contracts/dependencies/openzeppelin/contracts/IERC20.sol",
+    "@aave/core-v3/contracts/flashloan/base/FlashLoanSimpleReceiverBase.sol",
+    "@aave/periphery-v3/contracts/adapters/paraswap/BaseParaSwapAdapter.sol",
+    "@aave/core-v3/contracts/dependencies/gnosis/contracts/GPv2SafeERC20.sol",
+    "@aave/core-v3/contracts/dependencies/openzeppelin/contracts/Address.sol",
+    "@aave/core-v3/contracts/dependencies/openzeppelin/contracts/Context.sol",
+    "@aave/core-v3/contracts/dependencies/openzeppelin/contracts/Ownable.sol",
+    "@aave/periphery-v3/contracts/adapters/paraswap/ParaSwapRepayAdapter.sol",
+    "@aave/core-v3/contracts/dependencies/openzeppelin/contracts/SafeMath.sol",
+    "@aave/core-v3/contracts/dependencies/openzeppelin/contracts/SafeERC20.sol",
+    "@aave/core-v3/contracts/flashloan/interfaces/IFlashLoanSimpleReceiver.sol",
+    "@aave/periphery-v3/contracts/adapters/paraswap/BaseParaSwapBuyAdapter.sol",
+    "@aave/periphery-v3/contracts/dependencies/openzeppelin/ReentrancyGuard.sol",
+    "@aave/core-v3/contracts/dependencies/openzeppelin/contracts/IERC20Detailed.sol",
+    "@aave/periphery-v3/contracts/adapters/paraswap/interfaces/IParaSwapAugustus.sol",
+    "@aave/periphery-v3/contracts/adapters/paraswap/interfaces/IParaSwapAugustusRegistry.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "addressesProvider",
+          "type": "address",
+          "internalType": "contract IPoolAddressesProvider"
+        },
+        {
+          "name": "augustusRegistry",
+          "type": "address",
+          "internalType": "contract IParaSwapAugustusRegistry"
+        },
+        {
+          "name": "owner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "Bought",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "fromAsset",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "toAsset",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amountSold",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "receivedAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Swapped",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "fromAsset",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "toAsset",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "fromAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "receivedAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ADDRESSES_PROVIDER",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IPoolAddressesProvider"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "AUGUSTUS_REGISTRY",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IParaSwapAugustusRegistry"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "MAX_SLIPPAGE_PERCENT",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "ORACLE",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IPriceOracleGetter"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "POOL",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IPool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "executeOperation",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "premium",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "initiator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "params",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "renounceOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "rescueTokens",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "contract IERC20"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "swapAndRepay",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "collateralAsset",
+          "type": "address",
+          "internalType": "contract IERC20Detailed"
+        },
+        {
+          "name": "debtAsset",
+          "type": "address",
+          "internalType": "contract IERC20Detailed"
+        },
+        {
+          "name": "collateralAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "debtRepayAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "debtRateMode",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "buyAllBalanceOffset",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "paraswapData",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "permitSignature",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "amount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct BaseParaSwapAdapter.PermitSignature"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

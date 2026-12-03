@@ -1,0 +1,1129 @@
+{
+  "ContractName": "AlkemiEarnPublic",
+  "CompilerVersion": "v0.4.24+commit.e67f0147",
+  "OptimizationUsed": "1",
+  "Runs": "1",
+  "EVMVersion": "byzantium",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x85a948fd70b2b415bda93324581fb5fff1293df7",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "1401510",
+  "verifiedAt": "2024-08-08T13:04:51Z",
+  "source_files": [
+    "AlkemiEarnPublic.sol"
+  ],
+  "ABI": [
+    {
+      "name": "getBorrowBalance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "name": "asset",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "setRewardControlAddress",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_rewardControl",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "priceOracle",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "pendingAdmin",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "_adminFunctions",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newPendingAdmin",
+          "type": "address"
+        },
+        {
+          "name": "newOracle",
+          "type": "address"
+        },
+        {
+          "name": "requestedState",
+          "type": "bool"
+        },
+        {
+          "name": "originationFeeMantissa",
+          "type": "uint256"
+        },
+        {
+          "name": "newCloseFactorMantissa",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "_withdrawEquity",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "borrow",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "paused",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "_setMarketInterestRateModel",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address"
+        },
+        {
+          "name": "interestRateModel",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "assetPrices",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getAccountLiquidity",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getCollateralMarketsLength",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getMarketBalances",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "originationFeeBalance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address"
+        },
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "liquidationDiscount",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "mantissa",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "markets",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "isSupported",
+          "type": "bool"
+        },
+        {
+          "name": "blockNumber",
+          "type": "uint256"
+        },
+        {
+          "name": "interestRateModel",
+          "type": "address"
+        },
+        {
+          "name": "totalSupply",
+          "type": "uint256"
+        },
+        {
+          "name": "supplyRateMantissa",
+          "type": "uint256"
+        },
+        {
+          "name": "supplyIndex",
+          "type": "uint256"
+        },
+        {
+          "name": "totalBorrows",
+          "type": "uint256"
+        },
+        {
+          "name": "borrowRateMantissa",
+          "type": "uint256"
+        },
+        {
+          "name": "borrowIndex",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "WETHContract",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "minimumCollateralRatioMantissa",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "initializer",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "calculateAccountValues",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddress",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "maximumLiquidationDiscountMantissa",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "setWethAddress",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "wethContractAddress",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "repayBorrow",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": true,
+      "constant": false,
+      "stateMutability": "payable"
+    },
+    {
+      "name": "collateralRatio",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "mantissa",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "supplyBalances",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address"
+        },
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "principal",
+          "type": "uint256"
+        },
+        {
+          "name": "interestIndex",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "originationFee",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "mantissa",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getSupplyBalance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "name": "asset",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "collateralMarkets",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "_guardCounter",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "_supportMarket",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address"
+        },
+        {
+          "name": "interestRateModel",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "_setRiskParameters",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "collateralRatioMantissa",
+          "type": "uint256"
+        },
+        {
+          "name": "liquidationDiscountMantissa",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "_suspendMarket",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "liquidateBorrow",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "targetAccount",
+          "type": "address"
+        },
+        {
+          "name": "assetBorrow",
+          "type": "address"
+        },
+        {
+          "name": "assetCollateral",
+          "type": "address"
+        },
+        {
+          "name": "requestedAmountClose",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": true,
+      "constant": false,
+      "stateMutability": "payable"
+    },
+    {
+      "name": "closeFactorMantissa",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "_acceptAdmin",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "supply",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": true,
+      "constant": false,
+      "stateMutability": "payable"
+    },
+    {
+      "name": "withdraw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address"
+        },
+        {
+          "name": "requestedAmount",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "rewardControl",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "admin",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "borrowBalances",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address"
+        },
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "principal",
+          "type": "uint256"
+        },
+        {
+          "name": "interestIndex",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "managers",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "type": "fallback",
+      "payable": true,
+      "stateMutability": "payable"
+    },
+    {
+      "name": "SupplyReceived",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "asset",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "startingBalance",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "newBalance",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SupplyOrgFeeAsAdmin",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "asset",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "startingBalance",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "newBalance",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SupplyWithdrawn",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "asset",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "startingBalance",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "newBalance",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BorrowTaken",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "asset",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "startingBalance",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "borrowAmountWithFee",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "newBalance",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BorrowRepaid",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "asset",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "startingBalance",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "newBalance",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BorrowLiquidated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "targetAccount",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "assetBorrow",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "borrowBalanceAccumulated",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "amountRepaid",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "liquidator",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "assetCollateral",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "amountSeized",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "NewAdmin",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldAdmin",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "newAdmin",
+          "type": "address",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "EquityWithdrawn",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address",
+          "indexed": false
+        },
+        {
+          "name": "equityAvailableBefore",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "owner",
+          "type": "address",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Failure",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "error",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "info",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "detail",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    }
+  ]
+}

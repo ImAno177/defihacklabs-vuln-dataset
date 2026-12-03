@@ -1,0 +1,28 @@
+{
+  "ContractName": "UsdcDaiV4Vault",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "berlin",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "polygon",
+  "chainId": 137,
+  "address": "0x048e88311ca84876aea086125825492e2af2e5a0",
+  "fork_block": 95204941,
+  "slot_read": "skipped",
+  "source_files": [
+    "StableVault.sol",
+    "@uniswap/v4-core/src/libraries/TickMath.sol",
+    "@uniswap/v4-core/src/libraries/BitMath.sol",
+    "@uniswap/v4-core/src/libraries/CustomRevert.sol",
+    "@uniswap/v4-periphery/src/libraries/LiquidityAmounts.sol",
+    "@uniswap/v4-core/src/libraries/FullMath.sol",
+    "@uniswap/v4-core/src/libraries/FixedPoint96.sol",
+    "@uniswap/v4-core/src/libraries/SafeCast.sol"
+  ],
+  "implementation_source_files": []
+}

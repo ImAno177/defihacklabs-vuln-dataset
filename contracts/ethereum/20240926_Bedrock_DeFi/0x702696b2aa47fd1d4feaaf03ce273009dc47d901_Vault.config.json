@@ -1,0 +1,21 @@
+{
+  "ContractName": "Vault",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x702696b2aa47fd1d4feaaf03ce273009dc47d901",
+  "fork_block": 20836583,
+  "slot_read": "skipped",
+  "source_files": [
+    "Vault.sol"
+  ],
+  "implementation_source_files": []
+}

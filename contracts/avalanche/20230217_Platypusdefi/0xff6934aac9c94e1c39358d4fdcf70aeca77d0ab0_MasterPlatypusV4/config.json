@@ -1,0 +1,49 @@
+{
+  "ContractName": "MasterPlatypusV4",
+  "CompilerVersion": "v0.8.15+commit.e14f2714",
+  "OptimizationUsed": "1",
+  "Runs": "99999",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+  "Implementations": [
+    "0x6f6fcbcc00f9afbd2c266631087798740c685c3b"
+  ],
+  "implementation_at_hack": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+  "source_origin": "routescan",
+  "implementation_latest": "0x6f6fcbcc00f9afbd2c266631087798740c685c3b",
+  "ProxyContractName": "OptimizedTransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.7.6+commit.7338295f",
+  "proxy_source_origin": "sourcify_partial",
+  "chain": "avalanche",
+  "chainId": 43114,
+  "address": "0xff6934aac9c94e1c39358d4fdcf70aeca77d0ab0",
+  "fork_block": 26343613,
+  "slot_read": "ok",
+  "source_files": [
+    "contracts/hardhat-proxy/openzeppelin/proxy/Proxy.sol",
+    "contracts/hardhat-proxy/openzeppelin/utils/Address.sol",
+    "contracts/hardhat-proxy/openzeppelin/proxy/UpgradeableProxy.sol",
+    "contracts/hardhat-proxy/proxy/OptimizedTransparentUpgradeableProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/contracts/MasterPlatypusV4.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "implementation_source/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "implementation_source/@openzeppelin/contracts/utils/structs/EnumerableSet.sol",
+    "implementation_source/@openzeppelin/contracts/utils/Address.sol",
+    "implementation_source/@rari-capital/solmate/src/utils/FixedPointMathLib.sol",
+    "implementation_source/contracts/libraries/SafeOwnableUpgradeable.sol",
+    "implementation_source/contracts/interfaces/IAsset.sol",
+    "implementation_source/contracts/interfaces/IVePtp.sol",
+    "implementation_source/contracts/interfaces/IMasterPlatypusV4.sol",
+    "implementation_source/contracts/interfaces/IBoostedMultiRewarder.sol",
+    "implementation_source/contracts/interfaces/IPlatypusTreasure.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "implementation_source/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+    "implementation_source/contracts/interfaces/IVeERC20.sol"
+  ]
+}

@@ -1,0 +1,699 @@
+{
+  "ContractName": "NFTLiquidation",
+  "CompilerVersion": "v0.5.17+commit.d19bba13",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xf10bc5be84640236c71173d1809038af4ee19002",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "6786547",
+  "verifiedAt": "2025-07-05T00:48:58Z",
+  "source_files": [
+    "NFTLiquidation.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [],
+      "payable": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "EmergencyWithdraw",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "to",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "underlying",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "EmergencyWithdrawNFT",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "to",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "underlying",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "tokenId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "NewComptroller",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldComptroller",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "newComptroller",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "NewOEther",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oEther",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "NewProtocolFeeMantissa",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_protocolFeeMantissa",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "NewProtocolFeeRecipient",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_protocolFeeRecipient",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "fallback",
+      "payable": true,
+      "stateMutability": "payable"
+    },
+    {
+      "name": "_become",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "proxy",
+          "type": "address",
+          "internalType": "contract NFTLiquidationProxy"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "_setComptroller",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_comptroller",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "admin",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "comptroller",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "emergencyWithdraw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "underlying",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "withdrawAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "emergencyWithdrawNFT",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "underlying",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "tokenId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "extraRepayAmount",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getBaseTokenExtraRepayAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address payable"
+        },
+        {
+          "name": "oTokenCollateral",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "oTokenRepay1",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "repayAmount1",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "oTokenRepay2",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "repayAmount2",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getBlockNumber",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getExchangedAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "oToken1",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "oToken2",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "token1Amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getOTokenUnderlyingValue",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "oToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "underlyingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getSingleTokenExtraRepayAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address payable"
+        },
+        {
+          "name": "oTokenCollateral",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "oTokenRepay",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "repayAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getUnderlyingPrice",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "oToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "initialize",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "isNFTLiquidation",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "liquidateWithSingleRepay",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address payable"
+        },
+        {
+          "name": "oTokenCollateral",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "oTokenRepay",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "repayAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "payable": true,
+      "constant": false,
+      "stateMutability": "payable"
+    },
+    {
+      "name": "liquidateWithSingleRepayV2",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address payable"
+        },
+        {
+          "name": "oTokenCollateral",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "oTokenRepay",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "repayAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_seizeIndexes",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "claimOToken",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "payable": true,
+      "constant": false,
+      "stateMutability": "payable"
+    },
+    {
+      "name": "nftLiquidationImplementation",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "oEther",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "pendingAdmin",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "pendingNFTLiquidationImplementation",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "protocolFeeMantissa",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "protocolFeeRecipient",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address payable"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "seizeIndexes",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "seizeIndexes_",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "setOEther",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_oEther",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setProtocolFeeMantissa",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_protocolFeeMantissa",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setProtocolFeeRecipient",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_protocolFeeRecipient",
+          "type": "address",
+          "internalType": "address payable"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

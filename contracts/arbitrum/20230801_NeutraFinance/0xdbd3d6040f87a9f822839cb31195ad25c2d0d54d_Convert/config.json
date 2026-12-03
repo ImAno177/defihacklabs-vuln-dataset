@@ -1,0 +1,26 @@
+{
+  "ContractName": "Convert",
+  "CompilerVersion": "v0.8.11+commit.d7f03943",
+  "OptimizationUsed": "1",
+  "Runs": "1",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "arbitrum",
+  "chainId": 42161,
+  "address": "0xdbd3d6040f87a9f822839cb31195ad25c2d0d54d",
+  "fork_block": 117189138,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/Convert.sol",
+    "contracts/interfaces/IERC20.sol",
+    "contracts/libraries/Governable.sol",
+    "contracts/interfaces/ICamelotPair.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/security/Pausable.sol"
+  ],
+  "implementation_source_files": []
+}

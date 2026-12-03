@@ -1,0 +1,339 @@
+{
+  "ContractName": "CrocSwapDex",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "1000000",
+  "EVMVersion": "paris",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xaaaaaaaaa24eeeb8d57d431224f73832bc34f688",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "2059820",
+  "verifiedAt": "2024-08-08T14:29:27Z",
+  "source_files": [
+    "hardhat/console.sol",
+    "contracts/CrocEvents.sol",
+    "contracts/CrocSwapDex.sol",
+    "contracts/mixins/AgentMask.sol",
+    "contracts/mixins/LevelBook.sol",
+    "contracts/callpaths/HotPath.sol",
+    "contracts/libraries/BitMath.sol",
+    "contracts/libraries/Bitmaps.sol",
+    "contracts/mixins/TickCensus.sol",
+    "contracts/callpaths/BootPath.sol",
+    "contracts/callpaths/ColdPath.sol",
+    "contracts/callpaths/LongPath.sol",
+    "contracts/callpaths/WarmPath.sol",
+    "contracts/libraries/Chaining.sol",
+    "contracts/libraries/Encoding.sol",
+    "contracts/libraries/SafeCast.sol",
+    "contracts/libraries/TickMath.sol",
+    "contracts/mixins/DepositDesk.sol",
+    "contracts/mixins/ProxyCaller.sol",
+    "contracts/mixins/SettleLayer.sol",
+    "contracts/libraries/CurveMath.sol",
+    "contracts/libraries/CurveRoll.sol",
+    "contracts/libraries/PoolSpecs.sol",
+    "contracts/libraries/PriceGrid.sol",
+    "contracts/libraries/SwapCurve.sol",
+    "contracts/libraries/TokenFlow.sol",
+    "contracts/mixins/PoolRegistry.sol",
+    "contracts/mixins/TradeMatcher.sol",
+    "contracts/callpaths/MicroPaths.sol",
+    "contracts/libraries/CurveCache.sol",
+    "contracts/libraries/Directives.sol",
+    "contracts/libraries/FixedPoint.sol",
+    "contracts/mixins/StorageLayout.sol",
+    "contracts/libraries/KnockoutLiq.sol",
+    "contracts/libraries/ProtocolCmd.sol",
+    "contracts/mixins/LiquidityCurve.sol",
+    "contracts/callpaths/KnockoutPath.sol",
+    "contracts/callpaths/SafeModePath.sol",
+    "contracts/interfaces/ICrocMinion.sol",
+    "contracts/libraries/CompoundMath.sol",
+    "contracts/mixins/KnockoutCounter.sol",
+    "contracts/mixins/MarketSequencer.sol",
+    "contracts/mixins/ProtocolAccount.sol",
+    "contracts/libraries/LiquidityMath.sol",
+    "contracts/interfaces/IERC20Minimal.sol",
+    "contracts/libraries/TransferHelper.sol",
+    "contracts/mixins/PositionRegistrar.sol",
+    "contracts/interfaces/ICrocLpConduit.sol",
+    "contracts/libraries/CurveAssimilate.sol",
+    "contracts/interfaces/ICrocCondOracle.sol",
+    "contracts/interfaces/ICrocPermitOracle.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "CrocKnockoutCross",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "pool",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "tick",
+          "type": "int24",
+          "indexed": true,
+          "internalType": "int24"
+        },
+        {
+          "name": "isBid",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        },
+        {
+          "name": "pivotTime",
+          "type": "uint32",
+          "indexed": false,
+          "internalType": "uint32"
+        },
+        {
+          "name": "feeMileage",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "commitEntropy",
+          "type": "uint160",
+          "indexed": false,
+          "internalType": "uint160"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "acceptCrocDex",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "protocolCmd",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "callpath",
+          "type": "uint16",
+          "internalType": "uint16"
+        },
+        {
+          "name": "cmd",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "sudo",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "readSlot",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "slot",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "data",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "swap",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "base",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "quote",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "poolIdx",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "isBuy",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "inBaseQty",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "qty",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "tip",
+          "type": "uint16",
+          "internalType": "uint16"
+        },
+        {
+          "name": "limitPrice",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "minOut",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "reserveFlags",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "baseQuote",
+          "type": "int128",
+          "internalType": "int128"
+        },
+        {
+          "name": "quoteFlow",
+          "type": "int128",
+          "internalType": "int128"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "userCmd",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "callpath",
+          "type": "uint16",
+          "internalType": "uint16"
+        },
+        {
+          "name": "cmd",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "userCmdRelayer",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "callpath",
+          "type": "uint16",
+          "internalType": "uint16"
+        },
+        {
+          "name": "cmd",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "conds",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "relayerTip",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "userCmdRouter",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "callpath",
+          "type": "uint16",
+          "internalType": "uint16"
+        },
+        {
+          "name": "cmd",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "client",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "payable"
+    }
+  ]
+}

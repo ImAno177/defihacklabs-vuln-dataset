@@ -1,0 +1,240 @@
+{
+  "ContractName": "DepErc20",
+  "CompilerVersion": "v0.8.15+commit.e14f2714",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f",
+  "Proxy": "1",
+  "Implementation": "0x94290106d2a32bc89be9f1c3a3f3394f64578aa6",
+  "Implementations": [
+    "0x94290106d2a32bc89be9f1c3a3f3394f64578aa6"
+  ],
+  "proxyType": "EIP1967Proxy",
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "226498",
+  "verifiedAt": "2024-08-08T11:01:23Z",
+  "source_files": [
+    "@openzeppelin/contracts/proxy/Proxy.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/StorageSlot.sol",
+    "@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+    "@openzeppelin/contracts/proxy/ERC1967/ERC1967Upgrade.sol",
+    "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+    "contracts/import.sol",
+    "@openzeppelin/contracts/proxy/beacon/BeaconProxy.sol",
+    "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol",
+    "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/proxy/beacon/IBeaconUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/StorageSlotUpgradeable.sol",
+    "contracts/test/Memory08.sol",
+    "contracts/test/Proxiable.sol",
+    "contracts/test/RenamedRetyped.sol",
+    "contracts/test/RetypeFromContract.sol",
+    "contracts/test/Standalone.sol",
+    "contracts/test/Storage089.sol",
+    "contracts/test/StorageRenamedRetyped.sol",
+    "contracts/test/ValidationsNatspec.sol",
+    "contracts/test/ValidationsNatspecImport.sol",
+    "contracts/test/ValidationsUDVT.sol",
+    "contracts/test/ignore-errors/AllowChild.sol",
+    "contracts/test/ignore-errors/AllowChildCallTransitive.sol",
+    "contracts/test/ignore-errors/AllowChildInheritedTransitive.sol",
+    "contracts/test/ignore-errors/AllowChildSelfReachable.sol",
+    "contracts/test/ignore-errors/AllowParent.sol",
+    "contracts/test/ignore-errors/AllowParentSelfReachable.sol",
+    "contracts/test/ignore-errors/AllowReachable.sol",
+    "contracts/test/ignore-errors/AllowReachableParent.sol",
+    "contracts/test/ignore-errors/AllowReachableParentCall.sol",
+    "contracts/test/ignore-errors/Constructors.sol",
+    "contracts/test/ignore-errors/Modifiers.sol",
+    "contracts/test/ignore-errors/RiskyFreeFunctions.sol",
+    "contracts/test/ignore-errors/RiskyLibrary.sol",
+    "contracts/test/ignore-errors/RiskyParentContract.sol",
+    "contracts/test/ignore-errors/SafeContract.sol",
+    "contracts/test/ignore-errors/SafeContractWithFreeFunctionCall.sol",
+    "contracts/test/ignore-errors/SafeContractWithLibraryCall.sol",
+    "contracts/test/ignore-errors/SafeContractWithLibraryImport.sol",
+    "contracts/test/ignore-errors/SafeContractWithLibraryUsingFor.sol",
+    "contracts/test/ignore-errors/SafeContractWithParentCall.sol",
+    "contracts/test/ignore-errors/SafeContractWithTransitiveLibraryCall.sol",
+    "contracts/test/ignore-errors/SafeRecursion.sol",
+    "contracts/test/ignore-errors/TransitiveAllowReachable.sol",
+    "contracts/test/ignore-errors/TransitiveRiskyLibrary.sol",
+    "contracts/test/ignore-errors/TransitiveUnsafeParent.sol",
+    "contracts/test/ignore-errors/UnsafeAllow.sol",
+    "contracts/test/ignore-errors/UnsafeAllowParent.sol",
+    "contracts/test/ignore-errors/UnsafeAllowReachableDifferentOpcode.sol",
+    "contracts/test/ignore-errors/UnsafeAllowReachableParentDifferentOpcode.sol",
+    "contracts/test/ignore-errors/UnsafeContract.sol",
+    "contracts/test/ignore-errors/UnsafeContractWithFreeFunctionCall.sol",
+    "contracts/test/ignore-errors/UnsafeContractWithInheritedParent.sol",
+    "contracts/test/ignore-errors/UnsafeContractWithInheritedTransitiveParent.sol",
+    "contracts/test/ignore-errors/UnsafeContractWithLibraryCall.sol",
+    "contracts/test/ignore-errors/UnsafeContractWithLibraryUsingFor.sol",
+    "contracts/test/ignore-errors/UnsafeContractWithParentCall.sol",
+    "contracts/test/ignore-errors/UnsafeContractWithTransitiveLibraryCall.sol",
+    "contracts/test/ignore-errors/UnsafeParentContract.sol",
+    "contracts/test/ignore-errors/UnsafeRecursion.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_logic",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "admin_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "AdminChanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousAdmin",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "newAdmin",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BeaconUpgraded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "beacon",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Upgraded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "implementation",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "fallback",
+      "stateMutability": "payable"
+    },
+    {
+      "name": "admin",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "admin_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "changeAdmin",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newAdmin",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "implementation",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "implementation_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "upgradeTo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newImplementation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "upgradeToAndCall",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newImplementation",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ],
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.9+commit.e5eed63a"
+}

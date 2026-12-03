@@ -1,0 +1,21 @@
+{
+  "ContractName": "NEX",
+  "CompilerVersion": "v0.8.18+commit.87f61d96",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xae04ae29bdb7ab7eb249d3afa7bc3d37564e8cf9",
+  "fork_block": 113782391,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/flatten/nexus_nex.sol"
+  ],
+  "implementation_source_files": []
+}

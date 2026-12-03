@@ -1,0 +1,40 @@
+{
+  "ContractName": "EToken",
+  "CompilerVersion": "0.8.10+commit.fc410830",
+  "OptimizationUsed": "1",
+  "Runs": "1000000",
+  "EVMVersion": "default",
+  "Proxy": "1",
+  "Implementation": "0xbb0d4bb654a21054af95456a3b29c63e8d1f4c0a",
+  "Implementations": [
+    "0xbb0d4bb654a21054af95456a3b29c63e8d1f4c0a"
+  ],
+  "implementation_at_hack": "0xbb0d4bb654a21054af95456a3b29c63e8d1f4c0a",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xe025e3ca2be02316033184551d4d3aa22024d9dc",
+  "fork_block": 16817995,
+  "slot_read": "euler_module_500000",
+  "source_files": [
+    "contracts/Proxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/contracts/Base.sol",
+    "implementation_source/contracts/BaseIRM.sol",
+    "implementation_source/contracts/BaseLogic.sol",
+    "implementation_source/contracts/BaseModule.sol",
+    "implementation_source/contracts/Constants.sol",
+    "implementation_source/contracts/Events.sol",
+    "implementation_source/contracts/IRiskManager.sol",
+    "implementation_source/contracts/Interfaces.sol",
+    "implementation_source/contracts/Proxy.sol",
+    "implementation_source/contracts/Storage.sol",
+    "implementation_source/contracts/Utils.sol",
+    "implementation_source/contracts/modules/EToken.sol",
+    "implementation_source/contracts/vendor/RPow.sol"
+  ],
+  "implementation_latest": "0xf376cf2d9c3c792197ef6ce8a87b97ad1242bcfc",
+  "ProxyContractName": "Proxy",
+  "ProxyCompilerVersion": "v0.8.10+commit.fc410830"
+}

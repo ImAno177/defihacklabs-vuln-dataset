@@ -1,0 +1,21 @@
+{
+  "ContractName": "AnyswapV4Router",
+  "CompilerVersion": "v0.8.1+commit.df193b15",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x765277eebeca2e31912c9946eae1021199b39c61",
+  "fork_block": 16029969,
+  "slot_read": "skipped",
+  "source_files": [
+    "AnyswapV4Router.sol"
+  ],
+  "implementation_source_files": []
+}

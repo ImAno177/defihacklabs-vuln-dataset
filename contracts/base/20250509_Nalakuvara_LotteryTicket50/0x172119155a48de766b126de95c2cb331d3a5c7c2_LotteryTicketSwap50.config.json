@@ -1,0 +1,21 @@
+{
+  "ContractName": "LotteryTicketSwap50",
+  "CompilerVersion": "v0.8.20+commit.a1b79de6",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "base",
+  "chainId": 8453,
+  "address": "0x172119155a48de766b126de95c2cb331d3a5c7c2",
+  "fork_block": 30001612,
+  "slot_read": "skipped",
+  "source_files": [
+    "LotteryTicketSwap50.sol"
+  ],
+  "implementation_source_files": []
+}

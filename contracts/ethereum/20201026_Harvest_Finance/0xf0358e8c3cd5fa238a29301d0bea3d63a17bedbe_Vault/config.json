@@ -1,0 +1,28 @@
+{
+  "ContractName": "Vault",
+  "CompilerVersion": "v0.5.16+commit.9c3226ce",
+  "OptimizationUsed": "1",
+  "Runs": "150",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x9b3be0cc5dd26fd0254088d03d8206792715588b",
+  "Implementations": [
+    "0x0de5f3a958f8e927c5b27d202d12b607e213d08c"
+  ],
+  "implementation_at_hack": "0x9b3be0cc5dd26fd0254088d03d8206792715588b",
+  "source_origin": "sourcify_partial",
+  "implementation_latest": "0x0de5f3a958f8e927c5b27d202d12b607e213d08c",
+  "ProxyContractName": "VaultProxy",
+  "ProxyCompilerVersion": "v0.5.16+commit.9c3226ce",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xf0358e8c3cd5fa238a29301d0bea3d63a17bedbe",
+  "fork_block": 11129473,
+  "slot_read": "ok",
+  "source_files": [
+    "VaultProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/Vault.sol"
+  ]
+}

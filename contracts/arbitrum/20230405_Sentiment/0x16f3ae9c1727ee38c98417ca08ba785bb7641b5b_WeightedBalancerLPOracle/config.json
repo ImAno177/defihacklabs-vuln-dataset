@@ -1,0 +1,28 @@
+{
+  "ContractName": "WeightedBalancerLPOracle",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "arbitrum",
+  "chainId": 42161,
+  "address": "0x16f3ae9c1727ee38c98417ca08ba785bb7641b5b",
+  "fork_block": 77026912,
+  "slot_read": "skipped",
+  "source_files": [
+    "src/core/IOracle.sol",
+    "src/utils/IERC20.sol",
+    "src/balancer/IPool.sol",
+    "src/balancer/IVault.sol",
+    "src/balancer/library/FixedPoint.sol",
+    "src/balancer/library/LogExpMath.sol",
+    "src/balancer/library/BalancerErrors.sol",
+    "src/balancer/WeightedBalancerLPOracle.sol"
+  ],
+  "implementation_source_files": []
+}

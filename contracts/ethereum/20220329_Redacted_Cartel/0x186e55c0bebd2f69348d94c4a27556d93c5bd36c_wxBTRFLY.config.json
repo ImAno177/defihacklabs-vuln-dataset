@@ -1,0 +1,21 @@
+{
+  "ContractName": "wxBTRFLY",
+  "CompilerVersion": "v0.7.5+commit.eb77ed08",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x186e55c0bebd2f69348d94c4a27556d93c5bd36c",
+  "fork_block": 13908185,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/WXBTRFLY.sol"
+  ],
+  "implementation_source_files": []
+}

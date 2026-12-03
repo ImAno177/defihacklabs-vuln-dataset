@@ -1,0 +1,30 @@
+{
+  "ContractName": "UraniumPair",
+  "CompilerVersion": "v0.5.16+commit.9c3226ce",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "tenderly_public",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+  "fork_block": 6920000,
+  "slot_read": "skipped",
+  "source_files": [
+    "home/camille/Project/swap/uranium/swap-core/contracts/libraries/UQ112x112.sol",
+    "home/camille/Project/swap/uranium/swap-core/contracts/UraniumERC20.sol",
+    "home/camille/Project/swap/uranium/swap-core/contracts/interfaces/IERC20.sol",
+    "home/camille/Project/swap/uranium/swap-core/contracts/interfaces/IUraniumFactory.sol",
+    "home/camille/Project/swap/uranium/swap-core/contracts/interfaces/IUraniumPair.sol",
+    "home/camille/Project/swap/uranium/swap-core/contracts/libraries/SafeMath.sol",
+    "home/camille/Project/swap/uranium/swap-core/contracts/UraniumPair.sol",
+    "home/camille/Project/swap/uranium/swap-core/contracts/interfaces/IUraniumCallee.sol",
+    "home/camille/Project/swap/uranium/swap-core/contracts/interfaces/IUraniumERC20.sol",
+    "home/camille/Project/swap/uranium/swap-core/contracts/libraries/Math.sol"
+  ],
+  "implementation_source_files": []
+}

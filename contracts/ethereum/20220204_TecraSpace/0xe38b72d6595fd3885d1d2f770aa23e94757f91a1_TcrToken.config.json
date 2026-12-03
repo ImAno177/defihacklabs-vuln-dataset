@@ -1,0 +1,21 @@
+{
+  "ContractName": "TcrToken",
+  "CompilerVersion": "v0.8.2+commit.661d1103",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xe38b72d6595fd3885d1d2f770aa23e94757f91a1",
+  "fork_block": 14139081,
+  "slot_read": "skipped",
+  "source_files": [
+    "TcrToken.sol"
+  ],
+  "implementation_source_files": []
+}

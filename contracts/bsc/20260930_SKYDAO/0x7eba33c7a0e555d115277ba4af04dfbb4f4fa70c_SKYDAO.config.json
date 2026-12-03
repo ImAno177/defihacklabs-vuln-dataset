@@ -1,0 +1,21 @@
+{
+  "ContractName": "SKYDAO",
+  "CompilerVersion": "v0.8.20+commit.a1b79de6",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x7eba33c7a0e555d115277ba4af04dfbb4f4fa70c",
+  "fork_block": 124921241,
+  "slot_read": "skipped",
+  "source_files": [
+    "SKYDAO.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,25 @@
+{
+  "ContractName": "CFToken",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "999",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x8b7218cf6ac641382d7c723de8aa173e98a80196",
+  "fork_block": 16841980,
+  "slot_read": "skipped",
+  "source_files": [
+    "CFTokenSinglePool_merge.sol",
+    "Context.sol",
+    "IBEP20.sol",
+    "Ownable.sol",
+    "SafeMath.sol"
+  ],
+  "implementation_source_files": []
+}

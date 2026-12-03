@@ -1,0 +1,21 @@
+{
+  "ContractName": "luckytiger",
+  "CompilerVersion": "v0.8.16+commit.07a7930e",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967",
+  "fork_block": 15403430,
+  "slot_read": "skipped",
+  "source_files": [
+    "luckytiger.sol"
+  ],
+  "implementation_source_files": []
+}

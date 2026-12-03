@@ -1,0 +1,21 @@
+{
+  "ContractName": "MAMO",
+  "CompilerVersion": "v0.8.18+commit.87f61d96",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x4341bdced3908a45835c67a2dbbde2d2daa6645d",
+  "fork_block": 34083188,
+  "slot_read": "skipped",
+  "source_files": [
+    "MAMO.sol"
+  ],
+  "implementation_source_files": []
+}

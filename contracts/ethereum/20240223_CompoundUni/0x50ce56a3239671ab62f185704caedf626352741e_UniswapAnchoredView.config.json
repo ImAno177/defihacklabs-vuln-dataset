@@ -1,0 +1,10 @@
+{
+  "ContractName": "UniswapAnchoredView",
+  "CompilerVersion": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "source_origin": "smart_contract_sanctuary",
+  "sanctuary_files": [
+    "contracts/mainnet/50/50ce56A3239671Ab62f185704Caedf626352741e_UniswapAnchoredView.sol"
+  ]
+}

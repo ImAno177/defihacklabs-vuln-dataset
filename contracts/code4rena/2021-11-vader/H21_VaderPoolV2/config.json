@@ -1,0 +1,12 @@
+{
+  "CompilerVersion": "v0.8.9+commit.8d00100c",
+  "ContractName": "VaderPoolV2",
+  "via-ir": false,
+  "optimize": true,
+  "ContractNames": [
+    "VaderPoolV2",
+    "BasePoolV2"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

@@ -1,0 +1,21 @@
+{
+  "ContractName": "iVESTDAO",
+  "CompilerVersion": "v0.8.26+commit.8a97fa7a",
+  "OptimizationUsed": "1",
+  "Runs": "20",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x786fcf76dc44b29845f284b81f5680b6c47302c6",
+  "fork_block": 41289497,
+  "slot_read": "skipped",
+  "source_files": [
+    "iVESTDAO.sol"
+  ],
+  "implementation_source_files": []
+}

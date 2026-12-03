@@ -1,0 +1,25 @@
+{
+  "ContractName": "MasterChef",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0xa386f30853a7eb7e6a25ec8389337a5c6973421d",
+  "Implementations": [],
+  "implementation_at_hack": "0xa386f30853a7eb7e6a25ec8389337a5c6973421d",
+  "source_origin": "sourcify_partial",
+  "ProxyContractName": "ParaProxy",
+  "ProxyCompilerVersion": "v0.6.12+commit.27d51765",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x633fa755a83b015cccdc451f82c57ea0bd32b4b4",
+  "fork_block": 16008280,
+  "slot_read": "ok",
+  "source_files": [
+    "ParaProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/MasterChef.sol"
+  ]
+}

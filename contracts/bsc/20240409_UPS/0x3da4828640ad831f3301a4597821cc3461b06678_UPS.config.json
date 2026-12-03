@@ -1,0 +1,21 @@
+{
+  "ContractName": "UPS",
+  "CompilerVersion": "v0.8.25+commit.b61c2a91",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x3da4828640ad831f3301a4597821cc3461b06678",
+  "fork_block": 37680754,
+  "slot_read": "skipped",
+  "source_files": [
+    "UPS.sol"
+  ],
+  "implementation_source_files": []
+}

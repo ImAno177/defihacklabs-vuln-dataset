@@ -1,0 +1,21 @@
+{
+  "ContractName": "ShidoLock",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xaf0ca21363219c8f3d8050e7b61bb5f04e02f8d4",
+  "fork_block": 29365171,
+  "slot_read": "skipped",
+  "source_files": [
+    "ShidoLock.sol"
+  ],
+  "implementation_source_files": []
+}

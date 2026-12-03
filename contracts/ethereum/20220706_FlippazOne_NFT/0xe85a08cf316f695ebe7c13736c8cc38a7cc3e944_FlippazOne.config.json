@@ -1,0 +1,21 @@
+{
+  "ContractName": "FlippazOne",
+  "CompilerVersion": "v0.8.15+commit.e14f2714",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944",
+  "fork_block": 15083765,
+  "slot_read": "skipped",
+  "source_files": [
+    "FlippazOne.sol"
+  ],
+  "implementation_source_files": []
+}

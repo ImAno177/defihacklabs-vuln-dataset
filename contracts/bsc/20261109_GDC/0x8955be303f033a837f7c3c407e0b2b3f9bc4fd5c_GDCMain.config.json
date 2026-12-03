@@ -1,0 +1,21 @@
+{
+  "ContractName": "GDCMain",
+  "CompilerVersion": "v0.8.35+commit.47b9dedd",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "tenderly_public",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x8955be303f033a837f7c3c407e0b2b3f9bc4fd5c",
+  "fork_block": 132546182,
+  "slot_read": "skipped",
+  "source_files": [
+    "GDCMain.sol"
+  ],
+  "implementation_source_files": []
+}

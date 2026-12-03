@@ -1,0 +1,192 @@
+{
+  "ContractName": "Laundromat",
+  "CompilerVersion": "v0.4.4+commit.4633f3de",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x934cbbe5377358e6712b5f041d90313d935c501c",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "24567453",
+  "verifiedAt": "2026-03-21T11:37:16Z",
+  "source_files": [
+    "Laundromat.sol"
+  ],
+  "ABI": [
+    {
+      "name": "gotParticipants",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true
+    },
+    {
+      "name": "withdrawStart",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_signature",
+          "type": "uint256[]"
+        },
+        {
+          "name": "_x0",
+          "type": "uint256"
+        },
+        {
+          "name": "_Ix",
+          "type": "uint256"
+        },
+        {
+          "name": "_Iy",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false
+    },
+    {
+      "name": "pubkeys2",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true
+    },
+    {
+      "name": "payment",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true
+    },
+    {
+      "name": "pubkeys1",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true
+    },
+    {
+      "name": "participants",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true
+    },
+    {
+      "name": "withdrawStep",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "payable": false,
+      "constant": false
+    },
+    {
+      "name": "withdrawFinal",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "payable": false,
+      "constant": false
+    },
+    {
+      "name": "deposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_pubkey1",
+          "type": "uint256"
+        },
+        {
+          "name": "_pubkey2",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [],
+      "payable": true,
+      "constant": false
+    },
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_participants",
+          "type": "uint256"
+        },
+        {
+          "name": "_payment",
+          "type": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "fallback",
+      "payable": false
+    },
+    {
+      "name": "LogDebug",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "message",
+          "type": "string",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    }
+  ]
+}

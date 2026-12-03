@@ -1,0 +1,149 @@
+{
+  "ContractName": "JoeAgentToken",
+  "CompilerVersion": "v0.8.28+commit.7893614a",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "optimize": true,
+  "via-ir": true,
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xef0f12d08d66e76e1866e60f30a0daa578e00c04",
+  "Proxy": "1",
+  "Implementation": "0xb12ce0a21f67a9fc3c8ad1c7dbc4b017b7e67319",
+  "Implementations": [
+    "0xb12ce0a21f67a9fc3c8ad1c7dbc4b017b7e67319"
+  ],
+  "proxyType": "EIP1967Proxy",
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "42545680",
+  "verifiedAt": "2026-07-18T01:01:53Z",
+  "source_files": [
+    "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol",
+    "@openzeppelin/contracts/access/IAccessControl.sol",
+    "@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+    "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "@openzeppelin/contracts/interfaces/IERC1363.sol",
+    "@openzeppelin/contracts/interfaces/IERC165.sol",
+    "@openzeppelin/contracts/interfaces/IERC1967.sol",
+    "@openzeppelin/contracts/interfaces/IERC20.sol",
+    "@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+    "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+    "@openzeppelin/contracts/proxy/Proxy.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/Errors.sol",
+    "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "@openzeppelin/contracts/utils/math/Math.sol",
+    "@openzeppelin/contracts/utils/math/SafeCast.sol",
+    "@openzeppelin/contracts/utils/math/SignedMath.sol",
+    "@openzeppelin/contracts/utils/Panic.sol",
+    "@openzeppelin/contracts/utils/StorageSlot.sol",
+    "@openzeppelin/contracts/utils/Strings.sol",
+    "contracts/DelayedERC1967Proxy.sol",
+    "contracts/FreeTunnelHub.sol",
+    "contracts/Tunnel/LockContract.sol",
+    "contracts/Tunnel/MintContract.sol",
+    "contracts/Tunnel/TunnelContract.sol",
+    "contracts/TunnelBoringMachine.sol",
+    "contracts/utils/Constants.sol",
+    "contracts/utils/MultiControlERC20.sol",
+    "contracts/utils/Permissions.sol",
+    "contracts/utils/ReqHelpers.sol",
+    "contracts/utils/SigVerifier.sol",
+    "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "contracts/utils/MintableERC20.sol",
+    "contracts/utils/Token.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/IERC1967.sol",
+    "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+    "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+    "node_modules/@openzeppelin/contracts/proxy/Proxy.sol",
+    "node_modules/@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "node_modules/@openzeppelin/contracts/utils/Address.sol",
+    "node_modules/@openzeppelin/contracts/utils/Errors.sol",
+    "node_modules/@openzeppelin/contracts/utils/StorageSlot.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "implementation",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "AddressEmptyCode",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "ERC1967InvalidImplementation",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "implementation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "ERC1967NonPayable",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "FailedCall",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "Upgraded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "implementation",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "fallback",
+      "stateMutability": "payable"
+    }
+  ],
+  "ProxyContractName": "ERC1967Proxy",
+  "ProxyCompilerVersion": "v0.8.28+commit.7893614a"
+}

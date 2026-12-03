@@ -1,0 +1,21 @@
+{
+  "ContractName": "SdoRewardPool",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "polygon",
+  "chainId": 137,
+  "address": "0x17684f4d5385fac79e75ceafc93f22d90066ed5c",
+  "fork_block": 16225172,
+  "slot_read": "skipped",
+  "source_files": [
+    "SdoRewardPool.sol"
+  ],
+  "implementation_source_files": []
+}

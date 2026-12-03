@@ -1,0 +1,22 @@
+{
+  "ContractName": "JLPWAVAXUSDCOracle",
+  "CompilerVersion": "v0.8.4+commit.c7e474f2",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "routescan",
+  "chain": "avalanche",
+  "chainId": 43114,
+  "address": "0xf955a6694c6f5629f5ecd514094b3bd450b59000",
+  "fork_block": 19613451,
+  "slot_read": "skipped",
+  "source_files": [
+    "JLPWAVAXUSDCOracle.sol",
+    "IOracle.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,26 @@
+{
+  "ContractName": "ZenterestPriceFeed",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "constantinople",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x47d748c9babd5cca642f9f98e07442c0b5b04d2f",
+  "fork_block": 20541639,
+  "slot_read": "skipped",
+  "source_files": [
+    "openzeppelin-solidity/contracts/math/SafeMath.sol",
+    "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol",
+    "home/nicklatkovich/pixelplex/riochain/zenterest-price-feed/contracts/contracts/AttoDecimal.sol",
+    "home/nicklatkovich/pixelplex/riochain/zenterest-price-feed/contracts/contracts/TwoStageOwnable.sol",
+    "home/nicklatkovich/pixelplex/riochain/zenterest-price-feed/contracts/contracts/ZenterestPriceFeed.sol",
+    "home/nicklatkovich/pixelplex/riochain/zenterest-price-feed/contracts/contracts/ICorroborativeToken.sol"
+  ],
+  "implementation_source_files": []
+}

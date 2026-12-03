@@ -1,0 +1,22 @@
+{
+  "ContractName": "TellorFlex",
+  "CompilerVersion": "v0.8.3+commit.8d00100c",
+  "OptimizationUsed": "1",
+  "Runs": "300",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "polygon",
+  "chainId": 137,
+  "address": "0x8f55d884cad66b79e1a131f6bcb0e66f4fd84d5b",
+  "fork_block": 38792977,
+  "slot_read": "skipped",
+  "source_files": [
+    "tellorflex/contracts/TellorFlex.sol",
+    "tellorflex/contracts/interfaces/IERC20.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,21 @@
+{
+  "ContractName": "BBOXToken",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x5dfc7f3ebbb9cbfe89bc3fb70f750ee229a59f8c",
+  "fork_block": 23106506,
+  "slot_read": "skipped",
+  "source_files": [
+    "BBOXToken.sol"
+  ],
+  "implementation_source_files": []
+}

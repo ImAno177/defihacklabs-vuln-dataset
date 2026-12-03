@@ -1,0 +1,47 @@
+{
+  "ContractName": "StrategyCommonSolidlyHybridPoolLPOvernight",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "1",
+  "Implementation": "0xaff18b43dfb44d9b56c2b88e8569b3b0880c2a56",
+  "Implementations": [
+    "0xaff18b43dfb44d9b56c2b88e8569b3b0880c2a56"
+  ],
+  "implementation_at_hack": "0xaff18b43dfb44d9b56c2b88e8569b3b0880c2a56",
+  "source_origin": "sourcify_full",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.9+commit.e5eed63a",
+  "proxy_source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x2b9bda587ee04fe51c5431709afbafb295f94bb4",
+  "fork_block": 39684702,
+  "slot_read": "ok",
+  "source_files": [
+    "contracts/TransparentUpgradeableProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-IERC20PermitUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "implementation_source/contracts/common/DynamicFeeManager.sol",
+    "implementation_source/contracts/common/StratManagerUpgradeable.sol",
+    "implementation_source/contracts/interfaces/common/IERC20Extended.sol",
+    "implementation_source/contracts/interfaces/common/IRewardPool.sol",
+    "implementation_source/contracts/interfaces/common/ISolidlyPair.sol",
+    "implementation_source/contracts/interfaces/common/ISolidlyRouter.sol",
+    "implementation_source/contracts/strategies/bnbchain/StrategyCommonSolidlyHybridPoolLP.sol",
+    "implementation_source/contracts/strategies/bnbchain/StrategyCommonSolidlyHybridPoolLPOvernight.sol",
+    "implementation_source/contracts/strategies/bnbchain/interfaces/IOvernightExchange.sol",
+    "implementation_source/hardhat/console.sol"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "ContractName": "PolynomialZap",
+  "CompilerVersion": "v0.8.9+commit.e5eed63a",
+  "OptimizationUsed": "1",
+  "Runs": "10000",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "optimism",
+  "chainId": 10,
+  "address": "0xb162f01c5bda7a68292410aaa059e7ce28d77c82",
+  "fork_block": 39343642,
+  "slot_read": "skipped",
+  "source_files": [
+    "PolynomialZap.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,23 @@
+{
+  "ContractName": "SwapGuard",
+  "CompilerVersion": "v0.8.15+commit.e14f2714",
+  "OptimizationUsed": "1",
+  "Runs": "1000000",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xcd07a7695e3372acd2b2077557de93e667b92bd8",
+  "fork_block": 16574048,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/SwapGuard.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/utils/math/SafeCast.sol"
+  ],
+  "implementation_source_files": []
+}

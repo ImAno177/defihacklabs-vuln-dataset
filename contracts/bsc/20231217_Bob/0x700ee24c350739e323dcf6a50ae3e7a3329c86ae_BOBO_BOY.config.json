@@ -1,0 +1,21 @@
+{
+  "ContractName": "BOBO_BOY",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x700ee24c350739e323dcf6a50ae3e7a3329c86ae",
+  "fork_block": 34428627,
+  "slot_read": "skipped",
+  "source_files": [
+    "BOBO_BOY.sol"
+  ],
+  "implementation_source_files": []
+}

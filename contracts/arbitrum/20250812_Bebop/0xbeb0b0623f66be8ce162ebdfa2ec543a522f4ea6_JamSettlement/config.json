@@ -1,0 +1,1203 @@
+{
+  "ContractName": "JamSettlement",
+  "CompilerVersion": "v0.8.27+commit.40a35a09",
+  "OptimizationUsed": "1",
+  "Runs": "1239",
+  "EVMVersion": "paris",
+  "optimize": true,
+  "via-ir": true,
+  "chain": "arbitrum",
+  "chainId": 42161,
+  "address": "0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "32311624",
+  "verifiedAt": "2026-06-17T13:39:52Z",
+  "source_files": [
+    "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+    "lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+    "src/base/Errors.sol",
+    "src/base/JamPartner.sol",
+    "src/base/JamTransfer.sol",
+    "src/base/JamValidation.sol",
+    "src/external-libs/PermitHash.sol",
+    "src/external-libs/SafeTransferLib.sol",
+    "src/interfaces/IBebopBlend.sol",
+    "src/interfaces/IJamBalanceManager.sol",
+    "src/interfaces/IJamSettlement.sol",
+    "src/interfaces/IPermit2.sol",
+    "src/JamBalanceManager.sol",
+    "src/JamSettlement.sol",
+    "src/libraries/BlendAggregateOrder.sol",
+    "src/libraries/BlendMultiOrder.sol",
+    "src/libraries/BlendSingleOrder.sol",
+    "src/libraries/JamHooks.sol",
+    "src/libraries/JamInteraction.sol",
+    "src/libraries/JamOrder.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_permit2",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_bebopBlend",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_treasuryAddress",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "AfterSettleHooksFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "BeforeSettleHooksFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "BuyTokensInvalidLength",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "CallToBalanceManagerNotAllowed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "DifferentFeesInBatch",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "DuplicateTokens",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "FailedToSendEth",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InteractionsFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidBatchHooksLength",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidBatchSignaturesLength",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidBlendOrderType",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidBlendPartnerId",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidContractSignature",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidExecutor",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidFeePercentage",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidFilledAmounts",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "expected",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "actual",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "InvalidFilledAmountsLength",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidNonce",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidOutputBalance",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "expected",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "actual",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "InvalidPartnerAddress",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidReceiverInBatch",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidSignature",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidSignatureLength",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidSigner",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "OrderExpired",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "SellTokensInvalidLength",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ZeroNonce",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "BebopBlendAggregateOrderFilled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "eventId",
+          "type": "uint128",
+          "indexed": true,
+          "internalType": "uint128"
+        },
+        {
+          "name": "receiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sellTokens",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "buyTokens",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "sellAmounts",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "buyAmounts",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BebopBlendMultiOrderFilled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "eventId",
+          "type": "uint128",
+          "indexed": true,
+          "internalType": "uint128"
+        },
+        {
+          "name": "receiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sellTokens",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "buyTokens",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "sellAmounts",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "buyAmounts",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BebopBlendSingleOrderFilled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "eventId",
+          "type": "uint128",
+          "indexed": true,
+          "internalType": "uint128"
+        },
+        {
+          "name": "receiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sellToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "buyToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "sellAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "buyAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BebopJamOrderFilled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "nonce",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sellTokens",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "buyTokens",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "sellAmounts",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "buyAmounts",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "EIP712DomainChanged",
+      "type": "event",
+      "inputs": [],
+      "anonymous": false
+    },
+    {
+      "name": "NativeTransfer",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "receiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "DOMAIN_NAME",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "DOMAIN_SEPARATOR",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "DOMAIN_VERSION",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "EIP712_DOMAIN_TYPEHASH",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "balanceManager",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IJamBalanceManager"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "bebopBlend",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "cancelLimitOrder",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "nonce",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "eip712Domain",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "fields",
+          "type": "bytes1",
+          "internalType": "bytes1"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "chainId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "verifyingContract",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "salt",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "extensions",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "hashHooks",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "hooks",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "beforeSettle",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "result",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "to",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "value",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "data",
+                  "type": "bytes",
+                  "internalType": "bytes"
+                }
+              ],
+              "internalType": "struct JamInteraction.Data[]"
+            },
+            {
+              "name": "afterSettle",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "result",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "to",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "value",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "data",
+                  "type": "bytes",
+                  "internalType": "bytes"
+                }
+              ],
+              "internalType": "struct JamInteraction.Data[]"
+            }
+          ],
+          "internalType": "struct JamHooks.Def"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "hashJamOrder",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "taker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "exclusivityDeadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "executor",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partnerInfo",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sellTokens",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "buyTokens",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "sellAmounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "buyAmounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "usingPermit2",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct JamOrder"
+        },
+        {
+          "name": "hooksHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "isLimitOrderNonceValid",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "taker",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "nonce",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "settle",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "taker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "exclusivityDeadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "executor",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partnerInfo",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sellTokens",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "buyTokens",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "sellAmounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "buyAmounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "usingPermit2",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct JamOrder"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "interactions",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "result",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "to",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "value",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "data",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct JamInteraction.Data[]"
+        },
+        {
+          "name": "hooksData",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "balanceRecipient",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "settleBatch",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orders",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "taker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "exclusivityDeadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "executor",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partnerInfo",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sellTokens",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "buyTokens",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "sellAmounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "buyAmounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "usingPermit2",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct JamOrder[]"
+        },
+        {
+          "name": "signatures",
+          "type": "bytes[]",
+          "internalType": "bytes[]"
+        },
+        {
+          "name": "interactions",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "result",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "to",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "value",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "data",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct JamInteraction.Data[]"
+        },
+        {
+          "name": "hooks",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "beforeSettle",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "result",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "to",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "value",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "data",
+                  "type": "bytes",
+                  "internalType": "bytes"
+                }
+              ],
+              "internalType": "struct JamInteraction.Data[]"
+            },
+            {
+              "name": "afterSettle",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "result",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "to",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "value",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "data",
+                  "type": "bytes",
+                  "internalType": "bytes"
+                }
+              ],
+              "internalType": "struct JamInteraction.Data[]"
+            }
+          ],
+          "internalType": "struct JamHooks.Def[]"
+        },
+        {
+          "name": "balanceRecipient",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "settleBebopBlend",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "takerAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "orderType",
+          "type": "uint8",
+          "internalType": "enum IBebopBlend.BlendOrderType"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "hooksData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "settleInternal",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "taker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "exclusivityDeadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "executor",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partnerInfo",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sellTokens",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "buyTokens",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "sellAmounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "buyAmounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "usingPermit2",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct JamOrder"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "filledAmounts",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "hooksData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "transferNativeFromContract",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "receiver",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "validateSignature",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "validationAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "hash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "view"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}

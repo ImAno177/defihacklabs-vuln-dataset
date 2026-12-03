@@ -1,0 +1,31 @@
+{
+  "ContractName": "BPool",
+  "CompilerVersion": "v0.8.12+commit.f00d7308",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "blockscout",
+  "chain": "polygon",
+  "chainId": 137,
+  "address": "0xe7832a036da14dc3bbcec5f73a8193221e9f0da5",
+  "fork_block": null,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/pools/balancer/BPool.sol",
+    "contracts/interfaces/IERC20.sol",
+    "contracts/interfaces/IFactoryRouter.sol",
+    "contracts/interfaces/IPool.sol",
+    "contracts/interfaces/ISideStaking.sol",
+    "contracts/pools/balancer/BConst.sol",
+    "contracts/pools/balancer/BMath.sol",
+    "contracts/pools/balancer/BNum.sol",
+    "contracts/pools/balancer/BToken.sol",
+    "contracts/utils/ERC721/Address.sol",
+    "contracts/utils/SafeERC20.sol"
+  ],
+  "implementation_source_files": []
+}

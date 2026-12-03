@@ -1,0 +1,61 @@
+{
+  "ContractName": "Vault",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "optimism",
+  "chainId": 10,
+  "address": "0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109",
+  "Proxy": "1",
+  "Implementation": "0x3ae354d7e49039ccd582f1f3c9e65034ffd17bad",
+  "Implementations": [
+    "0x3ae354d7e49039ccd582f1f3c9e65034ffd17bad"
+  ],
+  "proxyType": "EIP1967Proxy",
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "847417",
+  "verifiedAt": "2024-08-08T12:04:55Z",
+  "source_files": [
+    "Proxy.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "logic",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "Upgraded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "implementation",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "fallback",
+      "stateMutability": "payable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ],
+  "ProxyContractName": "Proxy",
+  "ProxyCompilerVersion": "v0.8.17+commit.8df45f5f"
+}

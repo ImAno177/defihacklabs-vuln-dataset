@@ -1,0 +1,21 @@
+{
+  "ContractName": "GDCToken",
+  "CompilerVersion": "v0.8.35+commit.47b9dedd",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "tenderly_public",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x39a90d082e19bd2ac30da6964d3d2fda50077777",
+  "fork_block": 132546182,
+  "slot_read": "skipped",
+  "source_files": [
+    "GDCToken.sol"
+  ],
+  "implementation_source_files": []
+}

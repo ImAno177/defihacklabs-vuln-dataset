@@ -1,0 +1,11 @@
+{
+  "CompilerVersion": "v0.8.19+commit.c7dfd78e",
+  "ContractName": "MarginTradingHook",
+  "via-ir": false,
+  "optimize": false,
+  "ContractNames": [
+    "MarginTradingHook"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

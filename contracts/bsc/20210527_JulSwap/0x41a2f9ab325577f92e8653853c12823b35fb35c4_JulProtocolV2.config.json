@@ -1,0 +1,21 @@
+{
+  "ContractName": "JulProtocolV2",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "1000",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x41a2f9ab325577f92e8653853c12823b35fb35c4",
+  "fork_block": 7785586,
+  "slot_read": "skipped",
+  "source_files": [
+    "JulProtocolV2.sol"
+  ],
+  "implementation_source_files": []
+}

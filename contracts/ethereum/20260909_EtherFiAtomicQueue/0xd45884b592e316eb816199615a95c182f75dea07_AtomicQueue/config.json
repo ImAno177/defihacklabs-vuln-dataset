@@ -1,0 +1,26 @@
+{
+  "ContractName": "AtomicQueue",
+  "CompilerVersion": "v0.8.21+commit.d9974bed",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xd45884b592e316eb816199615a95c182f75dea07",
+  "fork_block": 25952623,
+  "slot_read": "skipped",
+  "source_files": [
+    "src/utils/Math.sol",
+    "lib/solmate/src/tokens/ERC20.sol",
+    "src/modules/atomic-queue/AtomicQueue.sol",
+    "lib/solmate/src/utils/ReentrancyGuard.sol",
+    "lib/solmate/src/utils/SafeTransferLib.sol",
+    "src/modules/atomic-queue/IAtomicSolver.sol"
+  ],
+  "implementation_source_files": []
+}

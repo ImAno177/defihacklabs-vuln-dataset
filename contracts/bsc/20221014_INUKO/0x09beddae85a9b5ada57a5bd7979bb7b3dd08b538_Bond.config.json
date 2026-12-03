@@ -1,0 +1,21 @@
+{
+  "ContractName": "Bond",
+  "CompilerVersion": "v0.8.11+commit.d7f03943",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x09beddae85a9b5ada57a5bd7979bb7b3dd08b538",
+  "fork_block": 22169169,
+  "slot_read": "skipped",
+  "source_files": [
+    "Bond.sol"
+  ],
+  "implementation_source_files": []
+}

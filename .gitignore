@@ -1,0 +1,17 @@
+# local environments / caches
+/.venv/
+/venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+# secrets: never commit
+.env
+.env.*
+/*.key
+/kaggle.json
+# external datasets used only for evaluation (not redistributable here)
+/external/
+/CyberChainBench/
+/ref72/

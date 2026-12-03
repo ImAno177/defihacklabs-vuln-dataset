@@ -1,0 +1,21 @@
+{
+  "ContractName": "GGGTOKEN",
+  "CompilerVersion": "v0.8.6+commit.11564f7e",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "berlin",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x31bfa137c76561ef848c2af9ca301b60451caac0",
+  "fork_block": 35702095,
+  "slot_read": "skipped",
+  "source_files": [
+    "GGGTOKEN.sol"
+  ],
+  "implementation_source_files": []
+}

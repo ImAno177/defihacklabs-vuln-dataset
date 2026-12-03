@@ -1,0 +1,28 @@
+{
+  "ContractName": "SushiMaker",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "5000",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50",
+  "fork_block": 11720049,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/SushiMaker.sol",
+    "contracts/BoringOwnable.sol",
+    "contracts/interfaces/IERC20.sol",
+    "contracts/libraries/BoringMath.sol",
+    "contracts/libraries/BoringERC20.sol",
+    "contracts/uniswapv2/interfaces/IUniswapV2Pair.sol",
+    "contracts/uniswapv2/interfaces/IUniswapV2ERC20.sol",
+    "contracts/uniswapv2/interfaces/IUniswapV2Factory.sol"
+  ],
+  "implementation_source_files": []
+}

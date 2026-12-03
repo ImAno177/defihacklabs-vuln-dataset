@@ -1,0 +1,28 @@
+{
+  "ContractName": "DexToken",
+  "CompilerVersion": "v0.7.6+commit.7338295f",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8",
+  "fork_block": 40287544,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/LW.sol",
+    "contracts/interface/IERC20.sol",
+    "contracts/interface/IPancakePair.sol",
+    "contracts/interface/IPancakeRouter01.sol",
+    "contracts/interface/IPancakeRouter02.sol",
+    "contracts/interface/IUniswapV2Factory.sol",
+    "contracts/interface/Ownable.sol",
+    "contracts/lib/PancakeLibrary.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,21 @@
+{
+  "ContractName": "SheepFarm",
+  "CompilerVersion": "v0.8.7+commit.e28d00a7",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x4726010da871f4b57b5031e3ea48bde961f122aa",
+  "fork_block": 23088156,
+  "slot_read": "skipped",
+  "source_files": [
+    "SheepFarm.sol"
+  ],
+  "implementation_source_files": []
+}

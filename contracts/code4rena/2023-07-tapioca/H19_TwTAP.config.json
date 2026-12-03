@@ -1,0 +1,11 @@
+{
+  "CompilerVersion": "v0.8.18+commit.c7dfd78e",
+  "ContractName": "TwTAP",
+  "via-ir": false,
+  "optimize": true,
+  "ContractNames": [
+    "TwTAP"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

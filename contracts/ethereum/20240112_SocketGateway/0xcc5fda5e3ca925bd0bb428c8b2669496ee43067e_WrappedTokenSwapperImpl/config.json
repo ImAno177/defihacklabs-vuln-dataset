@@ -1,0 +1,396 @@
+{
+  "ContractName": "WrappedTokenSwapperImpl",
+  "CompilerVersion": "v0.8.7+commit.e28d00a7",
+  "OptimizationUsed": "1",
+  "Runs": "1000000",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xcc5fda5e3ca925bd0bb428c8b2669496ee43067e",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "2573479",
+  "verifiedAt": "2024-08-08T15:51:08Z",
+  "source_files": [
+    "src/swap/SwapImplBase.sol",
+    "src/errors/SocketErrors.sol",
+    "lib/solmate/src/tokens/ERC20.sol",
+    "src/interfaces/ISocketGateway.sol",
+    "lib/solmate/src/utils/SafeTransferLib.sol",
+    "src/swap/wrappedTokenSwapper/swapWrappedImpl.sol",
+    "src/SocketGateway.sol",
+    "src/SocketGatewayDeployment.sol",
+    "src/bridges/BridgeImplBase.sol",
+    "src/bridges/across/Across.sol",
+    "src/bridges/across/interfaces/across.sol",
+    "src/bridges/anyswap-router-v4/l1/Anyswap.sol",
+    "src/bridges/anyswap-router-v4/l2/Anyswap.sol",
+    "src/bridges/anyswap-router-v6/AnyswapV6.sol",
+    "src/bridges/arbitrum/interfaces/arbitrum.sol",
+    "src/bridges/arbitrum/l1/NativeArbitrum.sol",
+    "src/bridges/cbridge/CelerImpl.sol",
+    "src/bridges/cbridge/CelerImplV2.sol",
+    "src/bridges/cbridge/CelerStorageWrapper.sol",
+    "src/bridges/cbridge/interfaces/ICelerStorageWrapper.sol",
+    "src/bridges/cbridge/interfaces/cbridge.sol",
+    "src/bridges/cctp/Cctp.sol",
+    "src/bridges/cctp/interfaces/cctp.sol",
+    "src/bridges/connnext/Connext.sol",
+    "src/bridges/gnosis-native/gnosisNativeImpl.sol",
+    "src/bridges/gnosis-native/interfaces/gnosisBirdge.sol",
+    "src/bridges/hop/interfaces/IHopL1Bridge.sol",
+    "src/bridges/hop/interfaces/amm.sol",
+    "src/bridges/hop/l1/HopImplL1.sol",
+    "src/bridges/hop/l1/HopImplL1V2.sol",
+    "src/bridges/hop/l2/HopImplL2.sol",
+    "src/bridges/hop/l2/HopImplL2V2.sol",
+    "src/bridges/hyphen/Hyphen.sol",
+    "src/bridges/hyphen/interfaces/hyphen.sol",
+    "src/bridges/optimism/interfaces/optimism.sol",
+    "src/bridges/optimism/l1/NativeOpStack.sol",
+    "src/bridges/optimism/l1/NativeOptimism.sol",
+    "src/bridges/polygon/NativePolygon.sol",
+    "src/bridges/polygon/interfaces/polygon.sol",
+    "src/bridges/refuel/interfaces/refuel.sol",
+    "src/bridges/refuel/refuel.sol",
+    "src/bridges/stargate/interfaces/IStargateEthVault.sol",
+    "src/bridges/stargate/interfaces/stargate.sol",
+    "src/bridges/stargate/l1/Stargate.sol",
+    "src/bridges/stargate/l2/Stargate.sol",
+    "src/bridges/stargate/l2/StargateV2.sol",
+    "src/bridges/symbiosis/SymbiosisBridgeImp.sol",
+    "src/bridges/symbiosis/interfaces/symbiosis.sol",
+    "src/bridges/synapse/SynapseBridgeImpl.sol",
+    "src/bridges/synapse/interfaces/ISynapseRouter.sol",
+    "src/bridges/zksync/ZkSyncBridgeImpl.sol",
+    "src/bridges/zksync/interfaces/IZkSyncL1ERC20Bridge.sol",
+    "src/bridges/zksync/interfaces/IZkSyncL1Mailbox.sol",
+    "src/controllers/BaseController.sol",
+    "src/controllers/FeesTakerController.sol",
+    "src/controllers/RefuelSwapAndBridgeController.sol",
+    "src/deployFactory/DisabledSocketRoute.sol",
+    "src/deployFactory/SocketDeployFactory.sol",
+    "src/interfaces/ISocketBridgeBase.sol",
+    "src/interfaces/ISocketController.sol",
+    "src/interfaces/ISocketRequest.sol",
+    "src/interfaces/ISocketRoute.sol",
+    "src/libraries/LibBytes.sol",
+    "src/libraries/LibUtil.sol",
+    "src/libraries/Pb.sol",
+    "src/static/RouteIdentifiers.sol",
+    "src/swap/oneinch/OneInchImpl.sol",
+    "src/swap/rainbow/Rainbow.sol",
+    "src/swap/zerox/ZeroXSwapImpl.sol",
+    "src/utils/Ownable.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_socketGateway",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_socketDeployFactory",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "OnlySocketDeployer",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "OnlySocketGatewayOwner",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "SwapFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "SocketSwapTokens",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "fromToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "toToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "buyAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "sellAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "routeName",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "receiver",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "metadata",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "fallback",
+      "stateMutability": "payable"
+    },
+    {
+      "name": "Identifier",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "NATIVE_TOKEN_ADDRESS",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "SWAP_FUNCTION_SELECTOR",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "SWAP_WITHIN_FUNCTION_SELECTOR",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "killme",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "performAction",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "fromToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "toToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "receiverAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "metadata",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "swapExtraData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "performActionWithIn",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "fromToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "toToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "metadata",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "swapExtraData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "rescueEther",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddress",
+          "type": "address",
+          "internalType": "address payable"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "rescueFunds",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "userAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "socketDeployFactory",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "socketGateway",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}

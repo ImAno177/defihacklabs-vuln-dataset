@@ -1,0 +1,224 @@
+{
+  "ContractName": "BitallxSC",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "prague",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xa5f3728767f834c591ee99c8c5854b752f39c385",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "29484301",
+  "verifiedAt": "2026-05-21T03:56:07Z",
+  "source_files": [
+    "BitallxSC.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "contractManager",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "publisher",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "rewardLimitsUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "newMinimum",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "newMaximum",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BSCUSDTTokenContract",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IBEP20"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "BitallxPayOut",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokencontract",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "wallet",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "amount",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "totalSendAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "changeOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "claimReward",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "wallet",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updateRewardLimits",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_newMinimum",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_newMaximum",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "verifyCTreasury",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokencontract",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "wallet",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

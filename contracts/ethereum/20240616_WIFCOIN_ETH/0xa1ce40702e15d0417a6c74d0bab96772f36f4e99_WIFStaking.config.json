@@ -1,0 +1,21 @@
+{
+  "ContractName": "WIFStaking",
+  "CompilerVersion": "v0.8.16+commit.07a7930e",
+  "OptimizationUsed": "1",
+  "Runs": "1000",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xa1ce40702e15d0417a6c74d0bab96772f36f4e99",
+  "fork_block": 20103189,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/WIFStaking.sol"
+  ],
+  "implementation_source_files": []
+}

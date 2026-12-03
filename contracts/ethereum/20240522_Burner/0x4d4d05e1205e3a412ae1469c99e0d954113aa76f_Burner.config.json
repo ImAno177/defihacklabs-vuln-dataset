@@ -1,0 +1,21 @@
+{
+  "ContractName": "Burner",
+  "CompilerVersion": "v0.5.17+commit.d19bba13",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x4d4d05e1205e3a412ae1469c99e0d954113aa76f",
+  "fork_block": 19917290,
+  "slot_read": "skipped",
+  "source_files": [
+    "Burner.sol"
+  ],
+  "implementation_source_files": []
+}

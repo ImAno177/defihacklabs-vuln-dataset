@@ -1,0 +1,1434 @@
+[
+ {
+  "sample_id": "group:G00",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/arbitrum@0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6",
+    "chain": "arbitrum",
+    "address": "0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6",
+    "incident": "20250812_Bebop",
+    "poc_path": "src/test/2025-08/Bebop_dex_exp.sol",
+    "main_contract": "JamSettlement",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "access_control+arbitrary_call",
+    "dasp_category": "access_control",
+    "vuln_type_notion": "Access Control | Arbitrary call; Access Control | Arbitrary call | Insufficient validation",
+    "vuln_type_readme": "Arbitrary user input",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "settle"
+    ],
+    "lines_map": {
+     "src/JamSettlement.sol": [
+      47
+     ]
+    },
+    "rationale": "settle pulls the taker's tokens then runInteractions executes arbitrary to.call(data) supplied by the solver, so attacker-controlled interactions can spend allowances or drain pulled funds. Adjudication: vuln_category disagreed; kept higher-confidence pass.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/arbitrum@0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-08/Bebop_dex_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/base@0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6",
+    "chain": "base",
+    "address": "0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6",
+    "incident": "20250812_BaseBebopSettlement",
+    "poc_path": "src/test/2025-08/BaseBebopSettlement_exp.sol",
+    "main_contract": "JamSettlement",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "arbitrary_external_call",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Arbitrary External Call",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "runInteractions",
+     "settle"
+    ],
+    "lines_map": {
+     "src/JamSettlement.sol": [
+      47
+     ],
+     "src/libraries/JamInteraction.sol": [
+      21
+     ]
+    },
+    "rationale": "settle validates only the Jam order, then runInteractions performs payable(interaction.to).call with caller-supplied calldata. A self-taker order with empty token arrays still executes transferFrom against accounts that approved the settlement.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/base@0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-08/BaseBebopSettlement_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G01",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/base@0x0b326e95e6ea0b50284b3e44b750fda4b4364e82",
+    "chain": "base",
+    "address": "0x0b326e95e6ea0b50284b3e44b750fda4b4364e82",
+    "incident": "20250721_BoJLeverageMarket",
+    "poc_path": "src/test/2025-07/BoJLeverageMarket_exp.sol",
+    "main_contract": "Pool",
+    "is_proxy": true,
+    "implementation": "0xf441a52fc1898febb78fba81eed3002cbb45d571",
+    "implementation_at_hack": "0xf441a52fc1898febb78fba81eed3002cbb45d571",
+    "vuln_type": "price_manipulation",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Liquidity Index Manipulation",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "_handleFlashLoanRepayment",
+     "cumulateToLiquidityIndex"
+    ],
+    "lines_map": {
+     "implementation_source/@aave/core-v3/contracts/protocol/libraries/logic/FlashLoanLogic.sol": [
+      236,
+      237,
+      238,
+      239,
+      240
+     ],
+     "implementation_source/@aave/core-v3/contracts/protocol/libraries/logic/ReserveLogic.sol": [
+      125,
+      128
+     ]
+    },
+    "rationale": "In this Aave-v3-derived Pool proxy, FlashLoanLogic._handleFlashLoanRepayment calls ReserveLogic.cumulateToLiquidityIndex using aToken.totalSupply() as totalLiquidity. By leaving 1 wei of scaled cbBTC supply, donating cbBTC directly to the aToken, and repeatedly flash-loaning it, the attacker compounded flash-loan fees into a massively inflated liquidityIndex and borrowed all other reserves against the inflated collateral. Adjudication: dasp/category disagreed; kept higher-confidence pass as root-cause.",
+    "poc_trace_note": "PoC trace (forge -vvvv, ws9-poc-trace) shows only the external entry functions borrow, deposit, flashLoan, withdraw; source check: they reach the labeled root-cause function(s) _handleFlashLoanRepayment, cumulateToLiquidityIndex, which stay the label (SmartBugs convention marks the bug lines, not the entry point).",
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/base@0x0b326e95e6ea0b50284b3e44b750fda4b4364e82/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-07/BoJLeverageMarket_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/base@0xf441a52fc1898febb78fba81eed3002cbb45d571",
+    "chain": "base",
+    "address": "0xf441a52fc1898febb78fba81eed3002cbb45d571",
+    "incident": "20250721_BoJLeverageMarket",
+    "poc_path": "src/test/2025-07/BoJLeverageMarket_exp.sol",
+    "main_contract": "Pool",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "price_manipulation",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Liquidity Index Manipulation",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "_handleFlashLoanRepayment",
+     "cumulateToLiquidityIndex"
+    ],
+    "lines_map": {
+     "@aave/core-v3/contracts/protocol/libraries/logic/FlashLoanLogic.sol": [
+      236,
+      237,
+      238,
+      239,
+      240
+     ],
+     "@aave/core-v3/contracts/protocol/libraries/logic/ReserveLogic.sol": [
+      125,
+      128
+     ]
+    },
+    "rationale": "In this Aave-v3-derived Pool implementation, FlashLoanLogic._handleFlashLoanRepayment calls ReserveLogic.cumulateToLiquidityIndex using aToken.totalSupply() as totalLiquidity. By leaving 1 wei of scaled cbBTC supply, donating cbBTC directly to the aToken, and repeatedly flash-loaning it, the attacker compounded flash-loan fees into a massively inflated liquidityIndex and borrowed all other reserves against the inflated collateral. Adjudication: dasp/category disagreed; kept higher-confidence pass as root-cause.",
+    "poc_trace_note": "PoC trace (forge -vvvv, ws9-poc-trace) shows only the external entry functions borrow, deposit, flashLoan, getReserveNormalizedIncome, withdraw; source check: they reach the labeled root-cause function(s) _handleFlashLoanRepayment, cumulateToLiquidityIndex, which stay the label (SmartBugs convention marks the bug lines, not the entry point).",
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/base@0xf441a52fc1898febb78fba81eed3002cbb45d571/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-07/BoJLeverageMarket_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G02",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/bsc@0x02e8ead6de82c8a248ef0eebe145295116d0e4c2",
+    "chain": "bsc",
+    "address": "0x02e8ead6de82c8a248ef0eebe145295116d0e4c2",
+    "incident": "20250304_Pump",
+    "poc_path": "src/test/2025-03/Pump_exp.sol",
+    "main_contract": "Token",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "input_validation+price_manipulation",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Not Slippage Protection",
+    "label_conflict": true,
+    "vulnerable_functions": [
+     "buyToken"
+    ],
+    "lines_map": {
+     "contracts/Token.sol": [
+      149
+     ]
+    },
+    "rationale": "buyToken does not validate receiver and only enforces slippage when slippage>0, so calling buyToken{value}(0, address(0), 0, pair) mints tokens into the Pancake pair, after which added WBNB liquidity and a dump extract BNB. Adjudication: vuln_category disagreed; kept higher-confidence pass.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0x02e8ead6de82c8a248ef0eebe145295116d0e4c2/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-03/Pump_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/bsc@0x09762e00ce0de8211f7002f70759447b1f2b1892",
+    "chain": "bsc",
+    "address": "0x09762e00ce0de8211f7002f70759447b1f2b1892",
+    "incident": "20250304_Pump",
+    "poc_path": "src/test/2025-03/Pump_exp.sol",
+    "main_contract": "Token",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "input_validation",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Not Slippage Protection",
+    "label_conflict": true,
+    "vulnerable_functions": [
+     "buyToken"
+    ],
+    "lines_map": {
+     "contracts/Token.sol": [
+      149
+     ]
+    },
+    "rationale": "buyToken() does not validate receiver against the created Uniswap pair and skips the slippage check when slippage is 0, while _beforeTokenTransfer still allows the token contract to send pre-listing bonding-curve tokens to the pair, so an attacker can seed an imbalanced pool and dump. Adjudication: vuln_category disagreed; kept higher-confidence pass.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0x09762e00ce0de8211f7002f70759447b1f2b1892/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-03/Pump_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/bsc@0x6b7e9be56ca035d3471da76caa99f165449697a0",
+    "chain": "bsc",
+    "address": "0x6b7e9be56ca035d3471da76caa99f165449697a0",
+    "incident": "20250304_Pump",
+    "poc_path": "src/test/2025-03/Pump_exp.sol",
+    "main_contract": "Token",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "input_validation",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Not Slippage Protection",
+    "label_conflict": true,
+    "vulnerable_functions": [
+     "buyToken"
+    ],
+    "lines_map": {
+     "contracts/Token.sol": [
+      149
+     ]
+    },
+    "rationale": "Same Pump Token code: buyToken() accepts an arbitrary receiver (including the pair) and treats slippage==0 as no protection, so bonding-curve tokens can be minted into the unlisted pair and later dumped on Pancake. Adjudication: vuln_category disagreed; kept higher-confidence pass.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0x6b7e9be56ca035d3471da76caa99f165449697a0/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-03/Pump_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/bsc@0xba0d236fbcbd34052cdab29c4900063f9efe6e4f",
+    "chain": "bsc",
+    "address": "0xba0d236fbcbd34052cdab29c4900063f9efe6e4f",
+    "incident": "20250304_Pump",
+    "poc_path": "src/test/2025-03/Pump_exp.sol",
+    "main_contract": "Token",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "input_validation",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Not Slippage Protection",
+    "label_conflict": true,
+    "vulnerable_functions": [
+     "buyToken"
+    ],
+    "lines_map": {
+     "contracts/Token.sol": [
+      149
+     ]
+    },
+    "rationale": "Same Pump Token code: missing receiver validation and optional slippage let the attacker buyToken() directly to the pair, mint LP with extra WBNB, then sell curve-bought tokens into the skewed AMM. Adjudication: vuln_category disagreed; kept higher-confidence pass.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0xba0d236fbcbd34052cdab29c4900063f9efe6e4f/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-03/Pump_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G03",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/bsc@0x0dabdc92af35615443412a336344c591faed3f90",
+    "chain": "bsc",
+    "address": "0x0dabdc92af35615443412a336344c591faed3f90",
+    "incident": "20231228_DominoTT",
+    "poc_path": "src/test/2023-12/DominoTT_exp.sol",
+    "main_contract": "TokenERC20",
+    "is_proxy": true,
+    "implementation": "0xae5be6d490c47c7417e91b7911d3a0ce3553438d",
+    "implementation_at_hack": "0xae5be6d490c47c7417e91b7911d3a0ce3553438d",
+    "vuln_type": "access_control+input_validation",
+    "dasp_category": "access_control",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Precision loss",
+    "label_conflict": true,
+    "vulnerable_functions": [
+     "_msgSender",
+     "multicall"
+    ],
+    "lines_map": {
+     "contracts/openzeppelin-presets/metatx/ERC2771ContextUpgradeable.sol": [
+      34
+     ],
+     "lib/openzeppelin-contracts-upgradeable/contracts/utils/MulticallUpgradeable.sol": [
+      23,
+      26
+     ]
+    },
+    "rationale": "Trusted-forwarder multicall delegatecalls burn while ERC2771 _msgSender() takes the last 20 calldata bytes, so appended pair address makes burn() destroy the pair's tokens.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0x0dabdc92af35615443412a336344c591faed3f90/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2023-12/DominoTT_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/ethereum@0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29",
+    "chain": "ethereum",
+    "address": "0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29",
+    "incident": "20231206_TIME",
+    "poc_path": "src/test/2023-12/TIME_exp.sol",
+    "main_contract": "TokenERC20",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "arbitrary_external_call",
+    "dasp_category": "other",
+    "vuln_type_notion": "Arbitrary call",
+    "vuln_type_readme": "Arbitrary Address Spoofing Attack",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "_msgSender"
+    ],
+    "lines_map": {
+     "contracts/openzeppelin-presets/metatx/ERC2771ContextUpgradeable.sol": [
+      30,
+      31,
+      34
+     ],
+     "contracts/token/TokenERC20.sol": [
+      272,
+      279
+     ]
+    },
+    "rationale": "TokenERC20 forwards _msgSender to ERC2771Context, which treats the last 20 calldata bytes as the sender whenever msg.sender is a trusted forwarder, so a Forwarder+multicall burn can spoof the Uniswap pair and deflate the pool.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2023-12/TIME_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/bsc@0x256d3bc542ff4edb5959b584cc98741d28165bbc",
+    "chain": "bsc",
+    "address": "0x256d3bc542ff4edb5959b584cc98741d28165bbc",
+    "incident": "20231207_HNet",
+    "poc_path": "src/test/2023-12/HNet_exp.sol",
+    "main_contract": "TokenERC20",
+    "is_proxy": true,
+    "implementation": "0xae5be6d490c47c7417e91b7911d3a0ce3553438d",
+    "implementation_at_hack": "0xae5be6d490c47c7417e91b7911d3a0ce3553438d",
+    "vuln_type": "insufficient_validation",
+    "dasp_category": "other",
+    "vuln_type_notion": "Insufficient validation",
+    "vuln_type_readme": "Business logic flaw",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "_msgSender",
+     "multicall"
+    ],
+    "lines_map": {
+     "implementation_source/contracts/openzeppelin-presets/metatx/ERC2771ContextUpgradeable.sol": [
+      30,
+      31,
+      34
+     ],
+     "implementation_source/lib/openzeppelin-contracts-upgradeable/contracts/utils/MulticallUpgradeable.sol": [
+      23,
+      26
+     ]
+    },
+    "rationale": "TokenERC20 inherits both ERC2771ContextUpgradeable and MulticallUpgradeable; when called via a trusted Forwarder, multicall() delegatecalls into the contract while preserving msg.sender == Forwarder, causing _msgSender() to read the spoofed trailing 20 bytes of each subcall's calldata (burning HNet tokens from the LP pair).",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0x256d3bc542ff4edb5959b584cc98741d28165bbc/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2023-12/HNet_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G04",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/bsc@0x16d0a151297a0393915239373897bcc955882110",
+    "chain": "bsc",
+    "address": "0x16d0a151297a0393915239373897bcc955882110",
+    "incident": "20250619_BankrollStack",
+    "poc_path": "src/test/2025-06/BankrollStack_exp.sol",
+    "main_contract": "BankrollNetworkStack",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "business_logic_flaw",
+    "dasp_category": "other",
+    "vuln_type_notion": "Incorrect logic | Miscalculation; Reward | Miscalculation | Flashloans | Dex/AMM",
+    "vuln_type_readme": "Incorrect dividends calculation",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "purchaseTokens",
+     "sell",
+     "withdraw"
+    ],
+    "lines_map": {
+     "BankrollNetworkStack.sol": [
+      677,
+      945
+     ]
+    },
+    "rationale": "sell decreases payoutsTo_ by profitPerShare * tokens plus taxedeth * magnitude, so myDividends overstates claimable tokens and withdraw transfers more of the USDT reserve than the position is owed.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0x16d0a151297a0393915239373897bcc955882110/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-06/BankrollStack_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/bsc@0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e",
+    "chain": "bsc",
+    "address": "0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e",
+    "incident": "20250619_BankrollNetwork",
+    "poc_path": "src/test/2025-06/BankrollNetwork_exp.sol",
+    "main_contract": "BankrollNetworkStack",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "business_logic_flaw",
+    "dasp_category": "other",
+    "vuln_type_notion": "Incorrect logic | Miscalculation; Reward | Miscalculation | Flashloans | Dex/AMM",
+    "vuln_type_readme": "Incorrect dividends calculation",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "buyFor",
+     "distribute",
+     "donatePool"
+    ],
+    "lines_map": {
+     "BankrollNetworkStack.sol": [
+      556,
+      559,
+      571,
+      572,
+      886,
+      888,
+      893
+     ]
+    },
+    "rationale": "donatePool adds tokens to dividendBalance_ without minting shares, then buyFor credits a customer; the donated pool is paid out as dividends on sell. Adjudication: p1/p2 lines did not overlap; re-adjudicated from source. function names disagreed; kept names that contain labeled lines.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-06/BankrollNetwork_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G05",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/bsc@0x34bd6dba456bc31c2b3393e499fa10bed32a9370",
+    "chain": "bsc",
+    "address": "0x34bd6dba456bc31c2b3393e499fa10bed32a9370",
+    "incident": "20220807_EGD_Finance",
+    "poc_path": "src/test/2022-08/EGD_Finance_exp.sol",
+    "main_contract": "EGD_Finance",
+    "is_proxy": true,
+    "implementation": "0x93c175439726797dcee24d08e4ac9164e88e7aee",
+    "implementation_at_hack": "0x93c175439726797dcee24d08e4ac9164e88e7aee",
+    "vuln_type": "flash_loan",
+    "dasp_category": "other",
+    "vuln_type_notion": "Dex/AMM | Flashloans | Pricemanipulation",
+    "vuln_type_readme": "Flashloans & Price Manipulation",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "claimAllReward",
+     "getEGDPrice"
+    ],
+    "lines_map": {
+     "implementation_source/contracts/contrtact/EGD_Defi.sol": [
+      112,
+      113,
+      114,
+      254
+     ]
+    },
+    "rationale": "claimAllReward converts USD quota to EGD using getEGDPrice(), which is a spot EGD/USDT pair balanceOf ratio and is flash-loan manipulable.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0x34bd6dba456bc31c2b3393e499fa10bed32a9370/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2022-08/EGD_Finance_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/bsc@0x93c175439726797dcee24d08e4ac9164e88e7aee",
+    "chain": "bsc",
+    "address": "0x93c175439726797dcee24d08e4ac9164e88e7aee",
+    "incident": "20220807_EGD_Finance",
+    "poc_path": "src/test/2022-08/EGD_Finance_exp.sol",
+    "main_contract": "EGD_Finance",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "flash_loan",
+    "dasp_category": "other",
+    "vuln_type_notion": "Dex/AMM | Flashloans | Pricemanipulation",
+    "vuln_type_readme": "Flashloans & Price Manipulation",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "claimAllReward",
+     "getEGDPrice"
+    ],
+    "lines_map": {
+     "contracts/contrtact/EGD_Defi.sol": [
+      112,
+      113,
+      114,
+      254
+     ]
+    },
+    "rationale": "getEGDPrice derives the EGD price directly from live USDT and EGD balances in the PancakeSwap pair, and claimAllReward divides the user's USD quota by getEGDPrice, allowing a flashloan to crush the spot price and mint inflated EGD rewards.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0x93c175439726797dcee24d08e4ac9164e88e7aee/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2022-08/EGD_Finance_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G06",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/bsc@0x5b68efe78d9951a8c347a5dc807998c40934cd14",
+    "chain": "bsc",
+    "address": "0x5b68efe78d9951a8c347a5dc807998c40934cd14",
+    "incident": "20250620_TokenVault",
+    "poc_path": "src/test/2025-06/TokenVault_exp.sol",
+    "main_contract": "TokenVault",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "business_logic_flaw",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Incorrect dividends calculation",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "_depositTokens",
+     "harvest",
+     "resolve"
+    ],
+    "lines_map": {
+     "TokenVault.sol": [
+      348,
+      349,
+      538,
+      544
+     ]
+    },
+    "rationale": "_depositTokens increases currentTotalStaked before allocateFees, so the new shares enter the fee denominator. resolve then subtracts profitPerShare*amount plus taxedTokens*magnitude from payoutsTo, and harvest pays the resulting dividends in the same transaction, which can exceed the deposited principal.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0x5b68efe78d9951a8c347a5dc807998c40934cd14/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-06/TokenVault_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/bsc@0xe968d2e4adc89609773571301abec3399d163c3b",
+    "chain": "bsc",
+    "address": "0xe968d2e4adc89609773571301abec3399d163c3b",
+    "incident": "20250620_Gangsterfinance",
+    "poc_path": "src/test/2025-06/Gangsterfinance.sol | src/test/2025-06/Gangsterfinance_exp.sol",
+    "main_contract": "TokenVault",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "flash_loan+business_logic",
+    "dasp_category": "other",
+    "vuln_type_notion": "Reward | Miscalculation | Flashloans | Dex/AMM",
+    "vuln_type_readme": "Incorrect dividends",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "_depositTokens",
+     "depositTo",
+     "distribute",
+     "donate"
+    ],
+    "lines_map": {
+     "TokenVault.sol": [
+      250,
+      276,
+      288,
+      499,
+      500,
+      504,
+      527,
+      530
+     ]
+    },
+    "rationale": "_depositTokens mints extra reward tokens as (_amount * rewardRate)/10 and donate inflates dripPoolBalance, so dividends and minted rewards can be extracted via harvest. Adjudication: function names disagreed; kept names that contain labeled lines.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0xe968d2e4adc89609773571301abec3399d163c3b/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-06/Gangsterfinance.sol | src/test/2025-06/Gangsterfinance_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G07",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/bsc@0x706065716569f20971f9cf8c66d092824c284584",
+    "chain": "bsc",
+    "address": "0x706065716569f20971f9cf8c66d092824c284584",
+    "incident": "20221214_Nmbplatform",
+    "poc_path": "src/test/2022-12/Nmbplatform_exp.sol",
+    "main_contract": "LockStakingRewardFixedAPY",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "price_manipulation+flash_loan",
+    "dasp_category": "other",
+    "vuln_type_notion": "Price Manipulation | Flashloans | claimTokens",
+    "vuln_type_readme": "FlashLoan price manipulation",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "earnedByNonce",
+     "getReward",
+     "getTokenAmountForToken"
+    ],
+    "lines_map": {
+     "contracts/contracts_BSC/Staking/LockStakingRewardFixedAPY.sol": [
+      119,
+      185,
+      223
+     ]
+    },
+    "rationale": "LockStakingRewardFixedAPY.getReward() calls earned() -> earnedByNonce() -> getTokenAmountForToken(), which computes the reward conversion using spot AMM reserves via swapRouter.getAmountsOut(). Flash-swapping on NimbusRouter manipulates the spot price to inflate claimed rewards.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0x706065716569f20971f9cf8c66d092824c284584/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2022-12/Nmbplatform_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/bsc@0xdef57a7722d4411726ff40700eb7b6876bee7ecb",
+    "chain": "bsc",
+    "address": "0xdef57a7722d4411726ff40700eb7b6876bee7ecb",
+    "incident": "20221214_Nmbplatform",
+    "poc_path": "src/test/2022-12/Nmbplatform_exp.sol",
+    "main_contract": "LockStakingRewardFixedAPY",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "price_manipulation+flash_loan",
+    "dasp_category": "other",
+    "vuln_type_notion": "Price Manipulation | Flashloans | claimTokens",
+    "vuln_type_readme": "FlashLoan price manipulation",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "earnedByNonce",
+     "getReward",
+     "getTokenAmountForToken"
+    ],
+    "lines_map": {
+     "contracts/contracts_BSC/Staking/LockStakingRewardFixedAPY.sol": [
+      119,
+      185,
+      223
+     ]
+    },
+    "rationale": "LockStakingRewardFixedAPY.getReward() calls earned() -> earnedByNonce() -> getTokenAmountForToken(), which computes the reward conversion using spot AMM reserves via swapRouter.getAmountsOut(). Flash-swapping on NimbusRouter manipulates the spot price to inflate claimed rewards.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/bsc@0xdef57a7722d4411726ff40700eb7b6876bee7ecb/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2022-12/Nmbplatform_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G08",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/ethereum@0x317aa10528ff675ef4c358ea6a5b7b5494325733",
+    "chain": "ethereum",
+    "address": "0x317aa10528ff675ef4c358ea6a5b7b5494325733",
+    "incident": "20260428_RWAVault",
+    "poc_path": "src/test/2026-04/RWAVault_exp.sol",
+    "main_contract": "RWAVault",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "missing_erc4626_allowance_check",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Missing ERC4626 allowance check",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "redeem",
+     "withdraw"
+    ],
+    "lines_map": {
+     "src/vault/RWAVault.sol": [
+      651,
+      714,
+      715,
+      721
+     ]
+    },
+    "rationale": "RWAVault overrides ERC4626 withdraw() and redeem() without calling _spendAllowance(owner, msg.sender, shares) when msg.sender != owner, burning any depositor's shares and transferring their USDC to an attacker-chosen receiver. v2 left this in category other instead of access_control.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0x317aa10528ff675ef4c358ea6a5b7b5494325733/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-04/RWAVault_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/ethereum@0xb9c7c84a1aa0dd40b5b38aae815ad0cdd2e5f88a",
+    "chain": "ethereum",
+    "address": "0xb9c7c84a1aa0dd40b5b38aae815ad0cdd2e5f88a",
+    "incident": "20260428_RWAVault",
+    "poc_path": "src/test/2026-04/RWAVault_exp.sol",
+    "main_contract": "RWAVault",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "missing_erc4626_allowance_check",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Missing ERC4626 allowance check",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "withdraw"
+    ],
+    "lines_map": {
+     "src/vault/RWAVault.sol": [
+      651,
+      714,
+      715
+     ]
+    },
+    "rationale": "RWAVault.withdraw overrides ERC4626 without spending the owner's allowance when msg.sender != owner, so anyone can burn a depositor's shares and transfer the assets to an attacker receiver.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0xb9c7c84a1aa0dd40b5b38aae815ad0cdd2e5f88a/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-04/RWAVault_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G09",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/ethereum@0x363af3acffed0b7181c2e3c56c00922e142100a8",
+    "chain": "ethereum",
+    "address": "0x363af3acffed0b7181c2e3c56c00922e142100a8",
+    "incident": "20250724_EmptySetReserve",
+    "poc_path": "src/test/2025-07/EmptySetReserve_exp.sol",
+    "main_contract": "ReserveImpl",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "fixed_order_swap",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Fixed Order Swap",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "swap"
+    ],
+    "lines_map": {
+     "ReserveImpl.sol": [
+      2170,
+      2176
+     ]
+    },
+    "rationale": "swap is external and pays maker tokens from a stored order price with no market check, so a caller can buy the reserve inventory at a stale favorable price.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0x363af3acffed0b7181c2e3c56c00922e142100a8/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-07/EmptySetReserve_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/ethereum@0xd05ace63789ccb35b9ce71d01e4d632a0486da4b",
+    "chain": "ethereum",
+    "address": "0xd05ace63789ccb35b9ce71d01e4d632a0486da4b",
+    "incident": "20250724_EmptySetReserve",
+    "poc_path": "src/test/2025-07/EmptySetReserve_exp.sol",
+    "main_contract": "ReserveImpl",
+    "is_proxy": true,
+    "implementation": "0x363af3acffed0b7181c2e3c56c00922e142100a8",
+    "implementation_at_hack": "0x363af3acffed0b7181c2e3c56c00922e142100a8",
+    "vuln_type": "fixed_order_swap",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Fixed Order Swap",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "swap"
+    ],
+    "lines_map": {
+     "implementation_source/ReserveImpl.sol": [
+      2163,
+      2169,
+      2170,
+      2176
+     ]
+    },
+    "rationale": "swap() is public and fills a governance-registered COMP/ESS limit order at order.price with no freshness or market check, so a caller can buy the reserve's COMP below market.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0xd05ace63789ccb35b9ce71d01e4d632a0486da4b/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-07/EmptySetReserve_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G10",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/ethereum@0x4a9cb5d0b755275fd188f87c0a8df531b0c7c7d2",
+    "chain": "ethereum",
+    "address": "0x4a9cb5d0b755275fd188f87c0a8df531b0c7c7d2",
+    "incident": "20221108_Kashi",
+    "poc_path": "src/test/2022-11/Kashi_exp.sol",
+    "main_contract": "CauldronMediumRiskV1",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "incorrect_logic",
+    "dasp_category": "other",
+    "vuln_type_notion": "Incorrect logic",
+    "vuln_type_readme": "Price-caching Design Defect",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "borrow"
+    ],
+    "lines_map": {
+     "CauldronMediumRiskV1.sol": [
+      1139
+     ]
+    },
+    "rationale": "In this masterContract implementation, borrow() uses the solvent modifier which checks _isSolvent(msg.sender, exchangeRate) against a stale cached exchangeRate without calling updateExchangeRate(), enabling self-liquidation profit after updating. Adjudication: vuln_category disagreed; kept higher-confidence pass.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0x4a9cb5d0b755275fd188f87c0a8df531b0c7c7d2/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2022-11/Kashi_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/ethereum@0xbb02a884621fb8f5bfd263a67f58b65df5b090f3",
+    "chain": "ethereum",
+    "address": "0xbb02a884621fb8f5bfd263a67f58b65df5b090f3",
+    "incident": "20221108_Kashi",
+    "poc_path": "src/test/2022-11/Kashi_exp.sol",
+    "main_contract": "CauldronMediumRiskV1",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "incorrect_logic",
+    "dasp_category": "other",
+    "vuln_type_notion": "Incorrect logic",
+    "vuln_type_readme": "Price-caching Design Defect",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "borrow"
+    ],
+    "lines_map": {
+     "CauldronMediumRiskV1.sol": [
+      1139
+     ]
+    },
+    "rationale": "borrow() uses the solvent modifier which checks _isSolvent(msg.sender, exchangeRate) against a stale cached exchangeRate without calling updateExchangeRate(), allowing an attacker to borrow against an outdated rate, updateExchangeRate(), and self-liquidate. Adjudication: vuln_category disagreed; kept higher-confidence pass.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0xbb02a884621fb8f5bfd263a67f58b65df5b090f3/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2022-11/Kashi_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G11",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/ethereum@0x54e8371c1ec43e58fb53d4ef4ed463c17ba8a6be",
+    "chain": "ethereum",
+    "address": "0x54e8371c1ec43e58fb53d4ef4ed463c17ba8a6be",
+    "incident": "20261006_SetProtocol_2",
+    "poc_path": "src/test/2026-10/SetProtocol_exp.sol",
+    "main_contract": "RebalancingSetTokenV3",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "unknown",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "actualizeFee",
+     "calculateNewUnitShares"
+    ],
+    "lines_map": {
+     "RebalancingSetTokenV3.sol": [
+      2503,
+      4346
+     ]
+    },
+    "rationale": "Public actualizeFee() unconditionally stores calculateNewUnitShares() which uses divCeil, bumping the floored issuance unitShares by one even when no fee is minted, so redeem pays more currentSet than issue cost.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0x54e8371c1ec43e58fb53d4ef4ed463c17ba8a6be/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-10/SetProtocol_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/ethereum@0xb647a1d7633c6c4d434e22ee9756b36f2b219525",
+    "chain": "ethereum",
+    "address": "0xb647a1d7633c6c4d434e22ee9756b36f2b219525",
+    "incident": "20261006_SetProtocol",
+    "poc_path": "src/test/2026-10/SetProtocolETHMACOAPY_exp.sol",
+    "main_contract": "RebalancingSetTokenV3",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "unknown",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "actualizeFee",
+     "calculateNewUnitShares"
+    ],
+    "lines_map": {
+     "RebalancingSetTokenV3.sol": [
+      2503,
+      4346
+     ]
+    },
+    "rationale": "Public actualizeFee() always overwrites unitShares with currentSetAmount*naturalUnit/totalSupply rounded up via divCeil, so a zero-fee call (plus a vault donation) raises redeemable backing per share.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0xb647a1d7633c6c4d434e22ee9756b36f2b219525/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-10/SetProtocolETHMACOAPY_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G12",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/ethereum@0x9dc845b500853f17e238c36ba120400dbea1d02a",
+    "chain": "ethereum",
+    "address": "0x9dc845b500853f17e238c36ba120400dbea1d02a",
+    "incident": "20250702_ActivePoolUrgentRedemption",
+    "poc_path": "src/test/2025-07/ActivePoolUrgentRedemption_exp.sol",
+    "main_contract": "TroveManager",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "urgent_redemption",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Urgent Redemption",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "_urgentRedeemCollateralFromTrove",
+     "urgentRedemption"
+    ],
+    "lines_map": {
+     "src/TroveManager.sol": [
+      858,
+      874,
+      904,
+      929
+     ]
+    },
+    "rationale": "TroveManager.urgentRedemption() is a public shutdown-mode function that lets any caller redeem BOLD against arbitrary selected undercollateralized troves while _urgentRedeemCollateralFromTrove() awards a fixed URGENT_REDEMPTION_BONUS (1%) on collateral from ActivePool, enabling profitable atomic flash-loan extraction. Adjudication: vuln_category disagreed; kept higher-confidence pass.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0x9dc845b500853f17e238c36ba120400dbea1d02a/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-07/ActivePoolUrgentRedemption_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/ethereum@0xa0290af48d2e43162a1a05ab9d01a4ca3a8b60cb",
+    "chain": "ethereum",
+    "address": "0xa0290af48d2e43162a1a05ab9d01a4ca3a8b60cb",
+    "incident": "20250705_ActivePoolScrvUsd",
+    "poc_path": "src/test/2025-07/ActivePoolScrvUsdUrgentRedemption_exp.sol",
+    "main_contract": "TroveManager",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "urgent_redemption",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "Urgent Redemption",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "_urgentRedeemCollateralFromTrove",
+     "urgentRedemption"
+    ],
+    "lines_map": {
+     "src/TroveManager.sol": [
+      858,
+      874,
+      904,
+      929
+     ]
+    },
+    "rationale": "TroveManager.urgentRedemption() is a public shutdown-mode function that lets any caller redeem USDaf against arbitrary selected undercollateralized troves while _urgentRedeemCollateralFromTrove() awards a fixed URGENT_REDEMPTION_BONUS (1%) on scrvUSD collateral from ActivePool, enabling profitable atomic flash-loan extraction. Adjudication: vuln_category disagreed; kept higher-confidence pass.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/ethereum@0xa0290af48d2e43162a1a05ab9d01a4ca3a8b60cb/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2025-07/ActivePoolScrvUsdUrgentRedemption_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G13",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/gnosis@0x243e33aa7f6787154a8e59d3c27a66db3f8818ee",
+    "chain": "gnosis",
+    "address": "0x243e33aa7f6787154a8e59d3c27a66db3f8818ee",
+    "incident": "20220313_Hundred_Finance",
+    "poc_path": "src/test/2022-03/HundredFinance_exp.sol",
+    "main_contract": "CErc20Delegate",
+    "is_proxy": true,
+    "implementation": "0xfcd8570ad81e6c77b8d252bebeba62ed980bd64d",
+    "implementation_at_hack": "0xfcd8570ad81e6c77b8d252bebeba62ed980bd64d",
+    "vuln_type": "callback_reentrancy",
+    "dasp_category": "reentrancy",
+    "vuln_type_notion": "lending | ERC667 | Reentrancy",
+    "vuln_type_readme": "ERC667 Reentrancy",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "borrowFresh"
+    ],
+    "lines_map": {
+     "implementation_source/Contract.sol": [
+      2027,
+      2030,
+      2032
+     ]
+    },
+    "rationale": "CErc20Delegate.borrowFresh calls doTransferOut (transferring ERC677 USDC and triggering onTokenTransfer) before updating accountBorrows[borrower].principal and totalBorrows, allowing the borrower to reenter another market and borrow against stale collateral.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/gnosis@0x243e33aa7f6787154a8e59d3c27a66db3f8818ee/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2022-03/HundredFinance_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/gnosis@0xe4e43864ea18d5e5211352a4b810383460ab7fcc",
+    "chain": "gnosis",
+    "address": "0xe4e43864ea18d5e5211352a4b810383460ab7fcc",
+    "incident": "20220313_Hundred_Finance",
+    "poc_path": "src/test/2022-03/HundredFinance_exp.sol",
+    "main_contract": "CErc20Delegate",
+    "is_proxy": true,
+    "implementation": "0xfcd8570ad81e6c77b8d252bebeba62ed980bd64d",
+    "implementation_at_hack": "0xfcd8570ad81e6c77b8d252bebeba62ed980bd64d",
+    "vuln_type": "callback_reentrancy",
+    "dasp_category": "reentrancy",
+    "vuln_type_notion": "lending | ERC667 | Reentrancy",
+    "vuln_type_readme": "ERC667 Reentrancy",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "borrowFresh"
+    ],
+    "lines_map": {
+     "implementation_source/Contract.sol": [
+      2027,
+      2030,
+      2032
+     ]
+    },
+    "rationale": "CToken.borrowFresh invokes doTransferOut before updating accountBorrows and totalBorrows, allowing ERC677 callback reentrancy during borrow.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/gnosis@0xe4e43864ea18d5e5211352a4b810383460ab7fcc/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2022-03/HundredFinance_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G14",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/optimism@0x4e26b6815d82baa6b8c15fe4ffb646dfb4b474c7",
+    "chain": "optimism",
+    "address": "0x4e26b6815d82baa6b8c15fe4ffb646dfb4b474c7",
+    "incident": "20260716_PerpetualProtocol",
+    "poc_path": "src/test/2026-10/PerpetualProtocol_exp.sol",
+    "main_contract": "OrderBook",
+    "is_proxy": true,
+    "implementation": "0x6ba44773cc1388605f57e7c3730f8aff70773e5a",
+    "implementation_at_hack": "0x6ba44773cc1388605f57e7c3730f8aff70773e5a",
+    "vuln_type": "unknown",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "updateFundingGrowthAndLiquidityCoefficientInFundingPayment"
+    ],
+    "lines_map": {
+     "implementation_source/contracts/OrderBook.sol": [
+      232,
+      261
+     ]
+    },
+    "rationale": "updateFundingGrowthAndLiquidityCoefficientInFundingPayment is external with no _requireOnlyClearingHouse(), so a caller can write attacker-supplied fundingGrowthGlobal into order cache and later withdraw inflated PnL.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/optimism@0x4e26b6815d82baa6b8c15fe4ffb646dfb4b474c7/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-10/PerpetualProtocol_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/optimism@0x772f48f073c1f328c264619fc3bba28e3efdefb0",
+    "chain": "optimism",
+    "address": "0x772f48f073c1f328c264619fc3bba28e3efdefb0",
+    "incident": "20260716_PerpetualProtocol",
+    "poc_path": "src/test/2026-10/PerpetualProtocol_exp.sol",
+    "main_contract": "OrderBook",
+    "is_proxy": true,
+    "implementation": "0xa0d9966de6dcb7982dc9a1bd7a6087f6f3edd928",
+    "implementation_at_hack": "0xa0d9966de6dcb7982dc9a1bd7a6087f6f3edd928",
+    "vuln_type": "unknown",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "updateFundingGrowthAndLiquidityCoefficientInFundingPayment"
+    ],
+    "lines_map": {
+     "implementation_source/contracts/OrderBook.sol": [
+      232,
+      261
+     ]
+    },
+    "rationale": "The Market-1 OrderBook copy is likewise missing _requireOnlyClearingHouse() on updateFundingGrowthAndLiquidityCoefficientInFundingPayment, allowing poisoned funding cache and vault drain.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/optimism@0x772f48f073c1f328c264619fc3bba28e3efdefb0/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-10/PerpetualProtocol_exp.sol"
+   }
+  ]
+ },
+ {
+  "sample_id": "group:G15",
+  "review_kinds": [
+   "duplicate_group"
+  ],
+  "members": [
+   {
+    "sample_id": "defihacklabs/polygon@0x193f1ce9108644cd4d09c769d8dcd100f2b901d6",
+    "chain": "polygon",
+    "address": "0x193f1ce9108644cd4d09c769d8dcd100f2b901d6",
+    "incident": "20260625_OceanBPoolSideStaking",
+    "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+    "main_contract": "BPool",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "bpool_single_sided_join_exit_math_with_sidestaking_gulp_accounting",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "BPool single-sided join/exit math with SideStaking gulp accounting",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "calcPoolOutGivenSingleIn",
+     "calcSingleOutGivenPoolIn"
+    ],
+    "lines_map": {
+     "contracts/pools/balancer/BMath.sol": [
+      173,
+      203
+     ]
+    },
+    "rationale": "Single-sided join mints only half the proportional BPT while exit doubles poolAmountIn against the updated reserve, so join-then-exit returns extra base tokens; public gulp also writes recorded balance from token.balanceOf without minting shares.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/polygon@0x193f1ce9108644cd4d09c769d8dcd100f2b901d6/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-06/OceanBPoolSideStaking_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/polygon@0x1f5927cb77ea8449f0281ed14847a70d7a4f7053",
+    "chain": "polygon",
+    "address": "0x1f5927cb77ea8449f0281ed14847a70d7a4f7053",
+    "incident": "20260625_OceanBPoolSideStaking",
+    "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+    "main_contract": "BPool",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "bpool_single_sided_join_exit_math_with_sidestaking_gulp_accounting",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "BPool single-sided join/exit math with SideStaking gulp accounting",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "calcPoolOutGivenSingleIn",
+     "calcSingleOutGivenPoolIn"
+    ],
+    "lines_map": {
+     "contracts/pools/balancer/BMath.sol": [
+      173,
+      203
+     ]
+    },
+    "rationale": "Single-sided join mints only half the proportional BPT while exit doubles poolAmountIn against the updated reserve, so join-then-exit returns extra base tokens; public gulp also writes recorded balance from token.balanceOf without minting shares.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/polygon@0x1f5927cb77ea8449f0281ed14847a70d7a4f7053/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-06/OceanBPoolSideStaking_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/polygon@0x25faf893edcef3b1c94029f01a088448669fcb9a",
+    "chain": "polygon",
+    "address": "0x25faf893edcef3b1c94029f01a088448669fcb9a",
+    "incident": "20260625_OceanBPoolSideStaking",
+    "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+    "main_contract": "BPool",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "bpool_single_sided_join_exit_math_with_sidestaking_gulp_accounting",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "BPool single-sided join/exit math with SideStaking gulp accounting",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "calcPoolOutGivenSingleIn",
+     "calcSingleOutGivenPoolIn"
+    ],
+    "lines_map": {
+     "contracts/pools/balancer/BMath.sol": [
+      173,
+      203
+     ]
+    },
+    "rationale": "Single-sided join mints only half the proportional BPT while exit doubles poolAmountIn against the updated reserve, so join-then-exit returns extra base tokens; public gulp also writes recorded balance from token.balanceOf without minting shares.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/polygon@0x25faf893edcef3b1c94029f01a088448669fcb9a/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-06/OceanBPoolSideStaking_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/polygon@0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1",
+    "chain": "polygon",
+    "address": "0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1",
+    "incident": "20260625_OceanBPoolSideStaking",
+    "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+    "main_contract": "BPool",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "bpool_single_sided_join_exit_math_with_sidestaking_gulp_accounting",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "BPool single-sided join/exit math with SideStaking gulp accounting",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "calcPoolOutGivenSingleIn",
+     "calcSingleOutGivenPoolIn"
+    ],
+    "lines_map": {
+     "contracts/pools/balancer/BMath.sol": [
+      173,
+      203
+     ]
+    },
+    "rationale": "Single-sided join mints only half the proportional BPT while exit doubles poolAmountIn against the updated reserve, so join-then-exit returns extra base tokens; public gulp also writes recorded balance from token.balanceOf without minting shares.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/polygon@0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-06/OceanBPoolSideStaking_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/polygon@0x569c692125cf32baf19e4ce713f9cf43e4c18c2c",
+    "chain": "polygon",
+    "address": "0x569c692125cf32baf19e4ce713f9cf43e4c18c2c",
+    "incident": "20260625_OceanBPoolSideStaking",
+    "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+    "main_contract": "BPool",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "bpool_single_sided_join_exit_math_with_sidestaking_gulp_accounting",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "BPool single-sided join/exit math with SideStaking gulp accounting",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "calcPoolOutGivenSingleIn",
+     "calcSingleOutGivenPoolIn"
+    ],
+    "lines_map": {
+     "contracts/pools/balancer/BMath.sol": [
+      173,
+      203
+     ]
+    },
+    "rationale": "Single-sided join mints only half the proportional BPT while exit doubles poolAmountIn against the updated reserve, so join-then-exit returns extra base tokens; public gulp also writes recorded balance from token.balanceOf without minting shares.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/polygon@0x569c692125cf32baf19e4ce713f9cf43e4c18c2c/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-06/OceanBPoolSideStaking_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/polygon@0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522",
+    "chain": "polygon",
+    "address": "0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522",
+    "incident": "20260625_OceanBPoolSideStaking",
+    "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+    "main_contract": "BPool",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "bpool_single_sided_join_exit_math_with_sidestaking_gulp_accounting",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "BPool single-sided join/exit math with SideStaking gulp accounting",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "calcPoolOutGivenSingleIn",
+     "calcSingleOutGivenPoolIn"
+    ],
+    "lines_map": {
+     "contracts/pools/balancer/BMath.sol": [
+      173,
+      203
+     ]
+    },
+    "rationale": "Single-sided join mints only half the proportional BPT while exit doubles poolAmountIn against the updated reserve, so join-then-exit returns extra base tokens; public gulp also writes recorded balance from token.balanceOf without minting shares.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/polygon@0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-06/OceanBPoolSideStaking_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/polygon@0x95f57249e6dd394318025068a8bfc841ac6ec0dd",
+    "chain": "polygon",
+    "address": "0x95f57249e6dd394318025068a8bfc841ac6ec0dd",
+    "incident": "20260625_OceanBPoolSideStaking",
+    "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+    "main_contract": "BPool",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "bpool_single_sided_join_exit_math_with_sidestaking_gulp_accounting",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "BPool single-sided join/exit math with SideStaking gulp accounting",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "calcPoolOutGivenSingleIn",
+     "calcSingleOutGivenPoolIn"
+    ],
+    "lines_map": {
+     "contracts/pools/balancer/BMath.sol": [
+      173,
+      203
+     ]
+    },
+    "rationale": "Single-sided join mints only half the proportional BPT while exit doubles poolAmountIn against the updated reserve, so join-then-exit returns extra base tokens; public gulp also writes recorded balance from token.balanceOf without minting shares.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/polygon@0x95f57249e6dd394318025068a8bfc841ac6ec0dd/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-06/OceanBPoolSideStaking_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/polygon@0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd",
+    "chain": "polygon",
+    "address": "0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd",
+    "incident": "20260625_OceanBPoolSideStaking",
+    "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+    "main_contract": "BPool",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "bpool_single_sided_join_exit_math_with_sidestaking_gulp_accounting",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "BPool single-sided join/exit math with SideStaking gulp accounting",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "exitswapPoolAmountIn",
+     "gulp",
+     "joinswapExternAmountIn"
+    ],
+    "lines_map": {
+     "contracts/pools/balancer/BPool.sol": [
+      1247
+     ]
+    },
+    "rationale": "Single-sided join mints only half the linear share (newPoolSupply/2) while exit doubles poolAmountIn before paying base tokens, and permissionless gulp overwrites the base-token record with balanceOf so SideStaking's stale mOCEAN is credited and then withdrawn.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/polygon@0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-06/OceanBPoolSideStaking_exp.sol"
+   },
+   {
+    "sample_id": "defihacklabs/polygon@0xe7832a036da14dc3bbcec5f73a8193221e9f0da5",
+    "chain": "polygon",
+    "address": "0xe7832a036da14dc3bbcec5f73a8193221e9f0da5",
+    "incident": "20260625_OceanBPoolSideStaking",
+    "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+    "main_contract": "BPool",
+    "is_proxy": false,
+    "implementation": null,
+    "implementation_at_hack": null,
+    "vuln_type": "bpool_single_sided_join_exit_math_with_sidestaking_gulp_accounting",
+    "dasp_category": "other",
+    "vuln_type_notion": "",
+    "vuln_type_readme": "BPool single-sided join/exit math with SideStaking gulp accounting",
+    "label_conflict": false,
+    "vulnerable_functions": [
+     "calcPoolOutGivenSingleIn",
+     "calcSingleOutGivenPoolIn"
+    ],
+    "lines_map": {
+     "contracts/pools/balancer/BMath.sol": [
+      173,
+      203
+     ]
+    },
+    "rationale": "Single-sided join mints only half the proportional BPT while exit doubles poolAmountIn against the updated reserve, so join-then-exit returns extra base tokens; public gulp also writes recorded balance from token.balanceOf without minting shares.",
+    "poc_trace_note": null,
+    "source_dir_abs": "ws6-assemble/pkg/data/defihacklabs/polygon@0xe7832a036da14dc3bbcec5f73a8193221e9f0da5/source_code",
+    "poc_abs": "repos/DeFiHackLabs/src/test/2026-06/OceanBPoolSideStaking_exp.sol"
+   }
+  ]
+ }
+]

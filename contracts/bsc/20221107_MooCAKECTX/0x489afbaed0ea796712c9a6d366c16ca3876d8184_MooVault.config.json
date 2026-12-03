@@ -1,0 +1,21 @@
+{
+  "ContractName": "MooVault",
+  "CompilerVersion": "v0.6.6+commit.6c089d02",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x489afbaed0ea796712c9a6d366c16ca3876d8184",
+  "fork_block": 22832427,
+  "slot_read": "skipped",
+  "source_files": [
+    "MooVault.sol"
+  ],
+  "implementation_source_files": []
+}

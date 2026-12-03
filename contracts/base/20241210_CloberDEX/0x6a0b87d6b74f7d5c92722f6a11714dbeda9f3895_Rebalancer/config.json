@@ -1,0 +1,1375 @@
+{
+  "ContractName": "Rebalancer",
+  "CompilerVersion": "v0.8.25+commit.b61c2a91",
+  "OptimizationUsed": "1",
+  "Runs": "1000",
+  "EVMVersion": "cancun",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "base",
+  "chainId": 8453,
+  "address": "0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "5708064",
+  "verifiedAt": "2024-11-29T08:57:13Z",
+  "source_files": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/access/Ownable2Step.sol",
+    "@openzeppelin/contracts/interfaces/IERC1363.sol",
+    "@openzeppelin/contracts/interfaces/IERC165.sol",
+    "@openzeppelin/contracts/interfaces/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+    "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/utils/Errors.sol",
+    "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "@openzeppelin/contracts/utils/math/SafeCast.sol",
+    "clober-dex/v2-core/interfaces/IBookManager.sol",
+    "clober-dex/v2-core/interfaces/IERC721Permit.sol",
+    "clober-dex/v2-core/interfaces/IHooks.sol",
+    "clober-dex/v2-core/interfaces/ILocker.sol",
+    "clober-dex/v2-core/libraries/BookId.sol",
+    "clober-dex/v2-core/libraries/Currency.sol",
+    "clober-dex/v2-core/libraries/FeePolicy.sol",
+    "clober-dex/v2-core/libraries/Math.sol",
+    "clober-dex/v2-core/libraries/OrderId.sol",
+    "clober-dex/v2-core/libraries/Tick.sol",
+    "solmate/tokens/ERC6909.sol",
+    "solmate/utils/FixedPointMathLib.sol",
+    "src/Rebalancer.sol",
+    "src/interfaces/IRebalancer.sol",
+    "src/interfaces/IStrategy.sol",
+    "src/libraries/ERC6909Supply.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "bookManager_",
+          "type": "address",
+          "internalType": "contract IBookManager"
+        },
+        {
+          "name": "initialOwner_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "AddressEmptyCode",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "AlreadyOpened",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ERC20TransferFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "FailedCall",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InsufficientBalance",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "balance",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "needed",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "InvalidAmount",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidBookPair",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidHook",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidLockAcquiredSender",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidLockCaller",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidMaker",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidStrategy",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidTick",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidValue",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "LockFailure",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NativeTransferFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotSelf",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "OwnableInvalidOwner",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "owner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "SafeCastOverflowedUintDowncast",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "bits",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "SafeERC20FailedOperation",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "Slippage",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "Approval",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "owner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "spender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "id",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Burn",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "key",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "amountA",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountB",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "lpAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Cancel",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "canceledAmountA",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "canceledAmountB",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Claim",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "claimedAmountA",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "claimedAmountB",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Mint",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "key",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "amountA",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountB",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "lpAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Open",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "bookIdA",
+          "type": "uint192",
+          "indexed": true,
+          "internalType": "BookId"
+        },
+        {
+          "name": "bookIdB",
+          "type": "uint192",
+          "indexed": true,
+          "internalType": "BookId"
+        },
+        {
+          "name": "salt",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "strategy",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OperatorSet",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "owner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "operator",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "approved",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnershipTransferStarted",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Rebalance",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Transfer",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "caller",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "from",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "id",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RATE_PRECISION",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "_burn",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "burnAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "withdrawalA",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "withdrawalB",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "_open",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "bookKeyA",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "base",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "unitSize",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "quote",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "makerPolicy",
+              "type": "uint24",
+              "internalType": "FeePolicy"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            },
+            {
+              "name": "takerPolicy",
+              "type": "uint24",
+              "internalType": "FeePolicy"
+            }
+          ],
+          "internalType": "struct IBookManager.BookKey"
+        },
+        {
+          "name": "bookKeyB",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "base",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "unitSize",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "quote",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "makerPolicy",
+              "type": "uint24",
+              "internalType": "FeePolicy"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            },
+            {
+              "name": "takerPolicy",
+              "type": "uint24",
+              "internalType": "FeePolicy"
+            }
+          ],
+          "internalType": "struct IBookManager.BookKey"
+        },
+        {
+          "name": "salt",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "strategy",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "_rebalance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "acceptOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "allowance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "approve",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "spender",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "balanceOf",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "bookManager",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IBookManager"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "bookPair",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint192",
+          "internalType": "BookId"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint192",
+          "internalType": "BookId"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "burn",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minAmountA",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minAmountB",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "withdrawalA",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "withdrawalB",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "decimals",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "getBookPairs",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint192",
+          "internalType": "BookId"
+        },
+        {
+          "name": "",
+          "type": "uint192",
+          "internalType": "BookId"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getLiquidity",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "liquidityA",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "reserve",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "claimable",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "cancelable",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct IRebalancer.Liquidity"
+        },
+        {
+          "name": "liquidityB",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "reserve",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "claimable",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "cancelable",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct IRebalancer.Liquidity"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "bookIdA",
+              "type": "uint192",
+              "internalType": "BookId"
+            },
+            {
+              "name": "bookIdB",
+              "type": "uint192",
+              "internalType": "BookId"
+            },
+            {
+              "name": "strategy",
+              "type": "address",
+              "internalType": "contract IStrategy"
+            },
+            {
+              "name": "reserveA",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "reserveB",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "orderListA",
+              "type": "uint256[]",
+              "internalType": "OrderId[]"
+            },
+            {
+              "name": "orderListB",
+              "type": "uint256[]",
+              "internalType": "OrderId[]"
+            }
+          ],
+          "internalType": "struct IRebalancer.Pool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "isOperator",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "lockAcquired",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "lockCaller",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "mint",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "amountA",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountB",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minLpAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mintAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "open",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "bookKeyA",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "base",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "unitSize",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "quote",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "makerPolicy",
+              "type": "uint24",
+              "internalType": "FeePolicy"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            },
+            {
+              "name": "takerPolicy",
+              "type": "uint24",
+              "internalType": "FeePolicy"
+            }
+          ],
+          "internalType": "struct IBookManager.BookKey"
+        },
+        {
+          "name": "bookKeyB",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "base",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "unitSize",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "quote",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "makerPolicy",
+              "type": "uint24",
+              "internalType": "FeePolicy"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            },
+            {
+              "name": "takerPolicy",
+              "type": "uint24",
+              "internalType": "FeePolicy"
+            }
+          ],
+          "internalType": "struct IBookManager.BookKey"
+        },
+        {
+          "name": "salt",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "strategy",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "pendingOwner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "rebalance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "renounceOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setOperator",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "operator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "approved",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "supportsInterface",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "totalSupply",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "transfer",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "receiver",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferFrom",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "receiver",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}

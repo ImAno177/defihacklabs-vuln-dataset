@@ -1,0 +1,12 @@
+{
+  "CompilerVersion": "v0.8.21+commit.c7dfd78e",
+  "ContractName": "LiquidationDistributor",
+  "via-ir": true,
+  "optimize": true,
+  "ContractNames": [
+    "LiquidationDistributor",
+    "Pool"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

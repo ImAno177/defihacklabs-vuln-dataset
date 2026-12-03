@@ -1,0 +1,21 @@
+{
+  "ContractName": "ORAAI",
+  "CompilerVersion": "v0.8.23+commit.f704f362",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xb0f34ba1617bb7c2528e570070b8770e544b003e",
+  "fork_block": 21074245,
+  "slot_read": "skipped",
+  "source_files": [
+    "ORAAI.sol"
+  ],
+  "implementation_source_files": []
+}

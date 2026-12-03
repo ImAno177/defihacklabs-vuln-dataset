@@ -1,0 +1,21 @@
+{
+  "ContractName": "GSS",
+  "CompilerVersion": "v0.8.18+commit.87f61d96",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x37e42b961ae37883bac2fc29207a5f88efa5db66",
+  "fork_block": 31108558,
+  "slot_read": "skipped",
+  "source_files": [
+    "GSS.sol"
+  ],
+  "implementation_source_files": []
+}

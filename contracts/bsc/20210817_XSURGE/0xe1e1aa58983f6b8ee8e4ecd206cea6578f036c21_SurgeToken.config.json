@@ -1,0 +1,21 @@
+{
+  "ContractName": "SurgeToken",
+  "CompilerVersion": "v0.8.5+commit.a4f2e591",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "berlin",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21",
+  "fork_block": 10087723,
+  "slot_read": "skipped",
+  "source_files": [
+    "SurgeToken.sol"
+  ],
+  "implementation_source_files": []
+}

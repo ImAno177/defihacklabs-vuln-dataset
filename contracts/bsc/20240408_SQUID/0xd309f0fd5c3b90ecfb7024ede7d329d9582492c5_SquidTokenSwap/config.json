@@ -1,0 +1,28 @@
+{
+  "ContractName": "SquidTokenSwap",
+  "CompilerVersion": "v0.8.22+commit.4fc1097e",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xd309f0fd5c3b90ecfb7024ede7d329d9582492c5",
+  "fork_block": 37672969,
+  "slot_read": "skipped",
+  "source_files": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+    "contracts/SquidV1toSquidV2TokenSwap.sol"
+  ],
+  "implementation_source_files": []
+}

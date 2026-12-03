@@ -1,0 +1,21 @@
+{
+  "ContractName": "JokInTheBoxStaking",
+  "CompilerVersion": "v0.8.25+commit.b61c2a91",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "cancun",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xa6447f6156effd23ec3b57d5edd978349e4e192d",
+  "fork_block": 20054628,
+  "slot_read": "skipped",
+  "source_files": [
+    "JokInTheBoxStaking__1_.sol"
+  ],
+  "implementation_source_files": []
+}

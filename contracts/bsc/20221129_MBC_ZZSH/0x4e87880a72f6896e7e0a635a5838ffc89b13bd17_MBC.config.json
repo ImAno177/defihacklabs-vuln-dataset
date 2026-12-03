@@ -1,0 +1,21 @@
+{
+  "ContractName": "MBC",
+  "CompilerVersion": "v0.8.15+commit.e14f2714",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+  "fork_block": 23474460,
+  "slot_read": "skipped",
+  "source_files": [
+    "MBC.sol"
+  ],
+  "implementation_source_files": []
+}

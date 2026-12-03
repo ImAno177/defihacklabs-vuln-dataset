@@ -1,0 +1,21 @@
+{
+  "ContractName": "YamGovernorAlpha",
+  "CompilerVersion": "v0.5.15+commit.6a57276f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x2da253835967d6e721c6c077157f9c9742934aea",
+  "fork_block": 25884984,
+  "slot_read": "skipped",
+  "source_files": [
+    "YamGovernorAlpha.sol"
+  ],
+  "implementation_source_files": []
+}

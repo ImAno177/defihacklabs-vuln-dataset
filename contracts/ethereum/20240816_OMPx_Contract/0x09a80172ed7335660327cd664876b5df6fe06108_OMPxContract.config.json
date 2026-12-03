@@ -1,0 +1,623 @@
+{
+  "ContractName": "OMPxContract",
+  "CompilerVersion": "v0.4.21+commit.dfe3193c",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "byzantium",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x09a80172ed7335660327cd664876b5df6fe06108",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "6352608",
+  "verifiedAt": "2025-05-12T19:54:48Z",
+  "source_files": [
+    "OMPxContract.sol"
+  ],
+  "ABI": [
+    {
+      "name": "addDiscount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_amount",
+          "type": "uint256"
+        },
+        {
+          "name": "_disc",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "totalSupply",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "editDiscount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "num",
+          "type": "uint256"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256"
+        },
+        {
+          "name": "_disc",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "totalTokenSupply",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "totalSupply_",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getDiscountsAmount",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "amount_",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getBuyBackPrice",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "buyBackValue",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "price_",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "getStat",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tokensBoughtBack_",
+          "type": "uint256"
+        },
+        {
+          "name": "timesBoughtBack_",
+          "type": "uint256"
+        },
+        {
+          "name": "tokensPurchased_",
+          "type": "uint256"
+        },
+        {
+          "name": "timesPurchased_",
+          "type": "uint256"
+        },
+        {
+          "name": "ethSent_",
+          "type": "uint256"
+        },
+        {
+          "name": "ethReceived_",
+          "type": "uint256"
+        },
+        {
+          "name": "tokensSpend_",
+          "type": "uint256"
+        },
+        {
+          "name": "timesSpend_",
+          "type": "uint256"
+        },
+        {
+          "name": "oddSent_",
+          "type": "uint256"
+        },
+        {
+          "name": "feeSent_",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "buyBack",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokensToBuyBack",
+          "type": "uint256"
+        },
+        {
+          "name": "minPrice",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getPurchasePrice",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "purchaseValue",
+          "type": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "price_",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "halt",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "purchaseUpAndSpend",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokensToSpend",
+          "type": "uint256"
+        },
+        {
+          "name": "maxPrice",
+          "type": "uint256"
+        },
+        {
+          "name": "orderId",
+          "type": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tokensSpent_",
+          "type": "uint256"
+        }
+      ],
+      "payable": true,
+      "constant": false,
+      "stateMutability": "payable"
+    },
+    {
+      "name": "purchase",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokensToPurchase",
+          "type": "uint256"
+        },
+        {
+          "name": "maxPrice",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tokensBought_",
+          "type": "uint256"
+        }
+      ],
+      "payable": true,
+      "constant": false,
+      "stateMutability": "payable"
+    },
+    {
+      "name": "balanceOf",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_owner",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "balance_",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "transfer",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_to",
+          "type": "address"
+        },
+        {
+          "name": "_value",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "feeReceiverContract",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "halted",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "discounts",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "name": "disc",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "name": "spend",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokensToSpend",
+          "type": "uint256"
+        },
+        {
+          "name": "orderId",
+          "type": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "unhalt",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getFee",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setFeeReceiver",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newReceiver",
+          "type": "address"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "outputs": [],
+      "payable": false,
+      "constant": false,
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "token",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "payable": false,
+      "constant": true,
+      "stateMutability": "view"
+    },
+    {
+      "type": "constructor",
+      "inputs": [],
+      "payable": true,
+      "stateMutability": "payable"
+    },
+    {
+      "type": "fallback",
+      "payable": true,
+      "stateMutability": "payable"
+    },
+    {
+      "name": "TransferMoneyBack",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "to",
+          "type": "address",
+          "indexed": true
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Donation",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "donator",
+          "type": "address",
+          "indexed": true
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Spend",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "spender",
+          "type": "address",
+          "indexed": true
+        },
+        {
+          "name": "tokensAmount",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "orderId",
+          "type": "bytes32",
+          "indexed": true
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Purchase",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "received",
+          "type": "address",
+          "indexed": true
+        },
+        {
+          "name": "tokensAmount",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BuyBack",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "received",
+          "type": "address",
+          "indexed": true
+        },
+        {
+          "name": "tokensAmount",
+          "type": "uint256",
+          "indexed": false
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "NewReceiverSet",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "newReceiver",
+          "type": "address",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Transfer",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "address",
+          "indexed": true
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "indexed": true
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "indexed": false
+        }
+      ],
+      "anonymous": false
+    }
+  ]
+}

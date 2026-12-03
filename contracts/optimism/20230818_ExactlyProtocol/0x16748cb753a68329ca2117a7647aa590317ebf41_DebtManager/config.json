@@ -1,0 +1,1195 @@
+{
+  "ContractName": "DebtManager",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "optimism",
+  "chainId": 10,
+  "address": "0x16748cb753a68329ca2117a7647aa590317ebf41",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "6120922",
+  "verifiedAt": "2025-02-19T10:32:03Z",
+  "source_files": [
+    "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/access/IAccessControlUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-IERC20PermitUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/introspection/IERC165Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/math/MathUpgradeable.sol",
+    "@openzeppelin/contracts/utils/math/Math.sol",
+    "contracts/Auditor.sol",
+    "contracts/InterestRateModel.sol",
+    "contracts/Market.sol",
+    "contracts/RewardsController.sol",
+    "contracts/periphery/DebtManager.sol",
+    "contracts/utils/FixedLib.sol",
+    "contracts/utils/IPriceFeed.sol",
+    "solmate/src/mixins/ERC4626.sol",
+    "solmate/src/tokens/ERC20.sol",
+    "solmate/src/utils/FixedPointMathLib.sol",
+    "solmate/src/utils/SafeTransferLib.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "auditor_",
+          "type": "address",
+          "internalType": "contract Auditor"
+        },
+        {
+          "name": "permit2_",
+          "type": "address",
+          "internalType": "contract IPermit2"
+        },
+        {
+          "name": "balancerVault_",
+          "type": "address",
+          "internalType": "contract IBalancerVault"
+        },
+        {
+          "name": "uniswapV3Factory_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "Disagreement",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidOperation",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "MarketNotListed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "Initialized",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "version",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "uint8"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "approve",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "auditor",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract Auditor"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "balancerVault",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IBalancerVault"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "crossDeleverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "marketIn",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "marketOut",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "fee",
+          "type": "uint24",
+          "internalType": "uint24"
+        },
+        {
+          "name": "withdraw",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sqrtPriceLimitX96",
+          "type": "uint160",
+          "internalType": "uint160"
+        },
+        {
+          "name": "permitAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "p",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "crossDeleverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "marketIn",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "marketOut",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "fee",
+          "type": "uint24",
+          "internalType": "uint24"
+        },
+        {
+          "name": "withdraw",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sqrtPriceLimitX96",
+          "type": "uint160",
+          "internalType": "uint160"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "crossLeverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "marketIn",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "marketOut",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "fee",
+          "type": "uint24",
+          "internalType": "uint24"
+        },
+        {
+          "name": "deposit",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sqrtPriceLimitX96",
+          "type": "uint160",
+          "internalType": "uint160"
+        },
+        {
+          "name": "borrowAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "marketPermit",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        },
+        {
+          "name": "assetPermit",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "crossLeverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "marketIn",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "marketOut",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "fee",
+          "type": "uint24",
+          "internalType": "uint24"
+        },
+        {
+          "name": "deposit",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sqrtPriceLimitX96",
+          "type": "uint160",
+          "internalType": "uint160"
+        },
+        {
+          "name": "borrowAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "marketPermit",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        },
+        {
+          "name": "assetPermit",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct Permit2"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "crossLeverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "marketIn",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "marketOut",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "fee",
+          "type": "uint24",
+          "internalType": "uint24"
+        },
+        {
+          "name": "deposit",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sqrtPriceLimitX96",
+          "type": "uint160",
+          "internalType": "uint160"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "deleverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "withdraw",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "deleverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "withdraw",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "permitAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "p",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "initialize",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "leverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "deposit",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "borrowAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "marketPermit",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "leverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "deposit",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "leverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "deposit",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "borrowAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "marketPermit",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        },
+        {
+          "name": "assetPermit",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "leverage",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "deposit",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ratio",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "borrowAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "marketPermit",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        },
+        {
+          "name": "assetPermit",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct Permit2"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "permit2",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IPermit2"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "receiveFlashLoan",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address[]",
+          "internalType": "contract ERC20[]"
+        },
+        {
+          "name": "",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "userData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "rollFixed",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "repayMaturity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "borrowMaturity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxRepayAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxBorrowAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "percentage",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "rollFixed",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "repayMaturity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "borrowMaturity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxRepayAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxBorrowAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "percentage",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "p",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "rollFixedToFloating",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "repayMaturity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxRepayAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "percentage",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "rollFixedToFloating",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "repayMaturity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxRepayAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "percentage",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "p",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "rollFloatingToFixed",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "borrowMaturity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxBorrowAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "percentage",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "rollFloatingToFixed",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "contract Market"
+        },
+        {
+          "name": "borrowMaturity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxBorrowAssets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "percentage",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "p",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "account",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "v",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "r",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "s",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct Permit"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "uniswapV3Factory",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "uniswapV3SwapCallback",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount0Delta",
+          "type": "int256",
+          "internalType": "int256"
+        },
+        {
+          "name": "amount1Delta",
+          "type": "int256",
+          "internalType": "int256"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

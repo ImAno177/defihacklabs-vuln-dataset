@@ -1,0 +1,35 @@
+{
+  "ContractName": "EGD_Finance",
+  "CompilerVersion": "v0.8.4+commit.c7e474f2",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x93c175439726797dcee24d08e4ac9164e88e7aee",
+  "Implementations": [
+    "0xb0d3586581cbbb41bbc0c74c0d36e607e56251c0"
+  ],
+  "implementation_at_hack": "0x93c175439726797dcee24d08e4ac9164e88e7aee",
+  "source_origin": "sourcify_full",
+  "implementation_latest": "0xb0d3586581cbbb41bbc0c74c0d36e607e56251c0",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.2+commit.661d1103",
+  "proxy_source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x34bd6dba456bc31c2b3393e499fa10bed32a9370",
+  "fork_block": 20245522,
+  "slot_read": "ok",
+  "source_files": [
+    "TransparentUpgradeableProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "implementation_source/contracts/contrtact/EGD_Defi.sol",
+    "implementation_source/contracts/router.sol"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "ContractName": "LevelReferralControllerV2",
+  "CompilerVersion": "v0.8.15+commit.e14f2714",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "1",
+  "Implementation": "0x9f00fbd6c095d2c542687ed5afb68d9c3fb2f464",
+  "Implementations": [
+    "0x0e6d6c8d7604a7ef4948bbf421c4a031d9eeddb2",
+    "0x30875f0502d3a7e28ee7eb2c9e886869ffa94856",
+    "0x9f00fbd6c095d2c542687ed5afb68d9c3fb2f464",
+    "0xeb3e6e2a30b2c23ac3442fbb25d6fe2fe495e3c3"
+  ],
+  "implementation_at_hack": "0x9f00fbd6c095d2c542687ed5afb68d9c3fb2f464",
+  "source_origin": "sourcify_full",
+  "implementation_latest": "0x0e6d6c8d7604a7ef4948bbf421c4a031d9eeddb2",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.15+commit.e14f2714",
+  "proxy_source_origin": "tenderly_public",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x977087422c008233615b572fbc3f209ed300063a",
+  "fork_block": 27830139,
+  "slot_read": "ok",
+  "source_files": [
+    "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+    "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+    "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol",
+    "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+    "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Upgrade.sol",
+    "lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+    "lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol",
+    "implementation_source/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol",
+    "implementation_source/lib/openzeppelin-contracts-upgradeable/contracts/utils/AddressUpgradeable.sol",
+    "implementation_source/lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol",
+    "implementation_source/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "implementation_source/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/draft-IERC20Permit.sol",
+    "implementation_source/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "implementation_source/lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "implementation_source/src/interfaces/ILVLOracle.sol",
+    "implementation_source/src/interfaces/ILevelReferralRegistry.sol",
+    "implementation_source/src/referral/LevelReferralControllerV2.sol"
+  ]
+}

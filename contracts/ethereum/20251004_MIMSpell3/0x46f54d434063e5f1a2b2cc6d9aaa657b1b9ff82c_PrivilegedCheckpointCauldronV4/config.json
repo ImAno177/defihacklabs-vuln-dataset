@@ -1,0 +1,33 @@
+{
+  "ContractName": "PrivilegedCheckpointCauldronV4",
+  "CompilerVersion": "v0.8.20+commit.a1b79de6",
+  "OptimizationUsed": "1",
+  "Runs": "400",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "blockscout",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x46f54d434063e5f1a2b2cc6d9aaa657b1b9ff82c",
+  "fork_block": null,
+  "slot_read": "skipped",
+  "source_files": [
+    "src/cauldrons/PrivilegedCheckpointCauldronV4.sol",
+    "lib/BoringSolidity/contracts/interfaces/IERC20.sol",
+    "lib/BoringSolidity/contracts/interfaces/IMasterContract.sol",
+    "lib/BoringSolidity/contracts/libraries/BoringMath.sol",
+    "lib/BoringSolidity/contracts/libraries/BoringRebase.sol",
+    "lib/solmate/src/auth/Owned.sol",
+    "src/cauldrons/CauldronV4.sol",
+    "src/cauldrons/PrivilegedCauldronV4.sol",
+    "src/interfaces/IBentoBoxV1.sol",
+    "src/interfaces/ICheckpointToken.sol",
+    "src/interfaces/IOracle.sol",
+    "src/interfaces/IStrategy.sol",
+    "src/interfaces/ISwapperV2.sol"
+  ],
+  "implementation_source_files": []
+}

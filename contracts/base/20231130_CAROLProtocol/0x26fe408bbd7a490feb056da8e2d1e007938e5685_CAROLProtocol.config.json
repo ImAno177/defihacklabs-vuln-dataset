@@ -1,0 +1,808 @@
+{
+  "ContractName": "CAROLProtocol",
+  "CompilerVersion": "v0.8.18+commit.87f61d96",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "base",
+  "chainId": 8453,
+  "address": "0x26fe408bbd7a490feb056da8e2d1e007938e5685",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "422497",
+  "verifiedAt": "2024-08-08T11:20:50Z",
+  "source_files": [
+    "CAROLProtocol.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "uniswapRouterAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "CAROLTokenAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "lpTokenAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "defaultUpline",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BOND_ACTIVATIONS",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "BOND_FREEZE_PERCENTS",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "BOND_FREEZE_PERIODS",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "DEFAULT_UPLINE",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "LP_TOKEN_ADDRESS",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "REFERRAL_DEPTH",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "REFERRAL_LEVELS_MILESTONES",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "REFERRAL_LEVELS_PERCENTS",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "REFERRAL_TURNOVER_DEPTH",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "TOKEN_ADDRESS",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "UNISWAP_ROUTER_ADDRESS",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "activateBondType",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "bondType",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "bonds",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "creationTime",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "freezePeriod",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "profitPercent",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "stakeAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "stakeTime",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "collectedTime",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "collectedReward",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "stakingRewardLimit",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "isClosed",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "buy",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "upline",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "bondType",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "changePriceBalancerPercent",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "percent",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "claim",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokensAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "deactivateBondType",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "bondType",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getETHAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokensAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getHoldBonusPercent",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bonusPercent",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getLiquidityBonusPercent",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bonusPercent",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getLiquidityGlobalBonusPercent",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "bonusPercent",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTokenLiquidity",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "liquidityETH",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidityERC20",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTokensAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getUIData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "user",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "upline",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "refLevel",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "bondsNumber",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "balance",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalInvested",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "liquidityCreated",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalRefReward",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalWithdrawn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "refTurnover",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lastActionTime",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "referrals",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "refs",
+              "type": "uint256[10]",
+              "internalType": "uint256[10]"
+            },
+            {
+              "name": "refsNumber",
+              "type": "uint256[10]",
+              "internalType": "uint256[10]"
+            }
+          ],
+          "internalType": "struct Models.User"
+        },
+        {
+          "name": "userTokensBalance",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "userHoldBonus",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "userLiquidityBonus",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "globalLiquidityBonus",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "bondActivations",
+          "type": "bool[5]",
+          "internalType": "bool[5]"
+        },
+        {
+          "name": "userReferrals",
+          "type": "address[]",
+          "internalType": "address[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "influencerBond",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "tokensAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "rebond",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokensAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "renounceOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "sell",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokensAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "stake",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "bondIdx",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "swap",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "swaps",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "transfer",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "bondIdx",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "userBalance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddress",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "balance",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "users",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upline",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "refLevel",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "bondsNumber",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "balance",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalInvested",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidityCreated",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalRefReward",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalWithdrawn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "refTurnover",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "lastActionTime",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}

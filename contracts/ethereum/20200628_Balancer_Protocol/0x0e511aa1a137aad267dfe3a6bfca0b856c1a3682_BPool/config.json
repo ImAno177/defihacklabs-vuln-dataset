@@ -1,0 +1,26 @@
+{
+  "ContractName": "BPool",
+  "CompilerVersion": "v0.5.12+commit.7709ece9",
+  "OptimizationUsed": "1",
+  "Runs": "2000",
+  "EVMVersion": "petersburg",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x0e511aa1a137aad267dfe3a6bfca0b856c1a3682",
+  "fork_block": 10355806,
+  "slot_read": "skipped",
+  "source_files": [
+    "BNum.sol",
+    "BMath.sol",
+    "BPool.sol",
+    "BColor.sol",
+    "BConst.sol",
+    "BToken.sol"
+  ],
+  "implementation_source_files": []
+}

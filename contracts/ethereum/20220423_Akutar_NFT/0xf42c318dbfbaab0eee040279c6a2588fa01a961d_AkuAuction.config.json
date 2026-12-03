@@ -1,0 +1,21 @@
+{
+  "ContractName": "AkuAuction",
+  "CompilerVersion": "v0.8.13+commit.abaa5c0e",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xf42c318dbfbaab0eee040279c6a2588fa01a961d",
+  "fork_block": 14636844,
+  "slot_read": "skipped",
+  "source_files": [
+    "AkuAuction.sol"
+  ],
+  "implementation_source_files": []
+}

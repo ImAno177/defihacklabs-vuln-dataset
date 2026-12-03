@@ -1,0 +1,21 @@
+{
+  "ContractName": "TokenizedUniswapV3Position",
+  "CompilerVersion": "v0.5.16+commit.9c3226ce",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "base",
+  "chainId": 8453,
+  "address": "0xa68f6075ae62ebd514d1600cb5035fa0e2210ef8",
+  "fork_block": 29437438,
+  "slot_read": "skipped",
+  "source_files": [
+    "TokenizedUniswapV3Position.sol"
+  ],
+  "implementation_source_files": []
+}

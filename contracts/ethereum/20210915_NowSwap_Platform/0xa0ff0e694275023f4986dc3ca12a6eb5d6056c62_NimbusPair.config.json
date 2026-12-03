@@ -1,0 +1,21 @@
+{
+  "ContractName": "NimbusPair",
+  "CompilerVersion": "v0.8.0+commit.c7dfd78e",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xa0ff0e694275023f4986dc3ca12a6eb5d6056c62",
+  "fork_block": 13225516,
+  "slot_read": "skipped",
+  "source_files": [
+    "NimbusPair.sol"
+  ],
+  "implementation_source_files": []
+}

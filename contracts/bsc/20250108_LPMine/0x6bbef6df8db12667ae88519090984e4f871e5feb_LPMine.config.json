@@ -1,0 +1,21 @@
+{
+  "ContractName": "LPMine",
+  "CompilerVersion": "v0.8.12+commit.f00d7308",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x6bbef6df8db12667ae88519090984e4f871e5feb",
+  "fork_block": 45583892,
+  "slot_read": "skipped",
+  "source_files": [
+    "LPMine.sol"
+  ],
+  "implementation_source_files": []
+}

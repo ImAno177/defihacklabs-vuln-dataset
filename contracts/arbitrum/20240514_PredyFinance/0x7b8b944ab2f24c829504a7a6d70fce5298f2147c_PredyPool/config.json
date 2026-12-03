@@ -1,0 +1,1779 @@
+{
+  "ContractName": "PredyPool",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "arbitrum",
+  "chainId": 42161,
+  "address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "16404977",
+  "verifiedAt": "2026-02-03T01:52:47Z",
+  "source_files": [
+    "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol",
+    "lib/openzeppelin-contracts-upgradeable/contracts/security/ReentrancyGuardUpgradeable.sol",
+    "lib/openzeppelin-contracts-upgradeable/contracts/utils/AddressUpgradeable.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol",
+    "lib/solmate/src/tokens/ERC20.sol",
+    "lib/solmate/src/utils/FixedPointMathLib.sol",
+    "lib/solmate/src/utils/SafeCastLib.sol",
+    "lib/solmate/src/utils/SafeTransferLib.sol",
+    "lib/v3-core/contracts/interfaces/callback/IUniswapV3MintCallback.sol",
+    "lib/v3-core/contracts/interfaces/IUniswapV3Factory.sol",
+    "lib/v3-core/contracts/interfaces/IUniswapV3Pool.sol",
+    "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+    "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+    "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolErrors.sol",
+    "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+    "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+    "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+    "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol",
+    "lib/v3-core/contracts/libraries/FixedPoint96.sol",
+    "lib/v3-core/contracts/libraries/FullMath.sol",
+    "lib/v3-core/contracts/libraries/TickMath.sol",
+    "lib/v3-periphery/contracts/libraries/PositionKey.sol",
+    "src/interfaces/IHooks.sol",
+    "src/interfaces/IPredyPool.sol",
+    "src/interfaces/ISettlement.sol",
+    "src/interfaces/ISupplyToken.sol",
+    "src/libraries/ApplyInterestLib.sol",
+    "src/libraries/Constants.sol",
+    "src/libraries/DataType.sol",
+    "src/libraries/InterestRateModel.sol",
+    "src/libraries/logic/AddPairLogic.sol",
+    "src/libraries/logic/LiquidationLogic.sol",
+    "src/libraries/logic/ReaderLogic.sol",
+    "src/libraries/logic/ReallocationLogic.sol",
+    "src/libraries/logic/SupplyLogic.sol",
+    "src/libraries/logic/TradeLogic.sol",
+    "src/libraries/math/Bps.sol",
+    "src/libraries/math/LPMath.sol",
+    "src/libraries/math/Math.sol",
+    "src/libraries/PairLib.sol",
+    "src/libraries/Perp.sol",
+    "src/libraries/PerpFee.sol",
+    "src/libraries/PositionCalculator.sol",
+    "src/libraries/PremiumCurveModel.sol",
+    "src/libraries/Reallocation.sol",
+    "src/libraries/ScaledAsset.sol",
+    "src/libraries/SlippageLib.sol",
+    "src/libraries/Trade.sol",
+    "src/libraries/UniHelper.sol",
+    "src/libraries/VaultLib.sol",
+    "src/PredyPool.sol",
+    "src/PriceFeed.sol",
+    "src/tokenization/SupplyToken.sol",
+    "src/types/GlobalData.sol",
+    "src/types/LockData.sol",
+    "src/vendors/AggregatorV3Interface.sol",
+    "src/vendors/IPyth.sol",
+    "src/vendors/IUniswapV3PoolOracle.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "BaseTokenNotSettled",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "CallerIsNotOperator",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "CallerIsNotPoolCreator",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "CallerIsNotVaultOwner",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidAmount",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidPairId",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "LockedBy",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "locker",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "QuoteTokenNotSettled",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "T",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "TraderNotAllowed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "VaultAlreadyHasAnotherMarginId",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "VaultAlreadyHasAnotherPair",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "VaultIsNotDanger",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "vaultValue",
+          "type": "int256",
+          "internalType": "int256"
+        },
+        {
+          "name": "minMargin",
+          "type": "int256",
+          "internalType": "int256"
+        }
+      ]
+    },
+    {
+      "name": "CreatorRevenueWithdrawn",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "isStable",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Initialized",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "version",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "uint8"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OperatorUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "operator",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ProtocolRevenueWithdrawn",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "isStable",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RecepientUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "vaultId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "recipient",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "allowedTraders",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "trader",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "allowedUniswapPools",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "createVault",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "execLiquidationCall",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "vaultId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "closeRatio",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "settlementData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tradeResult",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "payoff",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "perpEntryUpdate",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "sqrtEntryUpdate",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "sqrtRebalanceEntryUpdateUnderlying",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "sqrtRebalanceEntryUpdateStable",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "perpPayoff",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "sqrtPayoff",
+                  "type": "int256",
+                  "internalType": "int256"
+                }
+              ],
+              "internalType": "struct IPredyPool.Payoff"
+            },
+            {
+              "name": "vaultId",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "fee",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "minMargin",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "averagePrice",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "sqrtTwap",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sqrtPrice",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct IPredyPool.TradeResult"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getPairStatus",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "id",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "marginId",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "poolOwner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "quotePool",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "token",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "supplyTokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenStatus",
+                  "type": "tuple",
+                  "components": [
+                    {
+                      "name": "totalCompoundDeposited",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "totalNormalDeposited",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "totalNormalBorrowed",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "assetScaler",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "assetGrowth",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "debtGrowth",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    }
+                  ],
+                  "internalType": "struct ScaledAsset.AssetStatus"
+                },
+                {
+                  "name": "irmParams",
+                  "type": "tuple",
+                  "components": [
+                    {
+                      "name": "baseRate",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "kinkRate",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "slope1",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "slope2",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    }
+                  ],
+                  "internalType": "struct InterestRateModel.IRMParams"
+                },
+                {
+                  "name": "accumulatedProtocolRevenue",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "accumulatedCreatorRevenue",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct Perp.AssetPoolStatus"
+            },
+            {
+              "name": "basePool",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "token",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "supplyTokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenStatus",
+                  "type": "tuple",
+                  "components": [
+                    {
+                      "name": "totalCompoundDeposited",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "totalNormalDeposited",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "totalNormalBorrowed",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "assetScaler",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "assetGrowth",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "debtGrowth",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    }
+                  ],
+                  "internalType": "struct ScaledAsset.AssetStatus"
+                },
+                {
+                  "name": "irmParams",
+                  "type": "tuple",
+                  "components": [
+                    {
+                      "name": "baseRate",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "kinkRate",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "slope1",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "slope2",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    }
+                  ],
+                  "internalType": "struct InterestRateModel.IRMParams"
+                },
+                {
+                  "name": "accumulatedProtocolRevenue",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "accumulatedCreatorRevenue",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct Perp.AssetPoolStatus"
+            },
+            {
+              "name": "riskParams",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "riskRatio",
+                  "type": "uint128",
+                  "internalType": "uint128"
+                },
+                {
+                  "name": "debtRiskRatio",
+                  "type": "uint128",
+                  "internalType": "uint128"
+                },
+                {
+                  "name": "rangeSize",
+                  "type": "int24",
+                  "internalType": "int24"
+                },
+                {
+                  "name": "rebalanceThreshold",
+                  "type": "int24",
+                  "internalType": "int24"
+                },
+                {
+                  "name": "minSlippage",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "maxSlippage",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                }
+              ],
+              "internalType": "struct Perp.AssetRiskParams"
+            },
+            {
+              "name": "sqrtAssetStatus",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "uniswapPool",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tickLower",
+                  "type": "int24",
+                  "internalType": "int24"
+                },
+                {
+                  "name": "tickUpper",
+                  "type": "int24",
+                  "internalType": "int24"
+                },
+                {
+                  "name": "numRebalance",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "totalAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "borrowedAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "lastRebalanceTotalSquartAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "lastFee0Growth",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "lastFee1Growth",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "borrowPremium0Growth",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "borrowPremium1Growth",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "fee0Growth",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "fee1Growth",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "rebalancePositionBase",
+                  "type": "tuple",
+                  "components": [
+                    {
+                      "name": "positionAmount",
+                      "type": "int256",
+                      "internalType": "int256"
+                    },
+                    {
+                      "name": "lastFeeGrowth",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    }
+                  ],
+                  "internalType": "struct ScaledAsset.UserStatus"
+                },
+                {
+                  "name": "rebalancePositionQuote",
+                  "type": "tuple",
+                  "components": [
+                    {
+                      "name": "positionAmount",
+                      "type": "int256",
+                      "internalType": "int256"
+                    },
+                    {
+                      "name": "lastFeeGrowth",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    }
+                  ],
+                  "internalType": "struct ScaledAsset.UserStatus"
+                },
+                {
+                  "name": "rebalanceInterestGrowthBase",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "rebalanceInterestGrowthQuote",
+                  "type": "int256",
+                  "internalType": "int256"
+                }
+              ],
+              "internalType": "struct Perp.SqrtPerpAssetStatus"
+            },
+            {
+              "name": "priceFeed",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "isQuoteZero",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "whitelistEnabled",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "feeRatio",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "lastUpdateTimestamp",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct DataType.PairStatus"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getSqrtIndexPrice",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getSqrtPrice",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint160",
+          "internalType": "uint160"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getVault",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "vaultId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "id",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "marginId",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "owner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "recipient",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "margin",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "openPosition",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "pairId",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "rebalanceLastTickLower",
+                  "type": "int24",
+                  "internalType": "int24"
+                },
+                {
+                  "name": "rebalanceLastTickUpper",
+                  "type": "int24",
+                  "internalType": "int24"
+                },
+                {
+                  "name": "lastNumRebalance",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "perp",
+                  "type": "tuple",
+                  "components": [
+                    {
+                      "name": "amount",
+                      "type": "int256",
+                      "internalType": "int256"
+                    },
+                    {
+                      "name": "entryValue",
+                      "type": "int256",
+                      "internalType": "int256"
+                    }
+                  ],
+                  "internalType": "struct Perp.PositionStatus"
+                },
+                {
+                  "name": "sqrtPerp",
+                  "type": "tuple",
+                  "components": [
+                    {
+                      "name": "amount",
+                      "type": "int256",
+                      "internalType": "int256"
+                    },
+                    {
+                      "name": "entryValue",
+                      "type": "int256",
+                      "internalType": "int256"
+                    },
+                    {
+                      "name": "quoteRebalanceEntryValue",
+                      "type": "int256",
+                      "internalType": "int256"
+                    },
+                    {
+                      "name": "baseRebalanceEntryValue",
+                      "type": "int256",
+                      "internalType": "int256"
+                    },
+                    {
+                      "name": "entryTradeFee0",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "entryTradeFee1",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    }
+                  ],
+                  "internalType": "struct Perp.SqrtPositionStatus"
+                },
+                {
+                  "name": "basePosition",
+                  "type": "tuple",
+                  "components": [
+                    {
+                      "name": "positionAmount",
+                      "type": "int256",
+                      "internalType": "int256"
+                    },
+                    {
+                      "name": "lastFeeGrowth",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    }
+                  ],
+                  "internalType": "struct ScaledAsset.UserStatus"
+                },
+                {
+                  "name": "stablePosition",
+                  "type": "tuple",
+                  "components": [
+                    {
+                      "name": "positionAmount",
+                      "type": "int256",
+                      "internalType": "int256"
+                    },
+                    {
+                      "name": "lastFeeGrowth",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    }
+                  ],
+                  "internalType": "struct ScaledAsset.UserStatus"
+                }
+              ],
+              "internalType": "struct Perp.UserStatus"
+            }
+          ],
+          "internalType": "struct DataType.Vault"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "globalData",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "pairsCount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "vaultCount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "uniswapFactory",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "lockData",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "locker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "quoteReserve",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "baseReserve",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "pairId",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct LockDataLibrary.LockData"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "initialize",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "uniswapFactory",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "operator",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "reallocate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "settlementData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relocationOccurred",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "registerPair",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "addPairParam",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "marginId",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "poolOwner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "uniswapPool",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "priceFeed",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "whitelistEnabled",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "fee",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "assetRiskParams",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "riskRatio",
+                  "type": "uint128",
+                  "internalType": "uint128"
+                },
+                {
+                  "name": "debtRiskRatio",
+                  "type": "uint128",
+                  "internalType": "uint128"
+                },
+                {
+                  "name": "rangeSize",
+                  "type": "int24",
+                  "internalType": "int24"
+                },
+                {
+                  "name": "rebalanceThreshold",
+                  "type": "int24",
+                  "internalType": "int24"
+                },
+                {
+                  "name": "minSlippage",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "maxSlippage",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                }
+              ],
+              "internalType": "struct Perp.AssetRiskParams"
+            },
+            {
+              "name": "quoteIrmParams",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "baseRate",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "kinkRate",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "slope1",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "slope2",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct InterestRateModel.IRMParams"
+            },
+            {
+              "name": "baseIrmParams",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "baseRate",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "kinkRate",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "slope1",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "slope2",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct InterestRateModel.IRMParams"
+            }
+          ],
+          "internalType": "struct AddPairLogic.AddPairParams"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "revertPairStatus",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "revertVaultStatus",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "vaultId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setOperator",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOperator",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "supply",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "isQuoteAsset",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "supplyAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "finalSuppliedAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "take",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "isQuoteAsset",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "trade",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tradeParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "pairId",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "vaultId",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tradeAmount",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "tradeAmountSqrt",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "extraData",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct IPredyPool.TradeParams"
+        },
+        {
+          "name": "settlementData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tradeResult",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "payoff",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "perpEntryUpdate",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "sqrtEntryUpdate",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "sqrtRebalanceEntryUpdateUnderlying",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "sqrtRebalanceEntryUpdateStable",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "perpPayoff",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "sqrtPayoff",
+                  "type": "int256",
+                  "internalType": "int256"
+                }
+              ],
+              "internalType": "struct IPredyPool.Payoff"
+            },
+            {
+              "name": "vaultId",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "fee",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "minMargin",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "averagePrice",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "sqrtTwap",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sqrtPrice",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct IPredyPool.TradeResult"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "uniswapV3MintCallback",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount0",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount1",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updateAssetRiskParams",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "riskParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "riskRatio",
+              "type": "uint128",
+              "internalType": "uint128"
+            },
+            {
+              "name": "debtRiskRatio",
+              "type": "uint128",
+              "internalType": "uint128"
+            },
+            {
+              "name": "rangeSize",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "rebalanceThreshold",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "minSlippage",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "maxSlippage",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ],
+          "internalType": "struct Perp.AssetRiskParams"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updateFeeRatio",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "feeRatio",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updateIRMParams",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "quoteIrmParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "baseRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "kinkRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "slope1",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "slope2",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct InterestRateModel.IRMParams"
+        },
+        {
+          "name": "baseIrmParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "baseRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "kinkRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "slope1",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "slope2",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct InterestRateModel.IRMParams"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updatePoolOwner",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "poolOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updatePriceOracle",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "priceOracle",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updateRecepient",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "vaultId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "recipient",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updateWhitelistAddress",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "trader",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdraw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "isQuoteAsset",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "withdrawAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "finalBurnAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "finalWithdrawAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawCreatorRevenue",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "isQuoteToken",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawProtocolRevenue",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pairId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "isQuoteToken",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

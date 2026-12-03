@@ -1,0 +1,21 @@
+{
+  "ContractName": "NativeFarm",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x33adbf5f1ec364a4ea3a5ca8f310b597b8afdee3",
+  "fork_block": 33112358,
+  "slot_read": "skipped",
+  "source_files": [
+    "NativeFarm.sol"
+  ],
+  "implementation_source_files": []
+}

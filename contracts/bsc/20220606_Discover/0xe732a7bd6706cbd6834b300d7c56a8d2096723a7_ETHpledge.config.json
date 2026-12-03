@@ -1,0 +1,21 @@
+{
+  "ContractName": "ETHpledge",
+  "CompilerVersion": "v0.8.14+commit.80d49f37",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xe732a7bd6706cbd6834b300d7c56a8d2096723a7",
+  "fork_block": 18446845,
+  "slot_read": "skipped",
+  "source_files": [
+    "ETHpledge.sol"
+  ],
+  "implementation_source_files": []
+}

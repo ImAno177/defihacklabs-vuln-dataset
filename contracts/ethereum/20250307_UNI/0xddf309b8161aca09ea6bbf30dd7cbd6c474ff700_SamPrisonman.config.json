@@ -1,0 +1,21 @@
+{
+  "ContractName": "SamPrisonman",
+  "CompilerVersion": "v0.8.27+commit.40a35a09",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "cancun",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700",
+  "fork_block": 21992033,
+  "slot_read": "skipped",
+  "source_files": [
+    "SamPrisonman.sol"
+  ],
+  "implementation_source_files": []
+}

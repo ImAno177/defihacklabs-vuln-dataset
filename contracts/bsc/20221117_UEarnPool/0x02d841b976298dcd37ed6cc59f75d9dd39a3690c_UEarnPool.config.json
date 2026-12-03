@@ -1,0 +1,21 @@
+{
+  "ContractName": "UEarnPool",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x02d841b976298dcd37ed6cc59f75d9dd39a3690c",
+  "fork_block": 23120167,
+  "slot_read": "skipped",
+  "source_files": [
+    "UEarnPool.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,22 @@
+{
+  "ContractName": "TheNFTV2",
+  "CompilerVersion": "v0.8.11+commit.d7f03943",
+  "OptimizationUsed": "1",
+  "Runs": "2000000",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x79a7d3559d73ea032120a69e59223d4375deb595",
+  "fork_block": 18647450,
+  "slot_read": "skipped",
+  "source_files": [
+    "TheNFT.sol",
+    "TheNFTv2.sol"
+  ],
+  "implementation_source_files": []
+}

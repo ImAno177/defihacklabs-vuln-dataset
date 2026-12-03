@@ -1,0 +1,21 @@
+{
+  "ContractName": "YEED",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea",
+  "fork_block": 17132514,
+  "slot_read": "skipped",
+  "source_files": [
+    "YEED.sol"
+  ],
+  "implementation_source_files": []
+}

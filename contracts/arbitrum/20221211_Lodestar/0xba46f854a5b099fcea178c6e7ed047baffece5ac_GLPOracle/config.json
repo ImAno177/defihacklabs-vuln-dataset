@@ -1,0 +1,24 @@
+{
+  "ContractName": "GLPOracle",
+  "CompilerVersion": "v0.8.10+commit.fc410830",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "arbitrum",
+  "chainId": 42161,
+  "address": "0xba46f854a5b099fcea178c6e7ed047baffece5ac",
+  "fork_block": 45121903,
+  "slot_read": "skipped",
+  "source_files": [
+    "lodestar/contracts/EIP20Interface.sol",
+    "lodestar/contracts/Oracle/GLPOracle.sol",
+    "lodestar/contracts/Oracle/Interfaces/plvGLPInterface.sol",
+    "lodestar/contracts/Oracle/Interfaces/GLPManagerInterface.sol"
+  ],
+  "implementation_source_files": []
+}

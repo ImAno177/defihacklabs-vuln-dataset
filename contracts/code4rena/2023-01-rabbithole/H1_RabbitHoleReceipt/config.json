@@ -1,0 +1,12 @@
+{
+  "CompilerVersion": "v0.8.15+commit.c7dfd78e",
+  "ContractName": "RabbitHoleReceipt",
+  "optimize": true,
+  "via-ir": false,
+  "ContractNames": [
+    "RabbitHoleReceipt",
+    "RabbitHoleTickets"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

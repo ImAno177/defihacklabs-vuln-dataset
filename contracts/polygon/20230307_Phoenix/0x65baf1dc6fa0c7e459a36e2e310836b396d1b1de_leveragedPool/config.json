@@ -1,0 +1,28 @@
+{
+  "ContractName": "leveragedPool",
+  "CompilerVersion": "v0.5.16+commit.9c3226ce",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "default",
+  "Proxy": "1",
+  "Implementation": "0x6d68beb09ea7e76d561ea8c4aac34a6611dd9821",
+  "Implementations": [
+    "0x6d68beb09ea7e76d561ea8c4aac34a6611dd9821"
+  ],
+  "implementation_at_hack": "0x6d68beb09ea7e76d561ea8c4aac34a6611dd9821",
+  "source_origin": "sourcify_partial",
+  "ProxyContractName": "phxProxy",
+  "ProxyCompilerVersion": "v0.5.16+commit.9c3226ce",
+  "proxy_source_origin": "blockscout",
+  "chain": "polygon",
+  "chainId": 137,
+  "address": "0x65baf1dc6fa0c7e459a36e2e310836b396d1b1de",
+  "fork_block": 40066946,
+  "slot_read": "ok",
+  "source_files": [
+    "phxProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/leveragedPool.sol"
+  ]
+}

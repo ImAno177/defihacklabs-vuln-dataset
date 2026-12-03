@@ -1,0 +1,21 @@
+{
+  "ContractName": "StrategyAlpacaWBNB",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "999",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xedc4050be30300e366f6a742e9ee7902e72d5d96",
+  "fork_block": 7223029,
+  "slot_read": "skipped",
+  "source_files": [
+    "StrategyAlpacaWBNB.sol"
+  ],
+  "implementation_source_files": []
+}

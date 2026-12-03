@@ -1,0 +1,21 @@
+{
+  "ContractName": "BBXToken",
+  "CompilerVersion": "v0.8.26+commit.8a97fa7a",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x67ca347e7b9387af4e81c36cca4eaf080dcb33e9",
+  "fork_block": 47626456,
+  "slot_read": "skipped",
+  "source_files": [
+    "BBXToken.sol"
+  ],
+  "implementation_source_files": []
+}

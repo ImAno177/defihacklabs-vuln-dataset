@@ -1,0 +1,21 @@
+{
+  "ContractName": "FlashLoopAdapter",
+  "CompilerVersion": "v0.8.28+commit.7893614a",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "cancun",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x16bb8b912da187870c23ec6756bb3fad061283d8",
+  "fork_block": 26098263,
+  "slot_read": "skipped",
+  "source_files": [
+    "src/FlashLoopAdapter.sol"
+  ],
+  "implementation_source_files": []
+}

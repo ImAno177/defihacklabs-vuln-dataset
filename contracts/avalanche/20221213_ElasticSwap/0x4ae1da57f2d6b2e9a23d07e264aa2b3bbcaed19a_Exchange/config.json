@@ -1,0 +1,30 @@
+{
+  "ContractName": "Exchange",
+  "CompilerVersion": "v0.8.4+commit.c7e474f2",
+  "OptimizationUsed": "1",
+  "Runs": "100000",
+  "EVMVersion": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "routescan",
+  "chain": "avalanche",
+  "chainId": 43114,
+  "address": "0x4ae1da57f2d6b2e9a23d07e264aa2b3bbcaed19a",
+  "fork_block": 23563709,
+  "slot_read": "skipped",
+  "source_files": [
+    "src/contracts/Exchange.sol",
+    "src/libraries/MathLib.sol",
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "@openzeppelin/contracts/security/ReentrancyGuard.sol",
+    "src/interfaces/IExchangeFactory.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/utils/Address.sol"
+  ],
+  "implementation_source_files": []
+}

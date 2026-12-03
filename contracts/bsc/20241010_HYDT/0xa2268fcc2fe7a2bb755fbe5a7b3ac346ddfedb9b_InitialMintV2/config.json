@@ -1,0 +1,32 @@
+{
+  "ContractName": "InitialMintV2",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xa2268fcc2fe7a2bb755fbe5a7b3ac346ddfedb9b",
+  "fork_block": 42985310,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/InitialMintV2.sol",
+    "contracts/interfaces/IControl.sol",
+    "contracts/interfaces/IERC20.sol",
+    "contracts/interfaces/IERC20Permit.sol",
+    "contracts/interfaces/IHYDT.sol",
+    "contracts/interfaces/IPancakeFactory.sol",
+    "contracts/interfaces/IPancakePair.sol",
+    "contracts/libraries/Address.sol",
+    "contracts/libraries/DataFetcher.sol",
+    "contracts/libraries/SafeERC20.sol",
+    "contracts/libraries/SafeETH.sol",
+    "contracts/utils/Context.sol"
+  ],
+  "implementation_source_files": []
+}

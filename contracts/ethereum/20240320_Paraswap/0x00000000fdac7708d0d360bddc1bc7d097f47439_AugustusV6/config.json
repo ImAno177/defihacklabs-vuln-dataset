@@ -1,0 +1,164 @@
+{
+  "ContractName": "AugustusV6",
+  "CompilerVersion": "v0.8.22+commit.4fc1097e",
+  "OptimizationUsed": "1",
+  "Runs": "1000000",
+  "EVMVersion": "shanghai",
+  "Proxy": "1",
+  "Implementation": "",
+  "Implementations": [
+    "0x45961104c01199eaa552046290ad3b12513600cb",
+    "0x7e59c31771e691c50b4b8c2cac2cef2314562fcc",
+    "0xe103821758ebfab6044cb4cfdff0043c1fb5fb85",
+    "0xd87a8d68c1333bd26fa5876dd6f2154ea7881604",
+    "0x513af257760e908aa7068a7cf26379b3a712684f"
+  ],
+  "implementation_at_hack": "0x45961104c01199eaa552046290ad3b12513600cb,0x7e59c31771e691c50b4b8c2cac2cef2314562fcc,0xe103821758ebfab6044cb4cfdff0043c1fb5fb85,0xd87a8d68c1333bd26fa5876dd6f2154ea7881604,0x513af257760e908aa7068a7cf26379b3a712684f",
+  "source_origin": "sourcify_partial",
+  "implementations_at_hack": [
+    "0x45961104c01199eaa552046290ad3b12513600cb",
+    "0x7e59c31771e691c50b4b8c2cac2cef2314562fcc",
+    "0xe103821758ebfab6044cb4cfdff0043c1fb5fb85",
+    "0xd87a8d68c1333bd26fa5876dd6f2154ea7881604",
+    "0x513af257760e908aa7068a7cf26379b3a712684f"
+  ],
+  "proxy_type": "diamond",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x00000000fdac7708d0d360bddc1bc7d097f47439",
+  "fork_block": 19470560,
+  "slot_read": "diamond_facets_at_fork",
+  "facet_sources": [
+    {
+      "address": "0x45961104c01199eaa552046290ad3b12513600cb",
+      "contract_name": "DiamondCutFacet",
+      "compiler": "v0.8.22+commit.4fc1097e",
+      "source_origin": "sourcify_partial",
+      "files": [
+        "implementation_source/DiamondCutFacet_45961104/src/vendor/libraries/LibDiamond.sol",
+        "implementation_source/DiamondCutFacet_45961104/src/vendor/facet/DiamondCutFacet.sol",
+        "implementation_source/DiamondCutFacet_45961104/src/vendor/interfaces/IDiamondCut.sol"
+      ]
+    },
+    {
+      "address": "0x7e59c31771e691c50b4b8c2cac2cef2314562fcc",
+      "contract_name": "DiamondLoupeFacet",
+      "compiler": "v0.8.22+commit.4fc1097e",
+      "source_origin": "sourcify_partial",
+      "files": [
+        "implementation_source/DiamondLoupeFacet_7e59c317/src/vendor/interfaces/IERC165.sol",
+        "implementation_source/DiamondLoupeFacet_7e59c317/src/vendor/libraries/LibDiamond.sol",
+        "implementation_source/DiamondLoupeFacet_7e59c317/src/vendor/interfaces/IDiamondCut.sol",
+        "implementation_source/DiamondLoupeFacet_7e59c317/src/vendor/facet/DiamondLoupeFacet.sol",
+        "implementation_source/DiamondLoupeFacet_7e59c317/src/vendor/interfaces/IDiamondLoupe.sol"
+      ]
+    },
+    {
+      "address": "0xe103821758ebfab6044cb4cfdff0043c1fb5fb85",
+      "contract_name": "OwnershipFacet",
+      "compiler": "v0.8.22+commit.4fc1097e",
+      "source_origin": "sourcify_partial",
+      "files": [
+        "implementation_source/OwnershipFacet_e1038217/src/vendor/interfaces/IERC173.sol",
+        "implementation_source/OwnershipFacet_e1038217/src/vendor/facet/OwnershipFacet.sol",
+        "implementation_source/OwnershipFacet_e1038217/src/vendor/libraries/LibDiamond.sol",
+        "implementation_source/OwnershipFacet_e1038217/src/vendor/interfaces/IDiamondCut.sol"
+      ]
+    },
+    {
+      "address": "0xd87a8d68c1333bd26fa5876dd6f2154ea7881604",
+      "contract_name": "FeeAdminFacet",
+      "compiler": "v0.8.22+commit.4fc1097e",
+      "source_origin": "sourcify_partial",
+      "files": [
+        "implementation_source/FeeAdminFacet_d87a8d68/src/facets/FeeAdminFacet.sol",
+        "implementation_source/FeeAdminFacet_d87a8d68/src/interfaces/IFeeAdmin.sol",
+        "implementation_source/FeeAdminFacet_d87a8d68/src/storage/AugustusStorage.sol",
+        "implementation_source/FeeAdminFacet_d87a8d68/src/vendor/libraries/LibDiamond.sol",
+        "implementation_source/FeeAdminFacet_d87a8d68/src/vendor/interfaces/IDiamondCut.sol",
+        "implementation_source/FeeAdminFacet_d87a8d68/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+      ]
+    },
+    {
+      "address": "0x513af257760e908aa7068a7cf26379b3a712684f",
+      "contract_name": "BackwardCompatibilityFacet",
+      "compiler": "v0.8.22+commit.4fc1097e",
+      "source_origin": "sourcify_partial",
+      "files": [
+        "implementation_source/BackwardCompatibilityFacet_513af257/src/facets/BackwardCompatibilityFacet.sol",
+        "implementation_source/BackwardCompatibilityFacet_513af257/src/interfaces/IBackwardCompatibility.sol"
+      ]
+    }
+  ],
+  "source_files": [
+    "src/AugustusV6.sol",
+    "src/util/WETHUtils.sol",
+    "src/vendor/Diamond.sol",
+    "src/AugustusV6Types.sol",
+    "src/routers/Routers.sol",
+    "src/interfaces/IWETH.sol",
+    "src/fees/AugustusFees.sol",
+    "src/util/GenericUtils.sol",
+    "src/util/Permit2Utils.sol",
+    "src/interfaces/IErrors.sol",
+    "src/util/UniswapV2Utils.sol",
+    "src/util/UniswapV3Utils.sol",
+    "src/libraries/ERC20Utils.sol",
+    "src/util/BalancerV2Utils.sol",
+    "src/util/AugustusRFQUtils.sol",
+    "src/interfaces/IAugustusRFQ.sol",
+    "src/storage/AugustusStorage.sol",
+    "src/vendor/interfaces/IEIP712.sol",
+    "src/vendor/libraries/LibDiamond.sol",
+    "lib/solady/src/utils/SafeCastLib.sol",
+    "src/interfaces/IAugustusFeeVault.sol",
+    "src/interfaces/IAugustusRFQRouter.sol",
+    "src/vendor/interfaces/IDiamondCut.sol",
+    "src/interfaces/IUniswapV3SwapCallback.sol",
+    "src/routers/general/AugustusRFQRouter.sol",
+    "src/interfaces/ICurveV1SwapExactAmountIn.sol",
+    "src/interfaces/ICurveV2SwapExactAmountIn.sol",
+    "src/interfaces/IGenericSwapExactAmountIn.sol",
+    "src/vendor/interfaces/IAllowanceTransfer.sol",
+    "src/interfaces/IGenericSwapExactAmountOut.sol",
+    "src/interfaces/IUniswapV2SwapExactAmountIn.sol",
+    "src/interfaces/IUniswapV3SwapExactAmountIn.sol",
+    "src/interfaces/IBalancerV2SwapExactAmountIn.sol",
+    "src/interfaces/IUniswapV2SwapExactAmountOut.sol",
+    "src/interfaces/IUniswapV3SwapExactAmountOut.sol",
+    "src/interfaces/IBalancerV2SwapExactAmountOut.sol",
+    "src/routers/swapExactAmountIn/GenericSwapExactAmountIn.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "src/routers/swapExactAmountOut/GenericSwapExactAmountOut.sol",
+    "src/routers/swapExactAmountIn/direct/CurveV1SwapExactAmountIn.sol",
+    "src/routers/swapExactAmountIn/direct/CurveV2SwapExactAmountIn.sol",
+    "src/routers/swapExactAmountIn/direct/UniswapV2SwapExactAmountIn.sol",
+    "src/routers/swapExactAmountIn/direct/UniswapV3SwapExactAmountIn.sol",
+    "src/routers/swapExactAmountIn/direct/BalancerV2SwapExactAmountIn.sol",
+    "src/routers/swapExactAmountOut/direct/UniswapV2SwapExactAmountOut.sol",
+    "src/routers/swapExactAmountOut/direct/UniswapV3SwapExactAmountOut.sol",
+    "src/routers/swapExactAmountOut/direct/BalancerV2SwapExactAmountOut.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/DiamondCutFacet_45961104/src/vendor/libraries/LibDiamond.sol",
+    "implementation_source/DiamondCutFacet_45961104/src/vendor/facet/DiamondCutFacet.sol",
+    "implementation_source/DiamondCutFacet_45961104/src/vendor/interfaces/IDiamondCut.sol",
+    "implementation_source/DiamondLoupeFacet_7e59c317/src/vendor/interfaces/IERC165.sol",
+    "implementation_source/DiamondLoupeFacet_7e59c317/src/vendor/libraries/LibDiamond.sol",
+    "implementation_source/DiamondLoupeFacet_7e59c317/src/vendor/interfaces/IDiamondCut.sol",
+    "implementation_source/DiamondLoupeFacet_7e59c317/src/vendor/facet/DiamondLoupeFacet.sol",
+    "implementation_source/DiamondLoupeFacet_7e59c317/src/vendor/interfaces/IDiamondLoupe.sol",
+    "implementation_source/OwnershipFacet_e1038217/src/vendor/interfaces/IERC173.sol",
+    "implementation_source/OwnershipFacet_e1038217/src/vendor/facet/OwnershipFacet.sol",
+    "implementation_source/OwnershipFacet_e1038217/src/vendor/libraries/LibDiamond.sol",
+    "implementation_source/OwnershipFacet_e1038217/src/vendor/interfaces/IDiamondCut.sol",
+    "implementation_source/FeeAdminFacet_d87a8d68/src/facets/FeeAdminFacet.sol",
+    "implementation_source/FeeAdminFacet_d87a8d68/src/interfaces/IFeeAdmin.sol",
+    "implementation_source/FeeAdminFacet_d87a8d68/src/storage/AugustusStorage.sol",
+    "implementation_source/FeeAdminFacet_d87a8d68/src/vendor/libraries/LibDiamond.sol",
+    "implementation_source/FeeAdminFacet_d87a8d68/src/vendor/interfaces/IDiamondCut.sol",
+    "implementation_source/FeeAdminFacet_d87a8d68/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "implementation_source/BackwardCompatibilityFacet_513af257/src/facets/BackwardCompatibilityFacet.sol",
+    "implementation_source/BackwardCompatibilityFacet_513af257/src/interfaces/IBackwardCompatibility.sol"
+  ]
+}

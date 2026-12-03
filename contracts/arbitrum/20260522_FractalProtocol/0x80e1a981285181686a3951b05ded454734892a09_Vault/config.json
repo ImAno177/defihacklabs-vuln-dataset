@@ -1,0 +1,26 @@
+{
+  "ContractName": "Vault",
+  "CompilerVersion": "v0.8.3+commit.8d00100c",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x038c8535269e4adc083ba90388f15788174d7da7",
+  "Implementations": [
+    "0x038c8535269e4adc083ba90388f15788174d7da7"
+  ],
+  "implementation_at_hack": "0x038c8535269e4adc083ba90388f15788174d7da7",
+  "source_origin": "sourcify_partial",
+  "proxy_source_origin": "blockscout",
+  "chain": "arbitrum",
+  "chainId": 42161,
+  "address": "0x80e1a981285181686a3951b05ded454734892a09",
+  "fork_block": 465420020,
+  "slot_read": "ok",
+  "source_files": [
+    "Vault.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/Vault.sol"
+  ]
+}

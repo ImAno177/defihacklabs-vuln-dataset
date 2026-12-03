@@ -1,0 +1,21 @@
+{
+  "ContractName": "NORMIE",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "base",
+  "chainId": 8453,
+  "address": "0x7f12d13b34f5f4f0a9449c16bcd42f0da47af200",
+  "fork_block": 14952782,
+  "slot_read": "skipped",
+  "source_files": [
+    "NORMIE.sol"
+  ],
+  "implementation_source_files": []
+}

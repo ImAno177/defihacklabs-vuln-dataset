@@ -1,0 +1,21 @@
+{
+  "ContractName": "WUSDMaster",
+  "CompilerVersion": "v0.8.6+commit.11564f7e",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "berlin",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xa79fe386b88fbee6e492eeb76ec48517d1ec759a",
+  "fork_block": 9728755,
+  "slot_read": "skipped",
+  "source_files": [
+    "WUSDMaster.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,21 @@
+{
+  "ContractName": "ORBCore",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x24b6308ab84b182d0598b73d21a42f4c2bb33c18",
+  "fork_block": 121296109,
+  "slot_read": "skipped",
+  "source_files": [
+    "ORBCore.sol"
+  ],
+  "implementation_source_files": []
+}

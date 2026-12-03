@@ -1,0 +1,30 @@
+{
+  "ContractName": "SwaposV2Pair",
+  "CompilerVersion": "v0.5.16+commit.9c3226ce",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f",
+  "fork_block": 17057419,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/SwaposV2Pair.sol",
+    "contracts/SwaposV2ERC20.sol",
+    "contracts/libraries/Math.sol",
+    "contracts/interfaces/IERC20.sol",
+    "contracts/libraries/SafeMath.sol",
+    "contracts/libraries/UQ112x112.sol",
+    "contracts/interfaces/ISwaposV2Pair.sol",
+    "contracts/interfaces/ISwaposV2ERC20.sol",
+    "contracts/interfaces/ISwaposV2Callee.sol",
+    "contracts/interfaces/ISwaposV2Factory.sol"
+  ],
+  "implementation_source_files": []
+}

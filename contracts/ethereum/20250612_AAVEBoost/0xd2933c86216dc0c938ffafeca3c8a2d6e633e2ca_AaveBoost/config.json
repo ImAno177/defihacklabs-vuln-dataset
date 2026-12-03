@@ -1,0 +1,27 @@
+{
+  "ContractName": "AaveBoost",
+  "CompilerVersion": "v0.8.4+commit.c7e474f2",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xd2933c86216dc0c938ffafeca3c8a2d6e633e2ca",
+  "fork_block": 22685443,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/AaveBoost.sol",
+    "contracts/interfaces/IAavePool.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,21 @@
+{
+  "ContractName": "RebalancingSetTokenV3",
+  "CompilerVersion": "v0.5.7+commit.6da8b019",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "byzantium",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x54e8371c1ec43e58fb53d4ef4ed463c17ba8a6be",
+  "fork_block": 26131887,
+  "slot_read": "skipped",
+  "source_files": [
+    "RebalancingSetTokenV3.sol"
+  ],
+  "implementation_source_files": []
+}

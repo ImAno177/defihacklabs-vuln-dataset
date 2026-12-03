@@ -1,0 +1,21 @@
+{
+  "ContractName": "AEST",
+  "CompilerVersion": "v0.8.4+commit.c7e474f2",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xddc0cff76bcc0ee14c3e73af630c029fe020f907",
+  "fork_block": 23695904,
+  "slot_read": "skipped",
+  "source_files": [
+    "AEST.sol"
+  ],
+  "implementation_source_files": []
+}

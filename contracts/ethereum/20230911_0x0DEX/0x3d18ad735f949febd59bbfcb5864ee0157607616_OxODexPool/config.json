@@ -1,0 +1,53 @@
+{
+  "ContractName": "OxODexPool",
+  "CompilerVersion": "v0.8.18+commit.87f61d96",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "1",
+  "Implementation": "0x6128d5f7c64dab48a1c66f9d62eaefa1d5aa03ed",
+  "Implementations": [
+    "0x987efaf33812745da619372c4af7a4fbaf787fc6"
+  ],
+  "implementation_at_hack": "0x6128d5f7c64dab48a1c66f9d62eaefa1d5aa03ed",
+  "source_origin": "sourcify_partial",
+  "implementation_latest": "0x987efaf33812745da619372c4af7a4fbaf787fc6",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.9+commit.e5eed63a",
+  "proxy_source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x3d18ad735f949febd59bbfcb5864ee0157607616",
+  "fork_block": 18115707,
+  "slot_read": "ok",
+  "source_files": [
+    "@openzeppelin/contracts/proxy/Proxy.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/StorageSlot.sol",
+    "@openzeppelin/contracts/interfaces/IERC1967.sol",
+    "@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+    "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+    "@openzeppelin/contracts/proxy/ERC1967/ERC1967Upgrade.sol",
+    "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/proxy/beacon/BeaconProxy.sol",
+    "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol",
+    "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol",
+    "@openzeppelin/contracts/utils/Context.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/@openzeppelin/contracts/proxy/utils/Initializable.sol",
+    "implementation_source/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "implementation_source/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "implementation_source/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "implementation_source/@openzeppelin/contracts/utils/Address.sol",
+    "implementation_source/@openzeppelin/contracts/utils/Context.sol",
+    "implementation_source/contracts/interfaces/IOxODexFactory.sol",
+    "implementation_source/contracts/interfaces/IOxODexPool.sol",
+    "implementation_source/contracts/interfaces/IWETH9.sol",
+    "implementation_source/contracts/lib/AltBn128.sol",
+    "implementation_source/contracts/lib/LSAG.sol",
+    "implementation_source/contracts/OxODexPool.sol"
+  ]
+}

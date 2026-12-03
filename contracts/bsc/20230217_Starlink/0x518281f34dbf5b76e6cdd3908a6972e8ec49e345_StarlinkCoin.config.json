@@ -1,0 +1,21 @@
+{
+  "ContractName": "StarlinkCoin",
+  "CompilerVersion": "v0.8.2+commit.661d1103",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x518281f34dbf5b76e6cdd3908a6972e8ec49e345",
+  "fork_block": 25729304,
+  "slot_read": "skipped",
+  "source_files": [
+    "StarlinkCoin.sol"
+  ],
+  "implementation_source_files": []
+}

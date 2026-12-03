@@ -1,0 +1,21 @@
+{
+  "ContractName": "TWN",
+  "CompilerVersion": "v0.8.15+commit.e14f2714",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xdc8cb92aa6fc7277e3ec32e3f00ad7b8437ae883",
+  "fork_block": 21572418,
+  "slot_read": "skipped",
+  "source_files": [
+    "TWN.sol"
+  ],
+  "implementation_source_files": []
+}

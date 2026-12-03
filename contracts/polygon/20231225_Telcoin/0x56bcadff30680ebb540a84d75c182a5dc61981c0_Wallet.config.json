@@ -1,0 +1,21 @@
+{
+  "ContractName": "Wallet",
+  "CompilerVersion": "v0.8.6+commit.11564f7e",
+  "OptimizationUsed": "0",
+  "Runs": "0",
+  "EVMVersion": "berlin",
+  "Proxy": "1",
+  "Implementation": "0x50b18f323237e38fc308134efff3a83163572c85",
+  "Implementations": [],
+  "implementation_at_hack": "0x50b18f323237e38fc308134efff3a83163572c85",
+  "source_origin": "sourcify_partial",
+  "chain": "polygon",
+  "chainId": 137,
+  "address": "0x56bcadff30680ebb540a84d75c182a5dc61981c0",
+  "fork_block": 51546495,
+  "slot_read": "ok",
+  "source_files": [],
+  "implementation_source_files": [
+    "implementation_source/Wallet.sol"
+  ]
+}

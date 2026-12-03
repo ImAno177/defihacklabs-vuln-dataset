@@ -1,0 +1,238 @@
+{
+  "ContractName": "UniProxy",
+  "CompilerVersion": "v0.7.6+commit.7338295f",
+  "OptimizationUsed": "1",
+  "Runs": "800",
+  "EVMVersion": "istanbul",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "arbitrum",
+  "chainId": 42161,
+  "address": "0x1f1ca4e8236cd13032653391db7e9544a6ad123e",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "929748",
+  "verifiedAt": "2024-08-08T12:13:46Z",
+  "source_files": [
+    "contracts/UniProxy.sol",
+    "contracts/interfaces/IHypervisor.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+    "@uniswap/v3-core/contracts/interfaces/IUniswapV3Pool.sol",
+    "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol",
+    "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+    "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+    "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+    "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+    "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+    "contracts/interfaces/IPancakeV3Pool.sol",
+    "contracts/interfaces/pool/IPancakeV3PoolActions.sol",
+    "contracts/interfaces/pool/IPancakeV3PoolDerivedState.sol",
+    "contracts/interfaces/pool/IPancakeV3PoolEvents.sol",
+    "contracts/interfaces/pool/IPancakeV3PoolImmutables.sol",
+    "contracts/interfaces/pool/IPancakeV3PoolOwnerActions.sol",
+    "contracts/interfaces/pool/IPancakeV3PoolState.sol",
+    "@uniswap/v3-periphery/contracts/libraries/TransferHelper.sol",
+    "contracts/adapters/tokemak/TokeHypervisor.sol",
+    "contracts/adapters/tokemak/TokeHypervisorFactory.sol",
+    "contracts/mocks/MockUniswapV3PoolDeployer.sol",
+    "@openzeppelin/contracts/math/SafeMath.sol",
+    "@openzeppelin/contracts/utils/Counters.sol",
+    "@uniswap/v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+    "@uniswap/v3-core/contracts/interfaces/IUniswapV3Factory.sol",
+    "@uniswap/v3-core/contracts/libraries/FixedPoint96.sol",
+    "contracts/Hypervisor.sol",
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/SafeERC20.sol",
+    "@uniswap/v3-core/contracts/libraries/FullMath.sol",
+    "@uniswap/v3-core/contracts/libraries/TickMath.sol",
+    "contracts/mocks/MockUniswapV3Pool.sol",
+    "contracts/mocks/TestERC20.sol",
+    "@openzeppelin/contracts/drafts/EIP712.sol",
+    "@uniswap/v3-core/contracts/interfaces/IUniswapV3PoolDeployer.sol",
+    "contracts/proxy/AutoRebal.sol",
+    "@uniswap/v3-core/contracts/interfaces/callback/IUniswapV3MintCallback.sol",
+    "contracts/test/MintableToken.sol",
+    "@uniswap/v3-core/contracts/interfaces/IERC20Minimal.sol",
+    "@uniswap/v3-periphery/contracts/libraries/LiquidityAmounts.sol",
+    "contracts/Clearing.sol",
+    "@openzeppelin/contracts/cryptography/ECDSA.sol",
+    "@uniswap/v3-core/contracts/libraries/LowGasSafeMath.sol",
+    "contracts/test/MockToken.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/math/Math.sol",
+    "@openzeppelin/contracts/math/SignedSafeMath.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "contracts/HypervisorFactory.sol",
+    "contracts/proxy/admin.sol",
+    "contracts/test/TestRouter.sol",
+    "@openzeppelin/contracts/drafts/ERC20Permit.sol",
+    "@openzeppelin/contracts/drafts/IERC20Permit.sol",
+    "@uniswap/v3-periphery/contracts/interfaces/ISwapRouter.sol",
+    "contracts/ClearingV2.sol",
+    "contracts/FeeRecipient.sol",
+    "contracts/FeeRecipientV2.sol",
+    "contracts/Send.sol",
+    "contracts/Swap.sol",
+    "contracts/interfaces/IClPool.sol",
+    "contracts/interfaces/pool/IClPoolActions.sol",
+    "contracts/interfaces/pool/IClPoolDerivedState.sol",
+    "contracts/interfaces/pool/IClPoolEvents.sol",
+    "contracts/interfaces/pool/IClPoolImmutables.sol",
+    "contracts/interfaces/pool/IClPoolOwnerActions.sol",
+    "contracts/interfaces/pool/IClPoolState.sol",
+    "contracts/algebra/interfaces/IAlgebraPool.sol",
+    "contracts/algebra/interfaces/IDataStorageOperator.sol",
+    "contracts/algebra/interfaces/pool/IAlgebraPoolActions.sol",
+    "contracts/algebra/interfaces/pool/IAlgebraPoolDerivedState.sol",
+    "contracts/algebra/interfaces/pool/IAlgebraPoolEvents.sol",
+    "contracts/algebra/interfaces/pool/IAlgebraPoolImmutables.sol",
+    "contracts/algebra/interfaces/pool/IAlgebraPoolPermissionedActions.sol",
+    "contracts/algebra/interfaces/pool/IAlgebraPoolState.sol",
+    "contracts/algebra/libraries/AdaptiveFee.sol",
+    "contracts/algebra/libraries/Constants.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_clearance",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "clearance",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IClearing"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "deposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "deposit0",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "deposit1",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "pos",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "minIn",
+          "type": "uint256[4]",
+          "internalType": "uint256[4]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getDepositAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "pos",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_deposit",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountStart",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountEnd",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "transferClearance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newClearance",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

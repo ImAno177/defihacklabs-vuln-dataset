@@ -1,0 +1,21 @@
+{
+  "ContractName": "SASHA",
+  "CompilerVersion": "v0.8.25+commit.b61c2a91",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "cancun",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xd1456d1b9ceb59abd4423a49d40942a9485ceef6",
+  "fork_block": 20905301,
+  "slot_read": "skipped",
+  "source_files": [
+    "SASHA.sol"
+  ],
+  "implementation_source_files": []
+}

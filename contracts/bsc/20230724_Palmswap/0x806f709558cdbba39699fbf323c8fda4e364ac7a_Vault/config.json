@@ -1,0 +1,43 @@
+{
+  "ContractName": "Vault",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "EVMVersion": "Default",
+  "Proxy": "1",
+  "Implementation": "0xea625e24a40b07f5094b390257f772580e757055",
+  "Implementations": [],
+  "implementation_at_hack": "0xea625e24a40b07f5094b390257f772580e757055",
+  "source_origin": "etherscan_v2",
+  "implementation_latest": "0xe9057118498662b031f756c32bb3595a6b6a4f54",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.10+commit.fc410830",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x806f709558cdbba39699fbf323c8fda4e364ac7a",
+  "fork_block": 30248637,
+  "slot_read": "ok",
+  "source_files": [
+    "solc_0.8/openzeppelin/interfaces/draft-IERC1822.sol",
+    "solc_0.8/openzeppelin/proxy/ERC1967/ERC1967Proxy.sol",
+    "solc_0.8/openzeppelin/proxy/ERC1967/ERC1967Upgrade.sol",
+    "solc_0.8/openzeppelin/proxy/Proxy.sol",
+    "solc_0.8/openzeppelin/proxy/beacon/IBeacon.sol",
+    "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol",
+    "solc_0.8/openzeppelin/utils/Address.sol",
+    "solc_0.8/openzeppelin/utils/StorageSlot.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20PermitUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "implementation_source/contracts/core/Vault.sol",
+    "implementation_source/contracts/core/interfaces/IVault.sol",
+    "implementation_source/contracts/core/interfaces/IVaultPriceFeed.sol",
+    "implementation_source/contracts/core/interfaces/IVaultUtils.sol",
+    "implementation_source/contracts/tokens/interfaces/IUSDP.sol"
+  ]
+}

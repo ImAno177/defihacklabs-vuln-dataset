@@ -1,0 +1,21 @@
+{
+  "ContractName": "SNKMiner",
+  "CompilerVersion": "v0.5.17+commit.d19bba13",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xa3f5ea945c4970f48e322f1e70f4cc08e70039ee",
+  "fork_block": 27784455,
+  "slot_read": "skipped",
+  "source_files": [
+    "SNKMiner.sol"
+  ],
+  "implementation_source_files": []
+}

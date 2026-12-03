@@ -1,0 +1,21 @@
+{
+  "ContractName": "T3913",
+  "CompilerVersion": "v0.8.10+commit.fc410830",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xd74f28c6e0e2c09881ef2d9445f158833c174775",
+  "fork_block": 33132467,
+  "slot_read": "skipped",
+  "source_files": [
+    "T3913.sol"
+  ],
+  "implementation_source_files": []
+}

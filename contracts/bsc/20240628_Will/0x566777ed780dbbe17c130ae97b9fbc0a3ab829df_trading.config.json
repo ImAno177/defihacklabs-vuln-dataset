@@ -1,0 +1,21 @@
+{
+  "ContractName": "trading",
+  "CompilerVersion": "v0.8.24+commit.e11b9ed9",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x566777ed780dbbe17c130ae97b9fbc0a3ab829df",
+  "fork_block": 39979796,
+  "slot_read": "skipped",
+  "source_files": [
+    "trading.sol"
+  ],
+  "implementation_source_files": []
+}

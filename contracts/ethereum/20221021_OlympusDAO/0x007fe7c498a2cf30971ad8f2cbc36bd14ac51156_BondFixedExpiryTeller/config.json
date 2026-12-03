@@ -1,0 +1,585 @@
+{
+  "ContractName": "BondFixedExpiryTeller",
+  "CompilerVersion": "v0.8.15+commit.e14f2714",
+  "OptimizationUsed": "1",
+  "Runs": "100000",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x007fe7c498a2cf30971ad8f2cbc36bd14ac51156",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "6455047",
+  "verifiedAt": "2025-06-20T09:30:15Z",
+  "source_files": [
+    "src/lib/FullMath.sol",
+    "src/interfaces/IBondTeller.sol",
+    "src/ERC20BondToken.sol",
+    "lib/solmate/src/auth/Auth.sol",
+    "src/interfaces/IBondCallback.sol",
+    "lib/clones-with-immutable-args/src/Clone.sol",
+    "src/BondFixedExpiryTeller.sol",
+    "src/bases/BondBaseTeller.sol",
+    "lib/solmate/src/utils/ReentrancyGuard.sol",
+    "src/interfaces/IBondAggregator.sol",
+    "src/lib/CloneERC20.sol",
+    "lib/clones-with-immutable-args/src/ClonesWithImmutableArgs.sol",
+    "src/interfaces/IBondFixedExpiryTeller.sol",
+    "src/lib/TransferHelper.sol",
+    "src/interfaces/IBondAuctioneer.sol",
+    "lib/solmate/src/tokens/ERC20.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "protocol_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "aggregator_",
+          "type": "address",
+          "internalType": "contract IBondAggregator"
+        },
+        {
+          "name": "guardian_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "authority_",
+          "type": "address",
+          "internalType": "contract Authority"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "CreateFail",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "Teller_InvalidCallback",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "Teller_InvalidParams",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "Teller_NotAuthorized",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "Teller_TokenDoesNotExist",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "underlying",
+          "type": "address",
+          "internalType": "contract ERC20"
+        },
+        {
+          "name": "expiry",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ]
+    },
+    {
+      "name": "Teller_TokenNotMatured",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "maturesOn",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ]
+    },
+    {
+      "name": "Teller_UnsupportedToken",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "AuthorityUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newAuthority",
+          "type": "address",
+          "indexed": true,
+          "internalType": "contract Authority"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Bonded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "referrer",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "payout",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ERC20BondTokenCreated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "bondToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "contract ERC20BondToken"
+        },
+        {
+          "name": "underlying",
+          "type": "address",
+          "indexed": true,
+          "internalType": "contract ERC20"
+        },
+        {
+          "name": "expiry",
+          "type": "uint48",
+          "indexed": true,
+          "internalType": "uint48"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnerUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FEE_DECIMALS",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "authority",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract Authority"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "bondTokenImplementation",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ERC20BondToken"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "bondTokens",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ERC20"
+        },
+        {
+          "name": "",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ERC20BondToken"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "claimFees",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokens_",
+          "type": "address[]",
+          "internalType": "contract ERC20[]"
+        },
+        {
+          "name": "to_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "create",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "underlying_",
+          "type": "address",
+          "internalType": "contract ERC20"
+        },
+        {
+          "name": "expiry_",
+          "type": "uint48",
+          "internalType": "uint48"
+        },
+        {
+          "name": "amount_",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ERC20BondToken"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "createFeeDiscount",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "deploy",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "underlying_",
+          "type": "address",
+          "internalType": "contract ERC20"
+        },
+        {
+          "name": "expiry_",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ERC20BondToken"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getBondTokenForMarket",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "id_",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ERC20BondToken"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getFee",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "referrer_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "protocolFee",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "purchase",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "recipient_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "referrer_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "id_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minAmountOut_",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "redeem",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token_",
+          "type": "address",
+          "internalType": "contract ERC20BondToken"
+        },
+        {
+          "name": "amount_",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "referrerFees",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "rewards",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ERC20"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "setAuthority",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newAuthority",
+          "type": "address",
+          "internalType": "contract Authority"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setOwner",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setProtocolFee",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "fee_",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setReferrerFee",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "fee_",
+          "type": "uint48",
+          "internalType": "uint48"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "ContractName": "WebKeyProSales",
+  "CompilerVersion": "v0.7.5+commit.eb77ed08",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "1",
+  "Implementation": "0xc39c54868a4f842b02a99339f4a57a44efc310b8",
+  "Implementations": [
+    "0xde659ef6a1190ac0678fe61ccf44ee6d5c2034a8"
+  ],
+  "implementation_at_hack": "0xc39c54868a4f842b02a99339f4a57a44efc310b8",
+  "source_origin": "sourcify_full",
+  "implementation_latest": "0xde659ef6a1190ac0678fe61ccf44ee6d5c2034a8",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.8+commit.dddeac2f",
+  "proxy_source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xd511096a73292a7419a94354d4c1c73e8a3cd851",
+  "fork_block": 47469059,
+  "slot_read": "ok",
+  "source_files": [
+    "lib/openzeppelin-contracts-v4/contracts/interfaces/IERC1967.sol",
+    "lib/openzeppelin-contracts-v4/contracts/interfaces/draft-IERC1822.sol",
+    "lib/openzeppelin-contracts-v4/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+    "lib/openzeppelin-contracts-v4/contracts/proxy/ERC1967/ERC1967Upgrade.sol",
+    "lib/openzeppelin-contracts-v4/contracts/proxy/Proxy.sol",
+    "lib/openzeppelin-contracts-v4/contracts/proxy/beacon/IBeacon.sol",
+    "lib/openzeppelin-contracts-v4/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+    "lib/openzeppelin-contracts-v4/contracts/utils/Address.sol",
+    "lib/openzeppelin-contracts-v4/contracts/utils/StorageSlot.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/Initializable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/EnumerableSetUpgradeable.sol",
+    "implementation_source/contracts/webkey/Sales.sol",
+    "implementation_source/hardhat/console.sol"
+  ]
+}

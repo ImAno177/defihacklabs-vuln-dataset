@@ -1,0 +1,11 @@
+{
+  "CompilerVersion": "v0.8.19+commit.c7dfd78e",
+  "ContractName": "StakedUSDe",
+  "via-ir": false,
+  "optimize": false,
+  "ContractNames": [
+    "StakedUSDe"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

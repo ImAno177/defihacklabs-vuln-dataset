@@ -1,0 +1,21 @@
+{
+  "ContractName": "DPC",
+  "CompilerVersion": "v0.8.7+commit.e28d00a7",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe",
+  "fork_block": 21179209,
+  "slot_read": "skipped",
+  "source_files": [
+    "DPC.sol"
+  ],
+  "implementation_source_files": []
+}

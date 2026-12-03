@@ -1,0 +1,21 @@
+{
+  "ContractName": "ElevenNeverSellVault",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x27dd6e51bf715cfc0e2fe96af26fc9ded89e4be8",
+  "fork_block": 8530973,
+  "slot_read": "skipped",
+  "source_files": [
+    "ElevenNeverSellVault.sol"
+  ],
+  "implementation_source_files": []
+}

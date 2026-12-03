@@ -1,0 +1,21 @@
+{
+  "ContractName": "MainnetSettler",
+  "CompilerVersion": "v0.8.25+commit.b61c2a91",
+  "OptimizationUsed": "1",
+  "Runs": "10000",
+  "EVMVersion": "cancun",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710",
+  "fork_block": 21230767,
+  "slot_read": "skipped",
+  "source_files": [
+    "src/flat/MainnetFlat.sol"
+  ],
+  "implementation_source_files": []
+}

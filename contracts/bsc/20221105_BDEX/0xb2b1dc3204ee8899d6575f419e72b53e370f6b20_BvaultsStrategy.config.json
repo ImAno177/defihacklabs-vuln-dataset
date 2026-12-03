@@ -1,0 +1,21 @@
+{
+  "ContractName": "BvaultsStrategy",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xb2b1dc3204ee8899d6575f419e72b53e370f6b20",
+  "fork_block": 22629431,
+  "slot_read": "skipped",
+  "source_files": [
+    "BvaultsStrategy.sol"
+  ],
+  "implementation_source_files": []
+}

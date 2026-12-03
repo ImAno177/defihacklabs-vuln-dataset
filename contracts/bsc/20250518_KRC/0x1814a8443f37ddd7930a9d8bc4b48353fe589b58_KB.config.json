@@ -1,0 +1,21 @@
+{
+  "ContractName": "KB",
+  "CompilerVersion": "v0.8.24+commit.e11b9ed9",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x1814a8443f37ddd7930a9d8bc4b48353fe589b58",
+  "fork_block": null,
+  "slot_read": "skipped",
+  "source_files": [
+    "KB.sol"
+  ],
+  "implementation_source_files": []
+}

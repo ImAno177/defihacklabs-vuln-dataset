@@ -1,0 +1,1699 @@
+{
+  "ContractName": "GPXHooks",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "cancun",
+  "optimize": true,
+  "via-ir": true,
+  "chain": "base",
+  "chainId": 8453,
+  "address": "0x4519e2b040ff1b64fa03abe2aef0bc99d7cceaa8",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "10539620",
+  "verifiedAt": "2025-11-28T12:03:16Z",
+  "source_files": [
+    "lib/chainlink/contracts/src/v0.8/shared/access/ConfirmedOwner.sol",
+    "lib/chainlink/contracts/src/v0.8/shared/access/ConfirmedOwnerWithProposal.sol",
+    "lib/chainlink/contracts/src/v0.8/shared/interfaces/IOwnable.sol",
+    "lib/chainlink/contracts/src/v0.8/vrf/dev/VRFConsumerBaseV2Plus.sol",
+    "lib/chainlink/contracts/src/v0.8/vrf/dev/interfaces/IVRFCoordinatorV2Plus.sol",
+    "lib/chainlink/contracts/src/v0.8/vrf/dev/interfaces/IVRFMigratableConsumerV2Plus.sol",
+    "lib/chainlink/contracts/src/v0.8/vrf/dev/interfaces/IVRFSubscriptionV2Plus.sol",
+    "lib/chainlink/contracts/src/v0.8/vrf/dev/libraries/VRFV2PlusClient.sol",
+    "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol",
+    "lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol",
+    "lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol",
+    "lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol",
+    "lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol",
+    "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Burnable.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Enumerable.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Enumerable.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol",
+    "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "lib/openzeppelin-contracts/contracts/utils/Nonces.sol",
+    "lib/openzeppelin-contracts/contracts/utils/Panic.sol",
+    "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+    "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+    "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+    "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol",
+    "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+    "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+    "lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol",
+    "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+    "lib/permit2/src/interfaces/IAllowanceTransfer.sol",
+    "lib/permit2/src/interfaces/IEIP712.sol",
+    "lib/permit2/src/interfaces/IPermit2.sol",
+    "lib/permit2/src/interfaces/ISignatureTransfer.sol",
+    "lib/solady/src/utils/LibPRNG.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/interfaces/IERC4906.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/interfaces/IERC721.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721URIStorage.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/utils/Base64.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+    "lib/v4-core/lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+    "lib/v4-core/src/libraries/BitMath.sol",
+    "lib/v4-core/src/libraries/CustomRevert.sol",
+    "lib/v4-core/src/libraries/TickMath.sol",
+    "lib/v4-periphery/lib/v4-core/src/interfaces/IExtsload.sol",
+    "lib/v4-periphery/lib/v4-core/src/interfaces/IExttload.sol",
+    "lib/v4-periphery/lib/v4-core/src/interfaces/IHooks.sol",
+    "lib/v4-periphery/lib/v4-core/src/interfaces/IPoolManager.sol",
+    "lib/v4-periphery/lib/v4-core/src/interfaces/IProtocolFees.sol",
+    "lib/v4-periphery/lib/v4-core/src/interfaces/callback/IUnlockCallback.sol",
+    "lib/v4-periphery/lib/v4-core/src/interfaces/external/IERC20Minimal.sol",
+    "lib/v4-periphery/lib/v4-core/src/interfaces/external/IERC6909Claims.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/CustomRevert.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/FixedPoint128.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/FixedPoint96.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/FullMath.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/Hooks.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/LPFeeLibrary.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/LiquidityMath.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/ParseBytes.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/Position.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/SafeCast.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/SqrtPriceMath.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/StateLibrary.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/SwapMath.sol",
+    "lib/v4-periphery/lib/v4-core/src/libraries/UnsafeMath.sol",
+    "lib/v4-periphery/lib/v4-core/src/types/BalanceDelta.sol",
+    "lib/v4-periphery/lib/v4-core/src/types/BeforeSwapDelta.sol",
+    "lib/v4-periphery/lib/v4-core/src/types/Currency.sol",
+    "lib/v4-periphery/lib/v4-core/src/types/PoolId.sol",
+    "lib/v4-periphery/lib/v4-core/src/types/PoolKey.sol",
+    "lib/v4-periphery/lib/v4-core/test/utils/CurrencySettler.sol",
+    "lib/v4-periphery/lib/v4-core/test/utils/LiquidityAmounts.sol",
+    "lib/v4-periphery/src/base/ImmutableState.sol",
+    "lib/v4-periphery/src/base/SafeCallback.sol",
+    "lib/v4-periphery/src/base/hooks/BaseHook.sol",
+    "lib/v4-periphery/src/interfaces/IEIP712_v4.sol",
+    "lib/v4-periphery/src/interfaces/IERC721Permit_v4.sol",
+    "lib/v4-periphery/src/interfaces/IImmutableState.sol",
+    "lib/v4-periphery/src/interfaces/IMulticall_v4.sol",
+    "lib/v4-periphery/src/interfaces/INotifier.sol",
+    "lib/v4-periphery/src/interfaces/IPermit2Forwarder.sol",
+    "lib/v4-periphery/src/interfaces/IPoolInitializer_v4.sol",
+    "lib/v4-periphery/src/interfaces/IPositionManager.sol",
+    "lib/v4-periphery/src/interfaces/IStateView.sol",
+    "lib/v4-periphery/src/interfaces/ISubscriber.sol",
+    "lib/v4-periphery/src/interfaces/IUnorderedNonce.sol",
+    "lib/v4-periphery/src/interfaces/IV4Quoter.sol",
+    "lib/v4-periphery/src/interfaces/IV4Router.sol",
+    "lib/v4-periphery/src/libraries/Actions.sol",
+    "lib/v4-periphery/src/libraries/PathKey.sol",
+    "lib/v4-periphery/src/libraries/PositionInfoLibrary.sol",
+    "src/goldpesamines/GPMTreasury.sol",
+    "src/goldpesamines/GoldPesaMines.sol",
+    "src/gpo/GPO.sol",
+    "src/gpovault/GPOVault.sol",
+    "src/gpx/GPX.sol",
+    "src/gpx/GPXHooks.sol",
+    "src/gpxowner/GPXOwner.sol",
+    "src/nfts/BlobReaderMulti.sol",
+    "src/nfts/GPVaultNFT.sol",
+    "src/nfts/GPVaultNFTReader.sol",
+    "src/nfts/MinesNFT.sol",
+    "src/nfts/MinesNFTReader.sol",
+    "src/nfts/NFTUtils.sol",
+    "src/pawn/Pawn.sol",
+    "src/utils/AmountsHelper2.sol",
+    "src/utils/Commands.sol",
+    "src/utils/IUniversalRouter.sol",
+    "src/utils/IWETH.sol",
+    "src/utils/Queue.sol",
+    "src/utils/TokenFactory.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_poolManager",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_positionManager",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_usdc",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_treasury",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_router",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_multiSigWalletGPXOwner",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_permit2",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_deployer",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "DonationsNotAllowed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "HookNotImplemented",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidPool",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidPositionId",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "LiquidityLockedForever",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "LockFailure",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotPoolManager",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotSelf",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "OnlyHookCanAddLiquidity",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "OnlyHookCanRemoveLiquidity",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "SafeERC20FailedOperation",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "UnauthorizedPoolInitialization",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "CurrentStateBeforeSimulation",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "usdcInsidePool",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "currentSqrtPriceX96",
+          "type": "uint160",
+          "indexed": false,
+          "internalType": "uint160"
+        },
+        {
+          "name": "gpxCirculatingSupply",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Rebalanced",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "positionId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "lowerTick",
+          "type": "int24",
+          "indexed": false,
+          "internalType": "int24"
+        },
+        {
+          "name": "upperTick",
+          "type": "int24",
+          "indexed": false,
+          "internalType": "int24"
+        },
+        {
+          "name": "gpxDeposited",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "usdcDeposited",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "gpxRemaining",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "usdcRemaining",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SimulatedTickValuesAfterSwap",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "currentLowerTick",
+          "type": "int24",
+          "indexed": false,
+          "internalType": "int24"
+        },
+        {
+          "name": "currentTick",
+          "type": "int24",
+          "indexed": false,
+          "internalType": "int24"
+        },
+        {
+          "name": "tickAfterSwap",
+          "type": "int24",
+          "indexed": false,
+          "internalType": "int24"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ThankYouForYourDonations",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "tokenAddress",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "recipient",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "gpxFeeDistributed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "minesAddress",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "feeToMines",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "treasuryAddress",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "feeToTreasury",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "usdcFeeDistributed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "pawnAddress",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "feeToPawn",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "gpxOwnerAddress",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "feeToGPXOwner",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "fallback",
+      "stateMutability": "payable"
+    },
+    {
+      "name": "FEE_ON_SWAP_PERCENT",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "GPX_INITIAL_SUPPLY",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "GPX_TOTAL_SUPPLY",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "MIN_SPREAD",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "int24",
+          "internalType": "int24"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "afterAddLiquidity",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ],
+          "internalType": "struct PoolKey"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "tickLower",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "tickUpper",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "liquidityDelta",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "salt",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct IPoolManager.ModifyLiquidityParams"
+        },
+        {
+          "name": "",
+          "type": "int256",
+          "internalType": "BalanceDelta"
+        },
+        {
+          "name": "",
+          "type": "int256",
+          "internalType": "BalanceDelta"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        },
+        {
+          "name": "",
+          "type": "int256",
+          "internalType": "BalanceDelta"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "afterDonate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ],
+          "internalType": "struct PoolKey"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "afterInitialize",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ],
+          "internalType": "struct PoolKey"
+        },
+        {
+          "name": "",
+          "type": "uint160",
+          "internalType": "uint160"
+        },
+        {
+          "name": "",
+          "type": "int24",
+          "internalType": "int24"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "afterRemoveLiquidity",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ],
+          "internalType": "struct PoolKey"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "tickLower",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "tickUpper",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "liquidityDelta",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "salt",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct IPoolManager.ModifyLiquidityParams"
+        },
+        {
+          "name": "",
+          "type": "int256",
+          "internalType": "BalanceDelta"
+        },
+        {
+          "name": "",
+          "type": "int256",
+          "internalType": "BalanceDelta"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        },
+        {
+          "name": "",
+          "type": "int256",
+          "internalType": "BalanceDelta"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "afterSwap",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ],
+          "internalType": "struct PoolKey"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "zeroForOne",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "amountSpecified",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "sqrtPriceLimitX96",
+              "type": "uint160",
+              "internalType": "uint160"
+            }
+          ],
+          "internalType": "struct IPoolManager.SwapParams"
+        },
+        {
+          "name": "",
+          "type": "int256",
+          "internalType": "BalanceDelta"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        },
+        {
+          "name": "",
+          "type": "int128",
+          "internalType": "int128"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "beforeAddLiquidity",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ],
+          "internalType": "struct PoolKey"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "tickLower",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "tickUpper",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "liquidityDelta",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "salt",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct IPoolManager.ModifyLiquidityParams"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "beforeDonate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ],
+          "internalType": "struct PoolKey"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "beforeInitialize",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ],
+          "internalType": "struct PoolKey"
+        },
+        {
+          "name": "",
+          "type": "uint160",
+          "internalType": "uint160"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "beforeRemoveLiquidity",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ],
+          "internalType": "struct PoolKey"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "tickLower",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "tickUpper",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "liquidityDelta",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "salt",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct IPoolManager.ModifyLiquidityParams"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "beforeSwap",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "key",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ],
+          "internalType": "struct PoolKey"
+        },
+        {
+          "name": "params",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "zeroForOne",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "amountSpecified",
+              "type": "int256",
+              "internalType": "int256"
+            },
+            {
+              "name": "sqrtPriceLimitX96",
+              "type": "uint160",
+              "internalType": "uint160"
+            }
+          ],
+          "internalType": "struct IPoolManager.SwapParams"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        },
+        {
+          "name": "",
+          "type": "int256",
+          "internalType": "BeforeSwapDelta"
+        },
+        {
+          "name": "",
+          "type": "uint24",
+          "internalType": "uint24"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getHookPermissions",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "beforeInitialize",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "afterInitialize",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "beforeAddLiquidity",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "afterAddLiquidity",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "beforeRemoveLiquidity",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "afterRemoveLiquidity",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "beforeSwap",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "afterSwap",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "beforeDonate",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "afterDonate",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "beforeSwapReturnDelta",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "afterSwapReturnDelta",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "afterAddLiquidityReturnDelta",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "afterRemoveLiquidityReturnDelta",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct Hooks.Permissions"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "gpx",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "Currency"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "gpxOwner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract GPXOwner"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "gpxPoolKey",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "currency0",
+          "type": "address",
+          "internalType": "Currency"
+        },
+        {
+          "name": "currency1",
+          "type": "address",
+          "internalType": "Currency"
+        },
+        {
+          "name": "fee",
+          "type": "uint24",
+          "internalType": "uint24"
+        },
+        {
+          "name": "tickSpacing",
+          "type": "int24",
+          "internalType": "int24"
+        },
+        {
+          "name": "hooks",
+          "type": "address",
+          "internalType": "contract IHooks"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "gpxReserves",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "lastRebalance",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "liquidityLocked",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "lowerTick",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "int24",
+          "internalType": "int24"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "mines",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "mintInitialLiquidity",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "pawn",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "permit2",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "poolManager",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IPoolManager"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "positionId",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "positionManager",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IPositionManager"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "setAddresses",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_pawn",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_mines",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_vault",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "startingTick",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "int24",
+          "internalType": "int24"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "token1",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "treasury",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "unlockCallback",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "usdc",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "Currency"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "vault",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}

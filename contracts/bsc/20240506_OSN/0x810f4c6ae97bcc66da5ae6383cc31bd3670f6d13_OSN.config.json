@@ -1,0 +1,21 @@
+{
+  "ContractName": "OSN",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x810f4c6ae97bcc66da5ae6383cc31bd3670f6d13",
+  "fork_block": 38474365,
+  "slot_read": "skipped",
+  "source_files": [
+    "OSN.sol"
+  ],
+  "implementation_source_files": []
+}

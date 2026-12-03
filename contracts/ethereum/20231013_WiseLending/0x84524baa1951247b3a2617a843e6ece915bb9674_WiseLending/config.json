@@ -1,0 +1,2704 @@
+{
+  "ContractName": "WiseLending",
+  "CompilerVersion": "v0.8.21+commit.d9974bed",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x84524baa1951247b3a2617a843e6ece915bb9674",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "238516",
+  "verifiedAt": "2024-08-08T11:02:37Z",
+  "source_files": [
+    "contracts/WiseCore.sol",
+    "contracts/Babylonian.sol",
+    "contracts/MainHelper.sol",
+    "contracts/PoolManager.sol",
+    "contracts/WiseLending.sol",
+    "contracts/OwnableMaster.sol",
+    "contracts/InterfaceHub/IWETH.sol",
+    "contracts/WiseLowLevelHelper.sol",
+    "contracts/InterfaceHub/IERC20.sol",
+    "contracts/WiseLendingDeclaration.sol",
+    "contracts/InterfaceHub/IPositionNFTs.sol",
+    "contracts/InterfaceHub/IWiseSecurity.sol",
+    "contracts/TransferHub/TransferHelper.sol",
+    "contracts/InterfaceHub/IWiseOracleHub.sol",
+    "contracts/InterfaceHub/IFeeManagerLight.sol",
+    "contracts/TransferHub/CallOptionalReturn.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_master",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_wiseOracleHubAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_nftContract",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_wethContract",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "AlreadyCreated",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "CallFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "CollateralTooSmall",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "DepositCapReached",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ForbiddenValue",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidCaller",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotMaster",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotProposed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ParametersLocked",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "PositionLocked",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "Approve",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FundsBorrowed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "shares",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FundsBorrowedOnBehalf",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "shares",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FundsDeposited",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "shares",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FundsReturned",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalPayment",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalPaymentShares",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FundsReturnedWithLendingShares",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalPayment",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalPaymentShares",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FundsSolelyDeposited",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FundsSolelyWithdrawn",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FundsSolelyWithdrawnOnBehalf",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FundsWithdrawn",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "shares",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "FundsWithdrawnOnBehalf",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "shares",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "PoolSynced",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "pool",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RegisteredForIsolationPool",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "registration",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "AAVE_HUB",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "FEE_MANAGER",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IFeeManagerLight"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "POSITION_NFT",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IPositionNFTs"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "WETH_ADDRESS",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "WISE_ORACLE",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IWiseOracleHub"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "WISE_SECURITY",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IWiseSecurity"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "algorithmData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bestPole",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxValue",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "previousValue",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "increasePole",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "allowance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "approve",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_spender",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "borrowExactAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "borrowExactAmountETH",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "borrowOnBehalfExactAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "borrowPoolData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowBorrow",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "pseudoTotalBorrowAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalBorrowShares",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "borrowRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "borrowRatesData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pole",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "deltaPole",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minPole",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxPole",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "multiplicativeFactor",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "calculateBorrowShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "calculateLendingShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "cashoutAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "checkDeposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_caller",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "view"
+    },
+    {
+      "name": "checkLendingDataEmpty",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "checkPositionLocked",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_caller",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "view"
+    },
+    {
+      "name": "claimOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "collateralizeDeposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "coreLiquidationIsolationPools",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_nftIdLiquidator",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_caller",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_receiver",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_paybackToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_receiveToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_paybackAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_shareAmountToPay",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "corePaybackFeeManager",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "createCurvePool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_params",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "allowBorrow",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "poolToken",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "poolMulFactor",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "poolCollFactor",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "maxDepositAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct PoolManager.CreatePool"
+        },
+        {
+          "name": "_settings",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "curveSecuritySwapsToken",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "curvePoolTokenIndexFrom",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "curvePoolTokenIndexTo",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "curveMetaPoolTokenIndexFrom",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "curveMetaPoolTokenIndexTo",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct CurveSwapStructToken"
+            },
+            {
+              "name": "curveSecuritySwapsData",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "curvePool",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "curveMetaPool",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "swapBytesPool",
+                  "type": "bytes",
+                  "internalType": "bytes"
+                },
+                {
+                  "name": "swapBytesMeta",
+                  "type": "bytes",
+                  "internalType": "bytes"
+                }
+              ],
+              "internalType": "struct CurveSwapStructData"
+            }
+          ],
+          "internalType": "struct PoolManager.CurvePoolSettings"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "createPool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_params",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "allowBorrow",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "poolToken",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "poolMulFactor",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "poolCollFactor",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "maxDepositAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct PoolManager.CreatePool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "deCollateralizeDeposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "depositExactAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "depositExactAmountETH",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "depositExactAmountETHMint",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "depositExactAmountMint",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getPositionBorrowShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPositionBorrowTokenByIndex",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_index",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPositionBorrowTokenLength",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPositionLendingShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPositionLendingTokenByIndex",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_index",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPositionLendingTokenLength",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPseudoTotalBorrowAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPseudoTotalPool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPureCollateralAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTimeStamp",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTotalBareToken",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTotalBorrowShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTotalDepositShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTotalPool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "globalPoolData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "totalPool",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "utilization",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalBareToken",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "poolFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "isDecollteralized",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "lendingPoolData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pseudoTotalPool",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalDepositShares",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "collateralFactor",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "liquidatePartiallyFromTokens",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_nftIdLiquidator",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_paybackToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_receiveToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_shareAmountToPay",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "master",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "maxDepositValueToken",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "newBorrowRate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "parametersLocked",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "paybackAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "paybackExactAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "paybackExactAmountETH",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "paybackExactLendingShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftIdCaller",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_nftIdReceiver",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_lendingShares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "paybackExactShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "positionBorrowTokenData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "positionLendingTokenData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "positionLocked",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "positionPureCollateralAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "preparePool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "proposeOwner",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_proposedOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "proposedMaster",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "renounceOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setParamsLASA",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_poolMulFactor",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_upperBoundMaxRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_lowerBoundMaxRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_steppingDirection",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "_isFinal",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setPoolFee",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_newFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setPoolParameters",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_collateralFactor",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_maximumDeposit",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setRegistrationIsolationPool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_registerState",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setSecurity",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_wiseSecurity",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setVeryfiedIsolationPool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_isolationPool",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_state",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "solelyDeposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "solelyDepositETH",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "solelyDepositETHMint",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "solelyDepositMint",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "solelyWithdraw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_withdrawAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "solelyWithdrawETH",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "withdrawAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "solelyWithdrawOnBehalf",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_withdrawAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "syncManually",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "timestampsPoolData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "timeStamp",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "timeStampScaling",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "userBorrowShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "userLendingData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "deCollteralized",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "veryfiedIsolationPool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "withdrawExactAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_withdrawAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawExactAmountETH",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawExactShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawExactSharesETH",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawOnBehalfExactAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_withdrawAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawOnBehalfExactShares",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_poolToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}

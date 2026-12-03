@@ -1,0 +1,26 @@
+{
+  "ContractName": "FHToken",
+  "CompilerVersion": "v0.8.34+commit.80d5c536",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "osaka",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xdcf0dfe0053677a67610c6d08ea1f5c78df8ca37",
+  "fork_block": 117979401,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/FHToken.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/Errors.sol",
+    "@openzeppelin/contracts/utils/LowLevelCall.sol"
+  ],
+  "implementation_source_files": []
+}

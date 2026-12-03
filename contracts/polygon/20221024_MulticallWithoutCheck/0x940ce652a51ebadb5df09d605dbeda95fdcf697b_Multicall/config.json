@@ -1,0 +1,22 @@
+{
+  "ContractName": "Multicall",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "1000",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "polygon",
+  "chainId": 137,
+  "address": "0x940ce652a51ebadb5df09d605dbeda95fdcf697b",
+  "fork_block": 34743770,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/Multicall.sol",
+    "contracts/interfaces/IERC20.sol"
+  ],
+  "implementation_source_files": []
+}

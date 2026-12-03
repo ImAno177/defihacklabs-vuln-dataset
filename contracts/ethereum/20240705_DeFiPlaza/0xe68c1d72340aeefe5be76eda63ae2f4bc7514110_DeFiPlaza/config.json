@@ -1,0 +1,29 @@
+{
+  "ContractName": "DeFiPlaza",
+  "CompilerVersion": "v0.8.6+commit.11564f7e",
+  "OptimizationUsed": "1",
+  "Runs": "100000",
+  "EVMVersion": "berlin",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xe68c1d72340aeefe5be76eda63ae2f4bc7514110",
+  "fork_block": 20240538,
+  "slot_read": "skipped",
+  "source_files": [
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "Users/jasper/Documents/GitHub/DEX/contracts/DeFiPlaza.sol",
+    "Users/jasper/Documents/GitHub/DEX/interfaces/IDeFiPlaza.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,36 @@
+{
+  "ContractName": "GymRouter",
+  "CompilerVersion": "v0.8.15+commit.e14f2714",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "Proxy": "1",
+  "Implementation": "0x177dd7202eb9ae5154fdf3006f8ae93dcb3b45e9",
+  "Implementations": [],
+  "implementation_at_hack": "0x177dd7202eb9ae5154fdf3006f8ae93dcb3b45e9",
+  "source_origin": "etherscan_v2",
+  "implementation_latest": "0xc3a75557ef22fccd9e8f1aba2ca22995ce73f5b0",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.2+commit.661d1103",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x6b869795937dd2b6f4e03d5a0ffd07a8ad8c095b",
+  "fork_block": 30448986,
+  "slot_read": "ok",
+  "source_files": [
+    "TransparentUpgradeableProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/contracts/GymRouter.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+    "implementation_source/contracts/interfaces/IPancakeRouter02.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-IERC20PermitUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "implementation_source/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "implementation_source/contracts/interfaces/IPancakeRouter01.sol"
+  ]
+}

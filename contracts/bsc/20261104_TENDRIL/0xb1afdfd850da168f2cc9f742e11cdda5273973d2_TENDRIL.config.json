@@ -1,0 +1,21 @@
+{
+  "ContractName": "TENDRIL",
+  "CompilerVersion": "v0.8.20+commit.a1b79de6",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xb1afdfd850da168f2cc9f742e11cdda5273973d2",
+  "fork_block": 131653426,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/TENDRIL.sol"
+  ],
+  "implementation_source_files": []
+}

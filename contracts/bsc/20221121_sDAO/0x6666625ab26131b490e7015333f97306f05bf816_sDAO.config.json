@@ -1,0 +1,21 @@
+{
+  "ContractName": "sDAO",
+  "CompilerVersion": "v0.8.10+commit.fc410830",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x6666625ab26131b490e7015333f97306f05bf816",
+  "fork_block": 23241440,
+  "slot_read": "skipped",
+  "source_files": [
+    "sDAO.sol"
+  ],
+  "implementation_source_files": []
+}

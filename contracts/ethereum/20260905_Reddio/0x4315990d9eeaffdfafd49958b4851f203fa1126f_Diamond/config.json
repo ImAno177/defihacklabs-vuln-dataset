@@ -1,0 +1,192 @@
+{
+  "ContractName": "Diamond",
+  "CompilerVersion": "v0.8.24+commit.e11b9ed9",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "1",
+  "Implementation": "",
+  "Implementations": [
+    "0xabc1de88f9793f8320ecdc5778a96b4621e8e632",
+    "0x8358b863eb81ee437afa56858cf27fda1337ef71",
+    "0x1690eaeafc027083bd801adc43ed165d95deeedf",
+    "0x92ecc5deacb14937867686ca8b85dd8a65b74704",
+    "0xafd35c7aec8086ad6369ee211ff20cab17d482d8",
+    "0x47f018dc00307cd48fd71d489d92e550646598de",
+    "0x294822341284b3d736f480b21a199fbb82df8d79"
+  ],
+  "implementation_at_hack": "0xabc1de88f9793f8320ecdc5778a96b4621e8e632,0x8358b863eb81ee437afa56858cf27fda1337ef71,0x1690eaeafc027083bd801adc43ed165d95deeedf,0x92ecc5deacb14937867686ca8b85dd8a65b74704,0xafd35c7aec8086ad6369ee211ff20cab17d482d8,0x47f018dc00307cd48fd71d489d92e550646598de,0x294822341284b3d736f480b21a199fbb82df8d79",
+  "source_origin": "sourcify_full",
+  "implementations_at_hack": [
+    "0xabc1de88f9793f8320ecdc5778a96b4621e8e632",
+    "0x8358b863eb81ee437afa56858cf27fda1337ef71",
+    "0x1690eaeafc027083bd801adc43ed165d95deeedf",
+    "0x92ecc5deacb14937867686ca8b85dd8a65b74704",
+    "0xafd35c7aec8086ad6369ee211ff20cab17d482d8",
+    "0x47f018dc00307cd48fd71d489d92e550646598de",
+    "0x294822341284b3d736f480b21a199fbb82df8d79"
+  ],
+  "proxy_type": "diamond",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x4315990d9eeaffdfafd49958b4851f203fa1126f",
+  "fork_block": 25912200,
+  "slot_read": "diamond_facets_at_fork",
+  "facet_sources": [
+    {
+      "address": "0xabc1de88f9793f8320ecdc5778a96b4621e8e632",
+      "contract_name": "DiamondCutFacet",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "source_origin": "sourcify_full",
+      "files": [
+        "implementation_source/DiamondCutFacet_abc1de88/contracts/libraries/LibDiamond.sol",
+        "implementation_source/DiamondCutFacet_abc1de88/contracts/facets/DiamondCutFacet.sol",
+        "implementation_source/DiamondCutFacet_abc1de88/contracts/interfaces/IDiamondCut.sol"
+      ]
+    },
+    {
+      "address": "0x8358b863eb81ee437afa56858cf27fda1337ef71",
+      "contract_name": "DiamondLoupeFacet",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "source_origin": "sourcify_full",
+      "files": [
+        "implementation_source/DiamondLoupeFacet_8358b863/contracts/interfaces/IERC165.sol",
+        "implementation_source/DiamondLoupeFacet_8358b863/contracts/libraries/LibDiamond.sol",
+        "implementation_source/DiamondLoupeFacet_8358b863/contracts/interfaces/IDiamondCut.sol",
+        "implementation_source/DiamondLoupeFacet_8358b863/contracts/facets/DiamondLoupeFacet.sol",
+        "implementation_source/DiamondLoupeFacet_8358b863/contracts/interfaces/IDiamondLoupe.sol"
+      ]
+    },
+    {
+      "address": "0x1690eaeafc027083bd801adc43ed165d95deeedf",
+      "contract_name": "OwnershipFacet",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "source_origin": "sourcify_full",
+      "files": [
+        "implementation_source/OwnershipFacet_1690eaea/contracts/interfaces/IERC173.sol",
+        "implementation_source/OwnershipFacet_1690eaea/contracts/libraries/LibDiamond.sol",
+        "implementation_source/OwnershipFacet_1690eaea/contracts/facets/OwnershipFacet.sol",
+        "implementation_source/OwnershipFacet_1690eaea/contracts/interfaces/IDiamondCut.sol"
+      ]
+    },
+    {
+      "address": "0xafd35c7aec8086ad6369ee211ff20cab17d482d8",
+      "contract_name": "VTokenGeneratorFacet",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "source_origin": "sourcify_full",
+      "files": [
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/hardhat/console.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/contracts/utils/Ownable.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/contracts/facets/vaults/VToken.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/contracts/libraries/LibDiamond.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/contracts/interfaces/IDiamondCut.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/utils/Context.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/access/Ownable.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/contracts/facets/vaults/VTokenGeneratorFacet.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+        "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol"
+      ]
+    },
+    {
+      "address": "0x47f018dc00307cd48fd71d489d92e550646598de",
+      "contract_name": "InvestmentManagerFacet",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "source_origin": "sourcify_full",
+      "files": [
+        "implementation_source/InvestmentManagerFacet_47f018dc/hardhat/console.sol",
+        "implementation_source/InvestmentManagerFacet_47f018dc/contracts/utils/Ownable.sol",
+        "implementation_source/InvestmentManagerFacet_47f018dc/contracts/libraries/LibAddress.sol",
+        "implementation_source/InvestmentManagerFacet_47f018dc/contracts/libraries/LibDiamond.sol",
+        "implementation_source/InvestmentManagerFacet_47f018dc/contracts/interfaces/IDiamondCut.sol",
+        "implementation_source/InvestmentManagerFacet_47f018dc/contracts/interfaces/IERC20Detailed.sol",
+        "implementation_source/InvestmentManagerFacet_47f018dc/contracts/interfaces/ILiquidityProvider.sol",
+        "implementation_source/InvestmentManagerFacet_47f018dc/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+        "implementation_source/InvestmentManagerFacet_47f018dc/contracts/interfaces/IInvestmentManagerDelegated.sol",
+        "implementation_source/InvestmentManagerFacet_47f018dc/contracts/facets/investments/InvestmentManagerFacet.sol"
+      ]
+    },
+    {
+      "address": "0x294822341284b3d736f480b21a199fbb82df8d79",
+      "contract_name": "StarkExFacet",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "source_origin": "sourcify_partial",
+      "files": [
+        "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/access/Ownable.sol",
+        "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+        "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+        "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+        "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/utils/Context.sol",
+        "implementation_source/StarkExFacet_29482234/contracts/facets/vaults/StarkExFacet.sol",
+        "implementation_source/StarkExFacet_29482234/contracts/facets/vaults/VToken.sol",
+        "implementation_source/StarkExFacet_29482234/contracts/interfaces/IDiamondCut.sol",
+        "implementation_source/StarkExFacet_29482234/contracts/interfaces/IInvestmentManager.sol",
+        "implementation_source/StarkExFacet_29482234/contracts/interfaces/ILiquidityProvider.sol",
+        "implementation_source/StarkExFacet_29482234/contracts/interfaces/IVault.sol",
+        "implementation_source/StarkExFacet_29482234/contracts/interfaces/IVTokenGenerator.sol",
+        "implementation_source/StarkExFacet_29482234/contracts/libraries/LibDiamond.sol",
+        "implementation_source/StarkExFacet_29482234/contracts/utils/Ownable.sol",
+        "implementation_source/StarkExFacet_29482234/hardhat/console.sol"
+      ]
+    }
+  ],
+  "source_files": [
+    "contracts/Diamond.sol",
+    "contracts/libraries/LibDiamond.sol",
+    "contracts/interfaces/IDiamondCut.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/DiamondCutFacet_abc1de88/contracts/libraries/LibDiamond.sol",
+    "implementation_source/DiamondCutFacet_abc1de88/contracts/facets/DiamondCutFacet.sol",
+    "implementation_source/DiamondCutFacet_abc1de88/contracts/interfaces/IDiamondCut.sol",
+    "implementation_source/DiamondLoupeFacet_8358b863/contracts/interfaces/IERC165.sol",
+    "implementation_source/DiamondLoupeFacet_8358b863/contracts/libraries/LibDiamond.sol",
+    "implementation_source/DiamondLoupeFacet_8358b863/contracts/interfaces/IDiamondCut.sol",
+    "implementation_source/DiamondLoupeFacet_8358b863/contracts/facets/DiamondLoupeFacet.sol",
+    "implementation_source/DiamondLoupeFacet_8358b863/contracts/interfaces/IDiamondLoupe.sol",
+    "implementation_source/OwnershipFacet_1690eaea/contracts/interfaces/IERC173.sol",
+    "implementation_source/OwnershipFacet_1690eaea/contracts/libraries/LibDiamond.sol",
+    "implementation_source/OwnershipFacet_1690eaea/contracts/facets/OwnershipFacet.sol",
+    "implementation_source/OwnershipFacet_1690eaea/contracts/interfaces/IDiamondCut.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/hardhat/console.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/contracts/utils/Ownable.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/contracts/facets/vaults/VToken.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/contracts/libraries/LibDiamond.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/contracts/interfaces/IDiamondCut.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/utils/Context.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/access/Ownable.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/contracts/facets/vaults/VTokenGeneratorFacet.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "implementation_source/VTokenGeneratorFacet_afd35c7a/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "implementation_source/InvestmentManagerFacet_47f018dc/hardhat/console.sol",
+    "implementation_source/InvestmentManagerFacet_47f018dc/contracts/utils/Ownable.sol",
+    "implementation_source/InvestmentManagerFacet_47f018dc/contracts/libraries/LibAddress.sol",
+    "implementation_source/InvestmentManagerFacet_47f018dc/contracts/libraries/LibDiamond.sol",
+    "implementation_source/InvestmentManagerFacet_47f018dc/contracts/interfaces/IDiamondCut.sol",
+    "implementation_source/InvestmentManagerFacet_47f018dc/contracts/interfaces/IERC20Detailed.sol",
+    "implementation_source/InvestmentManagerFacet_47f018dc/contracts/interfaces/ILiquidityProvider.sol",
+    "implementation_source/InvestmentManagerFacet_47f018dc/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "implementation_source/InvestmentManagerFacet_47f018dc/contracts/interfaces/IInvestmentManagerDelegated.sol",
+    "implementation_source/InvestmentManagerFacet_47f018dc/contracts/facets/investments/InvestmentManagerFacet.sol",
+    "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/access/Ownable.sol",
+    "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "implementation_source/StarkExFacet_29482234/@openzeppelin/contracts/utils/Context.sol",
+    "implementation_source/StarkExFacet_29482234/contracts/facets/vaults/StarkExFacet.sol",
+    "implementation_source/StarkExFacet_29482234/contracts/facets/vaults/VToken.sol",
+    "implementation_source/StarkExFacet_29482234/contracts/interfaces/IDiamondCut.sol",
+    "implementation_source/StarkExFacet_29482234/contracts/interfaces/IInvestmentManager.sol",
+    "implementation_source/StarkExFacet_29482234/contracts/interfaces/ILiquidityProvider.sol",
+    "implementation_source/StarkExFacet_29482234/contracts/interfaces/IVault.sol",
+    "implementation_source/StarkExFacet_29482234/contracts/interfaces/IVTokenGenerator.sol",
+    "implementation_source/StarkExFacet_29482234/contracts/libraries/LibDiamond.sol",
+    "implementation_source/StarkExFacet_29482234/contracts/utils/Ownable.sol",
+    "implementation_source/StarkExFacet_29482234/hardhat/console.sol"
+  ]
+}

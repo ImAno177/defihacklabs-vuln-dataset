@@ -1,0 +1,21 @@
+{
+  "ContractName": "ZZSH",
+  "CompilerVersion": "v0.8.7+commit.e28d00a7",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xee04a3f9795897fd74b7f04bb299ba25521606e6",
+  "fork_block": 23474460,
+  "slot_read": "skipped",
+  "source_files": [
+    "ZZSH.sol"
+  ],
+  "implementation_source_files": []
+}

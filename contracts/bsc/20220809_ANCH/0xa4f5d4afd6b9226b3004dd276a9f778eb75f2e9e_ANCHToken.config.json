@@ -1,0 +1,21 @@
+{
+  "ContractName": "ANCHToken",
+  "CompilerVersion": "v0.8.15+commit.e14f2714",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xa4f5d4afd6b9226b3004dd276a9f778eb75f2e9e",
+  "fork_block": 20302534,
+  "slot_read": "skipped",
+  "source_files": [
+    "ANCHToken.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,32 @@
+{
+  "ContractName": "RouteProcessor2",
+  "CompilerVersion": "v0.8.10+commit.fc410830",
+  "OptimizationUsed": "1",
+  "Runs": "10000000",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x044b75f554b886a065b9567891e45c79542d7357",
+  "fork_block": 17007841,
+  "slot_read": "skipped",
+  "source_files": [
+    "interfaces/IPool.sol",
+    "interfaces/IWETH.sol",
+    "contracts/InputStream.sol",
+    "contracts/RouteProcessor2.sol",
+    "interfaces/ITridentCLPool.sol",
+    "interfaces/IUniswapV2Pair.sol",
+    "interfaces/IUniswapV3Pool.sol",
+    "interfaces/IBentoBoxMinimal.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/draft-IERC20Permit.sol"
+  ],
+  "implementation_source_files": []
+}

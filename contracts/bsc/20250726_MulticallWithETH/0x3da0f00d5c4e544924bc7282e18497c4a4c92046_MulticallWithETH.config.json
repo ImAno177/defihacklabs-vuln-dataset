@@ -1,0 +1,150 @@
+{
+  "ContractName": "MulticallWithETH",
+  "CompilerVersion": "v0.8.20+commit.a1b79de6",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x3da0f00d5c4e544924bc7282e18497c4a4c92046",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "29297036",
+  "verifiedAt": "2026-05-19T21:59:52Z",
+  "source_files": [
+    "contracts/MulticallWithETH.sol"
+  ],
+  "ABI": [
+    {
+      "name": "aggregate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "calls",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "target",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "callData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "value",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "allowFailure",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct MulticallWithETH.Call[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "returnData",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "success",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "returnData",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct MulticallWithETH.Result[]"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "getBalances",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "addresses",
+          "type": "address[]",
+          "internalType": "address[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "balances",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "viewAggregate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "calls",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "target",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "callData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "value",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "allowFailure",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct MulticallWithETH.Call[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "returnData",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "success",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "returnData",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct MulticallWithETH.Result[]"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ]
+}

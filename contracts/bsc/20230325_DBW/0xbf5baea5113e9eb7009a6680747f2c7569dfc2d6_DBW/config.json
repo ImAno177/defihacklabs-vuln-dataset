@@ -1,0 +1,39 @@
+{
+  "ContractName": "DBW",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "1",
+  "Implementation": "0xb9ea86ca6ee0b2f4030c26ab54b6c5eb62d5c629",
+  "Implementations": [
+    "0x68e58d3b610a511afb7795a5f9114a13a1e6bf53"
+  ],
+  "implementation_at_hack": "0xb9ea86ca6ee0b2f4030c26ab54b6c5eb62d5c629",
+  "source_origin": "sourcify_partial",
+  "implementation_latest": "0x68e58d3b610a511afb7795a5f9114a13a1e6bf53",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.8.17+commit.8df45f5f",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xbf5baea5113e9eb7009a6680747f2c7569dfc2d6",
+  "fork_block": 26745691,
+  "slot_read": "ok",
+  "source_files": [
+    "deploy/TransparentUpgradeableProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/AccessControl.sol",
+    "implementation_source/Address.sol",
+    "implementation_source/AddressUpgradeable.sol",
+    "implementation_source/Context.sol",
+    "implementation_source/DBW.sol",
+    "implementation_source/ERC165.sol",
+    "implementation_source/IAccessControl.sol",
+    "implementation_source/IERC165.sol",
+    "implementation_source/IERC20.sol",
+    "implementation_source/IERC20Metadata.sol",
+    "implementation_source/Initializable.sol",
+    "implementation_source/Strings.sol"
+  ]
+}

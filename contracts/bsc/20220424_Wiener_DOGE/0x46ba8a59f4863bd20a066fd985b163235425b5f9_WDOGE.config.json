@@ -1,0 +1,21 @@
+{
+  "ContractName": "WDOGE",
+  "CompilerVersion": "v0.8.1+commit.df193b15",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x46ba8a59f4863bd20a066fd985b163235425b5f9",
+  "fork_block": 17248705,
+  "slot_read": "skipped",
+  "source_files": [
+    "WDOGE.sol"
+  ],
+  "implementation_source_files": []
+}

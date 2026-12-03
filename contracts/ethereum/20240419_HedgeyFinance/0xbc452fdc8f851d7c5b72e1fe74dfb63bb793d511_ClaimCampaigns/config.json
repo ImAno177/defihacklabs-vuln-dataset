@@ -1,0 +1,639 @@
+{
+  "ContractName": "ClaimCampaigns",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "optimize": true,
+  "via-ir": true,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xbc452fdc8f851d7c5b72e1fe74dfb63bb793d511",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "2064101",
+  "verifiedAt": "2024-08-08T14:30:02Z",
+  "source_files": [
+    "contracts/interfaces/ILockupPlans.sol",
+    "contracts/Periphery/ClaimCampaigns.sol",
+    "contracts/interfaces/IVestingPlans.sol",
+    "contracts/libraries/TransferHelper.sol",
+    "contracts/libraries/TimelockLibrary.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/security/ReentrancyGuard.sol",
+    "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_donationCollector",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "CampaignCancelled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes16",
+          "indexed": true,
+          "internalType": "bytes16"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "CampaignStarted",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes16",
+          "indexed": true,
+          "internalType": "bytes16"
+        },
+        {
+          "name": "campaign",
+          "type": "tuple",
+          "indexed": false,
+          "components": [
+            {
+              "name": "manager",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "token",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "end",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tokenLockup",
+              "type": "uint8",
+              "internalType": "enum ClaimCampaigns.TokenLockup"
+            },
+            {
+              "name": "root",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct ClaimCampaigns.Campaign"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ClaimLockupCreated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes16",
+          "indexed": true,
+          "internalType": "bytes16"
+        },
+        {
+          "name": "claimLockup",
+          "type": "tuple",
+          "indexed": false,
+          "components": [
+            {
+              "name": "tokenLocker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "start",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "cliff",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "period",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "periods",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ClaimCampaigns.ClaimLockup"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "TokensClaimed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes16",
+          "indexed": true,
+          "internalType": "bytes16"
+        },
+        {
+          "name": "claimer",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amountClaimed",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountRemaining",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "TokensDonated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes16",
+          "indexed": true,
+          "internalType": "bytes16"
+        },
+        {
+          "name": "donationCollector",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "tokenLocker",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "campaigns",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes16",
+          "internalType": "bytes16"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "manager",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "end",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "tokenLockup",
+          "type": "uint8",
+          "internalType": "enum ClaimCampaigns.TokenLockup"
+        },
+        {
+          "name": "root",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "cancelCampaign",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "campaignId",
+          "type": "bytes16",
+          "internalType": "bytes16"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "changeDonationcollector",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newCollector",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "claimLockups",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes16",
+          "internalType": "bytes16"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tokenLocker",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "start",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "cliff",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "period",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "periods",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "claimTokens",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "campaignId",
+          "type": "bytes16",
+          "internalType": "bytes16"
+        },
+        {
+          "name": "proof",
+          "type": "bytes32[]",
+          "internalType": "bytes32[]"
+        },
+        {
+          "name": "claimAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "claimed",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes16",
+          "internalType": "bytes16"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "createLockedCampaign",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes16",
+          "internalType": "bytes16"
+        },
+        {
+          "name": "campaign",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "manager",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "token",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "end",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tokenLockup",
+              "type": "uint8",
+              "internalType": "enum ClaimCampaigns.TokenLockup"
+            },
+            {
+              "name": "root",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct ClaimCampaigns.Campaign"
+        },
+        {
+          "name": "claimLockup",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "tokenLocker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "start",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "cliff",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "period",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "periods",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ClaimCampaigns.ClaimLockup"
+        },
+        {
+          "name": "donation",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "tokenLocker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "rate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "start",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "cliff",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "period",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ClaimCampaigns.Donation"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "createUnlockedCampaign",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes16",
+          "internalType": "bytes16"
+        },
+        {
+          "name": "campaign",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "manager",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "token",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "end",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tokenLockup",
+              "type": "uint8",
+              "internalType": "enum ClaimCampaigns.TokenLockup"
+            },
+            {
+              "name": "root",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct ClaimCampaigns.Campaign"
+        },
+        {
+          "name": "donation",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "tokenLocker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "rate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "start",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "cliff",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "period",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ClaimCampaigns.Donation"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "usedIds",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes16",
+          "internalType": "bytes16"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "verify",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "root",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "proof",
+          "type": "bytes32[]",
+          "internalType": "bytes32[]"
+        },
+        {
+          "name": "claimer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "pure"
+    }
+  ]
+}

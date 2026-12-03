@@ -1,0 +1,28 @@
+{
+  "ContractName": "ReserveImpl",
+  "CompilerVersion": "v0.5.17+commit.d19bba13",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x363af3acffed0b7181c2e3c56c00922e142100a8",
+  "Implementations": [
+    "0xea1041ece398891f9f0dd1ea3273f1f4f8f3a8bb"
+  ],
+  "implementation_at_hack": "0x363af3acffed0b7181c2e3c56c00922e142100a8",
+  "source_origin": "sourcify_partial",
+  "implementation_latest": "0xea1041ece398891f9f0dd1ea3273f1f4f8f3a8bb",
+  "ProxyContractName": "ProxyImpl",
+  "ProxyCompilerVersion": "v0.5.17+commit.d19bba13",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xd05ace63789ccb35b9ce71d01e4d632a0486da4b",
+  "fork_block": 22988103,
+  "slot_read": "ok",
+  "source_files": [
+    "ProxyImpl.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/ReserveImpl.sol"
+  ]
+}

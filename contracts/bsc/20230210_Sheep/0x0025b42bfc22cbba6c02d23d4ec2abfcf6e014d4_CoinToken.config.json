@@ -1,0 +1,21 @@
+{
+  "ContractName": "CoinToken",
+  "CompilerVersion": "v0.8.2+commit.661d1103",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4",
+  "fork_block": 25543755,
+  "slot_read": "skipped",
+  "source_files": [
+    "CoinToken.sol"
+  ],
+  "implementation_source_files": []
+}

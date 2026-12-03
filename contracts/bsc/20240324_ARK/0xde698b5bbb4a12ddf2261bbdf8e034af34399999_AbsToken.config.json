@@ -1,0 +1,21 @@
+{
+  "ContractName": "AbsToken",
+  "CompilerVersion": "v0.8.14+commit.80d49f37",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xde698b5bbb4a12ddf2261bbdf8e034af34399999",
+  "fork_block": 37221235,
+  "slot_read": "skipped",
+  "source_files": [
+    "AbsToken.sol"
+  ],
+  "implementation_source_files": []
+}

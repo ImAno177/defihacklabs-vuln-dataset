@@ -1,0 +1,12 @@
+{
+  "CompilerVersion": "v0.8.4+commit.c7dfd78e",
+  "ContractName": "FlashGovernanceArbiter",
+  "via-ir": false,
+  "optimize": false,
+  "ContractNames": [
+    "FlashGovernanceArbiter",
+    "BurnFlashStakeDeposit"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

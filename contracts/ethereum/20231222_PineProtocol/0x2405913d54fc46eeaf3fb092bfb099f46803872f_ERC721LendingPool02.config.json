@@ -1,0 +1,21 @@
+{
+  "ContractName": "ERC721LendingPool02",
+  "CompilerVersion": "v0.8.3+commit.8d00100c",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "default",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "blockscout",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x2405913d54fc46eeaf3fb092bfb099f46803872f",
+  "fork_block": 18835344,
+  "slot_read": "skipped",
+  "source_files": [
+    "ERC721LendingPool02.sol"
+  ],
+  "implementation_source_files": []
+}

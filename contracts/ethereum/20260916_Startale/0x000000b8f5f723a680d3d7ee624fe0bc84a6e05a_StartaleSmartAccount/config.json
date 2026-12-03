@@ -1,0 +1,1459 @@
+{
+  "ContractName": "StartaleSmartAccount",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "OptimizationUsed": "1",
+  "Runs": "499",
+  "EVMVersion": "cancun",
+  "optimize": true,
+  "via-ir": true,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x000000b8f5f723a680d3d7ee624fe0bc84a6e05a",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "59296900",
+  "verifiedAt": "2026-11-15T04:59:23Z",
+  "source_files": [
+    "lib/ExcessivelySafeCall/src/ExcessivelySafeCall.sol",
+    "lib/account-abstraction/contracts/interfaces/IAggregator.sol",
+    "lib/account-abstraction/contracts/interfaces/IEntryPoint.sol",
+    "lib/account-abstraction/contracts/interfaces/INonceManager.sol",
+    "lib/account-abstraction/contracts/interfaces/IStakeManager.sol",
+    "lib/account-abstraction/contracts/interfaces/PackedUserOperation.sol",
+    "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC1155/IERC1155Receiver.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+    "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "lib/sentinellist/src/SentinelList.sol",
+    "lib/solady/src/utils/CallContextChecker.sol",
+    "lib/solady/src/utils/ECDSA.sol",
+    "lib/solady/src/utils/EIP712.sol",
+    "lib/solady/src/utils/UUPSUpgradeable.sol",
+    "src/StartaleSmartAccount.sol",
+    "src/core/AllStorage.sol",
+    "src/core/BaseAccount.sol",
+    "src/core/ERC7779Adapter.sol",
+    "src/core/ExecutionHelper.sol",
+    "src/core/ModuleManager.sol",
+    "src/interfaces/IAccountEventsAndErrors.sol",
+    "src/interfaces/IERC4337Account.sol",
+    "src/interfaces/IERC7579Account.sol",
+    "src/interfaces/IERC7579Module.sol",
+    "src/interfaces/IERC7779.sol",
+    "src/interfaces/IStartaleSmartAccount.sol",
+    "src/interfaces/core/IAccountConfig.sol",
+    "src/interfaces/core/IAllStorage.sol",
+    "src/interfaces/core/IBaseAccount.sol",
+    "src/interfaces/core/IExecutionHelper.sol",
+    "src/interfaces/core/IModuleManager.sol",
+    "src/interfaces/core/IModuleManagerEventsAndErrors.sol",
+    "src/lib/DataParserLib.sol",
+    "src/lib/ExecutionLib.sol",
+    "src/lib/Initializable.sol",
+    "src/lib/ModeLib.sol",
+    "src/lib/NonceLib.sol",
+    "src/types/Constants.sol",
+    "src/types/Structs.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "anEntryPoint",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "defaultValidator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "initData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "AccountAccessUnauthorized",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "AccountAlreadyInitialized",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "AccountInitializationFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "AccountNotInitialized",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "CanNotRemoveLastValidator",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "DefaultValidatorAlreadyInstalled",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ERC7702AccountCannotBeUpgradedThisWay",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "EmergencyTimeLockNotExpired",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "EmergencyUninstallSigError",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "EnableModeSigError",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "EntryPointCanNotBeZero",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ExecutionFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "FallbackAlreadyInstalledForSelector",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "selector",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ]
+    },
+    {
+      "name": "FallbackCallTypeInvalid",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "FallbackHandlerUninstallFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "FallbackNotInstalledForSelector",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "selector",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ]
+    },
+    {
+      "name": "FallbackSelectorForbidden",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "HookAlreadyInstalled",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "currentHook",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "HookPostCheckFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ImplementationIsNotAContract",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InnerCallFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidHookType",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "hookType",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "InvalidImplementationAddress",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidInitData",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidInput",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidModule",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "module",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "InvalidModuleTypeId",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "moduleTypeId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "InvalidNonce",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "LinkedList_AlreadyInitialized",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "LinkedList_EntryAlreadyInList",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "entry",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "LinkedList_InvalidEntry",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "entry",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "LinkedList_InvalidPage",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "MismatchModuleTypeId",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "MissingFallbackHandler",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "selector",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ]
+    },
+    {
+      "name": "ModuleAddressCanNotBeZero",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ModuleAlreadyInstalled",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "moduleTypeId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "module",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "ModuleNotInstalled",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "moduleTypeId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "module",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "NoValidatorInstalled",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NonAuthorizedOnRedelegationCaller",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "PrevalidationHookAlreadyInstalled",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "currentPreValidationHook",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "UnauthorizedCallContext",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "UnauthorizedOperation",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "operator",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "UnsupportedCallType",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "callType",
+          "type": "bytes1",
+          "internalType": "CallType"
+        }
+      ]
+    },
+    {
+      "name": "UnsupportedExecType",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "execType",
+          "type": "bytes1",
+          "internalType": "ExecType"
+        }
+      ]
+    },
+    {
+      "name": "UnsupportedModuleType",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "moduleTypeId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "UpgradeFailed",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ValidatorNotInstalled",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "module",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "EmergencyHookUninstallRequest",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "hook",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "EmergencyHookUninstallRequestReset",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "hook",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ExecutorUninstallFailed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "executor",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ExternalCallFailed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "callData",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        },
+        {
+          "name": "returnData",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "HookUninstallFailed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "hook",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "InterfaceInstalled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "indexed": false,
+          "internalType": "bytes4"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "InterfaceUninstalled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "indexed": false,
+          "internalType": "bytes4"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ModuleInstalled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "moduleTypeId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "module",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ModuleUninstalled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "moduleTypeId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "module",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "PreValidationHookUninstallFailed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "hook",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "TryDelegateCallUnsuccessful",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "callData",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        },
+        {
+          "name": "result",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "TryExecuteUnsuccessful",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "callData",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        },
+        {
+          "name": "result",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Upgraded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "implementation",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ValidatorUninstallFailed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "validator",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "fallback",
+      "stateMutability": "payable"
+    },
+    {
+      "name": "accountId",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "accountStorageBases",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32[]",
+          "internalType": "bytes32[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "addDeposit",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "checkERC7739Support",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "hash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "eip712Domain",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "fields",
+          "type": "bytes1",
+          "internalType": "bytes1"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "chainId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "verifyingContract",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "salt",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "extensions",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "emergencyUninstallHook",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "data",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "hook",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "hookType",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "deInitData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct EmergencyUninstall"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "entryPoint",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "execute",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "bytes32",
+          "internalType": "ExecutionMode"
+        },
+        {
+          "name": "executionCalldata",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "executeFromExecutor",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "bytes32",
+          "internalType": "ExecutionMode"
+        },
+        {
+          "name": "executionCalldata",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "returnData",
+          "type": "bytes[]",
+          "internalType": "bytes[]"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "executeUserOp",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userOp",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "sender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "initCode",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "callData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "accountGasLimits",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "preVerificationGas",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "gasFees",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "paymasterAndData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct PackedUserOperation"
+        },
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "getActiveHook",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "hook",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getDeposit",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getExecutorsPaginated",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "cursor",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "size",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "array",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "next",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getFallbackHandlerBySelector",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "selector",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes1",
+          "internalType": "CallType"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getImplementation",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "implementation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getValidatorsPaginated",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "cursor",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "size",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "array",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "next",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "initializeAccount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "initData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "installInterface",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "installInterfaces",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "interfaceIds",
+          "type": "bytes4[]",
+          "internalType": "bytes4[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "installModule",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "moduleTypeId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "module",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "initData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "isInitialized",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "isModuleInstalled",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "moduleTypeId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "module",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "additionalContext",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "isValidSignature",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "hash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "nonce",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "uint192",
+          "internalType": "uint192"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "onRedelegation",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "proxiableUUID",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "supportsExecutionMode",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "bytes32",
+          "internalType": "ExecutionMode"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "isSupported",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "supportsInterface",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "supportsModule",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "moduleTypeId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "uninstallInterface",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "uninstallModule",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "moduleTypeId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "module",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "deInitData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "upgradeToAndCall",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newImplementation",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "validateUserOp",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "op",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "sender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "initCode",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "callData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "accountGasLimits",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "preVerificationGas",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "gasFees",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "paymasterAndData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct PackedUserOperation"
+        },
+        {
+          "name": "userOpHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "missingAccountFunds",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "validationData",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawDepositTo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}

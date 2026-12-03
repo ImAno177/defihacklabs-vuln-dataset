@@ -1,0 +1,21 @@
+{
+  "ContractName": "Token",
+  "CompilerVersion": "v0.4.25+commit.59dbf8f1",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "byzantium",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x65f11b2de17c4af7a8f70858d6ccb63aac215697",
+  "fork_block": 20120884,
+  "slot_read": "skipped",
+  "source_files": [
+    "Token.sol"
+  ],
+  "implementation_source_files": []
+}

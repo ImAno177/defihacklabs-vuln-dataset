@@ -1,0 +1,29 @@
+{
+  "ContractName": "FloorStaking",
+  "CompilerVersion": "v0.7.5+commit.eb77ed08",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x759c6de5bca9ade8a1a2719a31553c4b7de02539",
+  "fork_block": 18068772,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/Staking.sol",
+    "contracts/interfaces/IERC20.sol",
+    "contracts/interfaces/IgFLOOR.sol",
+    "contracts/interfaces/IsFLOOR.sol",
+    "contracts/libraries/SafeMath.sol",
+    "contracts/libraries/SafeERC20.sol",
+    "contracts/interfaces/IDistributor.sol",
+    "contracts/interfaces/IFloorAuthority.sol",
+    "contracts/types/FloorAccessControlled.sol"
+  ],
+  "implementation_source_files": []
+}

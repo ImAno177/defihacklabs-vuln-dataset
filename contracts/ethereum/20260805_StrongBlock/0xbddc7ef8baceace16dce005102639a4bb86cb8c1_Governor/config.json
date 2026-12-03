@@ -1,0 +1,34 @@
+{
+  "ContractName": "Governor",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x145931a8add54e6e0c7753ee0a59ff9e7e2f488d",
+  "Implementations": [
+    "0xf6c7c78f8cec262eafc90f87a88fb5ef43f2e285"
+  ],
+  "implementation_at_hack": "0x145931a8add54e6e0c7753ee0a59ff9e7e2f488d",
+  "source_origin": "sourcify_partial",
+  "implementation_latest": "0xf6c7c78f8cec262eafc90f87a88fb5ef43f2e285",
+  "ProxyContractName": "AdminUpgradeabilityProxy",
+  "ProxyCompilerVersion": "v0.6.8+commit.0bbfe453",
+  "proxy_source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xbddc7ef8baceace16dce005102639a4bb86cb8c1",
+  "fork_block": 25683560,
+  "slot_read": "ok",
+  "source_files": [
+    "contracts/proxy/Proxy.sol",
+    "contracts/proxy/UpgradeabilityProxy.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "contracts/proxy/AdminUpgradeabilityProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/Governor.sol",
+    "implementation_source/SafeMath.sol",
+    "implementation_source/VoteInterface.sol"
+  ]
+}

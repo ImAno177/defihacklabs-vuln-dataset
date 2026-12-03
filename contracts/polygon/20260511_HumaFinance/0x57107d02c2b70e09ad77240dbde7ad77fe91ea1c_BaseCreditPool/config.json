@@ -1,0 +1,1259 @@
+{
+  "ContractName": "BaseCreditPool",
+  "CompilerVersion": "v0.8.4+commit.c7e474f2",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "polygon",
+  "chainId": 137,
+  "address": "0x57107d02c2b70e09ad77240dbde7ad77fe91ea1c",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "28810996",
+  "verifiedAt": "2026-05-13T01:21:03Z",
+  "source_files": [
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "contracts/Errors.sol",
+    "contracts/EvaluationAgentNFT.sol",
+    "contracts/HDT/HDT.sol",
+    "contracts/HDT/interfaces/IHDT.sol",
+    "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/draft-IERC20Permit.sol",
+    "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "contracts/interfaces/ILiquidityProvider.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "contracts/BaseCreditPool.sol",
+    "contracts/BaseFeeManager.sol",
+    "contracts/BasePoolConfig.sol",
+    "contracts/HDT/HDTStorage.sol",
+    "hardhat/console.sol",
+    "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+    "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+    "contracts/BaseCreditPoolStorage.sol",
+    "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+    "contracts/BasePool.sol",
+    "contracts/interfaces/IPool.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+    "@openzeppelin/contracts/utils/Counters.sol",
+    "@openzeppelin/contracts/utils/Strings.sol",
+    "contracts/BasePoolStorage.sol",
+    "contracts/interfaces/IFeeManager.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "@openzeppelin/contracts/security/Pausable.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol",
+    "contracts/HumaConfig.sol",
+    "contracts/interfaces/ICredit.sol",
+    "contracts/libraries/BaseStructs.sol"
+  ],
+  "ABI": [
+    {
+      "name": "creditExpiredDueToFirstDrawdownTooLate",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "creditExpiredDueToMaturity",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "creditLineAlreadyExists",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "creditLineExceeded",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "creditLineNotInGoodStandingState",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "creditLineNotInStateForDrawdown",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "creditLineNotInStateForMakingPayment",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "creditLineOutstanding",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "defaultHasAlreadyBeenTriggered",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "defaultTriggeredTooEarly",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "evaluationAgentServiceAccountRequired",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "exceededPoolLiquidityCap",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "greaterThanMaxCreditLine",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "onlyBorrowerOrEACanReduceCreditLine",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "paymentDetectionServiceAccountRequired",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "permissionDeniedNotLender",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "poolIsNotOn",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "poolOperatorRequired",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "protocolIsPaused",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "requestedCreditWithZeroDuration",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "sameValue",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "withdrawTooSoon",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "withdrawnAmountHigherThanBalance",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "zeroAmountProvided",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "AddApprovedLender",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "lender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BillRefreshed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newDueDate",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "CreditApproved",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "creditLimit",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "intervalInDays",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "remainingPeriods",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "aprInBps",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "CreditInitiated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "creditLimit",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "aprInBps",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "payPeriodInDays",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "remainingPeriods",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "approved",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "CreditLineChanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "oldCreditLimit",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "newCreditLimit",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "CreditLineClosed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "reasonCode",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "enum BaseCreditPool.CreditLineClosureReason"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "CreditLineExtended",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "numOfPeriods",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "remainingPeriods",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "DefaultTriggered",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "losses",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "DrawdownMade",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "borrowAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "netAmountToBorrower",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Initialized",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "version",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "uint8"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LiquidityDeposited",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "assetAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "shareAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LiquidityWithdrawn",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "assetAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "shareAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LossesDistributed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "lossesDistributed",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "updatedPoolValue",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "PaymentMade",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalDue",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "unbilledPrincipal",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "PoolConfigChanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newPoolConfig",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "PoolCoreDataChanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "underlyingToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "poolToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "humaConfig",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "feeManager",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "PoolDisabled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "PoolEnabled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RemoveApprovedLender",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "lender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "addApprovedLender",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "lender",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "approveCredit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "creditLimit",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "intervalInDays",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "remainingPeriods",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "aprInBps",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "changeCreditLine",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "newCreditLimit",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "creditRecordMapping",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "unbilledPrincipal",
+              "type": "uint96",
+              "internalType": "uint96"
+            },
+            {
+              "name": "dueDate",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "correction",
+              "type": "int96",
+              "internalType": "int96"
+            },
+            {
+              "name": "totalDue",
+              "type": "uint96",
+              "internalType": "uint96"
+            },
+            {
+              "name": "feesAndInterestDue",
+              "type": "uint96",
+              "internalType": "uint96"
+            },
+            {
+              "name": "missedPeriods",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "remainingPeriods",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "state",
+              "type": "uint8",
+              "internalType": "enum BaseStructs.CreditState"
+            }
+          ],
+          "internalType": "struct BaseStructs.CreditRecord"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "creditRecordStaticMapping",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "creditLimit",
+              "type": "uint96",
+              "internalType": "uint96"
+            },
+            {
+              "name": "aprInBps",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "intervalInDays",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "defaultAmount",
+              "type": "uint96",
+              "internalType": "uint96"
+            }
+          ],
+          "internalType": "struct BaseStructs.CreditRecordStatic"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "deposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "disablePool",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "drawdown",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrowAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "enablePool",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "extendCreditLineDuration",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "numOfPeriods",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getCoreData",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "underlyingToken_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "poolToken_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "humaConfig_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "feeManager_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "initialize",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "poolConfigAddr",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "isApproved",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "isApprovedLender",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "isDefaultReady",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "isLate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "isPoolOn",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "status",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "lastDepositTime",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "makeInitialDeposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "makePayment",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountPaid",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "paidoff",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "poolConfig",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "refreshAccount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cr",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "unbilledPrincipal",
+              "type": "uint96",
+              "internalType": "uint96"
+            },
+            {
+              "name": "dueDate",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "correction",
+              "type": "int96",
+              "internalType": "int96"
+            },
+            {
+              "name": "totalDue",
+              "type": "uint96",
+              "internalType": "uint96"
+            },
+            {
+              "name": "feesAndInterestDue",
+              "type": "uint96",
+              "internalType": "uint96"
+            },
+            {
+              "name": "missedPeriods",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "remainingPeriods",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "state",
+              "type": "uint8",
+              "internalType": "enum BaseStructs.CreditState"
+            }
+          ],
+          "internalType": "struct BaseStructs.CreditRecord"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "removeApprovedLender",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "lender",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "requestCredit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "creditLimit",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "intervalInDays",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "numOfPayments",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setPoolConfig",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "poolConfigAddr",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "totalPoolValue",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "triggerDefault",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "borrower",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "losses",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updateCoreData",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdraw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawAll",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

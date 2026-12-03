@@ -1,0 +1,21 @@
+{
+  "ContractName": "BUBAI",
+  "CompilerVersion": "v0.8.23+commit.f704f362",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x88a5705156d73f26e552d591c087b5fa901873d0",
+  "fork_block": 21074245,
+  "slot_read": "skipped",
+  "source_files": [
+    "BUBAI.sol"
+  ],
+  "implementation_source_files": []
+}

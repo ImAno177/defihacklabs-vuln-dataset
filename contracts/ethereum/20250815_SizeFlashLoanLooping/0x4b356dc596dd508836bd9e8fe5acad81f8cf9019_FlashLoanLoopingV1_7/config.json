@@ -1,0 +1,660 @@
+{
+  "ContractName": "FlashLoanLoopingV1_7",
+  "CompilerVersion": "v0.8.23+commit.f704f362",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x4b356dc596dd508836bd9e8fe5acad81f8cf9019",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "30135103",
+  "verifiedAt": "2026-05-29T08:03:26Z",
+  "source_files": [
+    "src/zaps/FlashLoanLoopingV1_7.sol",
+    "lib/size-solidity/src/market/interfaces/ISize.sol",
+    "lib/size-solidity/src/market/interfaces/v1.7/ISizeV1_7.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/flashloan/base/FlashLoanReceiverBase.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/interfaces/IPool.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/interfaces/IPoolAddressesProvider.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "lib/size-solidity/src/market/libraries/Errors.sol",
+    "lib/size-solidity/src/market/libraries/LoanLibrary.sol",
+    "lib/size-solidity/src/market/libraries/actions/SellCreditMarket.sol",
+    "lib/size-solidity/src/market/libraries/actions/Deposit.sol",
+    "lib/size-solidity/src/market/libraries/actions/Withdraw.sol",
+    "src/liquidator/DexSwap.sol",
+    "src/libraries/PeripheryErrors.sol",
+    "lib/size-solidity/src/factory/libraries/Authorization.sol",
+    "lib/size-solidity/src/market/libraries/Math.sol",
+    "lib/size-solidity/src/market/SizeViewData.sol",
+    "lib/size-solidity/src/market/libraries/actions/SellCreditLimit.sol",
+    "lib/size-solidity/src/market/libraries/actions/Claim.sol",
+    "lib/size-solidity/src/market/libraries/actions/BuyCreditLimit.sol",
+    "lib/size-solidity/src/market/libraries/actions/Liquidate.sol",
+    "lib/size-solidity/src/market/libraries/actions/LiquidateWithReplacement.sol",
+    "lib/size-solidity/src/market/libraries/actions/Repay.sol",
+    "lib/size-solidity/src/market/libraries/actions/SelfLiquidate.sol",
+    "lib/size-solidity/src/market/libraries/actions/Compensate.sol",
+    "lib/size-solidity/src/market/libraries/actions/Initialize.sol",
+    "lib/size-solidity/src/market/libraries/actions/PartialRepay.sol",
+    "lib/size-solidity/src/market/interfaces/IMulticall.sol",
+    "lib/size-solidity/src/market/interfaces/ISizeView.sol",
+    "lib/size-solidity/src/market/libraries/actions/BuyCreditMarket.sol",
+    "lib/size-solidity/src/market/libraries/actions/CopyLimitOrders.sol",
+    "lib/size-solidity/src/market/libraries/actions/SetUserConfiguration.sol",
+    "lib/size-solidity/src/market/interfaces/ISizeAdmin.sol",
+    "lib/size-solidity/src/factory/interfaces/ISizeFactory.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/flashloan/interfaces/IFlashLoanReceiver.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/protocol/libraries/types/DataTypes.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol",
+    "lib/size-solidity/src/market/SizeStorage.sol",
+    "lib/size-solidity/src/market/libraries/AccountingLibrary.sol",
+    "lib/size-solidity/src/market/libraries/OfferLibrary.sol",
+    "lib/size-solidity/src/market/libraries/YieldCurveLibrary.sol",
+    "lib/size-solidity/src/market/libraries/RiskLibrary.sol",
+    "lib/size-solidity/src/market/libraries/Events.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "lib/size-solidity/src/market/interfaces/IWETH.sol",
+    "lib/size-solidity/src/market/libraries/CapsLibrary.sol",
+    "lib/size-solidity/src/market/libraries/DepositTokenLibrary.sol",
+    "src/interfaces/dex/I1InchAggregator.sol",
+    "src/interfaces/dex/IUniswapV2Router02.sol",
+    "src/interfaces/dex/IUniswapV3Router.sol",
+    "src/interfaces/dex/IUnoswapRouter.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/oracles/PtYtLpOracle/samples/BoringPtSeller.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPMarket.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IStandardizedYield.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPAllActionTypeV3.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPAllActionV3.sol",
+    "lib/size-solidity/lib/solady/src/utils/FixedPointMathLib.sol",
+    "lib/size-solidity/src/market/token/NonTransferrableScaledTokenV1_5.sol",
+    "lib/size-solidity/src/market/token/NonTransferrableToken.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/interfaces/IAToken.sol",
+    "lib/size-solidity/src/oracle/IPriceFeed.sol",
+    "lib/size-solidity/src/market/interfaces/v1.7/ISizeViewV1_7.sol",
+    "lib/size-solidity/src/market/libraries/actions/UpdateConfig.sol",
+    "lib/size-solidity/src/oracle/v1.5.1/PriceFeed.sol",
+    "lib/size-solidity/src/factory/interfaces/ISizeFactoryOffchainGetters.sol",
+    "lib/size-solidity/src/factory/interfaces/ISizeFactoryV1_7.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPPrincipalToken.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPYieldToken.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPGauge.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/core/Market/MarketMathCore.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/router/swap-aggregator/IPSwapAggregator.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPLimitRouter.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPActionAddRemoveLiqV3.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPActionSwapPTV3.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPActionSwapYTV3.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPActionMiscV3.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPActionCallbackV3.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPActionStorageV4.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPActionSimple.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/protocol/libraries/math/WadRayMath.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts-upgradeable/contracts/access/Ownable2StepUpgradeable.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/interfaces/IERC20Metadata.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/dependencies/openzeppelin/contracts/IERC20.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/interfaces/IScaledBalanceToken.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/interfaces/IInitializableAToken.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+    "lib/size-solidity/lib/chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol",
+    "lib/size-solidity/src/oracle/adapters/ChainlinkPriceFeed.sol",
+    "lib/size-solidity/src/oracle/adapters/ChainlinkSequencerUptimeFeed.sol",
+    "lib/size-solidity/src/oracle/adapters/UniswapV3PriceFeed.sol",
+    "lib/size-solidity/lib/v3-core/contracts/interfaces/IUniswapV3Pool.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IRewardManager.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPInterestManagerYT.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/core/libraries/math/PMath.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/core/libraries/math/LogExpMath.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/core/StandardizedYield/PYIndex.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/core/libraries/MiniHelpers.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/core/libraries/Errors.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/router/math/MarketApproxLibV2.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPAllEventsV3.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/interfaces/IPMarketSwapCallback.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol",
+    "lib/size-solidity/lib/aave-v3-core/contracts/interfaces/IAaveIncentivesController.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+    "lib/size-solidity/lib/v3-periphery/contracts/libraries/OracleLibrary.sol",
+    "lib/size-solidity/lib/v3-periphery/contracts/libraries/PoolAddress.sol",
+    "lib/size-solidity/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+    "lib/size-solidity/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol",
+    "lib/size-solidity/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+    "lib/size-solidity/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+    "lib/size-solidity/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+    "lib/size-solidity/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolErrors.sol",
+    "lib/size-solidity/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+    "lib/size-solidity/lib/pendle-core-v2-public/contracts/core/StandardizedYield/SYUtils.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/utils/Panic.sol",
+    "lib/size-solidity/lib/v3-core/contracts/libraries/FullMath.sol",
+    "lib/size-solidity/lib/v3-core/contracts/libraries/TickMath.sol",
+    "lib/size-solidity/lib/openzeppelin-contracts/contracts/utils/Errors.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_addressProvider",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_uniswapV2Router",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_uniswapV3Router",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "GENERIC_SWAP_ROUTE_FAILED",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "INSUFFICIENT_BALANCE",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "INVALID_SWAP_METHOD",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidPercent",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "percent",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minPercent",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxPercent",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "NOT_AAVE_POOL",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NOT_INITIATOR",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NULL_ADDRESS",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "OwnableInvalidOwner",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "owner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "SafeERC20FailedOperation",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "TargetLeverageNotAchieved",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "currentLeveragePercent",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "targetLeveragePercent",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ADDRESSES_PROVIDER",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IPoolAddressesProvider"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "POOL",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IPool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "UNUSED_ADDRESS",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "currentLeveragePercent",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "address",
+          "internalType": "contract ISize"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "description",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "executeOperation",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "assets",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "amounts",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "premiums",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "initiator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "params",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getActionsBitmap",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "ActionsBitmap"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "getPtSellerTokenOut",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "market",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "tokenOutIsYieldToken",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "loopPositionWithFlashLoan",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "loopParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "sizeMarket",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "collateralToken",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "borrowToken",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "flashLoanAmountBorrowToken",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sellCreditMarketParamsArray",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "lender",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "creditPositionId",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "amount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "tenor",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "deadline",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "maxAPR",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "exactAmountIn",
+                  "type": "bool",
+                  "internalType": "bool"
+                }
+              ],
+              "internalType": "struct SellCreditMarketParams[]"
+            },
+            {
+              "name": "swapParamsArray",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "method",
+                  "type": "uint8",
+                  "internalType": "enum SwapMethod"
+                },
+                {
+                  "name": "data",
+                  "type": "bytes",
+                  "internalType": "bytes"
+                }
+              ],
+              "internalType": "struct SwapParams[]"
+            },
+            {
+              "name": "targetLeveragePercent",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct FlashLoanLoopingV1_7.LoopParamsV1_7"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "oneInchAggregator",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract I1InchAggregator"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "recover",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "renounceOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "uniswapV2Router",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IUniswapV2Router02"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "uniswapV3Router",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IUniswapV3Router"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "unoswapRouter",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IUnoswapRouter"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ]
+}

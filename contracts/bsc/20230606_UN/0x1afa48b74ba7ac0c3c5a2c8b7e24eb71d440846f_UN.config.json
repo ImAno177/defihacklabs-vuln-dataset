@@ -1,0 +1,21 @@
+{
+  "ContractName": "UN",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x1afa48b74ba7ac0c3c5a2c8b7e24eb71d440846f",
+  "fork_block": 28864173,
+  "slot_read": "skipped",
+  "source_files": [
+    "UN.sol"
+  ],
+  "implementation_source_files": []
+}

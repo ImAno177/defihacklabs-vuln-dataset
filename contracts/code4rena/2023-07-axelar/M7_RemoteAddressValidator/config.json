@@ -1,0 +1,12 @@
+{
+  "CompilerVersion": "v0.8.9+commit.c7dfd78e",
+  "ContractName": "RemoteAddressValidator",
+  "via-ir": false,
+  "optimize": true,
+  "ContractNames": [
+    "RemoteAddressValidator",
+    "MultisigBase"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

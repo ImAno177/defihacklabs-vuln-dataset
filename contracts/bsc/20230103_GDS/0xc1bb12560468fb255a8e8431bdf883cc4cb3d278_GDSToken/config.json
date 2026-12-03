@@ -1,0 +1,29 @@
+{
+  "ContractName": "GDSToken",
+  "CompilerVersion": "v0.8.0+commit.c7dfd78e",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xc1bb12560468fb255a8e8431bdf883cc4cb3d278",
+  "fork_block": 24449918,
+  "slot_read": "skipped",
+  "source_files": [
+    "GDS.sol",
+    "Context.sol",
+    "EnumerableSet.sol",
+    "IERC20.sol",
+    "IERC20Metadata.sol",
+    "IUniswapV2Factory.sol",
+    "IUniswapV2Pair.sol",
+    "IUniswapV2Router.sol",
+    "Ownable.sol"
+  ],
+  "implementation_source_files": []
+}

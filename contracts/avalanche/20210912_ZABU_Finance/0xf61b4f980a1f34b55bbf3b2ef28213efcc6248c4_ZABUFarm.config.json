@@ -1,0 +1,21 @@
+{
+  "ContractName": "ZABUFarm",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "routescan",
+  "chain": "avalanche",
+  "chainId": 43114,
+  "address": "0xf61b4f980a1f34b55bbf3b2ef28213efcc6248c4",
+  "fork_block": 4177751,
+  "slot_read": "skipped",
+  "source_files": [
+    "ZABUFarm.sol"
+  ],
+  "implementation_source_files": []
+}

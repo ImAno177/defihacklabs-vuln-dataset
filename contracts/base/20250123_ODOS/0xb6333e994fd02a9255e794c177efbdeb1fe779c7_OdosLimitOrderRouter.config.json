@@ -1,0 +1,2140 @@
+{
+  "ContractName": "OdosLimitOrderRouter",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "1",
+  "Runs": "1000",
+  "EVMVersion": "paris",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "base",
+  "chainId": 8453,
+  "address": "0xb6333e994fd02a9255e794c177efbdeb1fe779c7",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "36978829",
+  "verifiedAt": "2026-06-26T20:29:53Z",
+  "source_files": [
+    "OdosLimitOrderRouter.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "AddressNotAllowed",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "ArbitrageNotAllowed",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "tokenAddress",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "CurrentAmountMismatch",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "tokenAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "orderAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "filledAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "currentAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "ERC1271Revert",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "error",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ]
+    },
+    {
+      "name": "ERC6492DeployFailed",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "error",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ]
+    },
+    {
+      "name": "FunctionIsDisabled",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidAddress",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "_address",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "InvalidArguments",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidEip1271Signature",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ]
+    },
+    {
+      "name": "InvalidPresignLength",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "expectedLength",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "actualLength",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "InvalidReferralFee",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "referralFee",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ]
+    },
+    {
+      "name": "InvalidShortString",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidSignatureLength",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidSignatureVValue",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "MinSurplusCheckFailed",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "tokenAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "expectedValue",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "actualValue",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "OrderCancelled",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "name": "OrderExpired",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "orderExpiry",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "currentTimestamp",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "OrderNotPresigned",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "SlippageLimitExceeded",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "tokenAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "expectedAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "actualAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "StringTooLong",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "str",
+          "type": "string",
+          "internalType": "string"
+        }
+      ]
+    },
+    {
+      "name": "TransferFailed",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "AllowedFillerAdded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "AllowedFillerRemoved",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "EIP712DomainChanged",
+      "type": "event",
+      "inputs": [],
+      "anonymous": false
+    },
+    {
+      "name": "LimitOrderCancelled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "orderOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LimitOrderFilled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "orderOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "inputToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "outputToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "filledInputAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "filledOutputAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "surplus",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "referralCode",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "referralFee",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "referralFeeRecipient",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "orderType",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LiquidatorAddressChanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "MultiLimitOrderCancelled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "orderOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "MultiLimitOrderFilled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "orderOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "inputTokens",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "outputTokens",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "filledInputAmounts",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "filledOutputAmounts",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "surplus",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "referralCode",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "referralFee",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "referralFeeRecipient",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "orderType",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OrderPreSigned",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "preSigned",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnershipTransferStarted",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SwapRouterFunds",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "inputTokens",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "inputAmounts",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "inputReceivers",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "outputToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "outputAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "outputReceiver",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LIMIT_ORDER_TYPEHASH",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "LIMIT_ORDER_WITNESS_TYPE_STRING",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "MULTI_LIMIT_ORDER_TYPEHASH",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "MULTI_LIMIT_ORDER_WITNESS_TYPE_STRING",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "TOKEN_INFO_TYPEHASH",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "acceptOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "addAllowedFiller",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "allowedFillers",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "cancelLimitOrder",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "cancelMultiLimitOrder",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "changeLiquidatorAddress",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "eip712Domain",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "fields",
+          "type": "bytes1",
+          "internalType": "bytes1"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "chainId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "verifyingContract",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "salt",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "extensions",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "encodeTokenInfo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokenInfo",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "tokenAddress",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "tokenAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.TokenInfo"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "fillLimitOrder",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "input",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo"
+            },
+            {
+              "name": "output",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "referralCode",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFee",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFeeRecipient",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partiallyFillable",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.LimitOrder"
+        },
+        {
+          "name": "signature",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "validationMethod",
+              "type": "uint8",
+              "internalType": "enum SignatureValidator.SignatureValidationMethod"
+            }
+          ],
+          "internalType": "struct SignatureValidator.Signature"
+        },
+        {
+          "name": "context",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "pathDefinition",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "odosExecutor",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "currentAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "inputReceiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "minSurplus",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "orderType",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.LimitOrderContext"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "fillLimitOrderPermit2",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "input",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo"
+            },
+            {
+              "name": "output",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "referralCode",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFee",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFeeRecipient",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partiallyFillable",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.LimitOrder"
+        },
+        {
+          "name": "context",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "pathDefinition",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "odosExecutor",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "currentAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "inputReceiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "minSurplus",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "orderType",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.LimitOrderContext"
+        },
+        {
+          "name": "permit2",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "contractAddress",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "orderOwner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.Permit2Info"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "fillMultiLimitOrder",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "inputs",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo[]"
+            },
+            {
+              "name": "outputs",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo[]"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "referralCode",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFee",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFeeRecipient",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partiallyFillable",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.MultiLimitOrder"
+        },
+        {
+          "name": "signature",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "validationMethod",
+              "type": "uint8",
+              "internalType": "enum SignatureValidator.SignatureValidationMethod"
+            }
+          ],
+          "internalType": "struct SignatureValidator.Signature"
+        },
+        {
+          "name": "context",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "pathDefinition",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "odosExecutor",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "currentAmounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "inputReceivers",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "minSurplus",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "orderType",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.MultiLimitOrderContext"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "fillMultiLimitOrderPermit2",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "inputs",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo[]"
+            },
+            {
+              "name": "outputs",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo[]"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "referralCode",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFee",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFeeRecipient",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partiallyFillable",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.MultiLimitOrder"
+        },
+        {
+          "name": "context",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "pathDefinition",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "odosExecutor",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "currentAmounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "inputReceivers",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "minSurplus",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "orderType",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.MultiLimitOrderContext"
+        },
+        {
+          "name": "permit2",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "contractAddress",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "orderOwner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.Permit2Info"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getLimitOrderHash",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "input",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo"
+            },
+            {
+              "name": "output",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "referralCode",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFee",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFeeRecipient",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partiallyFillable",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.LimitOrder"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getLimitOrderStructHash",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "input",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo"
+            },
+            {
+              "name": "output",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "referralCode",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFee",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFeeRecipient",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partiallyFillable",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.LimitOrder"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "structHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "getMultiLimitOrderHash",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "inputs",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo[]"
+            },
+            {
+              "name": "outputs",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo[]"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "referralCode",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFee",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFeeRecipient",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partiallyFillable",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.MultiLimitOrder"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getMultiLimitOrderStructHash",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "inputs",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo[]"
+            },
+            {
+              "name": "outputs",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "tokenAddress",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenAmount",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "internalType": "struct OdosLimitOrderRouter.TokenInfo[]"
+            },
+            {
+              "name": "expiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "referralCode",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFee",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "referralFeeRecipient",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "partiallyFillable",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.MultiLimitOrder"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "structHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "isValidSig",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_signer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_hash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "_signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "isValidSigImpl",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_signer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_hash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "_signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "allowSideEffects",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "isValidSigWithSideEffects",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_signer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_hash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "_signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "limitOrders",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderOwner",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "filledAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "liquidatorAddress",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "multiLimitOrders",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderOwner",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "filledAmounts",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "pendingOwner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "preSignedOrders",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preSigned",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "removeAllowedFiller",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "renounceOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "view"
+    },
+    {
+      "name": "setPreSignature",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "preSigned",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "swapRouterFunds",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "inputs",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "tokenAddress",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "tokenAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.TokenInfo[]"
+        },
+        {
+          "name": "inputReceivers",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "output",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "tokenAddress",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "tokenAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct OdosLimitOrderRouter.TokenInfo"
+        },
+        {
+          "name": "outputReceiver",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "pathDefinition",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "odosExecutor",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferRouterFunds",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokens",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "amounts",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "dest",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}

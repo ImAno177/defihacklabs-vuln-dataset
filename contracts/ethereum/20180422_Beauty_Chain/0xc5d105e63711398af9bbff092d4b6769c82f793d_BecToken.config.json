@@ -1,0 +1,21 @@
+{
+  "ContractName": "BecToken",
+  "CompilerVersion": "v0.4.19+commit.c4cbbb05",
+  "OptimizationUsed": "0",
+  "Runs": "0",
+  "EVMVersion": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xc5d105e63711398af9bbff092d4b6769c82f793d",
+  "fork_block": 5483642,
+  "slot_read": "skipped",
+  "source_files": [
+    "BecToken.sol"
+  ],
+  "implementation_source_files": []
+}

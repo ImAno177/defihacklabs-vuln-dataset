@@ -1,0 +1,24 @@
+{
+  "ContractName": "Token",
+  "CompilerVersion": "v0.8.6+commit.11564f7e",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "berlin",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xeab0d46682ac707a06aefb0ac72a91a3fd6fe5d1",
+  "fork_block": 45561315,
+  "slot_read": "skipped",
+  "source_files": [
+    "IERC20.sol",
+    "IUniswapV2Factory.sol",
+    "IUniswapV2Router.sol",
+    "Token.sol"
+  ],
+  "implementation_source_files": []
+}

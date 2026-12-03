@@ -1,0 +1,21 @@
+{
+  "ContractName": "OceanLife",
+  "CompilerVersion": "v0.8.2+commit.661d1103",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xb5a0ce3acd6ec557d39afdcbc93b07a1e1a9e3fa",
+  "fork_block": 27470678,
+  "slot_read": "skipped",
+  "source_files": [
+    "OceanLife.sol"
+  ],
+  "implementation_source_files": []
+}

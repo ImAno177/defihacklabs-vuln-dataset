@@ -1,0 +1,21 @@
+{
+  "ContractName": "INcufi",
+  "CompilerVersion": "v0.8.24+commit.e11b9ed9",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "shanghai",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x80df77b2ae5828ff499a735ee823d6cd7cf95f5a",
+  "fork_block": 39729927,
+  "slot_read": "skipped",
+  "source_files": [
+    "INcufi.sol"
+  ],
+  "implementation_source_files": []
+}

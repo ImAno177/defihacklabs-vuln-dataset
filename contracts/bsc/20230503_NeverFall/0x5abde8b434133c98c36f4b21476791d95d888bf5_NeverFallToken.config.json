@@ -1,0 +1,21 @@
+{
+  "ContractName": "NeverFallToken",
+  "CompilerVersion": "v0.8.18+commit.87f61d96",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x5abde8b434133c98c36f4b21476791d95d888bf5",
+  "fork_block": 27863177,
+  "slot_read": "skipped",
+  "source_files": [
+    "NeverFallToken.sol"
+  ],
+  "implementation_source_files": []
+}

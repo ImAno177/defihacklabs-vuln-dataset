@@ -1,0 +1,21 @@
+{
+  "ContractName": "House_Wallet",
+  "CompilerVersion": "v0.8.7+commit.e28d00a7",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xae191ca19f0f8e21d754c6cab99107ed62b6fe53",
+  "fork_block": 21785004,
+  "slot_read": "skipped",
+  "source_files": [
+    "House_Wallet.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,10 @@
+{
+  "ContractName": "Oracle",
+  "CompilerVersion": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "source_origin": "smart_contract_sanctuary",
+  "sanctuary_files": [
+    "contracts/mainnet/81/8129026c585bCfA530445a6267f9389057761A00_Oracle.sol"
+  ]
+}

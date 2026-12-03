@@ -1,0 +1,10 @@
+{
+  "ContractName": "Pool",
+  "CompilerVersion": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "source_origin": "smart_contract_sanctuary",
+  "sanctuary_files": [
+    "contracts/mainnet/88/880672AB1d46D987E5d663Fc7476CD8df3C9f937_Pool.sol"
+  ]
+}

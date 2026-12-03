@@ -1,0 +1,21 @@
+{
+  "ContractName": "Token",
+  "CompilerVersion": "v0.8.7+commit.e28d00a7",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x94e06c77b02ade8341489ab9a23451f68c13ec1c",
+  "fork_block": 18073756,
+  "slot_read": "skipped",
+  "source_files": [
+    "Token.sol"
+  ],
+  "implementation_source_files": []
+}

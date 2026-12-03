@@ -1,0 +1,1105 @@
+{
+  "ContractName": "LiquidityVestingConvert",
+  "CompilerVersion": "v0.8.27+commit.40a35a09",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "cancun",
+  "optimize": true,
+  "via-ir": true,
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x1e647faadb05f2124bfccfc003edc06d1a90bf5d",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "30620561",
+  "verifiedAt": "2026-06-03T14:23:26Z",
+  "source_files": [
+    "npm/@openzeppelin/contracts@5.4.0/access/Ownable.sol",
+    "npm/@openzeppelin/contracts@5.4.0/interfaces/IERC1363.sol",
+    "npm/@openzeppelin/contracts@5.4.0/interfaces/IERC165.sol",
+    "npm/@openzeppelin/contracts@5.4.0/interfaces/IERC20.sol",
+    "npm/@openzeppelin/contracts@5.4.0/token/ERC20/IERC20.sol",
+    "npm/@openzeppelin/contracts@5.4.0/token/ERC20/utils/SafeERC20.sol",
+    "npm/@openzeppelin/contracts@5.4.0/utils/Context.sol",
+    "npm/@openzeppelin/contracts@5.4.0/utils/Panic.sol",
+    "npm/@openzeppelin/contracts@5.4.0/utils/Pausable.sol",
+    "npm/@openzeppelin/contracts@5.4.0/utils/ReentrancyGuard.sol",
+    "npm/@openzeppelin/contracts@5.4.0/utils/introspection/IERC165.sol",
+    "npm/@openzeppelin/contracts@5.4.0/utils/math/Math.sol",
+    "npm/@openzeppelin/contracts@5.4.0/utils/math/SafeCast.sol",
+    "project/contracts/LiquidityVestingConvert.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "AlreadyWithdrawn",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "EnforcedPause",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ExpectedPause",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InsufficientDeposit",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InsufficientReserveBTX",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InsufficientVestingBalance",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidAddress",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidVestingId",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotVestingOwner",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "OwnableInvalidOwner",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "owner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "SafeERC20FailedOperation",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "StillLocked",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "BatchClaimed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "totalAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "count",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ConvertInitiated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "totalUsdt",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "treasuryAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LiquidityProvisioned",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "tokenId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "usdtForLP",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalVestingAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "vestingPerSecond",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LiquidityWithdrawn",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount0",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount1",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "MinDepositUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "newAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Paused",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "TreasuryUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldTreasury",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newTreasury",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Unpaused",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "VestingClaimed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "vestingAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "VestingDurationUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldDuration",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "newDuration",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "BTX",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IERC20"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "POSITION_MANAGER",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract INonfungiblePositionManager"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "TARGET_POOL",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "TICK_RANGE_WIDTH",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "int24",
+          "internalType": "int24"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "USDT",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IERC20"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "claimBatch",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "vestingIds",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "deposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "usdtAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "fundBTX",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getContractDashboard",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "stats",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "totalDepositedUSDT",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalTreasuryUSDT",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalLiquidityUSDT",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalLiquidityBTX",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalClaimedVestingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalWithdrawnUSDT",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalWithdrawnBTX",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalVestingCount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct LiquidityVestingConvert.GlobalStats"
+        },
+        {
+          "name": "currentContractUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "currentContractBTX",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getUserDashboard",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stats",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "totalDepositUSDT",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalTreasuryUSDT",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalLiquidityUSDT",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalLiquidityBTX",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalExpectedVestingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalClaimedVestingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalWithdrawnLiquidityUSDT",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalWithdrawnLiquidityBTX",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct LiquidityVestingConvert.UserStats"
+        },
+        {
+          "name": "currentClaimableTotal",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getUserVestingIds",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getVestingStatus",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "vestingId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "id",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "user",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "depositUSDT",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "treasuryAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "liquidityUSDT",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "liquidityBTX",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalVestingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "vestingPerSecond",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tokenId",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "liquidity",
+              "type": "uint128",
+              "internalType": "uint128"
+            },
+            {
+              "name": "startTime",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "endTime",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "claimedVestingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "withdrawn",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct LiquidityVestingConvert.VestingInfo"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "globalStats",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "totalDepositedUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalTreasuryUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalLiquidityUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalLiquidityBTX",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalClaimedVestingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalWithdrawnUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalWithdrawnBTX",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalVestingCount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "minDepositUSDT",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "paused",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "recoverToken",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "renounceOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setMinDeposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_newAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setPause",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_state",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setTreasury",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_newTreasury",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setVestingDuration",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_newDuration",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "treasuryWallet",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "userStats",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "totalDepositUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalTreasuryUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalLiquidityUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalLiquidityBTX",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalExpectedVestingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalClaimedVestingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalWithdrawnLiquidityUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalWithdrawnLiquidityBTX",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "userVestingIds",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "vestingDuration",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "vestingRecords",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "depositUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "treasuryAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidityUSDT",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidityBTX",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalVestingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "vestingPerSecond",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "tokenId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidity",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "startTime",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "endTime",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "claimedVestingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "withdrawn",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "withdraw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "vestingId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

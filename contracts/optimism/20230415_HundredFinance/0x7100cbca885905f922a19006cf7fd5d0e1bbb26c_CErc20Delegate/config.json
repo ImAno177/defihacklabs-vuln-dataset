@@ -1,0 +1,38 @@
+{
+  "ContractName": "CErc20Delegate",
+  "CompilerVersion": "v0.5.16+commit.9c3226ce",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "etherscan_v2",
+  "chain": "optimism",
+  "chainId": 10,
+  "address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+  "fork_block": 90760765,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/protocol/token/CErc20Delegate.sol",
+    "contracts/protocol/token/CErc20.sol",
+    "contracts/protocol/token/CToken.sol",
+    "contracts/protocol/ComptrollerInterface.sol",
+    "contracts/protocol/ErrorReporter.sol",
+    "contracts/protocol/token/CTokenInterfaces.sol",
+    "contracts/protocol/token/EIP20Interface.sol",
+    "contracts/protocol/math/Exponential.sol",
+    "contracts/protocol/interestModel/InterestRateModel.sol",
+    "contracts/protocol/token/EIP20NonStandardInterface.sol",
+    "contracts/protocol/math/CarefulMath.sol",
+    "contracts/protocol/math/ExponentialNoError.sol"
+  ],
+  "implementation_source_files": [],
+  "implementation_of": [
+    "0x35594e4992dfefcb0c20ec487d7af22a30bdec60",
+    "0x10e08556d6fdd62a9ce5b3a5b07b0d8b0d093164",
+    "0x76e47710aee13581ba5b19323325ca31c48d4cc3"
+  ],
+  "implementation_at_hack_evidence": "eth_call implementation() on hWBTC/hUSDC/hSUSD delegators at fork block 90760765 (mainnet.optimism.io) returned 0x7100cbca..."
+}

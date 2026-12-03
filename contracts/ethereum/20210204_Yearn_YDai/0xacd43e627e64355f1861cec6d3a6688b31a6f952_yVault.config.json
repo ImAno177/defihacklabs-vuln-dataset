@@ -1,0 +1,21 @@
+{
+  "ContractName": "yVault",
+  "CompilerVersion": "v0.5.17+commit.d19bba13",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xacd43e627e64355f1861cec6d3a6688b31a6f952",
+  "fork_block": 11792183,
+  "slot_read": "skipped",
+  "source_files": [
+    "yVault.sol"
+  ],
+  "implementation_source_files": []
+}

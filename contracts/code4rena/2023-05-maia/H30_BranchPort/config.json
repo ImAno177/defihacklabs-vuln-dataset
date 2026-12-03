@@ -1,0 +1,15 @@
+{
+  "CompilerVersion": "v0.8.18+commit.c7dfd78e",
+  "ContractName": "BranchPort",
+  "via-ir": true,
+  "optimize": true,
+  "ContractNames": [
+    "BranchPort",
+    "RootBridgeAgent",
+    "CoreBranchRouter",
+    "UlyssesRouter",
+    "UniswapV3Staker"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

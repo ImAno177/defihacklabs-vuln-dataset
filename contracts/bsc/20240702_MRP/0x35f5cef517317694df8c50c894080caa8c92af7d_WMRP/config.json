@@ -1,0 +1,31 @@
+{
+  "ContractName": "WMRP",
+  "CompilerVersion": "v0.8.24+commit.e11b9ed9",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x35f5cef517317694df8c50c894080caa8c92af7d",
+  "fork_block": 40122169,
+  "slot_read": "skipped",
+  "source_files": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "contracts/WMRP.sol",
+    "contracts/interface/IERC20Receiver.sol",
+    "contracts/interface/IERC314.sol",
+    "contracts/interface/ITrigger.sol",
+    "contracts/library/Helper.sol"
+  ],
+  "implementation_source_files": []
+}

@@ -1,0 +1,21 @@
+{
+  "ContractName": "CEther",
+  "CompilerVersion": "v0.5.16+commit.9c3226ce",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "gnosis",
+  "chainId": 100,
+  "address": "0x090a00a2de0ea83def700b5e216f87a5d4f394fe",
+  "fork_block": 21120319,
+  "slot_read": "skipped",
+  "source_files": [
+    "CEther.sol"
+  ],
+  "implementation_source_files": []
+}

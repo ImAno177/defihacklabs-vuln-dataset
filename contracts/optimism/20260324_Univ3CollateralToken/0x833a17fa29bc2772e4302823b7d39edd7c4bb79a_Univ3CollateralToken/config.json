@@ -1,0 +1,543 @@
+{
+  "ContractName": "Univ3CollateralToken",
+  "CompilerVersion": "v0.8.9+commit.e5eed63a",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "optimism",
+  "chainId": 10,
+  "address": "0x833a17fa29bc2772e4302823b7d39edd7c4bb79a",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "124861",
+  "verifiedAt": "2024-08-08T10:49:16Z",
+  "source_files": [
+    "contracts/IUSDI.sol",
+    "hardhat/console.sol",
+    "contracts/lending/IVault.sol",
+    "contracts/_external/IERC20.sol",
+    "contracts/_external/Context.sol",
+    "contracts/_external/IERC721.sol",
+    "contracts/_external/CompLike.sol",
+    "contracts/oracle/IOracleRelay.sol",
+    "contracts/lending/vault/VaultBPT.sol",
+    "contracts/lending/vault/VaultNft.sol",
+    "contracts/_external/IERC20Metadata.sol",
+    "contracts/lending/IVaultController.sol",
+    "contracts/_external/balancer/IGauge.sol",
+    "contracts/lending/vault/VotingVault.sol",
+    "contracts/_external/uniswap/FullMath.sol",
+    "contracts/_external/uniswap/TickMath.sol",
+    "contracts/_external/uniswap/IUniV3Pool.sol",
+    "contracts/_external/uniswap/PoolAddress.sol",
+    "contracts/_external/extensions/ArrayMutation.sol",
+    "contracts/_external/uniswap/LiquidityAmounts.sol",
+    "contracts/_external/openzeppelin/Initializable.sol",
+    "contracts/lending/wrapper/Univ3CollateralToken.sol",
+    "contracts/lending/controller/NftVaultController.sol",
+    "contracts/lending/controller/V3PositionValuator.sol",
+    "contracts/_external/openzeppelin/ERC20Upgradeable.sol",
+    "contracts/_external/openzeppelin/ERC165Upgradeable.sol",
+    "contracts/_external/openzeppelin/ERC721Upgradeable.sol",
+    "contracts/_external/openzeppelin/IERC20Upgradeable.sol",
+    "contracts/lending/controller/VotingVaultController.sol",
+    "contracts/_external/openzeppelin/AddressUpgradeable.sol",
+    "contracts/_external/openzeppelin/ContextUpgradeable.sol",
+    "contracts/_external/openzeppelin/IERC165Upgradeable.sol",
+    "contracts/_external/openzeppelin/IERC721Upgradeable.sol",
+    "contracts/_external/openzeppelin/OwnableUpgradeable.sol",
+    "contracts/_external/openzeppelin/StringsUpgradeable.sol",
+    "contracts/_external/uniswap/pool/IUniswapV3PoolState.sol",
+    "contracts/_external/openzeppelin/SafeERC20Upgradeable.sol",
+    "contracts/_external/uniswap/pool/IUniswapV3PoolEvents.sol",
+    "contracts/_external/uniswap/pool/IUniswapV3PoolActions.sol",
+    "contracts/_external/uniswap/INonfungiblePositionManager.sol",
+    "contracts/_external/uniswap/pool/IUniswapV3PoolImmutables.sol",
+    "contracts/_external/openzeppelin/IERC20MetadataUpgradeable.sol",
+    "contracts/_external/openzeppelin/IERC721MetadataUpgradeable.sol",
+    "contracts/_external/openzeppelin/IERC721ReceiverUpgradeable.sol",
+    "contracts/_external/uniswap/pool/IUniswapV3PoolDerivedState.sol",
+    "contracts/_external/uniswap/pool/IUniswapV3PoolOwnerActions.sol"
+  ],
+  "ABI": [
+    {
+      "name": "Approval",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "owner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "spender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Transfer",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "_nftVaultController",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract NftVaultController"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "_positionValuator",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract V3PositionValuator"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "_underlying",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract INonfungiblePositionManager"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "_underlyingOwners",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "_vaultController",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IVaultController"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "allowance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "owner",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "spender",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "approve",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "spender",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "balanceOf",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "vault",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "decimals",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "decreaseAllowance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "spender",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "subtractedValue",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "deposit",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "tokenId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "vaultId",
+          "type": "uint96",
+          "internalType": "uint96"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "depositedPositions",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "minter",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "increaseAllowance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "spender",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "addedValue",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "initialize",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "name_",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "symbol_",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "underlying_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "vaultController_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "nftVaultController_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "positionValuator_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "name",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "renounceOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "symbol",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "totalSupply",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "transfer",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "recipient",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "positionIndex",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferFrom",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

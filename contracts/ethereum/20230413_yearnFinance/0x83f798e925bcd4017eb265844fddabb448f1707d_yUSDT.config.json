@@ -1,0 +1,21 @@
+{
+  "ContractName": "yUSDT",
+  "CompilerVersion": "v0.5.12+commit.7709ece9",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "petersburg",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x83f798e925bcd4017eb265844fddabb448f1707d",
+  "fork_block": 17036774,
+  "slot_read": "skipped",
+  "source_files": [
+    "yUSDT.sol"
+  ],
+  "implementation_source_files": []
+}

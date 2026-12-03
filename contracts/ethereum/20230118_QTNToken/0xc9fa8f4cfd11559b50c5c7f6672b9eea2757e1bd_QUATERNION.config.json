@@ -1,0 +1,21 @@
+{
+  "ContractName": "QUATERNION",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xc9fa8f4cfd11559b50c5c7f6672b9eea2757e1bd",
+  "fork_block": 16430212,
+  "slot_read": "skipped",
+  "source_files": [
+    "QUATERNION.sol"
+  ],
+  "implementation_source_files": []
+}

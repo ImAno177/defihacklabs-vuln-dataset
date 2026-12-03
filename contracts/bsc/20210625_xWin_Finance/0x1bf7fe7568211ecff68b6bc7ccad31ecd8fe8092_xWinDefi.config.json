@@ -1,0 +1,21 @@
+{
+  "ContractName": "xWinDefi",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x1bf7fe7568211ecff68b6bc7ccad31ecd8fe8092",
+  "fork_block": 8589725,
+  "slot_read": "skipped",
+  "source_files": [
+    "xWinDefi.sol"
+  ],
+  "implementation_source_files": []
+}

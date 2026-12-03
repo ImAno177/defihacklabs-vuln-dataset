@@ -1,0 +1,21 @@
+{
+  "ContractName": "Liquidator",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xe65e970f065643ba80e5822edff483a1d75263e3",
+  "fork_block": 23165446,
+  "slot_read": "skipped",
+  "source_files": [
+    "Liquidator.sol"
+  ],
+  "implementation_source_files": []
+}

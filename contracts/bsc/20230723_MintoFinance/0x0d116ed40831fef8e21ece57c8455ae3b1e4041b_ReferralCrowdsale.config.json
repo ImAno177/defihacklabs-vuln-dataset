@@ -1,0 +1,1301 @@
+{
+  "ContractName": "ReferralCrowdsale",
+  "CompilerVersion": "v0.8.16+commit.07a7930e",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x0d116ed40831fef8e21ece57c8455ae3b1e4041b",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "7877390",
+  "verifiedAt": "2026-05-15T06:49:04Z",
+  "source_files": [
+    "ReferralCrowdsale.sol"
+  ],
+  "ABI": [
+    {
+      "name": "Initialized",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "version",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "uint8"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LinkDeactivated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "linkHash",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "linkFather",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "NewLinkCreated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "link",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "linkFather",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "fatherPercent",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "sonPercent",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "NewUserRegistered",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "newUser",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "father",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "link",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "PurchaseWithBonuses",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "linkHash",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "boughtAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "fatherBonus",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "fatherAddress",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "sonBonus",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "sonAddress",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "amountLeft",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleAdminChanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "previousAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "newAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleGranted",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleRevoked",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "AUTOFARM",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IStaking"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "BACKEND_ROLE",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "BTCMT",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "DEFAULT_ADMIN_ROLE",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "DENOMINATOR",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "MAX_ENABLED_LINKS",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "SIGNER_ROLE",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "STAKING",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IStakingOwn"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "addPaymentToken",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "availableTokensToBuy",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "linkHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "buyTokens",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "linkParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "linkHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "linkFather",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "linkSon",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "fatherPercent",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "linkSignature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct ReferralCrowdsale.LinkParameters"
+        },
+        {
+          "name": "purchaseParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "give",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "lockedPurchase",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "paymentToken",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "usdtAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "btcmtAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lockIndex",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expirationTime",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "buySignature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct ReferralCrowdsale.PurchaseParameters"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "changeDexStatus",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "changeLevels",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_levels",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "threshold",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "bonusPercent",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ReferralCrowdsale.LevelInfo[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "changeLockedConfig",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_config",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "weeksAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lockedPrice",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ReferralCrowdsale.LockedPurchaseConfig[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "changePairAddress",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_pair",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "changePrices",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_floorPrice",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_manualPrice",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "claimTokens",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "deactivateLink",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "linkHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "detailing",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "payAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "locked",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "lockIndex",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "linkHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "buyAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "bonus",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sum",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "dexInfo",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "pair",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "token0",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "token1",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "floorPrice",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "manualPrice",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "fatherStatistic",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "totalKids",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "btcmtKidBought",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "usdtKidSpent",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalBonuses",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getAllFatherLinkStatistic",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_father",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fatherBonus",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "activeLinks",
+          "type": "bytes32[]",
+          "internalType": "bytes32[]"
+        },
+        {
+          "name": "allLinks",
+          "type": "bytes32[]",
+          "internalType": "bytes32[]"
+        },
+        {
+          "name": "allLinkInfo",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "owner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "ownerPercent",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ReferralCrowdsale.LinkInfo[]"
+        },
+        {
+          "name": "allLinkStatistic",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "totalSons",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalSonsTwice",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalBought",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalBonuses",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ReferralCrowdsale.LinkStatistic[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getAllPaymentTokens",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address[]",
+          "internalType": "address[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getAmountToPay",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "receiveAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getFatherKids",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_father",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address[]",
+          "internalType": "address[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getLevels",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "threshold",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "bonusPercent",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ReferralCrowdsale.LevelInfo[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getLockedConfiguration",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "weeksAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lockedPrice",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ReferralCrowdsale.LockedPurchaseConfig[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPrice",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "payAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "locked",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "lockedIndex",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getRoleAdmin",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getUserBonusPercent",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getUserTotalStake",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "grantRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "hasRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "initialize",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_addresses",
+          "type": "address[7]",
+          "internalType": "address[7]"
+        },
+        {
+          "name": "_levels",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "threshold",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "bonusPercent",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ReferralCrowdsale.LevelInfo[]"
+        },
+        {
+          "name": "_prices",
+          "type": "uint256[2]",
+          "internalType": "uint256[2]"
+        },
+        {
+          "name": "_lockedConfig",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "weeksAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lockedPrice",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ReferralCrowdsale.LockedPurchaseConfig[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "kidStatistic",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "numOfPurchases",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sumOfPurchases",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sumOfBonuses",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "firstPurchaseDate",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "kids",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "registered",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "comeSecondTime",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "fatherLink",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "levels",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "threshold",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "bonusPercent",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "linkStatistic",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "totalSons",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalSonsTwice",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalBought",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalBonuses",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "links",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "owner",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "ownerPercent",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "lockedConfiguration",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weeksAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "lockedPrice",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "removePaymentToken",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "renounceRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "revokeRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "supportsInterface",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ]
+}

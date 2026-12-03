@@ -1,0 +1,28 @@
+{
+  "ContractName": "FirebirdReserveFund",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0xd01224268a0f2ff5659a14af96051701070a1211",
+  "Implementations": [
+    "0xd01224268a0f2ff5659a14af96051701070a1211"
+  ],
+  "implementation_at_hack": "0xd01224268a0f2ff5659a14af96051701070a1211",
+  "source_origin": "sourcify_partial",
+  "ProxyContractName": "UpgradableProxy",
+  "ProxyCompilerVersion": "v0.6.12+commit.27d51765",
+  "proxy_source_origin": "sourcify_full",
+  "chain": "polygon",
+  "chainId": 137,
+  "address": "0x5d53c9f5017198333c625840306d7544516618e4",
+  "fork_block": 48149137,
+  "slot_read": "ok",
+  "source_files": [
+    "contracts/UChildERC20Proxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/FirebirdReserveFund.sol"
+  ]
+}

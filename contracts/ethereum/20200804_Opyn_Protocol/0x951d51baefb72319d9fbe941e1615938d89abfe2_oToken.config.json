@@ -1,0 +1,21 @@
+{
+  "ContractName": "oToken",
+  "CompilerVersion": "v0.5.10+commit.5a6ea5b1",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "petersburg",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x951d51baefb72319d9fbe941e1615938d89abfe2",
+  "fork_block": 10592516,
+  "slot_read": "skipped",
+  "source_files": [
+    "oToken.sol"
+  ],
+  "implementation_source_files": []
+}

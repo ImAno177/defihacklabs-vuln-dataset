@@ -1,0 +1,12 @@
+{
+  "CompilerVersion": "v0.8.19+commit.c7dfd78e",
+  "ContractName": "FollowNFT",
+  "via-ir": true,
+  "optimize": true,
+  "ContractNames": [
+    "FollowNFT",
+    "LensHandles"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

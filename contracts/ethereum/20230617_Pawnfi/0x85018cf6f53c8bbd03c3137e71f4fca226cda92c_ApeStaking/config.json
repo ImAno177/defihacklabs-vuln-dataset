@@ -1,0 +1,1343 @@
+{
+  "ContractName": "ApeStaking",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x85018cf6f53c8bbd03c3137e71f4fca226cda92c",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "1396262",
+  "verifiedAt": "2024-08-08T13:04:17Z",
+  "source_files": [
+    "contracts/ApeStaking.sol",
+    "contracts/ApeStakingStorage.sol",
+    "contracts/interfaces/IApePool.sol",
+    "contracts/interfaces/INftGateway.sol",
+    "contracts/interfaces/ITokenLending.sol",
+    "contracts/interfaces/IApeCoinStaking.sol",
+    "contracts/interfaces/IPTokenApeStaking.sol",
+    "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/math/MathUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC721/IERC721Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/access/IAccessControlUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/introspection/IERC165Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC721/IERC721ReceiverUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-IERC20PermitUpgradeable.sol"
+  ],
+  "ABI": [
+    {
+      "name": "ClaimPairNft",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "mainTokenId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "bakcTokenId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "rewardAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ClaimSingleNft",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "rewardAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "DepositNftToStake",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftIds",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "iTokenAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "ptokenAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Initialized",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "version",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "uint8"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleAdminChanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "previousAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "newAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleGranted",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleRevoked",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "SetCollectRate",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "collectRate",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "StakePairNft",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "mainTokenId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "bakcTokenId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "StakeSingleNft",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "UnstakePairNft",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "mainTokenId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "bakcTokenId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "rewardAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "UnstakeSingleNft",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "rewardAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "WithdrawNftFromStake",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "iTokenAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "ptokenAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "DEFAULT_ADMIN_ROLE",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "apeCoin",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "apeCoinStaking",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "apePool",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "claimAndRestake",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "baycNfts",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "maycNfts",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "baycPairNfts",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "mainTokenId",
+              "type": "uint128",
+              "internalType": "uint128"
+            },
+            {
+              "name": "bakcTokenId",
+              "type": "uint128",
+              "internalType": "uint128"
+            }
+          ],
+          "internalType": "struct IApeCoinStaking.PairNft[]"
+        },
+        {
+          "name": "maycPairNfts",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "mainTokenId",
+              "type": "uint128",
+              "internalType": "uint128"
+            },
+            {
+              "name": "bakcTokenId",
+              "type": "uint128",
+              "internalType": "uint128"
+            }
+          ],
+          "internalType": "struct IApeCoinStaking.PairNft[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "claimApeCoin",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_nfts",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "_nftPairs",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "mainTokenId",
+              "type": "uint128",
+              "internalType": "uint128"
+            },
+            {
+              "name": "bakcTokenId",
+              "type": "uint128",
+              "internalType": "uint128"
+            }
+          ],
+          "internalType": "struct IApeCoinStaking.PairNft[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "depositAndBorrowApeAndStake",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "depositInfo",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "mainTokenIds",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "bakcTokenIds",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            }
+          ],
+          "internalType": "struct ApeStakingStorage.DepositInfo"
+        },
+        {
+          "name": "stakingInfo",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "nftAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "cashAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "borrowAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ApeStakingStorage.StakingInfo"
+        },
+        {
+          "name": "_nfts",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "tokenId",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "amount",
+              "type": "uint224",
+              "internalType": "uint224"
+            }
+          ],
+          "internalType": "struct IApeCoinStaking.SingleNft[]"
+        },
+        {
+          "name": "_nftPairs",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "mainTokenId",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "bakcTokenId",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "amount",
+              "type": "uint184",
+              "internalType": "uint184"
+            }
+          ],
+          "internalType": "struct IApeCoinStaking.PairNftDepositWithAmount[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "feeTo",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getRewardRatePerBlock",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "poolId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "addAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getRoleAdmin",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getStakeInfo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "poolId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "nftId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getStakeNftIds",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nftIds",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getUserHealth",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "totalIncome",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalPay",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getUserInfo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "collectRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "iTokenAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "pTokenAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "interestReward",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "stakeNftIds",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "depositNftIds",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "grantRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "hasRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "initialize",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "apePool_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "nftGateway_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "pawnToken_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "feeTo_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "stakingConfiguration_",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "addMinStakingRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "liquidateRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "borrowSafeRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "liquidatePawnAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "feeRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ApeStakingStorage.StakingConfiguration"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "nftGateway",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "onERC721Received",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "onStopStake",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "caller",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "nftIds",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "actionType",
+          "type": "uint8",
+          "internalType": "enum ApeStakingStorage.RewardAction"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "pawnToken",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "pbakcAddr",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "pbaycAddr",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "pmaycAddr",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "renounceRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "revokeRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setCollectRate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newCollectRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setFeeTo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newFeeTo",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setStakingConfiguration",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newStakingConfiguration",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "addMinStakingRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "liquidateRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "borrowSafeRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "liquidatePawnAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "feeRate",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct ApeStakingStorage.StakingConfiguration"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "stakingConfiguration",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "addMinStakingRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidateRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "borrowSafeRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidatePawnAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "feeRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "supportsInterface",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "unstakeAndRepay",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "userAddr",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "nftAssets",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "nftIds",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdraw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "baycTokenIds",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "maycTokenIds",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "bakcTokenIds",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawApeCoin",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "nftAsset",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_nfts",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "tokenId",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "amount",
+              "type": "uint224",
+              "internalType": "uint224"
+            }
+          ],
+          "internalType": "struct IApeCoinStaking.SingleNft[]"
+        },
+        {
+          "name": "_nftPairs",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "mainTokenId",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "bakcTokenId",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "amount",
+              "type": "uint184",
+              "internalType": "uint184"
+            },
+            {
+              "name": "isUncommit",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "internalType": "struct IApeCoinStaking.PairNftWithdrawWithAmount[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

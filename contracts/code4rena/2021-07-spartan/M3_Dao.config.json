@@ -1,0 +1,11 @@
+{
+  "CompilerVersion": "v0.8.3+commit.8d00100c",
+  "ContractName": "Dao",
+  "via-ir": false,
+  "optimize": true,
+  "ContractNames": [
+    "Dao"
+  ],
+  "Proxy": "0",
+  "Implementation": ""
+}

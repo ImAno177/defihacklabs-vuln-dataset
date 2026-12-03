@@ -1,0 +1,1726 @@
+{
+  "ContractName": "LimitOrderProtocol",
+  "CompilerVersion": "v0.8.10+commit.fc410830",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "base",
+  "chainId": 8453,
+  "address": "0xce8d7cd4ddb3fd50baae0cc59dbfd786a7f0e44e",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "exact_match",
+  "sourcify_matchId": "6026498",
+  "verifiedAt": "2025-02-07T02:03:44Z",
+  "source_files": [
+    "@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol",
+    "@chainlink/contracts/src/v0.8/interfaces/KeeperCompatibleInterface.sol",
+    "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/interfaces/IERC1271Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/cryptography/ECDSAUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/cryptography/SignatureCheckerUpgradeable.sol",
+    "@openzeppelin/contracts-upgradeable/utils/cryptography/draft-EIP712Upgradeable.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/draft-IERC20Permit.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/math/SafeCast.sol",
+    "contracts/LimitOrderProtocol.sol",
+    "contracts/OrderMixin.sol",
+    "contracts/OrderRFQMixin.sol",
+    "contracts/helpers/AmountCalculator.sol",
+    "contracts/helpers/ChainlinkCalculator.sol",
+    "contracts/helpers/NonceManager.sol",
+    "contracts/helpers/PredicateHelper.sol",
+    "contracts/interfaces/IDaiLikePermit.sol",
+    "contracts/interfaces/InteractiveNotificationReceiver.sol",
+    "contracts/libraries/ArgumentsDecoder.sol",
+    "contracts/libraries/Permitable.sol",
+    "contracts/libraries/RevertReasonParser.sol",
+    "contracts/libraries/UniversalERC20.sol"
+  ],
+  "ABI": [
+    {
+      "name": "SwapFailed",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "name": "NonceIncreased",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "maker",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newNonce",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OrderCanceled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "maker",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "remainingRaw",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OrderFilled",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "maker",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "remaining",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OrderFilledRFQ",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "makingAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Swap",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "from",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "path",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "amounts",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "fee",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "swapExtraData",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "UpdateOperator",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldOperator",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "newOperator",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "DOMAIN_SEPARATOR",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "LIMIT_ORDER_RFQ_TYPEHASH",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "LIMIT_ORDER_TYPEHASH",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "advanceNonce",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "and",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "targets",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "data",
+          "type": "bytes[]",
+          "internalType": "bytes[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "arbitraryStaticCall",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "batchSwap",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "swaps",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "from",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "path",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "amounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "fee",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "swapExtraData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "orderHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "internalType": "struct LimitOrderProtocol.SwapData[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "cancelOrder",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "takerAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "maker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "allowedSender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "makingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "takingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAssetData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "takerAssetData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "getMakerAmount",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "getTakerAmount",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "predicate",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "permit",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "interaction",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct OrderMixin.Order"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "cancelOrderRFQ",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderInfo",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "checkPredicate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "takerAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "maker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "allowedSender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "makingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "takingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAssetData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "takerAssetData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "getMakerAmount",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "getTakerAmount",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "predicate",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "permit",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "interaction",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct OrderMixin.Order"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "checkUpkeep",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upkeepNeeded",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "performData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "doublePrice",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "oracle1",
+          "type": "address",
+          "internalType": "contract AggregatorV3Interface"
+        },
+        {
+          "name": "oracle2",
+          "type": "address",
+          "internalType": "contract AggregatorV3Interface"
+        },
+        {
+          "name": "spread",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "eq",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "fillOrder",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "takerAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "maker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "allowedSender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "makingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "takingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAssetData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "takerAssetData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "getMakerAmount",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "getTakerAmount",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "predicate",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "permit",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "interaction",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct OrderMixin.Order"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "makingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "takingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "thresholdAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "fillOrderRFQ",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "info",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAsset",
+              "type": "address",
+              "internalType": "contract IERC20Upgradeable"
+            },
+            {
+              "name": "takerAsset",
+              "type": "address",
+              "internalType": "contract IERC20Upgradeable"
+            },
+            {
+              "name": "maker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "allowedSender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "makingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "takingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct OrderRFQMixin.OrderRFQ"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "makingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "takingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "fillOrderRFQTo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "info",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAsset",
+              "type": "address",
+              "internalType": "contract IERC20Upgradeable"
+            },
+            {
+              "name": "takerAsset",
+              "type": "address",
+              "internalType": "contract IERC20Upgradeable"
+            },
+            {
+              "name": "maker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "allowedSender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "makingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "takingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct OrderRFQMixin.OrderRFQ"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "makingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "takingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "fillOrderTo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "takerAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "maker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "allowedSender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "makingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "takingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAssetData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "takerAssetData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "getMakerAmount",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "getTakerAmount",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "predicate",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "permit",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "interaction",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct OrderMixin.Order"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "makingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "takingAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "thresholdAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "getMakerAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderMakerAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "orderTakerAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "swapTakerAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "getOOswap",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTakerAmount",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderMakerAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "orderTakerAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "swapMakerAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "name": "gt",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "hashOrder",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "order",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "salt",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "takerAsset",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "maker",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "allowedSender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "makingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "takingAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "makerAssetData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "takerAssetData",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "getMakerAmount",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "getTakerAmount",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "predicate",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "permit",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "interaction",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct OrderMixin.Order"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "hashUnmuteMsg",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "increaseNonce",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "initialize",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "invalidatorForOrderRFQ",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "maker",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "slot",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "lt",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "nonce",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "nonceEquals",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "makerAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "makerNonce",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "operators",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "or",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "targets",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "data",
+          "type": "bytes[]",
+          "internalType": "bytes[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "performUpkeep",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "performData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "remaining",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "remainingRaw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "remainingsRaw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "orderHashes",
+          "type": "bytes32[]",
+          "internalType": "bytes32[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "renounceOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setOOswap",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "ooswap",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "simulateCalls",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "targets",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "data",
+          "type": "bytes[]",
+          "internalType": "bytes[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "singlePrice",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "oracle",
+          "type": "address",
+          "internalType": "contract AggregatorV3Interface"
+        },
+        {
+          "name": "inverseAndSpread",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "swap",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "path",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "amounts",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "fee",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "swapExtraData",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "timestampBelow",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "time",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferTokens",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "from",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updateOperator",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_operator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "on",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "validSignature",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "orderHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ]
+}

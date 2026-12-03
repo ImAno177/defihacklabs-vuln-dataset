@@ -1,0 +1,29 @@
+{
+  "ContractName": "PumpToken",
+  "CompilerVersion": "v0.8.27+commit.40a35a09",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "blockscout",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x05641e33fd15baf819729df55500b07b82eb8e89",
+  "fork_block": 21529887,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/PumpToken.sol",
+    "contracts/imports/ABDKMath64x64.sol",
+    "contracts/imports/Context.sol",
+    "contracts/imports/ERC20.sol",
+    "contracts/imports/IERC20.sol",
+    "contracts/imports/Initializable.sol",
+    "contracts/imports/Ownable.sol",
+    "contracts/imports/SafeMath.sol",
+    "contracts/imports/Uniswap.sol"
+  ],
+  "implementation_source_files": []
+}

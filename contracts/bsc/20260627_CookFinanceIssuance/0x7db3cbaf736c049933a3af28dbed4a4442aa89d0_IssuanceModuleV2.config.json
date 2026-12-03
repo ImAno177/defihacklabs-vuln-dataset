@@ -1,0 +1,652 @@
+{
+  "ContractName": "IssuanceModuleV2",
+  "CompilerVersion": "v0.6.10+commit.00c0fcaf",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x7db3cbaf736c049933a3af28dbed4a4442aa89d0",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "28851421",
+  "verifiedAt": "2026-05-14T00:25:42Z",
+  "source_files": [
+    "IssuanceModuleV2.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_controller",
+          "type": "address",
+          "internalType": "contract IController"
+        },
+        {
+          "name": "_weth",
+          "type": "address",
+          "internalType": "contract IWETH"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "AssetExchangeExecutionParamUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_component",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_newExchangeName",
+          "type": "string",
+          "indexed": false,
+          "internalType": "string"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "AssetWrapExecutionParamUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_component",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_newWrapAdapterName",
+          "type": "string",
+          "indexed": false,
+          "internalType": "string"
+        },
+        {
+          "name": "_newUnderlyingToken",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "CKTokenIssued",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_ckToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_issuer",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "_to",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "_hookContract",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "_ckMintQuantity",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_issuedTokenReturned",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "CKTokenRedeemed",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_ckToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_redeemer",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "_to",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "_quantity",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ComponentExchanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_ckToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "contract ICKToken"
+        },
+        {
+          "name": "_sendToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_receiveToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_exchangeAdapter",
+          "type": "address",
+          "indexed": false,
+          "internalType": "contract IExchangeAdapter"
+        },
+        {
+          "name": "_totalSendAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_totalReceiveAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ComponentUnwrapped",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_ckToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "contract ICKToken"
+        },
+        {
+          "name": "_underlyingToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_wrappedToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_underlyingQuantity",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_wrappedQuantity",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_integrationName",
+          "type": "string",
+          "indexed": false,
+          "internalType": "string"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ComponentWrapped",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_ckToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "contract ICKToken"
+        },
+        {
+          "name": "_underlyingToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_wrappedToken",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "_underlyingQuantity",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_wrappedQuantity",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_integrationName",
+          "type": "string",
+          "indexed": false,
+          "internalType": "string"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "previousOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "controller",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IController"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "exchangeInfo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IERC20"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getRequiredComponentIssuanceUnits",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_ckToken",
+          "type": "address",
+          "internalType": "contract ICKToken"
+        },
+        {
+          "name": "_quantity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_isIssue",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "initialize",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_ckToken",
+          "type": "address",
+          "internalType": "contract ICKToken"
+        },
+        {
+          "name": "_preIssueHook",
+          "type": "address",
+          "internalType": "contract IManagerIssuanceHook"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "issueWithEther2",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_ckToken",
+          "type": "address",
+          "internalType": "contract ICKToken"
+        },
+        {
+          "name": "_minCkTokenRec",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_midTokens",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "_weightings",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "_to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_returnDust",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "issueWithSingleToken2",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_ckToken",
+          "type": "address",
+          "internalType": "contract ICKToken"
+        },
+        {
+          "name": "_issueToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_issueTokenQuantity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_minCkTokenRec",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_midTokens",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "_weightings",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "_to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_returnDust",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "managerIssuanceHook",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ICKToken"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IManagerIssuanceHook"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "owner",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "redeemToSingleToken",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_ckToken",
+          "type": "address",
+          "internalType": "contract ICKToken"
+        },
+        {
+          "name": "_ckTokenQuantity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_redeemToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_midTokens",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "_to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_minRedeemTokenToRec",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "removeModule",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "renounceOwnership",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setExchanges",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_components",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "_exchangeNames",
+          "type": "string[]",
+          "internalType": "string[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setWrapAdapters",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_components",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "_wrapAdapterNames",
+          "type": "string[]",
+          "internalType": "string[]"
+        },
+        {
+          "name": "_underlyingTokens",
+          "type": "address[]",
+          "internalType": "address[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "transferOwnership",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newOwner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "weth",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IWETH"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "wrapInfo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IERC20"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wrapAdapterName",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "underlyingToken",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ]
+}

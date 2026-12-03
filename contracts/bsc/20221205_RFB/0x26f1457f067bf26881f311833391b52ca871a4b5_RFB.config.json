@@ -1,0 +1,21 @@
+{
+  "ContractName": "RFB",
+  "CompilerVersion": "v0.8.16+commit.07a7930e",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x26f1457f067bf26881f311833391b52ca871a4b5",
+  "fork_block": 23649423,
+  "slot_read": "skipped",
+  "source_files": [
+    "RFB.sol"
+  ],
+  "implementation_source_files": []
+}

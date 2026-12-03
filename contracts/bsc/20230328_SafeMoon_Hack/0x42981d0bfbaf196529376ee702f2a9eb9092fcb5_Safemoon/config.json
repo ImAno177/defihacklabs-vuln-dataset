@@ -1,0 +1,28 @@
+{
+  "ContractName": "Safemoon",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x8e7877fe58bc2a979692862df9e84e1bf7ec94ae",
+  "Implementations": [
+    "0xa35aae8d40da30bd4b524ae105c27430340b3618"
+  ],
+  "implementation_at_hack": "0x8e7877fe58bc2a979692862df9e84e1bf7ec94ae",
+  "source_origin": "sourcify_partial",
+  "implementation_latest": "0xa35aae8d40da30bd4b524ae105c27430340b3618",
+  "ProxyContractName": "TransparentUpgradeableProxy",
+  "ProxyCompilerVersion": "v0.6.12+commit.27d51765",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x42981d0bfbaf196529376ee702f2a9eb9092fcb5",
+  "fork_block": 26854757,
+  "slot_read": "ok",
+  "source_files": [
+    "TransparentUpgradeableProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/Safemoon.sol"
+  ]
+}

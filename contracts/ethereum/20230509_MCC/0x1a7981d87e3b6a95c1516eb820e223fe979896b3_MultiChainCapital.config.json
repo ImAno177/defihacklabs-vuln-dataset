@@ -1,0 +1,21 @@
+{
+  "ContractName": "MultiChainCapital",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x1a7981d87e3b6a95c1516eb820e223fe979896b3",
+  "fork_block": null,
+  "slot_read": "skipped",
+  "source_files": [
+    "MChain/multichain.sol"
+  ],
+  "implementation_source_files": []
+}

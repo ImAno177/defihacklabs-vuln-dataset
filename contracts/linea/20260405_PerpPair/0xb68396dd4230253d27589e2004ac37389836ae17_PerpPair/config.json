@@ -1,0 +1,1796 @@
+{
+  "ContractName": "PerpPair",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "OptimizationUsed": "1",
+  "Runs": "1",
+  "EVMVersion": "prague",
+  "optimize": true,
+  "via-ir": true,
+  "chain": "linea",
+  "chainId": 59144,
+  "address": "0xb68396dd4230253d27589e2004ac37389836ae17",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "40906501",
+  "verifiedAt": "2026-07-10T14:26:18Z",
+  "source_files": [
+    "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+    "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+    "lib/openzeppelin-contracts/contracts/metatx/ERC2771Context.sol",
+    "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "lib/openzeppelin-contracts/contracts/utils/Panic.sol",
+    "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol",
+    "lib/openzeppelin-contracts/contracts/utils/TransientSlot.sol",
+    "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+    "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+    "lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol",
+    "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+    "src/CL_oracle_middleware/interfaces/IOracleMiddleware.sol",
+    "src/PerpPair.sol",
+    "src/interfaces/IPerpPair.sol",
+    "src/interfaces/IVault.sol",
+    "src/manager/FeeManager.sol",
+    "src/perpModules/internalPerpLogic.sol",
+    "src/perpModules/perpAutoClose.sol",
+    "src/perpModules/perpConfig.sol",
+    "src/perpModules/perpFunding.sol",
+    "src/perpModules/perpLiquidation.sol",
+    "src/perpModules/perpLiquidity.sol",
+    "src/perpModules/perpTrade.sol",
+    "src/storage/PerpStorage.sol",
+    "src/util/CurveMath.sol",
+    "src/util/MatrixMath.sol",
+    "src/util/UtilMath.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "_oracle",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_vault",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_multiCallManager",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_MMR",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_tickerAssetCurrency",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "_feeFrontend",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "_feeLP",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "_feeProtocolAddr",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_tradingFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_flatTradingFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_emaParam",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "AccessControlBadConfirmation",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "AccessControlUnauthorizedAccount",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "neededRole",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "SafeCastOverflowedIntToUint",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "int256",
+          "internalType": "int256"
+        }
+      ]
+    },
+    {
+      "name": "SafeCastOverflowedUintToInt",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "ClosedPosition",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "pnl",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "pnlSign",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "EnabledAutoClose",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "profitTh",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "lossTh",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ExecutedTrade",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "direction",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        },
+        {
+          "name": "tradeSize",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "tradeReturn",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "currentPrice",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "leverage",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LiquidatedUser",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "liquidator",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "fraction",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidationFee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "positionSize",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "currentPrice",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "deltaPnl",
+          "type": "int256",
+          "indexed": false,
+          "internalType": "int256"
+        },
+        {
+          "name": "liquidationDirection",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LiquidityMoved",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "liquidityStable",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidityAsset",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "fee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "added",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "LockedParameterUpdate",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "paramLockedUntil",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_MMR",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_tradingFee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_flatTradingFee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_feeLP",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_liquidityMinFee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_liquidityMaxFee",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_liquidityFeeK",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_fundingC",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_clampParams",
+          "type": "tuple",
+          "indexed": false,
+          "components": [
+            {
+              "name": "minFR",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "maxFR",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "offset",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct UtilMath.ClampParameters"
+        },
+        {
+          "name": "_paramTimeLock",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_minimumTradeSize",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ParametersUpdated",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "_oracle",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "_feeFrontend",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_feeProtocolAddr",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "_insuranceFundCap",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_maxLeverage",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "_liquidationDiscount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RealizedPnL",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "pnl",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "pnlSign",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleAdminChanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "previousAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "newAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleGranted",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleRevoked",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "DEFAULT_ADMIN_ROLE",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "MMR",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "ReadFees",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tradingFee_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "flatTradingFee_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "autoCloseFee_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidityMinFee_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidityMaxFee_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidityFeeK_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidationDiscount_",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "ReadFundingParameters",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "fundingC_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "fundingInterval_",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "ReadInsuranceFund",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "insFund_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "insFundSign_",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "ReadParameters",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "vault_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "oracle_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "minimumTradeSize_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minimumLiquidityMovement_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "feeFrontend_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "feeLP_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "insuranceFundCap_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "tickerAssetCurrency_",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "_computeFundingFee",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_fundingRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_fundingRateSign",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "localFundingFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "localFundingFeeSign",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "addLiquidity",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "liquidityStable",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidityAsset",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxFeeValue",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "unverifiedReport",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "autoCloseUserPosition",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "frontendAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "unverifiedReport",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "autoCloseUsersData",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "authorized",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "profitTh",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "lossTh",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxSlippage",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxLiqFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "calcPnL",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "price",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "closeAndWithdraw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "maxSlippage",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxLiqFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "frontendAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "unverifiedReport",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "computeFundingFee",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "localFundingFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "localFundingFeeSign",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "computeFundingRate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "curveParameters",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "shortCurveParameterA",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "shortCurveParameterB",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "longCurveParameterA",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "longCurveParameterB",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "lastCurveUpdate",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "curveUpdateInterval",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "lastTradeDirection",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "lastValidatedPrice",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "disableAutoClose",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "enableAutoClose",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "profitTh",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "lossTh",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxSlippage",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxLiqFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "fundingRate",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "fundingRateSign",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getCollateral",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getLpLiquidityBalance",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lpStableBalance",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "lpAssetBalance",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getPrice",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getRoleAdmin",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "globalLiquidityAsset",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "globalLiquidityStable",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "grantRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "hasRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "isTrustedForwarder",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "forwarder",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "lastOperationTimestamp",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "liquidate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "liquidatedPositionSize",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "unverifiedReport",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "liquidityPosition",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "initialStableBalance",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "initialAssetBalance",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "debtStable",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "debtAsset",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "maxLpLeverage",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "prepareTimeLockedParameters",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_MMR",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_tradingFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_flatTradingFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_feeLP",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_liquidityMinFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_liquidityMaxFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_liquidityFeeK",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_fundingC",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_clampParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "minFR",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "maxFR",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "offset",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct UtilMath.ClampParameters"
+        },
+        {
+          "name": "_paramTimeLock",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_minimumTradeSize",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "realizePnL",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "unverifiedReport",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "removeLiquidity",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "liquidityStableToRemove",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "liquidityAssetToRemove",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxFeeValue",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "unverifiedReport",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "renounceRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "callerConfirmation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "revokeRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setTimeLockedParameters",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_MMR",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_tradingFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_flatTradingFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_feeLP",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_liquidityMinFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_liquidityMaxFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_liquidityFeeK",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_fundingC",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_clampParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "minFR",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "maxFR",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "offset",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct UtilMath.ClampParameters"
+        },
+        {
+          "name": "_paramTimeLock",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_minimumTradeSize",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setUnguardedParameters",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_oracle",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_feeFrontend",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "_feeProtocolAddr",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_insuranceFundCap",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_maxLeverage",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "_liquidationDiscount",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "_maxLpLeverage",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "_slipLiquidationTh",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "supportsInterface",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "totalTraderExposure",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "totalTraderExposureSign",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "trade",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "direction",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "size",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minTradeReturn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "initialGuess",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "frontendAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "leverage",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "unverifiedReport",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "trustedForwarder",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "updateFG",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "unverifiedReport",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "userVirtualTraderPosition",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "balanceStable",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "balanceAsset",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "debtStable",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "debtAsset",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "fundingFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "fundingFeeSign",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "initialFundingRate",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "initialFundingRateSign",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ]
+}

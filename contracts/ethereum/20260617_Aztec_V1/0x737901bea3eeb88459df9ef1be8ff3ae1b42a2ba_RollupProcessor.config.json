@@ -1,0 +1,10 @@
+{
+  "ContractName": "RollupProcessor",
+  "CompilerVersion": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "source_origin": "smart_contract_sanctuary",
+  "sanctuary_files": [
+    "contracts/mainnet/73/737901bea3eeb88459df9ef1be8ff3ae1b42a2ba_RollupProcessor.sol"
+  ]
+}

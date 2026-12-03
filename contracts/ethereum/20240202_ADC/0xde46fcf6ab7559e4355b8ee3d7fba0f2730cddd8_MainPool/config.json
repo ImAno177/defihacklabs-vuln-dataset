@@ -1,0 +1,23 @@
+{
+  "ContractName": "MainPool",
+  "CompilerVersion": "v0.5.7+commit.6da8b019",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "petersburg",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xde46fcf6ab7559e4355b8ee3d7fba0f2730cddd8",
+  "fork_block": 19138640,
+  "slot_read": "skipped",
+  "source_files": [
+    "MainPool.sol",
+    "SafeMath.sol",
+    "AddrMInterface.sol"
+  ],
+  "implementation_source_files": []
+}

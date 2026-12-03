@@ -1,0 +1,21 @@
+{
+  "ContractName": "LaEeb",
+  "CompilerVersion": "v0.8.7+commit.e28d00a7",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0xa2b8a15a07385ea933088c6bcbb38b84c1051a58",
+  "fork_block": 33053187,
+  "slot_read": "skipped",
+  "source_files": [
+    "LaEeb.sol"
+  ],
+  "implementation_source_files": []
+}

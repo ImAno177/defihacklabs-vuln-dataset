@@ -1,0 +1,10 @@
+{
+  "ContractName": "VOWToken",
+  "CompilerVersion": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "source_origin": "smart_contract_sanctuary",
+  "sanctuary_files": [
+    "contracts/mainnet/1b/1BBf25e71EC48B84d773809B4bA55B6F4bE946Fb_VOWToken.sol"
+  ]
+}

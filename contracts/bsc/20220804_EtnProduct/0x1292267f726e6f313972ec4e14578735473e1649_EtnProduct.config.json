@@ -1,0 +1,21 @@
+{
+  "ContractName": "EtnProduct",
+  "CompilerVersion": "v0.8.1+commit.df193b15",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x1292267f726e6f313972ec4e14578735473e1649",
+  "fork_block": 20147974,
+  "slot_read": "skipped",
+  "source_files": [
+    "EtnProduct.sol"
+  ],
+  "implementation_source_files": []
+}

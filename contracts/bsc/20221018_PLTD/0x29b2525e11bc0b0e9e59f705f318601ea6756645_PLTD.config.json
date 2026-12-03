@@ -1,0 +1,21 @@
+{
+  "ContractName": "PLTD",
+  "CompilerVersion": "v0.8.7+commit.e28d00a7",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_partial",
+  "chain": "bsc",
+  "chainId": 56,
+  "address": "0x29b2525e11bc0b0e9e59f705f318601ea6756645",
+  "fork_block": 22252045,
+  "slot_read": "skipped",
+  "source_files": [
+    "PLTD.sol"
+  ],
+  "implementation_source_files": []
+}

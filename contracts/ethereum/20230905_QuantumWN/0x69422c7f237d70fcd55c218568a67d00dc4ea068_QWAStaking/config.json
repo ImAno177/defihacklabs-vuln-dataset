@@ -1,0 +1,27 @@
+{
+  "ContractName": "QWAStaking",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "paris",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x69422c7f237d70fcd55c218568a67d00dc4ea068",
+  "fork_block": 18070348,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/Staking.sol",
+    "contracts/interface/IsQWA.sol",
+    "contracts/interface/IDistributor.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol"
+  ],
+  "implementation_source_files": []
+}

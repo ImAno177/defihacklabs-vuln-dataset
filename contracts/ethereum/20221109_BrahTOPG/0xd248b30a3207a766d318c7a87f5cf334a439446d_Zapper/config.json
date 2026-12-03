@@ -1,0 +1,29 @@
+{
+  "ContractName": "Zapper",
+  "CompilerVersion": "v0.8.13+commit.abaa5c0e",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "implementation_at_hack": "",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0xd248b30a3207a766d318c7a87f5cf334a439446d",
+  "fork_block": 15933794,
+  "slot_read": "skipped",
+  "source_files": [
+    "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "src/interfaces/IVault.sol",
+    "lib/openzeppelin-contracts/contracts/security/ReentrancyGuard.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/draft-IERC20Permit.sol",
+    "src/Zapper.sol",
+    "src/interfaces/IBatcher.sol"
+  ],
+  "implementation_source_files": []
+}

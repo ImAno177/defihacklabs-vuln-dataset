@@ -1,0 +1,1874 @@
+{
+  "ContractName": "PegaBallV1Implementation",
+  "CompilerVersion": "v0.8.20+commit.a1b79de6",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "london",
+  "optimize": true,
+  "via-ir": false,
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x29003dd6b9970ad658314fffb61e42f352c41630",
+  "Proxy": "0",
+  "Implementation": "",
+  "Implementations": [],
+  "proxyType": null,
+  "source_provider": "sourcify",
+  "sourcify_match": "match",
+  "sourcify_matchId": "2270440",
+  "verifiedAt": "2024-08-08T14:58:15Z",
+  "source_files": [
+    "PegaBallV1Implementation.sol"
+  ],
+  "ABI": [
+    {
+      "type": "constructor",
+      "inputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "AccessControlBadConfirmation",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "AccessControlUnauthorizedAccount",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "neededRole",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "name": "AddressEmptyCode",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "AlreadyClaimed",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "gameId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "CanNotBeZeroAddress",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ClaimerCanNotBeVendor",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "DrawDateNotMatching",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "DrawHasNotHappenedYet",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ERC1967InvalidImplementation",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "implementation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "name": "ERC1967NonPayable",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "FailedInnerCall",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InsufficientBalance",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InteractionNotAllowedWhenLocked",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidDateTime",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidDrawDate",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ]
+    },
+    {
+      "name": "InvalidFeeError",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ]
+    },
+    {
+      "name": "InvalidInitialization",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidPrizeTierInformation",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "InvalidTicketOwner",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "IsAVendor",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotAVendor",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotAWinner",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotInTheWhitelist",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotInitializing",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "NotYetExpired",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "TicketIsExpired",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "UUPSUnauthorizedCallContext",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "UUPSUnsupportedProxiableUUID",
+      "type": "error",
+      "inputs": [
+        {
+          "name": "slot",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "name": "VendorAlreadyRegistered",
+      "type": "error",
+      "inputs": []
+    },
+    {
+      "name": "BuyGames",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "ticketOwner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "ticketType",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "drawDate",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "gameIdStart",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "gameIdEnd",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "ticketId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "boughtDate",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "CapsAdjusted",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "updatedBy",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newTwentyMillion",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "newOneMillion",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ChangedGamePrice",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "updatedBy",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "oldPrice",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "newPrice",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ChangedTax",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "grandPrize",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "otherPrize",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "buy",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "precision",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "ChangedWallets",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldWallet",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newWallet",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Claims",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "claimer",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "ticketAmount",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalAmount",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Draw",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "drawDate",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "winningNumbers",
+          "type": "tuple",
+          "indexed": false,
+          "components": [
+            {
+              "name": "ball1",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "ball2",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "ball3",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "ball4",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "ball5",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "ball6",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ],
+          "internalType": "struct LotteryNumbers"
+        },
+        {
+          "name": "id",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalRewards",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "prizePoolSnapshot",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Initialized",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "version",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Locked",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "caller",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RecordedOwnership",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "gameOwners",
+          "type": "tuple[]",
+          "indexed": false,
+          "components": [
+            {
+              "name": "gameOwner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct GameOwnership[]"
+        },
+        {
+          "name": "ticketId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalAmount",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "drawDate",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleAdminChanged",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "previousAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "newAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleGranted",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "RoleRevoked",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "UnLocked",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "UpdateVendorReceiver",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "oldReceiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newReceiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Upgraded",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "implementation",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "VendorRegistered",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "registrant",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "referrer",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "receiver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "timerEnd",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "Withdraw",
+      "type": "event",
+      "inputs": [
+        {
+          "name": "assetType",
+          "type": "string",
+          "indexed": true,
+          "internalType": "string"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "name": "DEFAULT_ADMIN_ROLE",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "UPGRADER_ROLE",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "UPGRADE_INTERFACE_VERSION",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "buyGames",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "buyGamesFrom",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "buyGamesFrom",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_gameOwners",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "gameOwner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct GameOwnership[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "claims",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_claimInfo",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "ticketId",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "gameId",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tier",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "hashedMessage",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ],
+          "internalType": "struct ClaimInfo[]"
+        },
+        {
+          "name": "_date",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "month",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "day",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "year",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct DateType"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "draw",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_date",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "month",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "day",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "year",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct DateType"
+        },
+        {
+          "name": "ball",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "ball1",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "ball2",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "ball3",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "ball4",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "ball5",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "ball6",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ],
+          "internalType": "struct LotteryNumbers"
+        },
+        {
+          "name": "_winnerCount",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "tier1",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tier2",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tier3",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tier4",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tier5",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tier6",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct WinnersPerTier"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "gamePrice",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getDrawResult",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_date",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "month",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "day",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "year",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct DateType"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_drawResult",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "id",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "prizePoolSnapshot",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "vendorTotalSnapshot",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalRewardSnapshot",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "totalPlatformTaxSnapshot",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "game",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "ball1",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "ball2",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "ball3",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "ball4",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "ball5",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "ball6",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                }
+              ],
+              "internalType": "struct LotteryNumbers"
+            }
+          ],
+          "internalType": "struct DrawResult"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getRewardPool",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_date",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "month",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "day",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "year",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct DateType"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "_total",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_pool",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getRoleAdmin",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTicketInfo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_ticketId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "ticketType",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "from",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "to",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "drawDate",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "ticketOwner",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "internalType": "struct Ticket"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTicketOwner",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_ticketId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_gameId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getTotalGamesByDrawDate",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_date",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "month",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "day",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "year",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct DateType"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getVendorInfo",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "vendorAddress",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "referrer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "receiver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "isVendor",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "timer",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct VendorInfo"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "getWhitelistStatusOf",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "whitelistMode",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "whitelistStatus",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "grantRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "hasRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "initialize",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_PLATFORM_WALLET",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_DRAW_WALLET",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_tax",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "buy",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "grandPrize",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "otherPrize",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "precision",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct Tax"
+        },
+        {
+          "name": "_gamePrice",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "lockBuying",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_hours",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_minutes",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_seconds",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "lockClaiming",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_hours",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_minutes",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_seconds",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "lockInteraction",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_hours",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_minutes",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_seconds",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "nextDrawDate",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "platformPool",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "platformWallet",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "prizePool",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "proxiableUUID",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "renounceRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "callerConfirmation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "revokeRole",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setAllTax",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_taxFees",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "buy",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "grandPrize",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "otherPrize",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "precision",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct Tax"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setGamePrice",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newPrice",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "setWallets",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "platform",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "supportsInterface",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "taxFees",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "buy",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "grandPrize",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "otherPrize",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "precision",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct Tax"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "toggleWhitelistFor",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "accounts",
+          "type": "address[]",
+          "internalType": "address[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "toggleWhitelistMode",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "totalGames",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "unLockBuying",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "unLockClaiming",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "unLockInteraction",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "updateVendorReceiverWallet",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newReceiverWallet",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "upgradeToAndCall",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "newImplementation",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "payable"
+    },
+    {
+      "name": "vendorPool",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "vendorRegistration",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_referrer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_receiverWallet",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "version",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "name": "withdrawExpiredRewards",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "_date",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "month",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "day",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "year",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "internalType": "struct DateType"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawPlatform",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "name": "withdrawVendor",
+      "type": "function",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}
