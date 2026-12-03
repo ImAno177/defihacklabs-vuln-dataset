@@ -1,0 +1,61 @@
+{
+  "incident": "20240610_UwULend",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x2409af0251dcb89ee3dee572629291f9b087c668",
+      "kind": "vulnerable_code",
+      "evidence": "uwuLendPool::borrow() (lines 1797, 2354, 3888, 4372, 4951) and deposit()/setUserUseReserveAsCollateral() rely on manipulated spot/Curve-pool oracle prices from uwuPriceOracle / 0x9Bc6333081266E55D88942e277FC809b485698b9::getAssetPrice(sUSDE), allowing the attacker to over-borrow sUSDE and WETH and net 811.5025 WETH."
+    },
+    {
+      "address": "0x9bc6333081266e55d88942e277fc809b485698b9",
+      "kind": "vulnerable_code",
+      "evidence": "sUSDE price oracle staticcalled by uwuPriceOracle::getAssetPrice(sUSDE) (lines 446, 1101, 1572, 1802) computes sUSDE price from manipulable Curve pools (USDecrvUSDPool, USDeDAIPool, FRAXUSDePool, GHOUSDePool, USDCUSDePool)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x2409af0251dcb89ee3dee572629291f9b087c668",
+      "function": "borrow(address,uint256,uint256,uint16,address)",
+      "evidence": "Called at lines 1797, 2354, 3888, 4372, 4951 to borrow sUSDE and WETH using manipulated sUSDE oracle valuations."
+    },
+    {
+      "address": "0x2409af0251dcb89ee3dee572629291f9b087c668",
+      "function": "deposit(address,uint256,address,uint16)",
+      "evidence": "Called at lines 1305, 1365, 1423, 1513, 2071, etc. to supply collateral before and between price manipulations."
+    },
+    {
+      "address": "0x2409af0251dcb89ee3dee572629291f9b087c668",
+      "function": "setUserUseReserveAsCollateral(address,bool)",
+      "evidence": "Called at line 1479 to disable sUSDE as collateral."
+    },
+    {
+      "address": "0x9bc6333081266e55d88942e277fc809b485698b9",
+      "function": "getAssetPrice(address)",
+      "evidence": "Staticcalled via uwuPriceOracle at lines 446, 1101, 1572, 1802; returns manipulated sUSDE price."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x2409af0251dcb89ee3dee572629291f9b087c668",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "deposit(address,uint256,address,uint16)",
+        "setUserUseReserveAsCollateral(address,bool)",
+        "borrow(address,uint256,uint256,uint16,address)",
+        "getUserAccountData(address)",
+        "getReserveNormalizedIncome(address)",
+        "getReserveNormalizedVariableDebt(address)"
+      ],
+      "evidence": "uwuLendPool (InitializableImmutableAdminUpgradeabilityProxy) is the UwULend LendingPool whose borrow() (lines 1797, 2354, 3888, 4372, 4951) and collateral checks used the manipulated sUSDE price oracle, netting the attacker 811.5025 WETH."
+    }
+  ],
+  "notes": "Initial cached run failed due to an RPC timeout; --force rerun passed cleanly in 81.33s. The sUSDE oracle (0x9bc6333081266e55d88942e277fc809b485698b9) is not among the batch candidates."
+}

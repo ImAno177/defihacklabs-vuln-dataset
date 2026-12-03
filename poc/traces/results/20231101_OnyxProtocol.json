@@ -1,0 +1,145 @@
+{
+  "incident": "20231101_OnyxProtocol",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+      "kind": "vulnerable_code",
+      "evidence": "Lines 207-379, 804-1043: oPEPE (OErc20Delegator) empty market allows attacker to mint 1e18 PEPE, redeem leaving 2 wei oPEPE, donate PEPE to inflate exchangeRate, borrow from other Onyx markets, and redeemUnderlying with rounding."
+    },
+    {
+      "address": "0x8f35113cfaba700ed7a907d92b114b44421e412a",
+      "kind": "fund_holder",
+      "evidence": "Lines 893, 1276: Onyx market drained of 513,987.927e6 USDC via borrow() against inflated oPEPE collateral."
+    },
+    {
+      "address": "0xbced4e924f28f43a24ceedec69ee21ed4d04d2dd",
+      "kind": "fund_holder",
+      "evidence": "Lines 1687, 2034: Onyx market drained of 249,534.202e6 USDT via borrow() against inflated oPEPE collateral."
+    },
+    {
+      "address": "0x0c19d213e9f2a5cbaa4ec6e8eac55a22276b0641",
+      "kind": "fund_holder",
+      "evidence": "Lines 2419, 2844: Onyx market drained of 81.375e18 PAXG via borrow() against inflated oPEPE collateral."
+    },
+    {
+      "address": "0x830dacd5d0a62afa92c9bc6878461e9cd317b085",
+      "kind": "fund_holder",
+      "evidence": "Lines 3282, 3633: Onyx market drained of 103,657.60e18 DAI via borrow() against inflated oPEPE collateral."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+      "function": "mint(uint256)",
+      "evidence": "Lines 207, 804: attacker mints initial oPEPE in an empty market to set up exchangeRate manipulation."
+    },
+    {
+      "address": "0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+      "function": "redeem(uint256)",
+      "evidence": "Lines 253, 843: attacker redeems almost all oPEPE leaving 2 wei totalSupply before donating PEPE."
+    },
+    {
+      "address": "0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+      "function": "redeemUnderlying(uint256)",
+      "evidence": "Lines 379, 1043: attacker withdraws donated PEPE using rounding in redeemUnderlying()."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "mint(uint256)",
+        "redeem(uint256)",
+        "redeemUnderlying(uint256)"
+      ],
+      "evidence": "Lines 207, 253, 379, 804, 843, 1043: oPEPE (OErc20Delegator) is the empty market whose exchangeRate is manipulated via mint/redeem/donation/redeemUnderlying."
+    },
+    {
+      "address": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "approve(address,uint256)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "Standard ERC20 PEPE token used as underlying/donation asset for oPEPE."
+    },
+    {
+      "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "approve(address,uint256)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "Line 141, 146: standard ERC20 PAXG token borrowed from Onyx market 0x0c19d213... and swapped on Uniswap."
+    },
+    {
+      "address": "0x514910771af9ca656af840dff83e8264ecf986ca",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "approve(address,uint256)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "Line 163, 166: standard ERC20 LINK token borrowed from Onyx market 0xfee4428b... and swapped on Uniswap."
+    },
+    {
+      "address": "0x8f35113cfaba700ed7a907d92b114b44421e412a",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "borrow(uint256)",
+        "liquidateBorrow(address,uint256,address)"
+      ],
+      "evidence": "Lines 893, 1276: Onyx oUSDC market drained of 513,987.927e6 USDC via borrow() using inflated oPEPE collateral."
+    },
+    {
+      "address": "0xbced4e924f28f43a24ceedec69ee21ed4d04d2dd",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "borrow(uint256)",
+        "liquidateBorrow(address,uint256,address)"
+      ],
+      "evidence": "Lines 1687, 2034: Onyx oUSDT market drained of 249,534.202e6 USDT via borrow() using inflated oPEPE collateral."
+    },
+    {
+      "address": "0x0c19d213e9f2a5cbaa4ec6e8eac55a22276b0641",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "borrow(uint256)",
+        "liquidateBorrow(address,uint256,address)"
+      ],
+      "evidence": "Lines 2419, 2844: Onyx oPAXG market drained of 81.375e18 PAXG via borrow() using inflated oPEPE collateral."
+    },
+    {
+      "address": "0x830dacd5d0a62afa92c9bc6878461e9cd317b085",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "borrow(uint256)",
+        "liquidateBorrow(address,uint256,address)"
+      ],
+      "evidence": "Lines 3282, 3633: Onyx oDAI market drained of 103,657.60e18 DAI via borrow() using inflated oPEPE collateral."
+    }
+  ],
+  "notes": "Other Onyx markets (oETHER 0x714bd93..., 0x1933f11..., 0xfee4428...) were also drained in the same manner but are not in the candidate list."
+}

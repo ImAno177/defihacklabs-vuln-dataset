@@ -1,0 +1,42 @@
+{
+  "incident": "20220309_Fantasm_Finance",
+  "agent": "agy-h1",
+  "chain": "fantom",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x880672ab1d46d987e5d663fc7476cd8df3c9f937",
+      "kind": "vulnerable_code",
+      "evidence": "Fantasm Pool contract; attacker called mint(100000000000000000000, 1) with 0 FTM (line 89, ftmIn: 0 in Mint event at line 117) and then collect() (line 121) to mint 27,808.38 xFTM (27808380491957617661247 wei) without supplying FTM."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x880672ab1d46d987e5d663fc7476cd8df3c9f937",
+      "function": "mint(uint256,uint256)",
+      "evidence": "Called at line 89 with _fantasmIn=1e20, _minXftmOut=1 and msg.value=0; emitted Mint with ftmIn=0 and amount=27808380491957617661247 (line 117)."
+    },
+    {
+      "address": "0x880672ab1d46d987e5d663fc7476cd8df3c9f937",
+      "function": "collect()",
+      "evidence": "Called at line 121 after vm.roll to claim the minted 27808380491957617661247 xFTM (line 122)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x880672ab1d46d987e5d663fc7476cd8df3c9f937",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "mint(uint256,uint256)",
+        "collect()"
+      ],
+      "evidence": "Fantasm Pool contract whose mint(uint256,uint256) failed to enforce FTM input (ftmIn: 0 at line 117), allowing attacker to mint and collect() 27808380491957617661247 xFTM (lines 89-128)."
+    }
+  ],
+  "notes": ""
+}

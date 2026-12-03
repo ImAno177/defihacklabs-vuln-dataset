@@ -1,0 +1,67 @@
+{
+  "incident": "20211015_Indexed_Finance",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xfa6de2697d59e88ed7fc4dfe5a33dac43565ea41",
+      "kind": "both",
+      "evidence": "DEFI5 IndexPool proxy (impl 0x5bd628141c62a901e0a83e630ce5fafa95bbdee4). Attacker reindexes, dumps tokens via swapExactAmountIn x34, joinswapExternAmountIn x27, gulp(SUSHI) at log line 1878 (assigns weight from the inflated gulp balance), then exitPool x3 (lines 1896/2135/2353) which is the drain. Auto-tool lists this address as net outflow of UNI/AAVE/MKR/COMP/SNX/CRV."
+    },
+    {
+      "address": "0xf00a38376c8668fc1f3cd3daeef42e0e44a7fcdb",
+      "kind": "vulnerable_code",
+      "evidence": "MarketCapSqrtController proxy (impl 0x120c6956d292b800a835cb935c9dd326bdb4e011). Direct attacker calls reindexPool(DEFI5) at line 320 (delegatecall then DEFI5.reindexTokens) and updateMinimumBalance(DEFI5, SUSHI) at line 1477, which calls DEFI5.setMinimumBalance and is required to make gulp initialize SUSHI at attacker-chosen balance."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xf00a38376c8668fc1f3cd3daeef42e0e44a7fcdb",
+      "function": "reindexPool(address)",
+      "evidence": "Line 320; delegatecall impl 0x120c6956... then DEFI5.reindexTokens with new denorm weights."
+    },
+    {
+      "address": "0xf00a38376c8668fc1f3cd3daeef42e0e44a7fcdb",
+      "function": "updateMinimumBalance(address,address)",
+      "evidence": "Line 1477 on SUSHI; nested DEFI5.setMinimumBalance at line 1505."
+    },
+    {
+      "address": "0xfa6de2697d59e88ed7fc4dfe5a33dac43565ea41",
+      "function": "gulp(address)",
+      "evidence": "Line 1878 gulp(SUSHI) after the attacker transferred 220000 SUSHI into the pool; impl 0x5bd62814... uses the inflated balance to set a tiny denorm weight."
+    },
+    {
+      "address": "0xfa6de2697d59e88ed7fc4dfe5a33dac43565ea41",
+      "function": "exitPool(uint256,uint256[])",
+      "evidence": "Three drains at lines 1896, 2135, 2353 after minting DEFI5 via joinswapExternAmountIn on the underweighted SUSHI."
+    },
+    {
+      "address": "0xfa6de2697d59e88ed7fc4dfe5a33dac43565ea41",
+      "function": "reindexTokens(address[],uint96[],uint256[])",
+      "evidence": "Line 378, called from controller.reindexPool; starts the reindex that later lets gulp initialize SUSHI."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xf00a38376c8668fc1f3cd3daeef42e0e44a7fcdb",
+      "in_trace": true,
+      "role": "proxy_or_impl_of_victim",
+      "is_victim": "yes",
+      "functions": ["reindexPool(address)", "updateMinimumBalance(address,address)"],
+      "evidence": "DelegateCallProxyOneToOne for MarketCapSqrtController. Direct calls reindexPool (line 320) and updateMinimumBalance (line 1477) both [delegatecall] impl 0x120c6956.... Candidate source is only the proxy."
+    },
+    {
+      "address": "0xfa6de2697d59e88ed7fc4dfe5a33dac43565ea41",
+      "in_trace": true,
+      "role": "proxy_or_impl_of_victim",
+      "is_victim": "yes",
+      "functions": ["reindexTokens(address[],uint96[],uint256[])", "swapExactAmountIn(address,uint256,address,uint256,uint256)", "joinswapExternAmountIn(address,uint256,uint256)", "setMinimumBalance(address,uint256)", "gulp(address)", "exitPool(uint256,uint256[])"],
+      "evidence": "DelegateCallProxyManyToOne for DEFI5 IndexPool (impl 0x5bd62814...). Holds the index tokens; gulp + exitPool is the drain. Auto-tool fund_loss of UNI/AAVE/MKR/COMP/SNX/CRV. Candidate source is only the proxy."
+    }
+  ],
+  "notes": "Indexed Finance DEFI5 October 2021 (block 13417948). Uniswap/Sushiswap pairs used only for flash loans are infra. Root cause is IndexPool gulp/min-balance handling plus permissionless controller reindex/updateMinimumBalance."
+}

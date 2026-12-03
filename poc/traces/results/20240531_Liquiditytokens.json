@@ -1,0 +1,54 @@
+{
+  "incident": "20240531_Liquiditytokens",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 39198657) (gas: 15215)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0x028c911c10c9e346158206991e02d09bd0a8a35b",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["join(address)", "nodeUserOf(uint256)", "nodeRefererOf(address)"],
+      "evidence": "SmartNode referral registry. Money constructor calls nodeUserOf(1) then join(0xEB1Df3Be...); attacker then join(Money). Emits SmartNodeActivated. Source join only writes node mappings; no funds. Needed so later stake() on 0x85F822 can read nodeRefererOf."
+    },
+    {
+      "address": "0xf585b5b4f22816baf7629aea55b701662630397b",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["approve(address,uint256)", "transfer(address,uint256)", "balanceOf(address)"],
+      "evidence": "VOW ERC20. Used in WBNB->BUSD->VOW swap, addLiquidity(VOW,vUSD), then 19e6 BUSD->VOW dump that skews VOW/USDT pair 0xC6585bc1. Source mint is onlyRole(MINTER_ROLE); no buggy hook executed."
+    },
+    {
+      "address": "0xc0d8daa6516bab4efce440860987e735bab44160",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["approve(address,uint256)", "transfer(address,uint256)", "transferFrom(address,address,uint256)", "balanceOf(address)"],
+      "evidence": "vUSD. Swapped from VOW then addLiquidity into pair 0x72dCf845. transfer/_vusdBurn 16% is the token's designed burn, not the exploit. lock() that would pay vUSD from TlnSwap never runs."
+    },
+    {
+      "address": "0xf7d142a354322c7560250caa0e2a06c89649e4c2",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "TLN token. PoC would Send() TLN from the helper after stake mint, then TlnSwap.lock(TLN). Trace dies inside 0x85F822.stake before any TLN call."
+    },
+    {
+      "address": "0x19b3f588bdc9a6f9ecb8255919b02f9adf053363",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "TlnSwap.lock(uint256) is the PoC's later vUSD borrow (source pays deposit-pool vUSD 1000/984 per TLN). Never reached. Stake contract 0x85F822 (not a candidate) is where the trace reverts after nodeRefererOf."
+    }
+  ],
+  "notes": "PoC FAIL at 0x85F82230883693f1Bbff65be1f7663EE5F0AA5f8.stake (not a candidate) after SmartNode.join and a VOW price dump. Intended path: stake LP for TLN then TlnSwap.lock for vUSD. Victim among candidates is therefore unproven. One --force retry; archive RPC on SmartNode/stake storage."
+}

@@ -1,0 +1,42 @@
+{
+  "incident": "20230203_Spherax_USDs",
+  "agent": "grok",
+  "chain": "arbitrum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xd74f5255d557944cf7dd0e45ff521520002d5748",
+      "kind": "vulnerable_code",
+      "evidence": "PoC [PASS]: attacker transfers 11e18 USDs to a no-code address, etches code, then transfers 1 wei out; USDs.balanceOf of that address becomes 9.797e27 (infinite mint). Trace line 57-76: USDs::transfer delegatecalls USDsImpl::transfer; second transfer triggers the rebase/isContract accounting bug."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xd74f5255d557944cf7dd0e45ff521520002d5748",
+      "function": "transfer(address,uint256)",
+      "evidence": "Direct attacker calls USDs::transfer twice (log lines 57 and 68); second transfer after vm.etch inflates balanceOf to 9797854216567803995021828645."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x67b58013742ce6bb0cdc2ef3ce0a35c1d2f5f3c2",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "Absent from the forge trace. Sourcify config marks this as the latest USDs implementation; PoC labels the hack-time impl as 0x97A7E6Cf949114Fe4711018485D757b9c4962307 (USDsImpl), which is the delegatecall target."
+    },
+    {
+      "address": "0xd74f5255d557944cf7dd0e45ff521520002d5748",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["transfer(address,uint256)", "balanceOf(address)"],
+      "evidence": "USDs proxy (TransparentUpgradeableProxy). Attacker calls transfer twice; each call delegatecalls USDsImpl::transfer. After the second transfer, balanceOf(deadbeef) is ~9.797e27 minted USDs. Token's own transfer/rebase logic is the bug."
+    }
+  ],
+  "notes": "Classic Sperax USDs infinite-mint via transfer to an EOA that later becomes a contract. Vulnerable logic lives in the hack-time implementation 0x97A7E6Cf... (not a candidate); 0xd74f... is the proxy token. 0x67b580... is the post-hack implementation and never executes."
+}

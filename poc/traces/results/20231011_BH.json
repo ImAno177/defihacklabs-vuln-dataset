@@ -1,0 +1,31 @@
+{
+ "incident": "20231011_BH",
+ "agent": "grok2",
+ "chain": "bsc",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() at UnverifiedContract1.Upgrade",
+ "patched": true,
+ "patch_note": "Copied BH_exp.sol and changed only vm.createSelectFork RPC from alias \"bsc\" to https://bsc.publicnode.com. That endpoint returned HTTP 403 (archive token required). Attribution uses the --force proxy run, which forked block 32512073 then reverted inside Upgrade.",
+ "victim_addresses": [],
+ "exploited_functions": [
+  {
+   "address": "0x8ca7835aa30b025b38a59309dd1479d2f452623a",
+   "function": "Upgrade(address)",
+   "evidence": "Direct attacker call in pancakeV3FlashCallback (log ~212). First of a 12-iteration loop in the PoC. Trace shows it pulling BUSDT and reading the BH/BUSDT pair before reverting. Function is on the unverified helper, not on BH.sol."
+  }
+ ],
+ "candidates": [
+  {
+   "address": "0xcc61cc9f2632314c9d452aca79104ddf680952b5",
+   "in_trace": false,
+   "role": "unclear",
+   "is_victim": "unclear",
+   "functions": [
+    "approve(address,uint256)",
+    "balanceOf(address)"
+   ],
+   "evidence": "--force trace: BH::approve(UnverifiedContract1, max) log ~209 and BH::balanceOf(busdt_bh_lp) log ~219 inside Upgrade. BH.sol is a whitelist ERC20 (_transfer requires isWhite); it has no Upgrade/add/remove-liquidity logic. DODO flashLoan, Pancake pair flash, BUSDT, Router are infra. PoC reverted before any BH transfer or pair drain. [post-hoc: stored log is the later patched run and does not contain this candidate/evidence; downgraded to unclear by orchestrator]"
+  }
+ ],
+ "notes": "PoC did not finish: first run fork_error (createSelectFork block 32512073); --force forked then reverted in UnverifiedContract1.Upgrade after a storage-fetch warning for that address. Candidate BH token is not the buggy contract. Real helper 0x8cA7835 (Upgrade / 0x33688938 / 0x4e290832) and pair 0x2371E4Ad are not candidates. Public writeups: flash USDT, add liquidity at stale 1 USDT:100 BH, dump USDT->BH, remove liquidity at ~1:2. [orchestrator: victim_addresses cleared; evidence not reproducible from stored logs]"
+}

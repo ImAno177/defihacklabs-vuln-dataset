@@ -1,0 +1,39 @@
+{
+  "incident": "20241107_CoW",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xa58ca3013ed560594557f02420ed77e154de0109",
+      "kind": "vulnerable_code",
+      "evidence": "AttackerC::attack() directly calls 0xA58cA3013Ed560594557f02420ed77e154De0109::uniswapV3SwapCallback(...) (trace line 84), which lacks caller validation and executes WETH.transferFrom(0x9008D19f58AAbD9eD0D60971565AA8510560ab41, AttackerC, 5373296932158610028)."
+    },
+    {
+      "address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "kind": "fund_holder",
+      "evidence": "GPv2Settlement had 5373296932158610028 WETH drained via WETH.transferFrom(0x9008D19f58AAbD9eD0D60971565AA8510560ab41, AttackerC, 5373296932158610028) inside 0xA58cA3013Ed560594557f02420ed77e154De0109::uniswapV3SwapCallback (trace line 85)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xa58ca3013ed560594557f02420ed77e154de0109",
+      "function": "uniswapV3SwapCallback(int256,int256,bytes)",
+      "evidence": "Called directly by AttackerC in trace line 84, triggering WETH.transferFrom from GPv2Settlement (0x9008d19f58aabd9ed0d60971565aa8510560ab41) to AttackerC."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [],
+      "evidence": "GPv2Settlement appears as the source (from) of WETH.transferFrom(0x9008D19f58AAbD9eD0D60971565AA8510560ab41, AttackerC, 5373296932158610028) at trace line 85; no functions were called on it directly."
+    }
+  ],
+  "notes": "The vulnerable contract 0xa58ca3013ed560594557f02420ed77e154de0109 (unprotected uniswapV3SwapCallback) is not in the candidate list; candidate 0x9008d19f58aabd9ed0d60971565aa8510560ab41 (GPv2Settlement) is the fund_holder_victim."
+}

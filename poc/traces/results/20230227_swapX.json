@@ -1,0 +1,34 @@
+{
+  "incident": "20230227_swapX",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x6d8981847eb3cc2234179d0f0e72f6b6b2421a01",
+      "kind": "vulnerable_code",
+      "evidence": "PoC [PASS], attacker WBNB +386.59. Direct attacker call swapX::0x4f1f05bc x14. First call at log line 109 uses victim 0x0b70e2... BUSD allowance (staticcall line 107 returns ~1e27) then BUSD.transferFrom(victim, pair, 1.947e22) at line 116. Anyone can spend an approver's BUSD; not among candidates."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x6d8981847eb3cc2234179d0f0e72f6b6b2421a01",
+      "function": "0x4f1f05bc",
+      "evidence": "Direct attacker call x14 (first log line 109). Selector 0x4f1f05bc; no verified name in this trace. Pulls BUSD via transferFrom(victim, pair) using the victim's swapX allowance, swaps BUSD->WBNB->DND."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x34ea3f7162e6f6ed16bd171267ec180fd5c848da",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["balanceOf(address)", "transfer(address,uint256)", "approve(address,uint256)"],
+      "evidence": "DND is the swap output token. swapX path BUSD->WBNB->DND sends DND to each victim (e.g. DND.transfer(0x0b70e2..., 7.433e23) at log line 155). Attacker profit is from deal()-seeded DND sold via Router.swapExactTokensForTokens. Diamond.sol/ERC20Custom have no abused hook."
+    }
+  ],
+  "notes": "First run fork_error (RPC chain ID timeout); second run [PASS]. Root-cause contract is swapX 0x6d8981847eb3cc2234179d0f0e72f6b6b2421a01 (arbitrary-from swap using leftover BUSD allowances), not the DND candidate. Function name for selector 0x4f1f05bc is unknown from this trace/source."
+}

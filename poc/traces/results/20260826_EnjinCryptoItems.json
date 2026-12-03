@@ -1,0 +1,51 @@
+{
+  "incident": "20260826_EnjinCryptoItems",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": true,
+  "patch_note": "Copied src/test/2026-08/EnjinCryptoItems_exp.sol to patched/20260826_EnjinCryptoItems/src/test/2026-08/EnjinCryptoItems_exp.sol and replaced hardcoded RPC URL \"https://eth.drpc.org\" with \"mainnet\" in vm.createSelectFork().",
+  "victim_addresses": [
+    {
+      "address": "0x13fa4b9a6c2f2604c919f96f456e3b50e968b157",
+      "kind": "vulnerable_code",
+      "evidence": "RegistryA::initialize(1) and acceptManager() allowed the attacker to take over registry management and call updateContract() to register MaliciousAdapter for item adapter clones (logs/20260826_EnjinCryptoItems.log L94-112)."
+    },
+    {
+      "address": "0x268c039a3127d3107c014f0dc6c390a53e6db27f",
+      "kind": "vulnerable_code",
+      "evidence": "RegistryB::initialize(1) and acceptManager() allowed the attacker to take over registry management and call updateContract() to register MaliciousAdapter for item adapter clones (logs/20260826_EnjinCryptoItems.log L141-159)."
+    },
+    {
+      "address": "0x4e643a25a64952895f553f20252861258727174e",
+      "kind": "fund_holder",
+      "evidence": "Enjin item reserve held the ENJ backing and sent ENJ to EnjinCryptoItemsAttack when Platform::melt() was called on the stolen items (logs/20260826_EnjinCryptoItems.log L239-256)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x13fa4b9a6c2f2604c919f96f456e3b50e968b157",
+      "function": "initialize(uint256)",
+      "evidence": "Unprotected initialize(1) called by attacker to become pending manager of RegistryA (logs/20260826_EnjinCryptoItems.log L94-95)."
+    },
+    {
+      "address": "0x268c039a3127d3107c014f0dc6c390a53e6db27f",
+      "function": "initialize(uint256)",
+      "evidence": "Unprotected initialize(1) called by attacker to become pending manager of RegistryB (logs/20260826_EnjinCryptoItems.log L141-142)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "transfer(address,uint256)"
+      ],
+      "evidence": "ENJ (0xF629cBd94d3791C9250152BD8dfBDF380E2a3B9c) only acted as the ERC-20 backing token transferred out of the Reserve during Platform::melt() calls (logs/20260826_EnjinCryptoItems.log L256, L353, L425)."
+    }
+  ],
+  "notes": "The actual vulnerable contracts (RegistryA 0x13fA4b9a6C2F2604C919f96F456e3b50E968b157 and RegistryB 0x268C039A3127D3107c014F0DC6c390A53e6dB27f) and fund-holder (Reserve 0x4E643a25a64952895f553f20252861258727174e) are not in the candidate list; only the ENJ token was listed."
+}

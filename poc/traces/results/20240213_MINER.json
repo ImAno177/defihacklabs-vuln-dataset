@@ -1,0 +1,39 @@
+{
+  "incident": "20240213_MINER",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x7c0bfb9ff0af660d76fb2bd8865e9b49ff033045",
+      "kind": "vulnerable_code",
+      "evidence": "Lines 109-134 (repeated 50x): BSC MINER token 0x7C0BFb9fF0aF660D76fb2bd8865E9b49ff033045::transfer() has a self-transfer balance inflation bug when pair 0x2BA9d4a8C41C60B71ff7Df2c3F54B008644b954e calls transfer(pair, amount) inside skim(), doubling the excess balance each iteration."
+    },
+    {
+      "address": "0x2ba9d4a8c41c60b71ff7df2c3f54b008644b954e",
+      "kind": "fund_holder",
+      "evidence": "UniswapV2/Pancake pair 0x2BA9d4a8C41C60B71ff7Df2c3F54B008644b954e lost 3.50075e18 WBNB (0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c) after the attacker inflated its MINER token balance via 50 skim() calls and swapped out WBNB."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x7c0bfb9ff0af660d76fb2bd8865e9b49ff033045",
+      "function": "transfer(address,uint256)",
+      "evidence": "Lines 109-134: self-transfer inside transfer(to, amount) when from == to (called by pair::skim(pair)) inflates the pair's token balance exponentially."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xe77ec1bf3a5c95bfe3be7bdbacfe3ac1c7e454cd",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "0xe77ec1bf3a5c95bfe3be7bdbacfe3ac1c7e454cd does not appear in 20240213_MINER.log; the PoC (MINER_bsc_exp.sol) executes on BSC against 0x7c0bfb9ff0af660d76fb2bd8865e9b49ff033045, whereas the candidate is the Ethereum contract."
+    }
+  ],
+  "notes": "Batch lists chain=ethereum and Ethereum candidate 0xe77ec1bf3a5c95bfe3be7bdbacfe3ac1c7e454cd, but the PoC MINER_bsc_exp.sol actually forks BSC and exploits 0x7c0bfb9ff0af660d76fb2bd8865e9b49ff033045."
+}

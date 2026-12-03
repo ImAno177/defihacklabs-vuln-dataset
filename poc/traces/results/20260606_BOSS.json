@@ -1,0 +1,70 @@
+{
+  "incident": "20260606_BOSS",
+  "agent": "agy-h2",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x978118ece639ba4a9ac3fb8b1d3bf239f0caddc1",
+      "kind": "vulnerable_code",
+      "evidence": "In trace lines 106-163 and 197-249, BossExploit calls BOSS helper 0x978118ece639bA4a9Ac3fb8B1d3bF239F0CaDDc1::userMint(1e23) and userBurn(475271124094044174509227), which calls BOSS token::burn(0xe4021651f01a00B89410C64de39996da3974D779, 855488023369279514116608) to burn BOSS directly from the Pancake pair down to 10 wei and sync() reserves."
+    },
+    {
+      "address": "0xe4021651f01a00b89410c64de39996da3974d779",
+      "kind": "fund_holder",
+      "evidence": "BOSS/USDT Pancake pair 0xe4021651f01a00B89410C64de39996da3974D779 suffers net outflow of 10,210.15 USDT and 5,529.25 BOSS after its BOSS reserves are burned by userBurn() and swapped out in 155 pair::swap calls."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x978118ece639ba4a9ac3fb8b1d3bf239f0caddc1",
+      "function": "userMint(uint256)",
+      "evidence": "Called by BossExploit at trace line 106 to mint BOSS tokens and manipulate pair liquidity/balances."
+    },
+    {
+      "address": "0x978118ece639ba4a9ac3fb8b1d3bf239f0caddc1",
+      "function": "userBurn(uint256)",
+      "evidence": "Called by BossExploit at trace line 197, burning 855,488 BOSS directly from pair 0xe4021651f01a00B89410C64de39996da3974D779 (trace line 239) and calling sync() so the pair holds only 10 wei BOSS."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xe4021651f01a00b89410c64de39996da3974d779",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "getReserves()",
+        "token0()",
+        "mint(address)",
+        "sync()",
+        "swap(uint256,uint256,address,bytes)"
+      ],
+      "evidence": "Standard PancakePair (PancakePair.sol) whose BOSS reserves are burned by BOSS helper/token and whose USDT (10,210.15 USDT net attacker gain) and BOSS (5,529.25 BOSS) are drained via 155 swap() calls."
+    },
+    {
+      "address": "0x8f73b65b4caaf64fba2af91cc5d4a2a1318e5d8c",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "flashLoan(address,uint256,bytes)"
+      ],
+      "evidence": "In trace lines 99-100, Moolah flash loan proxy 0x8F73b65B4caAf64FBA2aF91cC5D4a2A1318E5D8C is called via flashLoan(USDT, 1.25e24, ...) and delegatecalls to 0x9321587EA0DC8247f8F03E8696C047b2713bB79A, acting solely as the flash-loan provider."
+    },
+    {
+      "address": "0x9321587ea0dc8247f8f03e8696c047b2713bb79a",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "flashLoan(address,uint256,bytes)"
+      ],
+      "evidence": "In trace line 100, Moolah flash loan implementation 0x9321587EA0DC8247f8F03E8696C047b2713bB79A executes flashLoan via delegatecall from proxy 0x8F73b65B4caAf64FBA2aF91cC5D4a2A1318E5D8C, acting solely as the flash-loan provider."
+    }
+  ],
+  "notes": "Retried once with --force after an initial RPC header/timeout error and passed. The vulnerable-code contracts (BOSS helper 0x978118ece639bA4a9Ac3fb8B1d3bF239F0CaDDc1 and BOSS token 0x876D4539b7F13ddDea969190c9a231A4B91735Cf) are not among the candidates in the batch file."
+}

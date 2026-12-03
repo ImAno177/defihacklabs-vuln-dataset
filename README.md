@@ -72,6 +72,8 @@ labels/vulnerabilities.json   SmartBugs-style labels
 labels/metadata.csv           all columns
 audit/SPOT_CHECK.csv          120-row review sheet (seed 20261126)
 audit/                        audit log, RPC proxy check, agent records, prompts
+poc/<incident>/               DeFiHackLabs Foundry PoC used by the sample (Apache-2.0)
+poc/traces/                   Foundry re-run summaries (no raw -vvvv logs)
 eval/                         external-set agreement (counts only)
 scripts/                      validate.py, spot-check sampler, eval and audit scripts
 AUDIT.md  stats.md  CITATION.cff
@@ -125,7 +127,7 @@ Labeled lines may span files (one `vulnerabilities[]` entry per file). `labels/m
 | `dasp_notion_tag`, `dasp_notion_tag_source` | DASP implied by Notion/README tag text (coarse convention) |
 | `vuln_type_rootcause`, `vuln_category_rootcause`, `dasp_rootcause` | the two-pass root-cause label |
 | `label_conflict`, `conflict_resolution`, `main_label_source` | official vs root-cause conflict; review outcome; which is the main label |
-| `poc_path`, `poc_trace_status`, `poc_trace_check`, `trace_entry_functions`, `poc_trace_note` | DeFiHackLabs PoC file(s); Foundry trace fields when a PoC was re-run |
+| `poc_path`, `repo_poc_path`, `poc_trace_status`, `poc_trace_check`, `trace_entry_functions`, `poc_trace_note` | DeFiHackLabs PoC path and the copy under `poc/`; Foundry trace fields when a PoC was re-run |
 | `is_proxy`, `implementation`, `implementation_at_hack`, `impl_verified_at_fork` | proxy handling |
 | `duplicate_addresses`, `also_incidents` | identical code that was deduplicated into this sample |
 | `audit_status`, `audit_reason` | v9 audit outcome (`ok`, `fixed`, or `added`) |
@@ -166,7 +168,7 @@ Two blind LLM-agent passes (fresh session per batch; pass 2 never saw pass 1) ma
 
 [`audit/SPOT_CHECK.csv`](audit/SPOT_CHECK.csv) is a 120-row stratified sample (seed `20261126`; sampling: [`audit/SPOT_CHECK.md`](audit/SPOT_CHECK.md)). Rebuild with `python scripts/make_spot_check.py`. Fill `reviewer_verdict` and `reviewer_note`: `agree`, `disagree_lines`, `disagree_function`, `disagree_category`, `disagree_contract`, or `unsure`.
 
-Open `repo_path` or the file(s) in `lines`, read the labeled lines and named function, then open `poc_link` or `sources`. Judge the labeled statements, not only the external entry (`trace_entry_functions` may list the function the PoC called). On `label_conflict` rows, the main `dasp_category` should be the root cause. Dropped v8 rows: [AUDIT.md](AUDIT.md), [`audit/audit_log.csv`](audit/audit_log.csv).
+Open `repo_path` or the file(s) in `lines`, read the labeled lines and named function, then open `repo_poc_path` or `poc_link` or `sources`. Judge the labeled statements, not only the external entry (`trace_entry_functions` may list the function the PoC called). On `label_conflict` rows, the main `dasp_category` should be the root cause. Dropped v8 rows: [AUDIT.md](AUDIT.md), [`audit/audit_log.csv`](audit/audit_log.csv).
 
 ## Limitations
 
@@ -183,7 +185,7 @@ These incidents already happened. The set is for research and tool evaluation, n
 
 ## Licence and citation
 
-- DeFiHackLabs, commit `8a2b37f17377c1c7584cfbe63621dbe01200cfaf`, Apache-2.0: https://github.com/SunWeb3Sec/DeFiHackLabs . PoC exploits are not included here; incident names and PoC paths/links are referenced.
+- DeFiHackLabs, commit `8a2b37f17377c1c7584cfbe63621dbe01200cfaf`, Apache-2.0: https://github.com/SunWeb3Sec/DeFiHackLabs . Foundry PoC files used by the samples are under `poc/`, still Apache-2.0 (see [poc/LICENSE](poc/LICENSE)).
 - HelayLiu AccessControlVulnerabilities (ACToolBench), commit `a96ad42a1a974b635f9ddecc9025c74f8a9a566f`, MIT: https://github.com/HelayLiu/AccessControlVulnerabilities
 - Notion incident classification (thầy Trung): https://web3sec.notion.site/c582b99cd7a84be48d972ca2126a2a1f?v=4671590619bd4b2ab16a15256e4fbba1
 - SmartBugs Curated label shape: https://github.com/smartbugs/smartbugs-curated . DASP: https://dasp.co

@@ -1,0 +1,38 @@
+{
+  "incident": "20231008_pSeudoEth",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x62abdd605e710cc80a52062a8cc7c5d659dddbe7",
+      "kind": "vulnerable_code",
+      "evidence": "Lines 120-259: Repeatedly calling UNIPair::skim(UNIPair) triggers pEth (0x62aBdd605E710Cc80a52062a8cC7c5d659dDDbE7)::transfer(UNIPair, ...), which inflates UNIPair's pEth balance by 10e18 per call (1.537e18 -> 11.537e18 -> ... -> 101.537e18 at line 271), enabling the attacker to drain WETH from UNIPair via swap."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x62abdd605e710cc80a52062a8cc7c5d659dddbe7",
+      "function": "transfer(address,uint256)",
+      "evidence": "Lines 123, 137, 151, 165, 179, 193, 207, ..., 249: pEth::transfer(UNIPair, amount) inflates UNIPair's pEth balance on each self-skim."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x2033b54b6789a963a02bfcbd40a46816770f1161",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "skim(address)",
+        "getReserves()",
+        "swap(uint256,uint256,address,bytes)"
+      ],
+      "evidence": "Lines 120-282: 0x2033B54B6789a963A02BfCbd40A46816770f1161 is a standard UniswapV2Pair (pEth/WETH) whose skim and swap functions are called as AMM infrastructure; the buggy logic abused is in the pEth token contract 0x62aBdd605E710Cc80a52062a8cC7c5d659dDDbE7::transfer (not in candidates)."
+    }
+  ],
+  "notes": "The vulnerable contract is the pEth token 0x62abdd605e710cc80a52062a8cc7c5d659dddbe7 (not among candidates); the candidate 0x2033b54b6789a963a02bfcbd40a46816770f1161 is the standard UniswapV2Pair from which WETH was drained."
+}

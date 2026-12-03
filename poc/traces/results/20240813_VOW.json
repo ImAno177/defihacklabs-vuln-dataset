@@ -1,0 +1,55 @@
+{
+  "incident": "20240813_VOW",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": true,
+  "patch_note": "Renamed local `attacker` constant to `attackerAddr` in patched/20240813_VOW/src/test/2024-08/VOW_exp.sol to resolve Solidity Error (9097) Identifier already declared (collision with BaseTestWithBalanceLog.attacker in src/test/basetest.sol).",
+  "victim_addresses": [
+    {
+      "address": "0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb",
+      "kind": "vulnerable_code",
+      "evidence": "VOWToken::usdRate(1) staticcall at line 145 returned 0x64 (100), causing vscTokenManager::tokensReceived() (line 130, triggered by VOW::transferFrom at line 122) to mint 100x vUSD (148,662,529.61 vUSD) for 1,486,625.29 VOW burned."
+    },
+    {
+      "address": "0x184497031808f2b6a2126886c712cc41f146e5dc",
+      "kind": "vulnerable_code",
+      "evidence": "vscTokenManager::tokensReceived() at line 130 burned 1,486,625.29 VOW and minted 148,662,529.61 vUSD using the misconfigured usdRate(1) = 100."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb",
+      "function": "transferFrom(address,address,uint256)",
+      "evidence": "Called at line 122 to send VOW to vscTokenManager, triggering ERC777 tokensReceived() hook at line 130."
+    },
+    {
+      "address": "0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb",
+      "function": "usdRate(uint256)",
+      "evidence": "Staticcalled at line 145 with arg 1, returning 100 (0x64) and inflating the vUSD mint rate by 100x."
+    },
+    {
+      "address": "0x184497031808f2b6a2126886c712cc41f146e5dc",
+      "function": "tokensReceived(address,address,address,uint256,bytes,bytes)",
+      "evidence": "Called at line 130 via VOW ERC777 hook; burned VOW and minted 148,662,529.61 vUSD."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "balanceOf(address)",
+        "transfer(address,uint256)",
+        "transferFrom(address,address,uint256)",
+        "burn(uint256,bytes)",
+        "usdRate(uint256)"
+      ],
+      "evidence": "VOWToken::transferFrom() (line 122) triggered vscTokenManager::tokensReceived() (line 130), where VOWToken::usdRate(1) (line 145) returned 100, minting 100x vUSD which was swapped back for VOW and dumped into WETH/USDT pairs."
+    }
+  ],
+  "notes": "vscTokenManager (0x184497031808f2b6a2126886c712cc41f146e5dc) is not among the batch candidates; VOW_WETH_Pair (0x7fdeb46b3a0916630f36e886d675602b1007fcbb) lost 175.477781952968920940 WETH when the attacker dumped the extracted VOW."
+}

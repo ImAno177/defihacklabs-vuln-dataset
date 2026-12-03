@@ -1,0 +1,32 @@
+{
+ "incident": "20220412_ElephantMoney",
+ "agent": "agy",
+ "chain": "bsc",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get storage for 0xE283D0e3B8c102BAdF5E8166B73E02D96d92F688 ...: server returned an error response: error code -32000: all upstreams failed (3 runs; first run also crashed with 'could not determine project root' while runs overlapped)",
+ "patched": false,
+ "patch_note": "",
+ "victim_addresses": [],
+ "exploited_functions": [],
+ "candidates": [
+  {
+   "address": "0xe283d0e3b8c102badf5e8166b73e02d96d92f688",
+   "in_trace": true,
+   "role": "unclear",
+   "is_victim": "unclear",
+   "functions": [
+    "balanceOf(address)"
+   ],
+   "evidence": "Trace reaches only the flash swaps, wbnb.withdraw and router swap WBNB->ELEPHANT, then aborts at ELEPHANT balanceOf (storage fetch failed). PoC source: ELEPHANT token is only bought/sold via router; the mint/redeem calls go to unverified 0xD520a3B4... (not a candidate), so token is likely just a priced asset, but this was not observed in trace."
+  },
+  {
+   "address": "0xdd325c38b12903b727d16961e61333f4871a70e0",
+   "in_trace": false,
+   "role": "unclear",
+   "is_victim": "unclear",
+   "functions": [],
+   "evidence": "Trunk token never reached in the failed trace. PoC source only approves it and receives it from not_verified.mint; mint/redeem logic lives in unverified contract 0xD520a3B47E42a1063617A9b6273B206a07bDf834."
+  }
+ ],
+ "notes": "PoC did not run past the first router swap due to archive RPC failure. From PoC source (not trace): attacker flash-loans WBNB and BUSD, pumps ELEPHANT, calls mint(uint256)/redeem(uint256) on unverified 0xD520a3B47E42a1063617A9b6273B206a07bDf834 (the likely real victim treasury, NOT among candidates), then dumps. Unconfirmed by trace."
+}

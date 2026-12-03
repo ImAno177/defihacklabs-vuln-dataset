@@ -1,0 +1,42 @@
+{
+  "incident": "20250805_MyCoinMaster",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 56555696) (gas: 37377)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xef9a10d6abfd5d3aa345a008c0f9132ce4b23e70",
+      "kind": "both",
+      "evidence": "MyCoinMasterAttack.run() calls Mycoinmaster Proxy::buyBYAdmin(1e14, attacker, attacker). Trace: [delegatecall] impl 0x5b062883::buyBYAdmin succeeds and MYC.mintTokens(proxy, 1e14) plus mintTokens(attacker, 1e12 = 1%). setUp logs proxy USDT balance 653.78e18 — the intended swap() drain of that USDT. MYC.approve then reverts so swap is not reached."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xef9a10d6abfd5d3aa345a008c0f9132ce4b23e70",
+      "function": "buyBYAdmin(uint256,address,address)",
+      "evidence": "Trace: proxy buyBYAdmin from a freshly deployed attacker contract (not admin) delegatecalls 0x5b062883 and mints locked MYC plus 1% airdrop. Implementation source MycoinmasterV16.sol buyBYAdmin / lock / mintTokens."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xef9a10d6abfd5d3aa345a008c0f9132ce4b23e70",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["buyBYAdmin(uint256,address,address)"],
+      "evidence": "Transparent proxy labeled Mycoinmaster Proxy. buyBYAdmin is callable without admin in this fork (impl 0x5b062883). Holds 653.78 USDT in setUp. PoC next step swap() is not in the trace because MYC.approve reverts."
+    },
+    {
+      "address": "0x0f1c6638561f29f489e24d234014f4deba1a9abd",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["mintTokens(address,uint256)"],
+      "evidence": "MYC. mintTokens is only callable by minerContract (the master). Trace shows two mints invoked from buyBYAdmin, then approve reverts. Token does not pay USDT; it is the minted coupon."
+    }
+  ],
+  "notes": "PoC FAIL after successful buyBYAdmin: MYC.approve reverts (archive RPC on 0x0f1c66... storage). swap(uint256) which would transfer USDT from the proxy is not executed. One --force retry."
+}

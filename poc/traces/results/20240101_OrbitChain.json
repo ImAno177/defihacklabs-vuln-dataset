@@ -1,0 +1,34 @@
+{
+  "incident": "20240101_OrbitChain",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x1bf68a9d1eaee7826b3593c20a0ca93293cb489a",
+      "kind": "both",
+      "evidence": "OrbitEthVault proxy. Direct call withdraw(... WBTC, amount 23087900000 ...) delegatecalls impl 0xC3430BC8C2C05FC6b42114BF7F82a3e2f3Ee9454; seven ecrecover checks then WBTC.transfer(0x9ca536d01B9E78dD30de9d7457867F8898634049, 23087900000) from this vault (log lines 114-145)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x1bf68a9d1eaee7826b3593c20a0ca93293cb489a",
+      "function": "withdraw(address,string,bytes,address,address,bytes32[],uint256[],bytes,uint8[],bytes32[],bytes32[])",
+      "evidence": "Single attacker call (log line 114). Impl withdraw hashes the payload, marks it used, _validate via ecrecover on 7 (v,r,s) tuples, then IERC20.transfer of 230.879 WBTC. Source EthVault.impl.sol withdraw/_validate."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x1bf68a9d1eaee7826b3593c20a0ca93293cb489a",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["withdraw(address,string,bytes,address,address,bytes32[],uint256[],bytes,uint8[],bytes32[],bytes32[])"],
+      "evidence": "Only direct_target. Validator-threshold withdraw accepts the historical attack signatures and sends vault WBTC to 0x9ca536... (not the Foundry test contract, so auto-tool profit_tokens is empty). Hub 0xB5680a55 is an argument, not the drained contract."
+    }
+  ],
+  "notes": "PoC PASS. WBTC profit is credited to hardcoded exploiter 0x9ca536d01B9E78dD30de9d7457867F8898634049, outside attacker_set, so trace_tool reports no profit_tokens. Vault still transferred 230.879 WBTC."
+}

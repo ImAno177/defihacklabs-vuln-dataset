@@ -1,0 +1,53 @@
+{
+  "incident": "20260915_RsETHSafeModule",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x40e93a52f6af9fcd3b476aedadd7feabd9f7aba8",
+      "kind": "fund_holder",
+      "evidence": "GnosisSafeProxy holding aEthrsETH (0x2D62109243b87C4bA3EE7bA1D91B0dD0A074d7b1); balance dropped from 53402655157601774360853 to 50502655157601776604032 (2899999999999997756821 extracted, lines 113, 321, 323) via execTransactionFromModule/execTransactionFromModuleReturnData."
+    },
+    {
+      "address": "0x4f0055926c839d1d960a82cbf84e2ee933958ebc",
+      "kind": "vulnerable_code",
+      "evidence": "Safe module/executor contract whose multicall(address,bytes[]) (line 119-120) allowed attacker to self-call and invoke 0xeA18B13d11f705a68F0954f637949e1eaA7AC4ca::unstake_39c37c(128) (line 123), bypassing the ExecutorUnauthorized() check seen when called directly (line 101-104)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x4f0055926c839d1d960a82cbf84e2ee933958ebc",
+      "function": "multicall(address,bytes[])",
+      "evidence": "Called by RsETHSafeModuleAttacker::exploit (line 119) with target=0x4f0055926c839d1d960a82cbf84e2ee933958ebc to bypass executor authorization and trigger unstake_39c37c."
+    },
+    {
+      "address": "0x40e93a52f6af9fcd3b476aedadd7feabd9f7aba8",
+      "function": "execTransactionFromModule(address,uint256,bytes,uint8)",
+      "evidence": "Called by authorized Safe module 0xeA18B13d11f705a68F0954f637949e1eaA7AC4ca (lines 159, 175, 185) to approve Permit2 and modifyLiquidity on Uniswap v4 using Safe's aEthrsETH."
+    },
+    {
+      "address": "0x40e93a52f6af9fcd3b476aedadd7feabd9f7aba8",
+      "function": "execTransactionFromModuleReturnData(address,uint256,bytes,uint8)",
+      "evidence": "Called by 0xeA18B13d11f705a68F0954f637949e1eaA7AC4ca (lines 124, 149, 167, 287, 297) to execute Safe module transactions."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x40e93a52f6af9fcd3b476aedadd7feabd9f7aba8",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "isModuleEnabled(address)",
+        "execTransactionFromModule(address,uint256,bytes,uint8)",
+        "execTransactionFromModuleReturnData(address,uint256,bytes,uint8)"
+      ],
+      "evidence": "Victim GnosisSafeProxy whose aEthrsETH balance decreased by ~2900 (lines 323, 332) when the exploited Safe module called execTransactionFromModule and execTransactionFromModuleReturnData (lines 124, 149, 159, 185)."
+    }
+  ],
+  "notes": "The vulnerable contract (0x4f0055926c839d1d960a82cbf84e2ee933958ebc, multicall) and the Safe module (0xeA18B13d11f705a68F0954f637949e1eaA7AC4ca, unstake_39c37c) are not in the candidate list; the sole candidate 0x40e93a52f6af9fcd3b476aedadd7feabd9f7aba8 is the victim Safe (fund_holder_victim)."
+}

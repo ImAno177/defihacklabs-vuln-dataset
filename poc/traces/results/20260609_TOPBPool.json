@@ -1,0 +1,117 @@
+{
+  "incident": "20260609_TOPBPool",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xb501d26ba74eab601576b62617cf41042bef6865",
+      "kind": "vulnerable_code",
+      "evidence": "TOP Voting Proxy::newVote() and vote(0, true, true) allowed the attacker (holding >50% of snapshot TOP) to create and immediately pass+execute a governance proposal minting 1e28 TOP in a single transaction (logs/20260609_TOPBPool.log L114-196)."
+    },
+    {
+      "address": "0xb935c3d80229d5d92f3761b17cd81dc2610e3a45",
+      "kind": "vulnerable_code",
+      "evidence": "Implementation contract of TOP Voting Proxy; executed newVote() and vote() via delegatecall from 0xb501d26ba74eab601576b62617cf41042bef6865 (logs/20260609_TOPBPool.log L119, L149), and Voting.sol L1958, L1974."
+    },
+    {
+      "address": "0x0fa3e014fa2e751f78e53dca766fac2223327329",
+      "kind": "fund_holder",
+      "evidence": "Balancer TOP/WETH BPool lost 944.195 WETH (944195476521585155711 wei) to the attacker across 36 swapExactAmountIn() calls dumping the governance-minted TOP (logs/20260609_TOPBPool.log L215-236)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xb501d26ba74eab601576b62617cf41042bef6865",
+      "function": "newVote(bytes,string,bool,bool)",
+      "evidence": "Called via TokenManager.forward() to create vote 0 with a script minting 1e28 TOP to Attack Contract (logs/20260609_TOPBPool.log L114-140)."
+    },
+    {
+      "address": "0xb501d26ba74eab601576b62617cf41042bef6865",
+      "function": "vote(uint256,bool,bool)",
+      "evidence": "Called with vote(0, true, true) to pass quorum and execute TokenManager.mint(Attack Contract, 1e28) in the same transaction (logs/20260609_TOPBPool.log L144-197)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xb501d26ba74eab601576b62617cf41042bef6865",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "votesLength()",
+        "newVote(bytes,string,bool,bool)",
+        "vote(uint256,bool,bool)"
+      ],
+      "evidence": "TOP Voting Proxy received newVote() and vote(0, true, true), allowing immediate single-tx governance takeover and execution of the 1e28 TOP mint script (logs/20260609_TOPBPool.log L88, L114, L144)."
+    },
+    {
+      "address": "0xb935c3d80229d5d92f3761b17cd81dc2610e3a45",
+      "in_trace": true,
+      "role": "proxy_or_impl_of_victim",
+      "is_victim": "yes",
+      "functions": [
+        "votesLength()",
+        "newVote(bytes,string,bool,bool)",
+        "vote(uint256,bool,bool)"
+      ],
+      "evidence": "Implementation of TOP Voting Proxy (0xb501d26ba74eab601576b62617cf41042bef6865); executed votesLength(), newVote(), and vote() via delegatecall (logs/20260609_TOPBPool.log L93, L119, L149)."
+    },
+    {
+      "address": "0x3ac1856376c25a7aebbad1c2a10db63b5dbb7306",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "forward(bytes)",
+        "mint(address,uint256)",
+        "onApprove(address,address,uint256)",
+        "onTransfer(address,address,uint256)"
+      ],
+      "evidence": "TOP TokenManager Proxy forwarded the vote creation call to Voting Proxy and executed mint() only after Voting Proxy passed the vote and passed ACL hasPermission() (logs/20260609_TOPBPool.log L96, L168-192)."
+    },
+    {
+      "address": "0xde3a93028f2283cc28756b3674bd657eafb992f4",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "forward(bytes)",
+        "mint(address,uint256)",
+        "onApprove(address,address,uint256)",
+        "onTransfer(address,address,uint256)"
+      ],
+      "evidence": "Implementation of TOP TokenManager Proxy; executed forward(), mint(), onApprove(), and onTransfer() via delegatecall (logs/20260609_TOPBPool.log L101, L173, L204, L226)."
+    },
+    {
+      "address": "0x0fa3e014fa2e751f78e53dca766fac2223327329",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "getBalance(address)",
+        "swapExactAmountIn(address,uint256,address,uint256,uint256)"
+      ],
+      "evidence": "Balancer TOP/WETH BPool had 944.195 WETH drained across 36 swapExactAmountIn() calls by Attack Contract selling the newly minted TOP (logs/20260609_TOPBPool.log L215-236)."
+    },
+    {
+      "address": "0x0ebd5ec91680d3b0cedbb1d5bb61851154d3edb6",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "totalSupplyAt(uint256)",
+        "balanceOfAt(address,uint256)",
+        "generateTokens(address,uint256)",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "TOP MiniMeToken contract; generateTokens() was called by authorized TokenManager after the governance vote passed, and approve/transferFrom were used to swap into BPool (logs/20260609_TOPBPool.log L188, L198, L220)."
+    }
+  ],
+  "notes": ""
+}

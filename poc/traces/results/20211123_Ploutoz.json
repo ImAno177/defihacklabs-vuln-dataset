@@ -1,0 +1,90 @@
+{
+  "incident": "20211123_Ploutoz",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "EvmError: Revert at 0xAd2d8F920A3795C1EeE47a00C1056c801eAaD18C.borrowOrTradeFromPool after RPC storage timeouts (sharedbackend failed to get storage for 0xAd2d8F92...)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x539ff593840387439196721cb2ce5a94051daeb6",
+      "kind": "both",
+      "evidence": "Partial trace (PoC FAIL): after pumping DOP, attacker pCAKE.borrow(..., 85e18, 7200, 50e18, DOP, ...) at log line 167. Proxy delegatecalls 0x8e9654...::borrow. CAKE 0x0e09fa...transfer(attacker, 85e18) from pCAKE at line 185. Protocol then queryRate(DOP, CAKE) using pumped pair 0xC789F6... getReserves (line 197-201). Other pTokens in the PoC are the same LoanToken surface but this run never reached them."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x539ff593840387439196721cb2ce5a94051daeb6",
+      "function": "borrow(bytes32,uint256,uint256,uint256,address,address,address,bytes)",
+      "evidence": "Direct attacker call log line 167 with DOP as collateralTokenAddress. Impl 0x8e9654...::borrow [delegatecall]. Verified LoanToken.sol for this address has no borrow() body (proxy / partial source)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x844fa82f1e54824655470970f7004dd90546bb28",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["approve(address,uint256)", "transfer(address,uint256)", "transferFrom(address,address,uint256)", "decimals()", "balanceOf(address)"],
+      "evidence": "DOP collateral token. Attacker pumps it via Twindex/Pancake swaps then transferFrom 50 DOP into protocol 0xAd2d8F92... (line 191). DoppleToken.sol is a standard ERC20; the oracle reads AMM reserves, not a DOP hook."
+    },
+    {
+      "address": "0x6b011d0d53b0da6ace2a3f436fd197a4e35f47ef",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["swapExactTokensForTokens(uint256,uint256,address[],address,uint256)"],
+      "evidence": "TwindexSwapRouter. Direct swapExactTokensForTokens(1e24 BUSD -> DOP) to pump the collateral pair. AMM router only."
+    },
+    {
+      "address": "0x539ff593840387439196721cb2ce5a94051daeb6",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["borrow(bytes32,uint256,uint256,uint256,address,address,address,bytes)"],
+      "evidence": "pCAKE LoanToken proxy. borrow at line 167 sends 85 CAKE from this contract (line 185) against 50 pumped DOP. Oracle queryRate uses the manipulated DOP/BUSD reserves. Fund holder of CAKE and the borrow entry point."
+    },
+    {
+      "address": "0xd90efadea37a6db7f6eac73cc9627ca87ac7f705",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "pDOLLY. Only seen in setup DOP.approve(pDOLLY). PoC would call the same borrow() next; this failed run never executed it. Same LoanToken.sol source as pCAKE."
+    },
+    {
+      "address": "0xbfa0ed8a55d0d83ed92a9a96c35d59a54d238872",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "pWETH. Setup-only DOP.approve. PoC borrow not reached after pCAKE RPC revert."
+    },
+    {
+      "address": "0x1ef256e054c838b0c5a544149459c7f719ff7a8d",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "pBTCB. Setup-only DOP.approve. PoC borrow not reached after pCAKE RPC revert."
+    },
+    {
+      "address": "0x1a66c619943280df31d1f466ada5bc4fb9f19117",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "pUSDT. Setup-only DOP.approve. PoC borrow not reached after pCAKE RPC revert."
+    },
+    {
+      "address": "0x27b6031e9cbb9a383acf2f7d7168ba052ccaecfb",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "pBUSD. Setup-only DOP.approve. PoC borrow not reached after pCAKE RPC revert."
+    }
+  ],
+  "notes": "Three runs, all FAIL. First two died earlier on pair/storage RPC; third reached pCAKE.borrow, transferred 85 CAKE, posted 50 DOP, then reverted in Protocol.borrowOrTradeFromPool (RPC storage timeout on 0xAd2d8F92...). No environment-only patch (fork alias/block already correct). Full historical exploit also borrows from pDOLLY/pWETH/pBTCB/pUSDT/pBUSD after the same DOP pump. Protocol/oracle 0xAd2d8F92... and rate 0x86043747... are not candidates."
+}

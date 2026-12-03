@@ -1,0 +1,44 @@
+{
+  "incident": "20220905_ZoomproFinance",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x5a9846062524631c01ec11684539623dab1fae58",
+      "kind": "vulnerable_code",
+      "evidence": "PoC [PASS], attacker USDT +61160.28. Direct calls swap.buy(3e24) log line 97 then swap.sell(4.243e29 Zoom) line 188. sell routes ZOOM->fUSDT->USDT after batchToken+sync inflated fUSDT in pair 0x1c7ecBfc..., paying 3.07e24 USDT at line 231. Not a candidate."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x5a9846062524631c01ec11684539623dab1fae58",
+      "function": "buy(uint256)",
+      "evidence": "Direct attacker call log line 97. Buys Zoom via path USDT->fUSDT->ZOOM into the swap contract, then transfers Zoom to the attacker (line 150)."
+    },
+    {
+      "address": "0x5a9846062524631c01ec11684539623dab1fae58",
+      "function": "sell(uint256)",
+      "evidence": "Direct attacker call log line 188 after batchToken minted 1e24 fUSDT into pair 0x1c7ecBfc... and sync(). Sells Zoom through the same manipulated path for 3.07e24 USDT."
+    },
+    {
+      "address": "0x47391071824569f29381dfeaf2f1b47a4004933b",
+      "function": "batchToken(address[],uint256[],address)",
+      "evidence": "Direct attacker call log line 165. Mints/transfers 1e24 fake USDT 0x62D51... into Zoom/fUSDT pair 0x1c7ecBfc... so sync() re-prices Zoom."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x9ce084c378b3e65a164aeba12015ef3881e0f853",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)", "balanceOf(address)", "approve(address,uint256)", "transferFrom(address,address,uint256)"],
+      "evidence": "ZOOM token. Moved by the swap contract (transfer to swap at line 124, to attacker at 150; transferFrom on sell at 189 and 212). ProToken.sol has a fake balanceOf (returns 1 if 0) but this PoC's profit comes from batchToken+sync on the fUSDT pair and swap.buy/sell, not from a Zoom hook."
+    }
+  ],
+  "notes": "First two runs failed on BSC RPC storage for the swap/pair. Third run [PASS]. Root-cause contracts are swap 0x5a984... (buy/sell against a manipulable fUSDT-ZOOM pair) and batchToken 0x473910... (fake USDT mint). Neither is a candidate. USDT outflow is from pair 0xf72fd2... (flash-path / fUSDT-USDT pool), treated as AMM infra."
+}

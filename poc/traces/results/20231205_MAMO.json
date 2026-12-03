@@ -1,0 +1,42 @@
+{
+  "incident": "20231205_MAMO",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x4341bdced3908a45835c67a2dbbde2d2daa6645d",
+      "kind": "vulnerable_code",
+      "evidence": "BuyToken 0xa915Bb6D (privileged _liquidity==1) calls MAMO::giveawayOne twice: credits 95e24 MAMO treasury to attacker and 9.5e24 to MAMO/USDT pair 0x5813 (Transfer from 0x0). Attacker then pair.swap(0, 5683e18 USDT) using the minted pair inventory. giveawayOne is in MAMO.sol."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x4341bdced3908a45835c67a2dbbde2d2daa6645d",
+      "function": "giveawayOne(address,uint256,uint8)",
+      "evidence": "Trace: MAMO::giveawayOne(attacker, 95e24, 2) then giveawayOne(pair 0x5813, 9.5e24, 1) from BuyToken; source MAMO.sol incrFund + Transfer(0, to, amount) without pairing a real purchase into the AMM."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x5813d7818c9d8f29a9a96b00031ef576e892def4",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["swap(uint256,uint256,address,bytes)", "getReserves()"],
+      "evidence": "Standard PancakePair (MAMO/USDT). Attacker directly calls swap after giveawayOne minted 9.5e24 MAMO onto the pair; pair then sends 5683 USDT out and Syncs. Pair logic is not the bug; it is the AMM whose USDT is taken."
+    },
+    {
+      "address": "0x4341bdced3908a45835c67a2dbbde2d2daa6645d",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["giveawayOne(address,uint256,uint8)", "balanceOf(address)"],
+      "evidence": "MAMO token. Trace executes giveawayOne from BuyToken helper, minting treasury credits to attacker and to the pair. Source requires only _liquidity[msg.sender]==1. Attacker keeps 95e24 MAMO and swaps donated pair inventory for ~5683 USDT then WBNB (~24.8 WBNB net)."
+    }
+  ],
+  "notes": "PoC PASS. BuyToken 0xa915Bb6D is the privileged caller of giveawayOne (not a candidate). Pancake USDT/WBNB pair 0x16b9a828 is only the profit swap. Pair 0x5813 is fund venue, not buggy code."
+}

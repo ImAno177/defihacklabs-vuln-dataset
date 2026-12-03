@@ -1,0 +1,87 @@
+{
+  "incident": "20250528_Corkprotocol",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testPoC() (block: 22581019) (gas: 38022235) - EvmError: NotActivated inside 0x5287E8915445aee78e10190559D8Dd21E0E9Ea88::swap",
+  "patched": true,
+  "patch_note": "Copied src/test/2025-05/Corkprotocol_exp.sol to patched/20250528_Corkprotocol/src/test/2025-05/Corkprotocol_exp.sol and wrapped local variable blocks in AttackerC.attack() in { ... } scopes and removed unused local bindings (rA, received, _exchangeRate, ok, balDS2) to resolve Solc 0.8.26 Stack too deep error without altering exploit logic.",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0x5287e8915445aee78e10190559d8dd21e0e9ea88",
+      "in_trace": true,
+      "role": "unclear",
+      "is_victim": "unclear",
+      "functions": [
+        "getReserves(address,address)",
+        "swap(address,address,uint256,uint256,bytes)"
+      ],
+      "evidence": "Called in partial trace (lines 117, 125), but swap() reverted with EvmError: NotActivated (line 138) before the exploit completed."
+    },
+    {
+      "address": "0xccd90f6435dd78c4ecced1fa4db0d7242548a2a9",
+      "in_trace": true,
+      "role": "unclear",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Appears as recipient of 0x05816980fAEC123dEAe7233326a1041f372f4466::transferFrom (line 102); PoC reverted before exploit completed."
+    },
+    {
+      "address": "0x05816980faec123deae7233326a1041f372f4466",
+      "in_trace": true,
+      "role": "unclear",
+      "is_victim": "unclear",
+      "functions": [
+        "approve(address,uint256)",
+        "balanceOf(address)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "ERC20 proxy called for approve, balanceOf, and transferFrom in partial trace (lines 92, 98, 102); PoC reverted before exploit completed."
+    },
+    {
+      "address": "0x96e0121d1cb39a46877aae11db85bc661f88d5fa",
+      "in_trace": true,
+      "role": "unclear",
+      "is_victim": "unclear",
+      "functions": [
+        "getDeployedSwapAssets(address,address,uint256,uint256,address,uint8,uint8)"
+      ],
+      "evidence": "Called for getDeployedSwapAssets (line 113, delegatecalling 0x0be656b3b8c8efEe9d00535DEBF21cBD6C92824A); PoC reverted before exploit completed."
+    },
+    {
+      "address": "0xf0da8927df8d759d5ba6d3d714b1452135d99cfc",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Not reached in partial trace because PoC reverted at line 138."
+    },
+    {
+      "address": "0x000000000004444c5dc75cb358380d2e3de08a90",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Not reached in partial trace because PoC reverted at line 138."
+    },
+    {
+      "address": "0x7b285955ddcbaa597155968f9c4e901bb4c99263",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Passed as an argument to getDeployedSwapAssets (line 113) but never called; PoC reverted at line 138."
+    },
+    {
+      "address": "0x55b90b37416dc0bd936045a8110d1af3b6bf0fc3",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Not reached in partial trace because PoC reverted at line 138."
+    }
+  ],
+  "notes": "Original PoC failed to compile due to Solc Stack too deep. Patched local variable scoping in AttackerC.attack() so it compiled, but testPoC() reverted inside 0x5287E8915445aee78e10190559D8Dd21E0E9Ea88::swap with EvmError: NotActivated (likely transient storage / EVM version mismatch in the test environment)."
+}

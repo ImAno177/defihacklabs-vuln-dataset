@@ -1,0 +1,60 @@
+{
+  "incident": "20260521_MureDistribution",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x365083717efb17f3895290ba38f20f568c7a4d8a",
+      "kind": "vulnerable_code",
+      "evidence": "MureDistribution Proxy::distribute() delegatecalled 0xEc9C8e3B9CBE8888D9095dBC97B22c0Da6Cc4137::distribute(), trusting attacker-controlled source MureSignerSource (0x26e5415c5bA86B4a521aAEBF538623B9f32cD467) for poolState() and isValidSignature() and calling QUEST::transferFrom(0x29b0a315924E05aC0c898a63D96daA33CfD1cAc7, MureSignerSource, 4848683803036) (logs/20260521_MureDistribution.log L86-100)."
+    },
+    {
+      "address": "0x29b0a315924e05ac0c898a63d96daa33cfd1cac7",
+      "kind": "fund_holder",
+      "evidence": "GnosisSafeProxy (labeled Victim in trace) had 4848683803036 QUEST drained via QUEST::transferFrom(0x29b0a315924E05aC0c898a63D96daA33CfD1cAc7, MureSignerSource, 4848683803036) (logs/20260521_MureDistribution.log L98-99)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x365083717efb17f3895290ba38f20f568c7a4d8a",
+      "function": "distribute((address,address,address,address,string,uint256,uint256),address,bytes)",
+      "evidence": "Attacker's MureSignerSource::attack() called MureDistribution Proxy::distribute(...) with a spoofed source/signer contract, draining 4848683803036 QUEST from 0x29b0a315924E05aC0c898a63D96daA33CfD1cAc7 (logs/20260521_MureDistribution.log L86-100); distribute(DistributionRecord,address,bytes) exists in implementation_source/src/MureDistribution.sol L106."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x365083717efb17f3895290ba38f20f568c7a4d8a",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "distribute((address,address,address,address,string,uint256,uint256),address,bytes)"
+      ],
+      "evidence": "MureDistribution Proxy::distribute() (delegatecalling 0xEc9C8e3B9CBE8888D9095dBC97B22c0Da6Cc4137) accepted attacker-supplied source/signer MureSignerSource and executed QUEST::transferFrom from 0x29b0a315924E05aC0c898a63D96daA33CfD1cAc7 (logs/20260521_MureDistribution.log L86-100)."
+    },
+    {
+      "address": "0x29b0a315924e05ac0c898a63d96daa33cfd1cac7",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [],
+      "evidence": "4848683803036 QUEST was transferred from 0x29b0a315924E05aC0c898a63D96daA33CfD1cAc7 to MureSignerSource via QUEST::transferFrom (logs/20260521_MureDistribution.log L98-99)."
+    },
+    {
+      "address": "0x1fc122fe8b6fa6b8598799baf687539b5d3b2783",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "transferFrom(address,address,uint256)",
+        "approve(address,uint256)"
+      ],
+      "evidence": "QUEST (0x1Fc122FE8b6Fa6b8598799baF687539b5D3B2783) only acted as the ERC-20 token drained from 0x29b0a315924E05aC0c898a63D96daA33CfD1cAc7 and swapped on Uniswap V3 (logs/20260521_MureDistribution.log L98, L108, L113)."
+    }
+  ],
+  "notes": ""
+}

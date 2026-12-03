@@ -1,0 +1,34 @@
+{
+  "incident": "20231102_BRAND",
+  "agent": "grok2",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x831d6f9aa6af85cead4ccec9b859c64421eeefd4",
+      "kind": "both",
+      "evidence": "Attacker calls 0x831d6f9a::buyToken() 100 times (log ~115-1334). Successful calls spend 1 BNB each via Router.swapExactETHForTokensSupportingFeeOnTransferTokens buying BRAND into 0x831d6f9a at the inflated pair price. Later calls revert OutOfFunds once native balance is gone. Attacker then sells BRAND on pair 0x0040890a and nets ~23.18 WBNB."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x831d6f9aa6af85cead4ccec9b859c64421eeefd4",
+      "function": "buyToken()",
+      "evidence": "Direct attacker target after the 300 WBNB->BRAND buy. First buyToken() at log ~115 spends 1e18 wei on swapExactETHForTokensSupportingFeeOnTransferTokens(path WBNB,BRAND, to=0x831d6f9a). Repeated until the contract is OutOfFunds (log ~1320)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x4d993ec7b44276615bb2f6f20361ab34fbf0ec49",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)", "transferFrom(address,address,uint256)", "approve(address,uint256)", "balanceOf(address)"],
+      "evidence": "BRAND token (BrandPad.sol reflection ERC20). Trace uses pair 0x0040890a::swap -> BRAND::transfer to attacker (~3.007e15, log ~102) then BRAND::transferFrom attacker to pair on the sell (log ~1346). 3% reflection fee is ordinary FoT accounting, not the drain. Funds spent are native BNB held by non-candidate 0x831d6f9a via public buyToken()."
+    }
+  ],
+  "notes": "PoC PASS (~23.18 WBNB). Real victim 0x831d6f9aa6af85cead4ccec9b859c64421eeefd4 is not among candidates (unverified buyToken helper; README type Lack of access control). Sandwich: attacker buys BRAND with 300 WBNB flash-loan, drains 0x831d6f9a BNB into pair 0x0040890a, sells BRAND. DODO 0x6098a563, Pancake Router, WBNB, pair 0x0040890a are infra."
+}

@@ -1,0 +1,104 @@
+{
+  "incident": "20260921_TheRedVillage",
+  "agent": "agy-h2",
+  "chain": "polygon",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xc97dcb0492412bfbbf47332f1b1b49e177e8f15c",
+      "kind": "vulnerable_code",
+      "evidence": "PolygonTRVRouter::forwardRequest() (line 87, delegating to 0xAd0c7D70c99a07f99ef24dFBB645Dc5E251b0B60) has no access control and forwards arbitrary calls as PolygonTRVRouter, allowing the attacker to call SeasonService::upgradeTo(MaliciousSeasonImpl) (line 93)."
+    },
+    {
+      "address": "0xb172e15974feaae221ebc0860b578dd7b6b06b77",
+      "kind": "vulnerable_code",
+      "evidence": "SeasonService proxy is upgraded to MaliciousSeasonImpl via upgradeTo() (lines 93-105) and then used to call ZooKeeper::transferERC20In() and transferERC20Out() (lines 109-2512)."
+    },
+    {
+      "address": "0x426d27190a2ddb87f1c6235f710e159a0a3774d4",
+      "kind": "fund_holder",
+      "evidence": "ZooKeeper vault contract pulls WETH from 299 players via transferERC20In() and transfers 31.426 WETH (31426018474517367982) out to attacker 0xa566592CB94475BaF5B46Ce373A260dfC9d0dF3F via transferERC20Out() (lines 2505-2511)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xc97dcb0492412bfbbf47332f1b1b49e177e8f15c",
+      "function": "forwardRequest(string,string,bytes)",
+      "evidence": "Line 87: Unprivileged attacker 0xa566592CB94475BaF5B46Ce373A260dfC9d0dF3F calls forwardRequest(\"Season\", \"SeasonService\", upgradeTo(MaliciousSeasonImpl)) without authorization."
+    },
+    {
+      "address": "0xb172e15974feaae221ebc0860b578dd7b6b06b77",
+      "function": "upgradeTo(address)",
+      "evidence": "Line 93: PolygonTRVRouter calls upgradeTo(MaliciousSeasonImpl) on SeasonService, replacing its implementation."
+    },
+    {
+      "address": "0x426d27190a2ddb87f1c6235f710e159a0a3774d4",
+      "function": "transferERC20In(address,address,uint256)",
+      "evidence": "Lines 111-2502: Hijacked SeasonService calls transferERC20In() 299 times to pull WETH from players into ZooKeeper."
+    },
+    {
+      "address": "0x426d27190a2ddb87f1c6235f710e159a0a3774d4",
+      "function": "transferERC20Out(address,address,uint256)",
+      "evidence": "Line 2505: Hijacked SeasonService calls transferERC20Out() to send 31426018474517367982 WETH to attacker."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xc97dcb0492412bfbbf47332f1b1b49e177e8f15c",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "forwardRequest(string,string,bytes)"
+      ],
+      "evidence": "PolygonTRVRouter::forwardRequest() (line 87) lacks access control and forwards the attacker's upgradeTo() call to SeasonService with router privileges."
+    },
+    {
+      "address": "0xb172e15974feaae221ebc0860b578dd7b6b06b77",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "upgradeTo(address)"
+      ],
+      "evidence": "SeasonService proxy upgraded via upgradeTo(MaliciousSeasonImpl) at line 93 (delegating to 0x23f1dcB561A0D17E9A48fD379400759777B8fCAa), then executes drain() at line 109."
+    },
+    {
+      "address": "0x426d27190a2ddb87f1c6235f710e159a0a3774d4",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "transferERC20In(address,address,uint256)",
+        "transferERC20Out(address,address,uint256)"
+      ],
+      "evidence": "ZooKeeper contract that pulls player WETH via transferERC20In() (lines 111-2502) and transfers 31.426 WETH to the attacker via transferERC20Out() (lines 2505-2511)."
+    },
+    {
+      "address": "0x3f0b50b7a270de536d5de35c11c2613284c4304e",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "hasRole(address,address,string)"
+      ],
+      "evidence": "AccessControl contract queried via staticcall hasRole() (lines 99, 112, 2506); functioned as intended while TRVRouter::forwardRequest bypassed caller checks."
+    },
+    {
+      "address": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "transferFrom(address,address,uint256)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "Polygon WETH ERC20 token drained from players through ZooKeeper to attacker (lines 81, 2498, 2508, 2516)."
+    }
+  ],
+  "notes": ""
+}

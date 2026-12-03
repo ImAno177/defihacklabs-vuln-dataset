@@ -1,0 +1,108 @@
+{
+  "incident": "20220816_Circle",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xa81598667ac561986b70ae11bbe2dd5348ed4327",
+      "kind": "fund_holder",
+      "evidence": "PoC [PASS]. Profit DAI +379849890710 and USDC +151669858678. Trace: after prank 0xfd51531b... DssCdpManager.flux(28311) then UniV2Join 0xA8159866::exit transfers 3314285331458043375 UNI-V2-DAI-USDC LP from this adapter to the attacker (log 172-181). That LP is CDP 28311 collateral."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x5ef30b9986345249bc32d8928b7ee64de9435e39",
+      "function": "frob(uint256,int256,int256)",
+      "evidence": "Log 140-142: vm.prank(0xfd51531b...) then DssCdpManager.frob(28311, -3314285331458043375, -7257461857191841995989928) which vat.frob-wipes UNIV2DAIUSDC-A debt and frees ink."
+    },
+    {
+      "address": "0x5ef30b9986345249bc32d8928b7ee64de9435e39",
+      "function": "flux(uint256,address,uint256)",
+      "evidence": "Log 156-158: second prank of the same CDP operator, flux(28311, attacker, 3314285331458043375) moves freed LP gem to the test contract."
+    },
+    {
+      "address": "0xa81598667ac561986b70ae11bbe2dd5348ed4327",
+      "function": "exit(address,uint256)",
+      "evidence": "Log 172: UniV2Join.exit sends the LP token 0xAE461cA6 from this adapter to the attacker."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xae461ca67b15dc8dc81ce7615e0320da1a9ab8d5",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)", "burn(address)", "balanceOf(address)"],
+      "evidence": "UniswapV2Pair DAI/USDC. Attacker transfers stolen LP to the pair and burn(attacker) (log 189-192), which pays DAI+USDC reserves. Standard pair burn of LP taken from Maker; UniswapV2Pair.sol has no bug here. Auto-role fund_loss is that reserve outflow."
+    },
+    {
+      "address": "0x1eb4cf3a948e7d72a198fe073ccb8c7a948cd853",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["flashLoan(address,address,uint256,bytes)"],
+      "evidence": "Maker DssFlash. Direct flashLoan of 7313820511466897574539490 DAI (log 83) repaid via vat.heal. Flash-loan source, DssFlash.sol."
+    },
+    {
+      "address": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "sUSD is in the PoC constants but never called in the -vvvv log."
+    },
+    {
+      "address": "0x5ef30b9986345249bc32d8928b7ee64de9435e39",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["urns(uint256)", "frob(uint256,int256,int256)", "flux(uint256,address,uint256)"],
+      "evidence": "DssCdpManager.sol. frob/flux of CDP 28311 run under prank of pre-authorized operator 0xfd51531b... (log 140, 156). Manager logic is the designed cdpAllow path, not a code bug."
+    },
+    {
+      "address": "0x9759a6ac90977b93b58547b4a71c78317f391a28",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["join(address,uint256)", "exit(address,uint256)"],
+      "evidence": "DAI GemJoin. Attacker join()s flash-loaned DAI into the urn (direct call) so vat.frob can wipe art. Join/exit adapter, not the drain target."
+    },
+    {
+      "address": "0x35d1b3f3d7966a1dfe207aa4514c12a259a0492b",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["suck(address,address,uint256)", "move(address,address,uint256)", "urns(bytes32,address)", "ilks(bytes32)", "frob(bytes32,address,address,address,int256,int256)", "flux(bytes32,address,address,uint256)", "slip(bytes32,address,int256)", "heal(uint256)"],
+      "evidence": "Maker Vat. Accounting for the DssFlash mint, CDP frob/flux, UniV2Join slip, and PSM. Core vat, not the CDP collateral holder."
+    },
+    {
+      "address": "0xa81598667ac561986b70ae11bbe2dd5348ed4327",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["exit(address,uint256)"],
+      "evidence": "UNI-V2-DAI-USDC GemJoin. Held 3314285331458043375 LP for ilk UNIV2DAIUSDC-A; exit() (log 172) transfers those LP tokens to the attacker (Transfer from this address at log 181)."
+    },
+    {
+      "address": "0x89b78cfa322f6c5de0abceecab66aee45393cc5a",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["sellGem(address,uint256)"],
+      "evidence": "Maker PSM. Direct sellGem(attacker, 3580348695472) swaps part of the burned USDC to DAI to repay the flash loan."
+    },
+    {
+      "address": "0x0a59649758aa4d66e25f08dd01271e891fe52199",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["join(address,uint256,address)"],
+      "evidence": "PSM USDC join (PoC `allower`). Called from sellGem to join USDC; not a fund-loss address."
+    }
+  ],
+  "notes": "PoC Circle_exp2 replays Maker CDP 28311 drain using cdpAllow already granted to 0xfd51531b... (prank in onFlashLoan). No candidate has a Solidity bug; GemJoin 0xa815 held the UNI-V2 LP collateral. Pair 0xae461c is named 'Vulnerable Contract' in the PoC header but the trace only burns stolen LP. sUSD candidate is unused."
+}

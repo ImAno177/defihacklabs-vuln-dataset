@@ -1,0 +1,44 @@
+{
+  "incident": "20260604_ATM_Token",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 102072356) at ATM.transferFrom during farmer 0x92027964... sell (after ~19 successful farmer dumps); RPC timeouts on ATM storage",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x986058ec93756e57b4e55b406dd0bee24bcd95e3",
+      "kind": "vulnerable_code",
+      "evidence": "ATM token (not a candidate). Each farmer sell is ATM.transferFrom(farmer, pair, ~9.5e22) (e.g. log line 114). Inside that call the token takes a fee to itself (Transfer to ATM 1.559e22 at line 121) then nested PancakeRouter.swapExactTokensForTokensSupportingFeeOnTransferTokens of the contract's own ATM (line 124) with amountOutMin=0 into the pair. testRecon: ATM self-balance 539866 > swapAtAmount 200, numTokensSellRate 20."
+    },
+    {
+      "address": "0x659b44d603052132fd36cf048d9e0ba1e307ae3a",
+      "kind": "fund_holder",
+      "evidence": "ATM/USDT PancakePair. Nested and outer pair.swap send USDT to fee wallets and the attacker (e.g. Swap line 179 amount0Out 8.508e21 USDT to attacker). Auto-tool net USDT outflow of this pair; attacker net-gain ~1.408e23 USDT before the later revert."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x986058ec93756e57b4e55b406dd0bee24bcd95e3",
+      "function": "transferFrom(address,address,uint256)",
+      "evidence": "Sell path at line 114: transferFrom(farmer, pair, 9.499e22) runs the fee + nested auto-swap of the token's own ATM into the pair."
+    },
+    {
+      "address": "0x659b44d603052132fd36cf048d9e0ba1e307ae3a",
+      "function": "swap(uint256,uint256,address,bytes)",
+      "evidence": "Pair swap pays USDT out (attacker swap at line 179; auto-dump swap at line 134). Standard Pancake V2; the extra ATM in is from the token hook."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x659b44d603052132fd36cf048d9e0ba1e307ae3a",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["swap(uint256,uint256,address,bytes)", "getReserves()"],
+      "evidence": "Only candidate. Source PancakePair.sol. Holds ATM/USDT reserves; USDT leaves via swap() to the attacker and to ATM fee wallets. No custom pair bug. Root-cause hook is ATM 0x986058ec... _transfer auto-swap, which is not a candidate. PoC reverted mid-loop on ATM.transferFrom (line 1641) after many successful sells."
+    }
+  ],
+  "notes": "First run was fork_error (header for hash not found); --force retried and reproduced many farmer sells then reverted. testRecon [PASS]. PancakeRouter is infra. Gross drain in this partial replay is ~140879 USDT attacker net-gain vs PoC expected 230k-260k."
+}

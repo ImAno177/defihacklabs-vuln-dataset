@@ -1,0 +1,42 @@
+{
+  "incident": "20220329_Ronin_Network",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x1a2a1c938ce3ec39b6d47113c7955baa9dd454f2",
+      "kind": "both",
+      "evidence": "PoC [PASS] as attacker 0x098B716B... prank. Trace log 76: MainchainGatewayProxy 0x1A2a1c93::withdrawERC20For(id 2000000, WETH 173600 ether) then log 130 USDC 25500000000000. Proxy unwraps WETH (log 114-122) and Transfer from 0x1A2a1c93 of 25500000000000 USDC (log 170). Funds sit on the proxy; withdrawERC20For on the impl accepts the supplied validator signatures."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x1a2a1c938ce3ec39b6d47113c7955baa9dd454f2",
+      "function": "withdrawERC20For(uint256,address,address,uint256,bytes)",
+      "evidence": "Two direct attacker calls (log 76 WETH, log 130 USDC). Each delegatecalls impl 0x8407dc57::withdrawERC20For which ecrecover-checks 5 validator sigs, checkThreshold(5), then pays the attacker."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x1a2a1c938ce3ec39b6d47113c7955baa9dd454f2",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["withdrawERC20For(uint256,address,address,uint256,bytes)", "receive"],
+      "evidence": "MainchainGatewayProxy. Attacker prank calls withdrawERC20For twice; WETH.withdraw credits ETH to this proxy then forwards it, and USDC Transfer from this address. Source: MainchainGatewayProxy.sol plus implementation_source/MainchainGatewayManager.sol."
+    },
+    {
+      "address": "0x8407dc57739bcda7aa53ca6f12f82f9d51c2f21e",
+      "in_trace": true,
+      "role": "proxy_or_impl_of_victim",
+      "is_victim": "no",
+      "functions": ["withdrawERC20For(uint256,address,address,uint256,bytes)", "receive"],
+      "evidence": "MainchainGatewayManager.sol. Every withdrawERC20For and receive on the proxy is a [delegatecall] to this impl (log 77, 116, 131). verifySignatures/checkThreshold live here; token balances remain on the proxy."
+    }
+  ],
+  "notes": "Historical Ronin validator-key compromise replayed as two withdrawERC20For calls with captured signatures. trace_tool profit_tokens empty because startPrank sends WETH/USDC to 0x098B716B..., not the test contract. WETH/USDC are token_only infra."
+}

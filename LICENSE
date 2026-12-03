@@ -37,9 +37,9 @@ map. The full legal texts are in LICENSE-CC-BY-4.0 and LICENSE-MIT.
 4. Third-party acknowledgements (referenced, not relicensed)
 
    - DeFiHackLabs (https://github.com/SunWeb3Sec/DeFiHackLabs, commit
-     8a2b37f17377c1c7584cfbe63621dbe01200cfaf) is Apache-2.0. Its PoC exploit
-     files are NOT included; only incident names, PoC file paths/links and
-     facts derived from reading them are used. See its LICENSE for terms.
+     8a2b37f17377c1c7584cfbe63621dbe01200cfaf) is Apache-2.0. Foundry PoC
+     test files used by the samples are included under poc/, still under
+     Apache-2.0. See poc/LICENSE and poc/README.md.
    - HelayLiu/AccessControlVulnerabilities (commit
      a96ad42a1a974b635f9ddecc9025c74f8a9a566f) is MIT; the access-control
      sample list and type tags come from it.

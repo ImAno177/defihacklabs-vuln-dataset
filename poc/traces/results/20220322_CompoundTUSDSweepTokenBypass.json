@@ -1,0 +1,44 @@
+{
+  "incident": "20220322_CompoundTUSDSweepTokenBypass",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x12392f67bdf24fae0af363c24ac620a2f67dad86",
+      "kind": "both",
+      "evidence": "Line 83: attacker calls sweepToken(0x8dd5fbCe2F6a956C3022bA3663759011Dd51e73E) on 0x12392F67bdf24faE0AF363c24aC620a2f67DAd86, which delegatecalls 0xa035b9e130F2B1AedC733eEFb1C67Ba4c503491F (line 84) and transfers 39961358379339258374306712 TUSD out of 0x12392F67bdf24faE0AF363c24aC620a2f67DAd86 (lines 91-94), reducing its TUSD balance to 0 (line 104)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x12392f67bdf24fae0af363c24ac620a2f67dad86",
+      "function": "sweepToken(address)",
+      "evidence": "Line 83: direct call 0x12392F67bdf24faE0AF363c24aC620a2f67DAd86::sweepToken(0x8dd5fbCe2F6a956C3022bA3663759011Dd51e73E), executed via delegatecall to 0xa035b9e130F2B1AedC733eEFb1C67Ba4c503491F (line 84)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x12392f67bdf24fae0af363c24ac620a2f67dad86",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "sweepToken(address)"
+      ],
+      "evidence": "Line 83: ContractTest calls sweepToken(0x8dd5fbCe2F6a956C3022bA3663759011Dd51e73E) on 0x12392F67bdf24faE0AF363c24aC620a2f67DAd86, draining 39961358379339258374306712 TUSD from it (lines 91-94, 100-104)."
+    },
+    {
+      "address": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "Not present in the trace; 0x12392F67bdf24faE0AF363c24aC620a2f67DAd86 delegatecalls 0xa035b9e130F2B1AedC733eEFb1C67Ba4c503491F at line 84 instead."
+    }
+  ],
+  "notes": "0x12392F67bdf24faE0AF363c24aC620a2f67DAd86 is the cTUSD CErc20Delegator proxy; its implementation at the fork block is 0xa035b9e130F2B1AedC733eEFb1C67Ba4c503491F (not in candidates)."
+}

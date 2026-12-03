@@ -1,0 +1,28 @@
+{
+  "incident": "20240223_Zoomer",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [
+    {
+      "address": "0x9700204d77a67a18ea8f1b47275897b21e5efa97",
+      "function": "0x72c4cff6",
+      "evidence": "Money helper calls 0x9700204d::72c4cff6{value: 0.02 ether}(Zoomer, 30265400000000000000000000) five times (first at log line 117). Callee transferFroms 3.026e25 Zoomer from the helper, reads pair 0xC2C70111 reserves, then sends ~3.59 ETH back to Money (line 127) without adding liquidity to the pair."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x0d505c03d30e65f6e9b4ef88855a47a89e4b7676",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["approve(address,uint256)", "transfer(address,uint256)", "transferFrom(address,address,uint256)"],
+      "evidence": "ZoomerCoin. Direct approve/transfer plus transferFrom into 0x9700204d and into pair 0xC2C70111 during Uniswap buys/sells. _transfer has buy/sell tax (ZoomerCoin.sol) but the profit is ETH refunded by non-candidate 0x9700204d, not a token mint/hook drain. Uniswap router 0x7a250d56 is listed as WETH fund_loss from swap wrapping; Balancer is flash-loan infra."
+    }
+  ],
+  "notes": "PoC PASS. Vulnerable contract is 0x9700204d (selector 0x72c4cff6), not among candidates. Loop: flash 200 WETH, buy Zoomer, dump 30.2654e6 Zoomer into 0x9700204d for an ETH refund, sell remainder. Candidate Zoomer is only the traded token."
+}

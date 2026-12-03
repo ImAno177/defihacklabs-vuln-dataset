@@ -1,0 +1,57 @@
+{
+ "incident": "20230227_LaunchZone",
+ "agent": "agy",
+ "chain": "bsc",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 26024419); revert in final BISWAP Router swap (0x785E7667...::swap -> 0x095Cfb72...::swap), after the exploit step itself ran",
+ "patched": false,
+ "patch_note": "",
+ "victim_addresses": [
+  {
+   "address": "0x6D8981847Eb3cc2234179d0F0e72F6b6b2421a01",
+   "kind": "vulnerable_code",
+   "evidence": "Trace line ~ 'call 0x6D8981847Eb3cc2234179d0F0e72F6b6b2421a01::4f1f05bc(...)' (unverified selector, not a candidate) pulls 9.886e24 LZ from BscexDeployer via LZ::transferFrom using BscexDeployer's allowance to this address, sends it to the BISWAP LZ/BUSD pair and swaps out ~6.98 BUSD to BscexDeployer. Address is named by the PoC as the unverified implementation behind candidate proxy 0x0ccee62e..."
+  }
+ ],
+ "exploited_functions": [
+  {
+   "address": "0x6D8981847Eb3cc2234179d0F0e72F6b6b2421a01",
+   "function": "unknown selector 0x4f1f05bc",
+   "evidence": "Direct test call to this address with selector 4f1f05bc; abi unavailable (unverified). Inside it LZ::transferFrom(BscexDeployer, BISWAP pair, 9886961355188035733617076) executed."
+  }
+ ],
+ "candidates": [
+  {
+   "address": "0x0ccee62efec983f3ec4bad3247153009fb483551",
+   "in_trace": false,
+   "role": "unclear",
+   "is_victim": "unclear",
+   "functions": [],
+   "evidence": "Never appears in trace; PoC comments call it the proxy of the unverified impl 0x6D89..., which the PoC calls directly. Likely the Bscex swap proxy tied to the victim logic but not observed."
+  },
+  {
+   "address": "0x3b78458981eb7260d1f781cb8be2caac7027dbe2",
+   "in_trace": true,
+   "role": "token_only",
+   "is_victim": "no",
+   "functions": [
+    "balanceOf(address)",
+    "allowance(address,address)",
+    "transferFrom(address,address,uint256)"
+   ],
+   "evidence": "LZ token only moves normally (Transfer events, allowance spent by 0x6D89...); its own logic is not abused. Its funds lost belonged to BscexDeployer."
+  },
+  {
+   "address": "0x3a6d8ca21d1cf76f653a67577fa0d27453350dd8",
+   "in_trace": true,
+   "role": "exploit_path_infra",
+   "is_victim": "no",
+   "functions": [
+    "getAmountsOut(uint256,address[])",
+    "swapExactTokensForTokens(uint256,uint256,address[],address,uint256)"
+   ],
+   "evidence": "BISWAP router used only to swap BUSD->LZ at the end (reverted); plain infra."
+  }
+ ],
+ "notes": "PoC fails at the final profit swap; the first step (call to unverified 0x6D89... draining the deployer's LZ via a standing allowance) did execute. Victim logic is in 0x6D89..., which is not a candidate with source; candidate 0x0ccee... (proxy) is unconfirmed. Fund holder harmed: BscexDeployer 0xdad25472... (EOA, lost LZ)."
+}

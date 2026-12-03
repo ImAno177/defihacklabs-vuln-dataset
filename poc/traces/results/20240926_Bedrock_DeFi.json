@@ -1,0 +1,68 @@
+{
+  "incident": "20240926_Bedrock_DeFi",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x047d41f2544b7f63a8e991af2068a363d210d6da",
+      "kind": "both",
+      "evidence": "Bedrock Vault proxy whose mint() function (delegatecalled to 0x702696b2aa47fd1d4feaaf03ce273009dc47d901) accepted ETH and minted uniBTC 1:1 (200 ETH -> 200 uniBTC in testPoCMinimal; 30.8 ETH -> 30.8 uniBTC in testPoCReplicate)."
+    },
+    {
+      "address": "0x702696b2aa47fd1d4feaaf03ce273009dc47d901",
+      "kind": "vulnerable_code",
+      "evidence": "Vault implementation contract delegatecalled by 0x047d41f2544b7f63a8e991af2068a363d210d6da::mint(), containing the vulnerable mint() logic that mints uniBTC 1:1 with ETH."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x047d41f2544b7f63a8e991af2068a363d210d6da",
+      "function": "mint()",
+      "evidence": "Called directly by attacker in both testPoCMinimal (line 83) and testPoCReplicate (line 140), delegatecalling Vault implementation 0x702696b2aa47fd1d4feaaf03ce273009dc47d901::mint()."
+    },
+    {
+      "address": "0x702696b2aa47fd1d4feaaf03ce273009dc47d901",
+      "function": "mint()",
+      "evidence": "Executed via delegatecall from 0x047d41f2544b7f63a8e991af2068a363d210d6da::mint() (lines 84 and 141), minting uniBTC 1:1 with ETH."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x047d41f2544b7f63a8e991af2068a363d210d6da",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "mint()"
+      ],
+      "evidence": "Bedrock Vault proxy called directly by attacker via mint{value: ...}() in testPoCMinimal and testPoCReplicate, delegatecalling 0x702696b2aa47fd1d4feaaf03ce273009dc47d901::mint()."
+    },
+    {
+      "address": "0x702696b2aa47fd1d4feaaf03ce273009dc47d901",
+      "in_trace": true,
+      "role": "proxy_or_impl_of_victim",
+      "is_victim": "yes",
+      "functions": [
+        "mint()"
+      ],
+      "evidence": "Vault implementation contract executed via delegatecall from proxy 0x047d41f2544b7f63a8e991af2068a363d210d6da::mint() (trace lines 84 and 141)."
+    },
+    {
+      "address": "0x004e9c3ef86bc1ca1f0bb5c7662861ee93350568",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "mint(address,uint256)",
+        "balanceOf(address)",
+        "approve(address,uint256)"
+      ],
+      "evidence": "uniBTC ERC20 proxy; Vault calls its mint(address,uint256) to issue uniBTC to attacker, and attacker calls approve/balanceOf."
+    }
+  ],
+  "notes": "Retried with --force after initial RPC storage timeout in testPoCReplicate; both testPoCMinimal and testPoCReplicate passed."
+}

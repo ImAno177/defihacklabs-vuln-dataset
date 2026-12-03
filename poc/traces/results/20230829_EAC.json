@@ -1,0 +1,39 @@
+{
+  "incident": "20230829_EAC",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x64f291de10ecd36d5f7b64aaebc70943cface28e",
+      "kind": "vulnerable_code",
+      "evidence": "EAC::_transfer on pair buy/sell takes 3%/2% tax and calls EACFund.PlanA(); attacker sandwiches that hook plus a public fund swap: buy EAC, call fund proxy _swapUForToken(14300e18 USDT) which dumps USDT into pair 0x6901 at the inflated EAC price, then sell EAC. Attacker nets ~6376 USDT (log) after DODO flash-loan repay."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x64f291de10ecd36d5f7b64aaebc70943cface28e",
+      "function": "transfer(address,uint256)",
+      "evidence": "Pair 0x6901::swap during USDT->EAC buy calls EAC::transfer to attacker; _transfer (source EAC.sol) sends tax to fundReward and invokes PlanA()."
+    },
+    {
+      "address": "0x64f291de10ecd36d5f7b64aaebc70943cface28e",
+      "function": "transferFrom(address,address,uint256)",
+      "evidence": "Sell path: router transferFrom attacker to pair 0x6901 of 2320 EAC; _transfer sell branch takes tax and calls PlanA() again."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x64f291de10ecd36d5f7b64aaebc70943cface28e",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["transfer(address,uint256)", "transferFrom(address,address,uint256)", "approve(address,uint256)", "balanceOf(address)"],
+      "evidence": "Candidate is the EAC token. Trace executes EAC::transfer/transferFrom whose overridden _transfer (EAC.sol) taxes buys/sells and calls PlanA. Direct attacker call is fund proxy 0xa08a40e0::_swapUForToken (delegatecall impl 0xb803eD66) spending 14300 USDT from the fund into pair 0x6901; that fund is not a candidate. Pair/router/DODO are swap/flash infra. Attacker leftover EAC ~2320 and USDT profit ~6376."
+    }
+  ],
+  "notes": "PoC PASS. Main USDT drain is public _swapUForToken on non-candidate fund proxy 0xa08a40e0; EAC token tax hook is the labeled root-cause among candidates. Pair 0x6901 is the USDT-EAC AMM (loss_addresses for leftover EAC)."
+}

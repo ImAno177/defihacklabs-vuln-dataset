@@ -1,0 +1,10 @@
+# Stub only. Run these tests inside a DeFiHackLabs checkout at commit
+# 8a2b37f17377c1c7584cfbe63621dbe01200cfaf (foundry.toml, remappings, and
+# interfaces live there). See README.md in this folder.
+# Do not put API keys or private RPC URLs in this file.
+
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+fs_permissions = [{ access = "read", path = "./" }]

@@ -1,0 +1,65 @@
+{
+  "incident": "20260909_UnifiProtocol",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x5d8aa15505afec01bab0de21f9377673b5246eae",
+      "kind": "vulnerable_code",
+      "evidence": "Unverified UP reward manager. Direct attacker-path calls mintUP(fakePool) and claimUP(fakePool, fakePool, fakePool) (trace_tool). Decoded logs: manager UP balance 0.559116757634477509 -> 0.000000000000000001. mintUP/claimUP trust caller-supplied pool.token0/balanceOf/totalSupply with no factory whitelist."
+    },
+    {
+      "address": "0xf199c50ba225cb44e06a74b77c86525a72df9e95",
+      "kind": "fund_holder",
+      "evidence": "Auto-tool net ETH outflow address. UPRedeemer.redeem pulls stolen UP then UP_CONTROLLER.redeem, which pays native BNB that is forwarded to the attacker (decoded log attacker BNB profit 5.859108237446175701)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x5d8aa15505afec01bab0de21f9377673b5246eae",
+      "function": "mintUP(address)",
+      "evidence": "Direct call from the attacker-deployed fake pool (pool == msg.sender). Eligibility is token0()==WBNB on the fake pool."
+    },
+    {
+      "address": "0x5d8aa15505afec01bab0de21f9377673b5246eae",
+      "function": "claimUP(address,address,address)",
+      "evidence": "Direct call immediately after mintUP; fake balanceOf (6041.33e18) vs totalSupply 1e18 drains the manager's UP."
+    },
+    {
+      "address": "0x1b8c6808b48c7a9b6997b6daef6401307b2b419a",
+      "function": "redeem(uint256)",
+      "evidence": "Direct call cashing stolen UP for BNB backing. Source UPRedeemer.sol redeem(uint256) is public whenNotPaused and is working as designed."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x36f20660b9947929ab3edd8727b5af60260333a7",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["mint(address,uint256)", "burnFrom(address,uint256)", "justBurn(uint256)", "transfer(address,uint256)", "approve(address,uint256)"],
+      "evidence": "UP token. Manager mints/burns UP as reward plumbing; attacker transfer/approve to the redeemer. No buggy token hook is used."
+    },
+    {
+      "address": "0x1b8c6808b48c7a9b6997b6daef6401307b2b419a",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["redeem(uint256)"],
+      "evidence": "UPRedeemer: attacker redeem(uint256) of stolen UP. Public redeem is intended; BNB is paid by UP_CONTROLLER 0xf199c50b..., not by a bug in this contract."
+    },
+    {
+      "address": "0x58f876857a02d6762e0101bb5c46a8c1ed44dc16",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["swap(uint256,uint256,address,bytes)"],
+      "evidence": "PancakeV2 WBNB/BUSD pair: 0.001 WBNB flash swap (swap + pancakeCall). Standard flash-loan infra."
+    }
+  ],
+  "notes": "forge --json testExploit() status Success (profit 5.859 BNB); the -vvvv text dump aborted (exit 134, foundry panic 'could not determine project root') so roles come from json/trace_tool. True vulnerable contract is unverified manager 0x5d8aa15505afec01bab0de21f9377673b5246eae, not among candidates."
+}

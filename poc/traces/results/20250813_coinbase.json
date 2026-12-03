@@ -1,0 +1,32 @@
+{
+  "incident": "20250813_coinbase",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 23134256) (gas: 45453533) - 0xDf31A70a21A1931e02033dBBa7DEaCe6c45cfd0f::execute returned EvmError: NotActivated",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0xdf31a70a21a1931e02033dbba7deace6c45cfd0f",
+      "in_trace": true,
+      "role": "unclear",
+      "is_victim": "unclear",
+      "functions": [
+        "execute((address,address,uint256),bytes[],bytes32)"
+      ],
+      "evidence": "AttackContract::attack called 0xDf31A70a21A1931e02033dBBa7DEaCe6c45cfd0f::execute(...), which immediately reverted with EvmError: NotActivated (logs/20250813_coinbase.log L96-97). Per source config.json, MainnetSettler uses EVMVersion cancun; because execution failed before completing, its role as victim vs. exploit-path contract is marked unclear."
+    },
+    {
+      "address": "0x68bbed6a47194eff1cf514b50ea91895597fc91e",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "Only staticcalls symbol(), balanceOf(), and decimals() were executed on 0x68BbEd6A47194EFf1CF514B50Ea91895597fc91E (ANDY token) (logs/20250813_coinbase.log L82-87, L94)."
+    }
+  ],
+  "notes": "PoC reverted with EvmError: NotActivated inside MainnetSettler.execute() because the contract is compiled for cancun. Per PoC comments, the actual drained account is Coinbase fee receiver 0x382fFCe2287252F930E1C8DC9328dac5BF282bA1 (not in candidates), which had approved ANDY to MainnetSettler."
+}

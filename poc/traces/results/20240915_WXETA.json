@@ -1,0 +1,39 @@
+{
+  "incident": "20240915_WXETA",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testPoC() (block: 42284161) (gas: 40635)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x05c2dd9cf547c6cccf91245346e6e1bc9926cae7",
+      "kind": "vulnerable_code",
+      "evidence": "AttackerC constructor calls WXetaDiamond::initialize(type(uint256).max) then mint(PancakePair 0xF5a32e5E, 1e33). Trace: both succeed via [delegatecall] to facet 0x7c83Dc92...; Transfer of 1e33 WXETA to the pair. Pair then swap(0, ~4.984e22 BUSD, attacker). BUSD.transferFrom on the profit swap to WBNB later reverts (PoC FAIL) after the pair is already drained of ~49847 BUSD."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x05c2dd9cf547c6cccf91245346e6e1bc9926cae7",
+      "function": "initialize(uint256)",
+      "evidence": "Trace: 0x05c2dD9c...::initialize(max uint) [delegatecall] 0x7c83Dc92...::initialize — returns without reverting, so initialize is callable by the newly deployed attacker contract."
+    },
+    {
+      "address": "0x05c2dd9cf547c6cccf91245346e6e1bc9926cae7",
+      "function": "mint(address,uint256)",
+      "evidence": "Trace: 0x05c2dD9c...::mint(pair 0xF5a32e5E, 1e33) [delegatecall] facet mint; emit Transfer(diamond, pair, 1e33). Subsequent pair.swap pulls 4.984e22 BUSD (BEP20 0xe9e7CEA3)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x05c2dd9cf547c6cccf91245346e6e1bc9926cae7",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["initialize(uint256)", "mint(address,uint256)", "balanceOf(address)"],
+      "evidence": "WXETA diamond token. Trace executes unprivileged initialize then mint into the Pancake WXETA/BUSD pair, then pair.swap pays ~49847 BUSD. Facet 0x7c83Dc92 is the [delegatecall] implementation (not a candidate). Pair/router/BUSD are infra."
+    }
+  ],
+  "notes": "PoC FAIL after the drain: BUSD.transferFrom in swapExactTokensForETH reverts (archive RPC/header-for-hash on 0xe9e7CEA3). Core mint-and-swap against the pair is visible. One --force retry; no environment patch (BSC alias already the local proxy)."
+}

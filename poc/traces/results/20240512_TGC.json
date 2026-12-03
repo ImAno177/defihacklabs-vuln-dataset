@@ -1,0 +1,39 @@
+{
+  "incident": "20240512_TGC",
+  "agent": "grok2",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x32f9188d6d86bf88dbac3ceee5958adf1aa609df",
+      "kind": "both",
+      "evidence": "Attacker calls 0x32F9188d::joinPledge(100e18) (log ~113) then after vm.warp + flash-swap of 29809 USDT out of pair 0xBb33668b, calls 0x32F9188d::fd5a466f() (log ~139). fd5a466f reads pair USDT/TGC balances then TGC::transfer from 0x32F9188d to attacker of 1.135e25 TGC (log ~144-146). Attacker sells that TGC and nets ~29829 USDT."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x32f9188d6d86bf88dbac3ceee5958adf1aa609df",
+      "function": "joinPledge(uint256)",
+      "evidence": "Log ~113: 0x32F9188d::joinPledge(1e20) pulls TGC via transferFrom to itself (3.964e19), 0xc31Cc210 (9.91e18), and dead (4.955e19). Selector 0x836aefb0 in the PoC."
+    },
+    {
+      "address": "0x32f9188d6d86bf88dbac3ceee5958adf1aa609df",
+      "function": "fd5a466f()",
+      "evidence": "Log ~139-148 inside pancakeCall after Pair.swap drained pair USDT to 2.617e17: 0x32F9188d::fd5a466f() then TGC::transfer(attacker, 1.135e25) from the pledge contract. PoC selector 0xfd5a466f."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x523aa213fe806778ffa597b6409382fffcc12de2",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)", "transferFrom(address,address,uint256)", "approve(address,uint256)", "balanceOf(address)", "allowance(address,address)"],
+      "evidence": "TGC ERC20 (TGC.sol). Used as the staked asset: pair 0xBb33668b::swap -> TGC::transfer to attacker (~9.919e19, log ~97), TGC::approve(0x32F9188d), then transferFrom into joinPledge. Sell-tax in _transfer (1% dead / 2% tradAddr on sells) is ordinary FoT. The drain is 1.135e25 TGC leaving 0x32F9188d via fd5a466f, not a TGC-token bug."
+    }
+  ],
+  "notes": "PoC PASS (~29829 USDT from 200 USDT deal). Real victim 0x32F9188d6D86Bf88dbAc3ceEe5958aDf1aa609df is not among candidates (unverified pledge helper; README type Business Logic Flaw). Attack: buy TGC, joinPledge, warp 5h, flash-swap pair USDT out so fd5a466f prices a huge TGC payout from the pledge contract, repay flash with 29809 USDT + 80 TGC, sell TGC. Pancake Router, pair 0xBb33668b, USDT are infra."
+}

@@ -1,0 +1,36 @@
+{
+  "incident": "20250831_Hexotic",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x204b937feaec333e9e6d72d35f1d131f187ecea1",
+      "kind": "both",
+      "evidence": "Attacker calls take(bytes32) twice on 0x204b937feaec333e9e6d72d35f1d131f187ecea1 (logs/20250831_Hexotic.log lines 104-125), receiving 0.06942 ETH and 0.09 ETH directly from it in exchange for cheap HEX."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x204b937feaec333e9e6d72d35f1d131f187ecea1",
+      "function": "take(bytes32)",
+      "evidence": "Direct attacker calls 0x204B937FEaEc333E9e6d72D35f1D131f187ECeA1::take(0x...43) and take(0x...2b) at logs/20250831_Hexotic.log lines 104 and 115, verified in hex-otc.sol:293."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x204b937feaec333e9e6d72d35f1d131f187ecea1",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "take(bytes32)"
+      ],
+      "evidence": "Attacker directly calls take(bytes32) twice on 0x204B937FEaEc333E9e6d72D35f1D131f187ECeA1 (logs/20250831_Hexotic.log lines 104, 115), draining 0.15942 ETH total for a net profit of 0.12242 ETH."
+    }
+  ],
+  "notes": ""
+}

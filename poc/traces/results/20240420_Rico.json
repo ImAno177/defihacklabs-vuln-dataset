@@ -1,0 +1,58 @@
+{
+  "incident": "20240420_Rico",
+  "agent": "grok",
+  "chain": "arbitrum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+      "kind": "both",
+      "evidence": "PoC [PASS]: attacker calls BankDiamond::flash 6 times with encoded ERC20.transfer/transferFrom calldata, draining the diamond's USDC/ARB/LINK/wstETH/WETH/USDC.e; attacker nets 15068.068008 USDC. Trace line 67: flash(USDC, transfer(attacker, balance)) delegatecalls facet 0xc6D7b37F...::flash."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+      "function": "flash(address,bytes)",
+      "evidence": "Direct attacker call x6 (log lines 67, 86, 107, 128, 147, 166). flash executes arbitrary token calldata as the Bank, so transfer/transferFrom steal balances and allowances with no repayment."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["flash(address,bytes)"],
+      "evidence": "BankDiamond is the direct flash target and a listed USDC loss address. Unrestricted flash forwards attacker-supplied token calldata (selector a9059cbb = transfer) while the diamond is msg.sender."
+    },
+    {
+      "address": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)", "approve(address,uint256)"],
+      "evidence": "ARB token. BankDiamond.flash uses it only as the token argument so the diamond's ARB balance is transferred out; attacker later approve+swaps ARB on UniV3. Standard token, not the bug."
+    },
+    {
+      "address": "0xf97f4df75117a78c1a5a0dbb814af92458539fb4",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)", "approve(address,uint256)"],
+      "evidence": "LINK token. Same flash-then-swap path as ARB; attacker only approves UniV3Router. Not vulnerable logic."
+    },
+    {
+      "address": "0x5979d7b546e38e414f7e9822514be443a4800529",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)", "approve(address,uint256)"],
+      "evidence": "wstETH token. Stolen via BankDiamond.flash(transfer) then approved/swapped to USDC. Token-only."
+    }
+  ],
+  "notes": "Rico BankDiamond flash is an arbitrary call-as-self against a token (no callback/repay). UniV3 router is swap infra. Other USDC loss addresses in the summary are users whose allowances the diamond spent via transferFrom, not candidates."
+}

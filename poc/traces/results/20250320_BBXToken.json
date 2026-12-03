@@ -1,0 +1,34 @@
+{
+  "incident": "20250320_BBXToken",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x67ca347e7b9387af4e81c36cca4eaf080dcb33e9",
+      "kind": "vulnerable_code",
+      "evidence": "PoC PASS, ~11673 BUSD profit. AttackerC loops BBX::transfer(self, 0) 500 times; each call burns ~3% of BBX sitting in Pancake BUSD/BBX LP 0x6051428... to 0xdead (first burn Transfer 297.9e18 BBX) then IPancakePari(liquidityPool).sync(). Source BBXToken._transfer burns whenever block.timestamp >= lastBurnTime + lastBurnGapTime and never updates lastBurnTime, so zero-value transfers repeatedly deflate LP BBX inventory. Attacker then swapExactTokensForTokensSupportingFeeOnTransferTokens remaining BBX for BUSD from the skewed pair."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x67ca347e7b9387af4e81c36cca4eaf080dcb33e9",
+      "function": "transfer(address,uint256)",
+      "evidence": "Trace: hundreds of BBX::transfer(AttackerC, 0) from AttackerC.attack(); each emits Transfer(LP 0x6051428, 0xdead, burnNum) then pair.sync(). Source override _transfer at BBXToken.sol:1074-1080."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x67ca347e7b9387af4e81c36cca4eaf080dcb33e9",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["transfer(address,uint256)", "transferFrom(address,address,uint256)", "approve(address,uint256)", "balanceOf(address)"],
+      "evidence": "BBX token. Trace shows attacker-driven transfer(self,0) triggering LP burns to 0xdead, then transferFrom into the pair for the profit swap. Buggy lastBurnTime logic lives in this contract; pair 0x6051428 is only the AMM whose BUSD is taken."
+    }
+  ],
+  "notes": "PoC PASS. Auto role static_only is wrong: transfer is executed 500 times. Fund venue Pancake pair 0x6051428 is not a candidate. Router/WBNB/BUSD are infra."
+}

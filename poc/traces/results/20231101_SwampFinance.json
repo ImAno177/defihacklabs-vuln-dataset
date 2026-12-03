@@ -1,0 +1,62 @@
+{
+  "incident": "20231101_SwampFinance",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() at beltBNB.deposit -> 0x5AcE08Ff.updateStrategy (after vBNB.borrow succeeded on --force retry)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0x33adbf5f1ec364a4ea3a5ca8f310b597b8afdee3",
+      "in_trace": true,
+      "role": "unclear",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "NativeFarm: only seen as spender in beltBNB.approve. PoC comments this as Vulnerable Contract and would call NativeFarm.deposit(135)/withdraw(135) around StrategyBelt.earn, but those calls never execute because beltBNB.deposit reverts. Do not treat as confirmed from this trace."
+    },
+    {
+      "address": "0xa8bb71facdd46445644c277f9499dd22f6f0a30c",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["approve(address,uint256)", "deposit(uint256,uint256)"],
+      "evidence": "beltBNB MultiStrategyToken: attacker approves NativeFarm then beltBNB.deposit(3600 WBNB) which delegatecalls impl 0x55c82b38 and reverts in 0x5AcE08Ff.updateStrategy. Want-token vault for the intended farm deposit, not shown as the bug."
+    },
+    {
+      "address": "0xfd36e2c2a6789db23113685031d7f16329158384",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["enterMarkets(address[])", "mintAllowed(address,address,uint256)", "mintVerify(address,address,uint256,uint256)", "borrowAllowed(address,address,uint256)"],
+      "evidence": "Venus Unitroller/comptroller. Attacker enterMarkets([vUSDT,vBNB]) then mint/borrowAllowed. Leverage/flash-collateral path only."
+    },
+    {
+      "address": "0xfd5840cd36d94d7229439859c0112a4185bc0255",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["mint(uint256)"],
+      "evidence": "vUSDT: attacker mints with ~150k USDT flash-loaned from DPP as Venus collateral. Not Swamp code."
+    },
+    {
+      "address": "0xa07c5b74c9b40447a954e1466938b865b6bbea36",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["borrow(uint256)"],
+      "evidence": "vBNB.borrow(500 ether) succeeds on --force retry (first run reverted in getBorrowRate after RPC timeout). Borrowed BNB is wrapped and sent to beltBNB.deposit. Venus market, not the Swamp victim."
+    },
+    {
+      "address": "0xda937ddd1f2bd57f507f5764a4f9550c750f7b31",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "StrategyBelt_Token: PoC would call earn() after NativeFarm.deposit; absent from this failed trace. Source has public earn() that harvests/swaps then _farm()."
+    }
+  ],
+  "notes": "PoC FAIL after two runs (initial + --force). Replay dies in Belt beltBNB.deposit/updateStrategy, so NativeFarm.deposit/withdraw and StrategyBelt.earn never appear. PoC header names NativeFarm 0x33adbf5 (deposit ~L1609) as the vulnerable contract; that is unverified by this trace. Venus/DODO/beltBNB are leverage and want-token infra. No environment patch: revert is missing/broken Belt strategy state on the fork, not RPC alias/pragma."
+}

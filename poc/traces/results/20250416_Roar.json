@@ -1,0 +1,33 @@
+{
+  "incident": "20250416_Roar",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0xbd2cd71630f2da85399565f6f2b49c9d4ce0e77f",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Not present in the PoC trace; Roar_exp.sol uses Foundry deal() cheatcodes to fund AttackerC instead of calling R0ARStaking."
+    },
+    {
+      "address": "0xb0415d55f2c87b7f99285848bd341c367feac1ea",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "Only standard ERC20 balanceOf and transfer calls (plus Foundry VM::store via deal()) appear in the trace (lines 80, 147, 149); token logic is not exploited."
+    }
+  ],
+  "notes": "PoC does not reproduce the real exploit: Roar_exp.sol uses Foundry deal() to directly give ONE_R0AR_Token and UniswapV2Pair LP tokens to AttackerC and transfers them to tx.origin, never calling R0ARStaking (0xbd2cd71630f2da85399565f6f2b49c9d4ce0e77f)."
+}

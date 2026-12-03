@@ -1,0 +1,34 @@
+{
+  "incident": "20240311_Binemon",
+  "agent": "grok2",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xe56842ed550ff2794f010738554db45e60730371",
+      "kind": "both",
+      "evidence": "Attacker loops BIN::sweepTokenForMarketing() 12 times (log ~146-542) while BIN.balanceOf(BIN)=1.204e25. Each call swapExactTokensForETHSupportingFeeOnTransferTokens(1e24 BIN, path BIN->WBNB, to=marketing 0x621f589e) via pair 0xe432afB7, transferring BIN from the token contract itself into the pair and pulling WBNB out. After dumps, attacker buys cheap BIN, a pranked otherUser buys, attacker sells. WBNB 1.0 -> 1.20795."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xe56842ed550ff2794f010738554db45e60730371",
+      "function": "sweepTokenForMarketing()",
+      "evidence": "12 direct calls (log ~146, 182, 218, ... 542). First call: BIN.balanceOf(BIN)=1.204e25 then Router.swapExactTokensForETHSupportingFeeOnTransferTokens(1e24, 0, [BIN,WBNB], 0x621f589e). Source Binemon.sol: public nonReentrant; if balanceOf(this)>=tokenForMarketing, swapTokensForEth(tokenForMarketing) with amountOutMin=0. Repeated fixed-size dumps crash the pair price."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xe56842ed550ff2794f010738554db45e60730371",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["sweepTokenForMarketing()", "approve(address,uint256)", "transferFrom(address,address,uint256)", "transfer(address,uint256)", "balanceOf(address)"],
+      "evidence": "BIN token (Binemon.sol). Direct_target: public sweepTokenForMarketing() dumps 1e24 of the contract's own fee-token balance into pair 0xe432afB7 each call (transferFrom(BIN, pair, 1e24) log ~150). Precision-loss / unrestricted marketing sweep. Pair 0xe432afB7 and Router/WBNB are AMM infra; marketing 0x621f589e receives the dumped WBNB. Attacker profit is the subsequent sandwich (~0.208 WBNB)."
+    }
+  ],
+  "notes": "First forge run RPC 'header for hash not found' on BIN storage then sweepTokenForMarketing reverted with 0 gas; retry --force PASSed (test_exit=0, attacker WBNB 1.0 -> 1.20795). README type precission-loss. tokenForMarketing on-chain used as 1e24 (1e6 * 1e18) in the swaps."
+}

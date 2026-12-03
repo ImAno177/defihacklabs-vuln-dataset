@@ -1,0 +1,39 @@
+{
+  "incident": "20230602_NST_Simple_Swap",
+  "agent": "agy-h2",
+  "chain": "polygon",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x9d101e71064971165cd801e39c6b07234b65aa88",
+      "kind": "both",
+      "evidence": "During swapper::0x7cd0599b (line 152), swapper calls USDT::approve(NstExploitTest, 37636000000) (line 168) in addition to USDT::transfer(NstExploitTest, 37636000000) (line 173), allowing the attacker to call USDT::transferFrom(swapper, NstExploitTest, 31559083207) (line 179) and drain swapper's USDT."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x9d101e71064971165cd801e39c6b07234b65aa88",
+      "function": "0x7cd0599b(uint256)",
+      "evidence": "Lines 152-178: Calling 0x7cd0599b on swapper grants NstExploitTest a 37636000000 USDT allowance via USDT::approve() (line 168), which NstExploitTest then uses via USDT::transferFrom() (line 179)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x83ee54ccf462255ea3ec56fa8de6797d679276e7",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "approve(address,uint256)",
+        "balanceOf(address)",
+        "transfer(address,uint256)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "NST ERC20 token used in standard swaps with swapper (lines 82, 128, 145-166); no vulnerability in NST's own logic is exploited."
+    }
+  ],
+  "notes": "The real victim contract (swapper 0x9d101e71064971165cd801e39c6b07234b65aa88) is not among the candidates."
+}

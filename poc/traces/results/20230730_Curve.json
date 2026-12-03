@@ -1,0 +1,52 @@
+{
+  "incident": "20230730_Curve",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x6326debbaa15bcfe603d831e7d75f4fc10d9b43e",
+      "kind": "vulnerable_code",
+      "evidence": "PoC [PASS]. Curve pETH/ETH factory clone 0x9848482d delegatecalls this Vyper 0.2.15 impl for add_liquidity/remove_liquidity/exchange (log 96, 106, 160). remove_liquidity sends ETH to the attacker before finishing (log 109 receive 34316 ETH) and the attacker reenters add_liquidity, minting 82182763636158886167824 LP (log 112) against stale balances."
+    },
+    {
+      "address": "0x9848482da3ee3076165ce6497eda906e66bb85c5",
+      "kind": "fund_holder",
+      "evidence": "Labeled CurvePool in the trace. ETH and pETH balances live here: pETH.transfer from this address in remove_liquidity (log 122) and exchange pETH.transferFrom to this address (log 165). Attacker WETH leftover 6107408695702176366805 after repaying Balancer."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x6326debbaa15bcfe603d831e7d75f4fc10d9b43e",
+      "function": "remove_liquidity(uint256,uint256[2])",
+      "evidence": "Delegatecalled from CurvePool at log 106. Sends 34316009777207925757865 wei to ContractTest.receive before LP burn/balances are finalized (Vyper 0.2.15 reentrancy)."
+    },
+    {
+      "address": "0x6326debbaa15bcfe603d831e7d75f4fc10d9b43e",
+      "function": "add_liquidity(uint256[2],uint256)",
+      "evidence": "Reentered from receive() at log 110-111 while the outer remove_liquidity is still running; mints 8.218e22 LP. Also the initial add_liquidity of 40000 ETH at log 95."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x6326debbaa15bcfe603d831e7d75f4fc10d9b43e",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["add_liquidity(uint256[2],uint256)", "remove_liquidity(uint256,uint256[2])", "exchange(int128,int128,uint256,uint256)", "balanceOf(address)"],
+      "evidence": "Vyper_contract.vy #version 0.2.15 (add_liquidity/remove_liquidity/exchange). Runtime impl of pETH pool clone 0x9848482d via [delegatecall]. This is the reentrancy bug; ETH/pETH storage is on the clone."
+    },
+    {
+      "address": "0x8301ae4fc9c624d1d396cbdaa1ed877821d7c511",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "CRV/ETH crypto pool never appears in this PoC log. Curve_exp01 only hits pETH pool 0x9848482d / impl 0x6326debb. Balancer 0xBA122222 is flash-loan infra."
+    }
+  ],
+  "notes": "Curve Vyper 0.2.15 reentrancy on the pETH/ETH factory clone. Candidate 0x6326 is the impl used by clone 0x9848482d (not among candidates; it holds ETH/pETH). Candidate 0x8301 is a different Curve pool unused by Curve_exp01. Profit reported as leftover LP 0x9848 plus WETH after Balancer repay."
+}

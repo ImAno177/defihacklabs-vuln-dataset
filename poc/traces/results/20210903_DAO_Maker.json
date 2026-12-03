@@ -1,0 +1,47 @@
+{
+  "incident": "20210903_DAO_Maker",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x2fd602ed1f8cb6deaba9bedd560ffe772eb85940",
+      "kind": "both",
+      "evidence": "Proxy (delegating to 0xf17ca0e0f24a5fa27944275fa0cedec24fbf8ee2) allows unauthenticated re-initialization via init() (line 81), transferring ownership to attacker (line 83), then emergencyExit() (line 86) transfers 5,760,000 DERC from 0x2fd602... to attacker (line 90)."
+    },
+    {
+      "address": "0xf17ca0e0f24a5fa27944275fa0cedec24fbf8ee2",
+      "kind": "vulnerable_code",
+      "evidence": "Implementation contract executed via delegatecall for init() (line 82) and emergencyExit() (line 87)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x2fd602ed1f8cb6deaba9bedd560ffe772eb85940",
+      "function": "init(uint256,uint256[],uint256[],address)",
+      "evidence": "Called at line 81; lacks initialization/access guard and emits OwnershipTransferred to attacker (line 83)."
+    },
+    {
+      "address": "0x2fd602ed1f8cb6deaba9bedd560ffe772eb85940",
+      "function": "emergencyExit(address)",
+      "evidence": "Called at line 86 after taking ownership; transfers 5,760,000 DERC from 0x2fd602... to attacker (line 90)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x9fa69536d1cda4a04cfb50688294de75b505a9ae",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "DERC ERC20 token (ERC20.sol); only balanceOf (lines 78, 88, 95) and transfer (line 90) are called when 0x2fd602...::emergencyExit drains DERC to the attacker."
+    }
+  ],
+  "notes": "The vulnerable proxy (0x2fd602ed1f8cb6deaba9bedd560ffe772eb85940) and its implementation (0xf17ca0e0f24a5fa27944275fa0cedec24fbf8ee2) are not among the candidates; candidate 0x9fa69536d1cda4a04cfb50688294de75b505a9ae is the DERC ERC20 token."
+}

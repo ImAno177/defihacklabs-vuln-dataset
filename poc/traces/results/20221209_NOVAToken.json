@@ -1,0 +1,34 @@
+{
+  "incident": "20221209_NOVAToken",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xb5b27564d05db32cf4f25813d35b6e6de9210941",
+      "kind": "vulnerable_code",
+      "evidence": "PoC [PASS]: VM::prank(0xCBF184b8156e1271449CFb42A7D0556A8DCFEf72) then Nova::rewardHolders(1e28) at log line 83. Attacker NOVA balance 1e28 -> 2e28. Nova.sol rewardHolders is onlyOwner and does `_balances[owner()] += amount; _totalSupply += amount` with no cap."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xb5b27564d05db32cf4f25813d35b6e6de9210941",
+      "function": "rewardHolders(uint256)",
+      "evidence": "Direct call in testExploit (log line 83, gas 34699, [Stop]). Source Nova.sol:418 mints `amount` to owner() and increases totalSupply. PoC swap path is commented out (INSUFFICIENT_INPUT_AMOUNT)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xb5b27564d05db32cf4f25813d35b6e6de9210941",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["rewardHolders(uint256)", "balanceOf(address)"],
+      "evidence": "Only candidate. After prank of 0xCBF1... (owner), rewardHolders(1e28) succeeds and doubles that address's NOVA balance. Function exists in Nova.sol as unlimited owner mint. Token contract holds the bug; PoC does not drain a pair."
+    }
+  ],
+  "notes": "PoC only reproduces the mint, not the dump to WBNB (swap is commented out). Attacker in the PoC is the token owner; the labeled bug is the uncapped rewardHolders mint."
+}

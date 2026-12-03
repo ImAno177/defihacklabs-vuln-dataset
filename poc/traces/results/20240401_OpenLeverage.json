@@ -1,0 +1,89 @@
+{
+  "incident": "20240401_OpenLeverage",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: HI0] testExploit() (block: 37470331) — payoffTrade reverts HI0 after rollFork; first tx (marginTrade/borrow/liquidate) completed",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xf436f8fe7b26d87eb74e5446acec2e8ad4075e47",
+      "kind": "both",
+      "evidence": "During TradeController.marginTrade's 1inch swap callback, Executor.execute calls OPBorrowingDelegator::borrow(24,true,1e6,0) (delegatecall impl 0xd3150b12) while OpenLev activeTrades is still (0,0,false,0). Later OPBorrowingDelegator::liquidate(24,true,attacker) runs; WBNB leaves this contract (loss_addresses) and 3 wei is sent to attacker. PoC names this address as the vulnerable contract."
+    },
+    {
+      "address": "0x6a75ac4b8d8e76d15502e69be4cb6325422833b4",
+      "kind": "vulnerable_code",
+      "evidence": "TradeController.marginTrade(24,...) delegatecalls impl 0x88a149aC, borrows 33.12 WBNB from LToken 0x7c5e0489, then calls 1inch AggregationRouter.swap which callbacks Executor.execute before the trade is finished. That unguarded external call is the reentrancy window used to OPBorrowing.borrow."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x6a75ac4b8d8e76d15502e69be4cb6325422833b4",
+      "function": "marginTrade(uint16,bool,bool,uint256,uint256,uint256,bytes)",
+      "evidence": "Direct attacker call; inner 1inch swap(Executor, desc, ...) then Executor.execute -> ContractTest.borrow() before marginTrade returns."
+    },
+    {
+      "address": "0xf436f8fe7b26d87eb74e5446acec2e8ad4075e47",
+      "function": "borrow(uint16,bool,uint256,uint256)",
+      "evidence": "Nested call from 1inch Executor callback: OPBorrowingDelegator::borrow(24, true, 1000000, 0); collBorrowAllowed sees activeTrades all-zero and allows it."
+    },
+    {
+      "address": "0xf436f8fe7b26d87eb74e5446acec2e8ad4075e47",
+      "function": "liquidate(uint16,bool,address)",
+      "evidence": "Direct call after marginTrade returns: liquidate(24, true, attacker); impl 0xd3150b12, then LToken.repayBorrowEndByOpenLev."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xf436f8fe7b26d87eb74e5446acec2e8ad4075e47",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["borrow(uint16,bool,uint256,uint256)", "liquidate(uint16,bool,address)"],
+      "evidence": "Proxy OPBorrowingDelegator (impl 0xd3150b12 via delegatecall). Trace: borrow during 1inch callback inside marginTrade, then liquidate. Auto role fund_loss WBNB. First --force retry reached this path (initial run RPC-failed in marginTradeAllowedV2)."
+    },
+    {
+      "address": "0xb7e2713cf55cf4b469b5a8421ae6fc0ed18f1467",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)"],
+      "evidence": "OLE token transferred into USDC_OLE pair so attacker can mint LP and lock xOLE. Not the bug."
+    },
+    {
+      "address": "0x71f1158d76af5b6762d5ebcdee19105eab2c77d2",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["create_lock(uint256,uint256)"],
+      "evidence": "xOLE.create_lock(1, timestamp+1814400) to meet liquidator xOLE-held requirement. Not drained."
+    },
+    {
+      "address": "0x7c5e04894410e98b1788fbdb181ffacbf8e60617",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "no",
+      "functions": ["accrueInterest()", "borrowBehalf(address,uint256)", "repayBorrowEndByOpenLev(address,uint256)"],
+      "evidence": "LToken/LPool: attacker calls accrueInterest(); OpenLev borrowBehalf sends 33.12 WBNB to TradeController; liquidate later repayBorrowEndByOpenLev. Pool is the WBNB source via intended OpenLev borrow, not the reentrancy bug."
+    },
+    {
+      "address": "0x6a75ac4b8d8e76d15502e69be4cb6325422833b4",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["marginTrade(uint16,bool,bool,uint256,uint256,uint256,bytes)", "payoffTrade(uint16,bool)"],
+      "evidence": "OpenLevDelegator proxy (impl 0x88a149aC). marginTrade borrows from LToken then 1inch.swap with attacker Executor; payoffTrade after rollFork(37470331) reverts HI0 so cash-out is incomplete."
+    },
+    {
+      "address": "0x1111111254eeb25477b68fb85ed929f73a960582",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["swap(address,(address,address,address,address,uint256,uint256,uint256),bytes,bytes)"],
+      "evidence": "1inch AggregationRouterV5.swap invoked from marginTrade with attacker Executor; callback is the reentrancy gadget, router itself is not the bug."
+    }
+  ],
+  "notes": "PoC FAIL HI0 on second-tx payoffTrade after vm.rollFork(37470331); first tx (marginTrade + nested OPBorrowing.borrow + liquidate) is in the trace. Initial run failed earlier on RPC timeout in marginTradeAllowedV2; --force retry got this far. Profit in this partial replay is tiny (3 wei WBNB) because payoffTrade did not complete."
+}

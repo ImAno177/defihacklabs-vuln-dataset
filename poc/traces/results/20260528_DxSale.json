@@ -1,0 +1,25 @@
+{
+  "incident": "20260528_DxSale",
+  "agent": "agy-h1",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0xeb3a9c56d963b971d320f889be2fb8b59853e449",
+      "in_trace": true,
+      "role": "unclear",
+      "is_victim": "unclear",
+      "functions": [
+        "UserLockerCount(address)",
+        "DXLOCKERLP(address,uint256)"
+      ],
+      "evidence": "Trace calls UserLockerCount(Victim) (line 89) and DXLOCKERLP(Victim, 0) (line 95), which returns encoded lock struct data with no token or BNB transfers (Attacker BNB stays 104, Victim locks stay 10). In DxLock_LP.sol line 130, DXLOCKERLP is a public mapping getter, not a drain function."
+    }
+  ],
+  "notes": "PoC does not actually reproduce any fund drain: it calls the public mapping getter DXLOCKERLP(address,uint256) in DxLock_LP.sol, so no funds move and no exploited function is executed in the trace."
+}

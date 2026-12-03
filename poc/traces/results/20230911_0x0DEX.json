@@ -1,0 +1,42 @@
+{
+  "incident": "20230911_0x0DEX",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x3d18ad735f949febd59bbfcb5864ee0157607616",
+      "kind": "both",
+      "evidence": "OxODexPool TransparentUpgradeableProxy. Attacker nets ~39.46 ETH; auto-tool lists this address as ETH fund_loss. Direct calls deposit x5 then swapOnWithdrawal x5; each swapOnWithdrawal delegatecalls impl 0x6128d5F7c64Dab48a1C66f9D62EaeFa1d5aA03ed. First call withdraws 10 ETH (ringIndex 83, wType 1) then 0.1 ETH rings 591-594 with forged LSAG (keyImage H, s[1]=1)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x3d18ad735f949febd59bbfcb5864ee0157607616",
+      "function": "swapOnWithdrawal(address,address,uint256,uint256,uint256,(uint256,uint256,uint256,uint256[2],uint256[],uint8))",
+      "evidence": "Five direct attacker calls on the pool; impl swapOnWithdrawal (OxODexPool.sol) calls withdraw() then LSAG.verify on the ring. Forged WithdrawalData drains ETH and swaps to USDC. Log lines 143, 303, 469, 635, 801."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x29d2bcf0d70f95ce16697e645e2b76d218d66109",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "Sourcify labels this as another OxODexPool instance. rg of the forge log finds no 0x29d2bcf0; live ETH pool is proxy 0x3d18 with impl 0x6128d5F7, not this address."
+    },
+    {
+      "address": "0x3d18ad735f949febd59bbfcb5864ee0157607616",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["deposit(uint256,uint256[4])", "swapOnWithdrawal(address,address,uint256,uint256,uint256,(uint256,uint256,uint256,uint256[2],uint256[],uint8))", "getCurrentRingIndex(uint256)", "getRingHash(uint256,uint256)"],
+      "evidence": "Direct_target and ETH fund_loss. deposit{value} x5 then swapOnWithdrawal x5 with forged ring signatures; impl 0x6128d5F7::swapOnWithdrawal [delegatecall]. Balancer flash-loan, WETH, USDC, Uniswap router are infra."
+    }
+  ],
+  "notes": "PoC PASS. Root cause is broken LSAG ring-signature check in pool withdraw/swapOnWithdrawal (impl 0x6128d5F7, not a candidate). Candidate 0x29d2 is a different pool and never executes."
+}

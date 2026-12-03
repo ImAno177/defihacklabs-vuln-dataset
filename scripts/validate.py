@@ -59,6 +59,11 @@ for e in V:
     for fn in e["vulnerable_functions"]:
         if fn in ("constructor", "fallback", "receive"): continue
         if not re.search(r"\b(function|modifier)\s+" + re.escape(fn) + r"\s*\(", txt): err.append(f"{s}: function {fn} not found in source")
+for sid, m in MP.items():
+    for pth in (m.get("repo_poc_path") or "").split(" | "):
+        pth = pth.strip()
+        if pth and not os.path.isfile(rp(pth)):
+            err.append(f"{sid}: repo_poc_path missing {pth}")
 c = collections.Counter(e["dasp_category"] for e in V)
 print(f"samples {len(V)}; DASP {dict(c.most_common())}; tree-sitter checks {'on' if P else 'off (pip install tree-sitter tree-sitter-solidity)'}")
 for x in err[:50]: print("ERROR", x)

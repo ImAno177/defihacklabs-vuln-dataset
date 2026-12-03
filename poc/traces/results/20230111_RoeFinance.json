@@ -1,0 +1,65 @@
+{
+  "incident": "20230111_RoeFinance",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x5f360c6b7b25dfbfa4f10039ea0f7ecfb9b02e60",
+      "kind": "both",
+      "evidence": "PoC [PASS]. Attacker USDC net +64121353617 plus a/vd tokens. Trace: LendingPool proxy ROE 0x5F360c6b::deposit USDC then borrow(Uni-Pair) x50 (first borrow log 158) and final borrow(USDC, 5673090338021) at log 7238, each delegatecalling impl 0x574FF391. Pool aTokens send Uni-LP and USDC to the attacker; oracle prices the LP from spot getReserves."
+    },
+    {
+      "address": "0x8a4236f5ef6158546c34bd7bc2908b8106ab1ea1",
+      "kind": "vulnerable_code",
+      "evidence": "AaveOracle.getAssetPrice(Uni-Pair) (first at log 162) reads source 0x849AF4b1::latestAnswer which calls Uni-Pair.getReserves()/totalSupply. After the attacker borrows the LP, burns it, and Pair.sync(), that spot LP price is stale/manipulable and the pool's final USDC borrow succeeds."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x5f360c6b7b25dfbfa4f10039ea0f7ecfb9b02e60",
+      "function": "borrow(address,uint256,uint256,uint16,address)",
+      "evidence": "Direct attacker call x51 (trace_tool). First borrow of Uni-Pair 0x004375Df at log 158; last borrow of USDC 5673090338021 at log 7238. ValidationLogic uses AaveOracle.getAssetPrice."
+    },
+    {
+      "address": "0x5f360c6b7b25dfbfa4f10039ea0f7ecfb9b02e60",
+      "function": "deposit(address,uint256,address,uint16)",
+      "evidence": "Direct attacker call x50. Initial USDC deposit (log 116) then repeated deposit of the just-borrowed Uni-Pair LP to inflate collateral."
+    },
+    {
+      "address": "0x8a4236f5ef6158546c34bd7bc2908b8106ab1ea1",
+      "function": "getAssetPrice(address)",
+      "evidence": "Staticcalled on every borrow (log 162, 277, ...). For the Uni-Pair it forwards to a reserves-based aggregator (getReserves at log 164), which is the manipulable price."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x574ff39184dee9e46f6c3229b95e0e0938e398d0",
+      "in_trace": true,
+      "role": "proxy_or_impl_of_victim",
+      "is_victim": "no",
+      "functions": ["deposit(address,uint256,address,uint16)", "borrow(address,uint256,uint256,uint16,address)", "getReserveNormalizedIncome(address)", "getReserveNormalizedVariableDebt(address)"],
+      "evidence": "LendingPool implementation. Every ROE deposit/borrow is a [delegatecall] here (log 117, 159, 7239). Config.json implementation_at_hack of proxy 0x5f360c6b. Token balances stay on aTokens behind the proxy."
+    },
+    {
+      "address": "0x5f360c6b7b25dfbfa4f10039ea0f7ecfb9b02e60",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["deposit(address,uint256,address,uint16)", "borrow(address,uint256,uint256,uint16,address)"],
+      "evidence": "Roe LendingPool proxy (InitializableImmutableAdminUpgradeabilityProxy). Direct deposit x50 and borrow x51; impl LendingPool.sol. Releases Uni-LP and USDC against oracle prices."
+    },
+    {
+      "address": "0x8a4236f5ef6158546c34bd7bc2908b8106ab1ea1",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["getAssetPrice(address)"],
+      "evidence": "AaveOracle.sol, static-only. getAssetPrice(Uni-Pair) uses a Chainlink-shaped source whose latestAnswer reads Uni V2 getReserves (log 163-176). That spot LP price is the oracle bug; oracle holds no funds."
+    }
+  ],
+  "notes": "Classic Roe Finance oracle manipulation: Balancer USDC flash loan, borrow the WBTC-USDC Uni V2 LP listed as a reserve, burn/sync the pair, then borrow USDC. Uni-Pair 0x004375Df is the USDC loss address and swap/burn infra, not a candidate. Balancer 0xBA122222 is the flash-loan provider."
+}

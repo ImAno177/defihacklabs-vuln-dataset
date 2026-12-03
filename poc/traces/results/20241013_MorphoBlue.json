@@ -1,0 +1,56 @@
+{
+  "incident": "20241013_MorphoBlue",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101",
+      "kind": "vulnerable_code",
+      "evidence": "MorphoChainlinkOracleV2::price() staticcall at line 151 returns 0x7d4cb214855e22e4ca177e8b6349a1854 (~2.66e39), overpricing PAXG collateral by 1e12x and allowing 230002.486670 USDC to be borrowed against 0.1325778 PAXG."
+    },
+    {
+      "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "kind": "fund_holder",
+      "evidence": "MorphoBlue::borrow() at lines 142-172 transfers 230002486670 USDC (230002.486670 USDC) from 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb to the attacker contract (lines 166-168)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101",
+      "function": "price()",
+      "evidence": "Staticcalled by MorphoBlue::borrow() at line 151; returns misscaled price 0x7d4cb214855e22e4ca177e8b6349a1854."
+    },
+    {
+      "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "function": "borrow((address,address,address,address,uint256),uint256,uint256,address,address)",
+      "evidence": "Called via MorphoBundler at line 142; uses the misscaled oracle price to lend 230002486670 USDC against 132577813003136114 PAXG."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "price()"
+      ],
+      "evidence": "MorphoChainlinkOracleV2::price() is staticcalled at line 151 during MorphoBlue::borrow() and returns 0x7d4cb214855e22e4ca177e8b6349a1854 (~2.66e39), inflating PAXG collateral value."
+    },
+    {
+      "address": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "borrowRate((address,address,address,address,uint256),(uint128,uint128,uint128,uint128,uint128,uint128))"
+      ],
+      "evidence": "AdaptiveCurveIrm::borrowRate(...) is called at line 143 during MorphoBlue::borrow() to compute the interest rate; standard IRM infrastructure, not the vulnerability or fund holder."
+    }
+  ],
+  "notes": "MorphoBlue core (0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb) is the fund holder that lost 230,002.486670 USDC (attacker net gain 229,644.222182 USDC after swapping 61.735512 USDC and 0.1329767 PAXG), and is not among the batch candidates."
+}

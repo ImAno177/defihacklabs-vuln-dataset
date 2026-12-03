@@ -1,0 +1,42 @@
+{
+  "incident": "20230623_SHIDO",
+  "agent": "grok2",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xaf0ca21363219c8f3d8050e7b61bb5f04e02f8d4",
+      "kind": "vulnerable_code",
+      "evidence": "Direct attacker calls ShidoLock::lockTokens() then ShidoLock::claimTokens() (log ~195-207). lockTokens reads SHIDOINU.balanceOf(attacker)=1.043e19 and transferFroms that V1 amount to reward wallet 0x7ef6E527...; claimTokens immediately transferFroms SHIDO V2 amount 1.043e28 (= V1 * 10^9) from the same wallet to the attacker. Source lockTokens() uses balanceOf(msg.sender); claimTokens() does userShidoV1[msg.sender] * 10**9 then IERC20(shidoV2).transferFrom(rewardWallet, msg.sender, amount). Attacker then sells that V2 for ~1016 WBNB and nets ~977 WBNB."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xaf0ca21363219c8f3d8050e7b61bb5f04e02f8d4",
+      "function": "lockTokens()",
+      "evidence": "Log ~195-202: ShidoLock::lockTokens() staticcalls SHIDOINU::balanceOf(ContractTest) -> 10436974088156420258 then SHIDOINU::transferFrom(attacker, 0x7ef6E527969054afbc0980E00C51D2E645b4A5ef, that amount). Source credits userShidoV1[msg.sender] += balanceOf."
+    },
+    {
+      "address": "0xaf0ca21363219c8f3d8050e7b61bb5f04e02f8d4",
+      "function": "claimTokens()",
+      "evidence": "Log ~203-207: ShidoLock::claimTokens() immediately succeeds (lock already expired at fork block 29365171) and SHIDO::transferFrom(0x7ef6E527..., attacker, 10436974088156420258000000000) — V1 balance * 10^9. That V2 is then swapped for 1.016e21 WBNB."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xaf0ca21363219c8f3d8050e7b61bb5f04e02f8d4",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "lockTokens()",
+        "claimTokens()"
+      ],
+      "evidence": "Only candidate. Direct attacker target: lockTokens() then claimTokens() (summary + log 195-207). Holds the migration bug (raw V1 balanceOf credited, then * 1e9 V2 paid from reward wallet). Does not itself hold the drained WBNB; SHIDO V2 leaves 0x7ef6E527... via claimTokens transferFrom, then pair 0x0fb0dA54... (SHIDO/WBNB) pays WBNB. Pancake Router, DODO flashLoan, FeeFreeRouter addLiquidityETH, and WBNB are exploit-path infra."
+    }
+  ],
+  "notes": "First forge run hit RPC timeout (storage fetch for pair 0x0fb0dA54...) and FAIL revert; retry with --force PASSed (test_exit=0, attacker WBNB after exploit 977.065). Reward wallet 0x7ef6E527969054afbc0980E00C51D2E645b4A5ef is the SHIDO V2 fund holder but is not a candidate. Pair 0x0fb0dA54b6eF183fB4b67BFe01af44e06D576Ef3 is AMM infra used to sell the claimed V2. FeeFreeRouter addLiquidityETH is a FoT-token setup step so the attacker can lock their SHIDOINU balance."
+}

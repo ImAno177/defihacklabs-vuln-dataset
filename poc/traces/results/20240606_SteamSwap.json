@@ -1,0 +1,44 @@
+{
+  "incident": "20240606_SteamSwap",
+  "agent": "agy-h1",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xb7d0a1adafa3e9e8d8e244c20b6277bee17a09b6",
+      "kind": "vulnerable_code",
+      "evidence": "Attacker calls updateAllowance() (line 133) and sell(uint256) x4 (lines 147, 182, 217, 252), which burns LP tokens from 0xb7d0a1... in pair 0x2e45ae... via removeLiquidity and sends USDT and STM to the attacker."
+    },
+    {
+      "address": "0x2e45aef311706e12d48552d0daa8d9b8fb764b1c",
+      "kind": "fund_holder",
+      "evidence": "Pair contract 0x2e45ae... had net outflow of USDT (91,514.9 USDT gained by attacker) and STM via swap (line 119) and removeLiquidity burn calls (lines 155, 190, 225, 260)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xb7d0a1adafa3e9e8d8e244c20b6277bee17a09b6",
+      "function": "sell(uint256)",
+      "evidence": "Called 4 times by attacker (lines 147, 182, 217, 252); each call transfers STM from attacker and calls removeLiquidity on 0x0ff0eb..., draining USDT and STM to attacker."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xbd0df7d2383b1ac64afeafdd298e640efd9864e0",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "transfer(address,uint256)",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "STMERC20.sol is a standard ERC20 with a 5% fee on usdtPair transfers; in the trace it is only used for balanceOf, approve, transfer, and transferFrom (lines 88, 120, 137, 144, 148) while 0xb7d0a1...::sell(uint256) is the exploited contract."
+    }
+  ],
+  "notes": "The vulnerable contract (0xb7d0a1adafa3e9e8d8e244c20b6277bee17a09b6) and drained LP pair (0x2e45aef311706e12d48552d0daa8d9b8fb764b1c) are not among the candidates; the only candidate 0xbd0df7d2383b1ac64afeafdd298e640efd9864e0 is the STMERC20 token."
+}

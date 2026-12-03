@@ -1,0 +1,48 @@
+{
+  "incident": "20260525_New_Market_Trading",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: custom error 0x567eb6a6: 00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002] testExploit() (block: 25170512) (gas: 57300562)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xa081b9f72d586624f2eaa1eacf53c1a268810e4e",
+      "kind": "fund_holder",
+      "evidence": "Partial trace (logs/20260525_New_Market_Trading.log lines 108-188) shows SquidRouterModule::expressExecuteWithToken calling VictimSafe::execTransactionFromModule on 0xa081b9f72d586624f2eaa1eacf53c1a268810e4e to approve its 5805 USDC to Permit2/UniversalRouter and execute a swap before reverting in UniversalRouter::execute."
+    }
+  ],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0xa081b9f72d586624f2eaa1eacf53c1a268810e4e",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "execTransactionFromModule(address,uint256,bytes,uint8)"
+      ],
+      "evidence": "SquidRouterModule::expressExecuteWithToken invokes VictimSafe::execTransactionFromModule (logs/20260525_New_Market_Trading.log lines 148, 158, 171, 182) to approve and swap VictimSafe's USDC; PoC reverts on the final UniversalRouter::execute call."
+    },
+    {
+      "address": "0xce16f69375520ab01377ce7b88f5ba8c48f8d666",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "Never called in the trace; only returned as an address by SquidRouterModule::squidRouter() at logs/20260525_New_Market_Trading.log line 105."
+    },
+    {
+      "address": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "execute(bytes,bytes[],uint256)"
+      ],
+      "evidence": "UniversalRouter::execute is called by VictimSafe::execTransactionFromModule as swap infrastructure at logs/20260525_New_Market_Trading.log line 184 and reverts with EvmError: NotActivated."
+    }
+  ],
+  "notes": "PoC fails with FailedToExecuteAction(2, 2) because UniversalRouter::execute reverts with EvmError: NotActivated. Partial trace shows the vulnerable contract is SquidRouterModule (0x1f1d37a3bf840e35c6a860c7c2da71fe555123ca, not in candidates), whose expressExecuteWithToken(bytes32,string,string,bytes,string,uint256) drives VictimSafe::execTransactionFromModule."
+}

@@ -1,0 +1,100 @@
+{
+  "incident": "20250721_BoJLeverageMarket",
+  "agent": "grok",
+  "chain": "base",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x0b326e95e6ea0b50284b3e44b750fda4b4364e82",
+      "kind": "both",
+      "evidence": "PoC [PASS]. Attacker Morpho-flashloans cbBTC, deposits 100 then withdraws 99 leaving dust scaled supply, donates cbBTC to the aToken, then BoJ Pool::flashLoan x150 so fees inflate getReserveNormalizedIncome; then Pool::borrow drains WETH/USDC/AERO/MORPHO/DEGEN/VIRTUAL. Direct calls: flashLoan x150, deposit x32, withdraw x32, borrow x6."
+    },
+    {
+      "address": "0xf441a52fc1898febb78fba81eed3002cbb45d571",
+      "kind": "vulnerable_code",
+      "evidence": "BoJ Pool implementation. Auto-role impl_of the pool proxy; flashLoan/deposit/withdraw/borrow execute on the proxy and run this Pool.sol (Aave v3 FlashLoanLogic/ReserveLogic) via delegatecall. Empty-reserve index inflation lives here."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x0b326e95e6ea0b50284b3e44b750fda4b4364e82",
+      "function": "flashLoan(address,address[],uint256[],uint256[],address,bytes,uint16)",
+      "evidence": "Direct attacker call x150. Each flashLoan compounds the premium into the cbBTC liquidity index while scaled aToken supply is dust."
+    },
+    {
+      "address": "0x0b326e95e6ea0b50284b3e44b750fda4b4364e82",
+      "function": "borrow(address,uint256,uint256,uint16,address)",
+      "evidence": "Direct attacker call x6 after index inflation; borrows WETH 5.21e14, USDC 1.267e9, AERO 3.206e21, MORPHO 2.324e20, DEGEN 1.098e23, VIRTUAL 1.112e21 against inflated cbBTC collateral."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x0b326e95e6ea0b50284b3e44b750fda4b4364e82",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["flashLoan(address,address[],uint256[],uint256[],address,bytes,uint16)", "deposit(address,uint256,address,uint16)", "withdraw(address,uint256,address)", "borrow(address,uint256,uint256,uint16,address)"],
+      "evidence": "BoJ Pool proxy (Aave v3). Attacker uses deposit/withdraw to leave dust cbBTC supply, flashLoan to inflate the index, borrow to drain listed assets. PoC asserts index rose and AERO profit 3206293935581265143878."
+    },
+    {
+      "address": "0xf441a52fc1898febb78fba81eed3002cbb45d571",
+      "in_trace": true,
+      "role": "proxy_or_impl_of_victim",
+      "is_victim": "yes",
+      "functions": ["flashLoan(address,address[],uint256[],uint256[],address,bytes,uint16)", "deposit(address,uint256,address,uint16)", "withdraw(address,uint256,address)", "borrow(address,uint256,uint256,uint16,address)", "getReserveNormalizedIncome(address)"],
+      "evidence": "Pool implementation of 0x0b326e95...; source is Aave v3 Pool.sol with FlashLoanLogic. Same functions execute through the proxy."
+    },
+    {
+      "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["flashLoan(address,uint256,bytes)"],
+      "evidence": "Morpho Blue. Single flashLoan(cbBTC, 10537110432) to seed the attack; repaid at the end. Standard flash-loan infra."
+    },
+    {
+      "address": "0x51c4547a7b1739f6b226b24acc33d8f6f7596cbb",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["mint(address,address,uint256,uint256)", "burn(address,address,uint256,uint256)", "handleRepayment(address,address,uint256)", "transferUnderlyingTo(address,uint256)"],
+      "evidence": "BoJ cbBTC aToken. Attacker donates cbBTC here then pool flash-loans against it; mint/burn/handleRepayment/transferUnderlyingTo are standard Aave aToken callbacks. Empty scaledTotalSupply (PoC assert 0) is a precondition, not a bug in this token."
+    },
+    {
+      "address": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)"],
+      "evidence": "AERO. Profit token borrowed from the pool and transferred to the attacker (3.206e21). Standard ERC20."
+    },
+    {
+      "address": "0xbaa5cc21fd487b8fcc2f632f3f4e8d37262a0842",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)"],
+      "evidence": "MORPHO token. Borrowed then transferred to attacker (2.324e20). Token-only."
+    },
+    {
+      "address": "0x4ed4e862860bed51a9570b96d89af5e1b0efefed",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)"],
+      "evidence": "DEGEN. Borrowed then transferred to attacker (1.098e23). Token-only."
+    },
+    {
+      "address": "0x0b3e328455c4059eeb9e3f84b5543f74e24e7e1b",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)"],
+      "evidence": "VIRTUAL. Borrowed then transferred to attacker (1.112e21). Token-only."
+    }
+  ],
+  "notes": "Empty-reserve Aave-v3 index inflation: dust scaled cbBTC aToken supply + donated underlying + repeated flash-loan premiums, then borrow against inflated collateral. Morpho is only the outer flash loan. WETH/USDC loss sit in other aTokens not in the candidate list."
+}

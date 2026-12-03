@@ -1,0 +1,50 @@
+{
+  "incident": "20220214_BuildFinance",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: ERC20: transfer amount exceeds allowance] test() (block: 14235712) (gas: 804303)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583",
+      "kind": "both",
+      "evidence": "In the partial trace (lines 98-144), BuildGovernance 0x5A6eBeB61A80B2a2a5e0B4D893D731358d888583 holds 329,224.6 BUILD tokens and executes proposal 8 via propose/vote/execute, calling BUILD::approve(0xb4c79daB8f259C7Aee6E5b2Aa729821864227e84, max) on itself."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583",
+      "function": "propose(address,uint256,bytes)",
+      "evidence": "Called by ContractTest at trace line 98 to create governance proposal 8 targeting BUILD token."
+    },
+    {
+      "address": "0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583",
+      "function": "vote(uint256,bool)",
+      "evidence": "Called at trace line 119 (under vm.prank) to pass proposal 8."
+    },
+    {
+      "address": "0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583",
+      "function": "execute(uint256,address,uint256,bytes)",
+      "evidence": "Called by ContractTest at trace line 138, causing BuildGovernance to execute BUILD::approve(0xb4c79daB8f259C7Aee6E5b2Aa729821864227e84, type(uint256).max)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "propose(address,uint256,bytes)",
+        "vote(uint256,bool)",
+        "proposalCount()",
+        "state(uint256)",
+        "execute(uint256,address,uint256,bytes)"
+      ],
+      "evidence": "All five functions are directly called in the partial trace (lines 98-138) and verified in Governance.sol; execute() succeeds in approving BUILD tokens from 0x5A6eBeB61A80B2a2a5e0B4D893D731358d888583 before ContractTest::transferFrom reverts due to a hardcoded spender mismatch in the PoC."
+    }
+  ],
+  "notes": "PoC fails at trace line 145-147 because the proposal's approve() calldata hardcoded 0xb4c79daB8f259C7Aee6E5b2Aa729821864227e84 as spender while ContractTest (0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496) calls transferFrom(). The partial trace still directly demonstrates the governance takeover on 0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583."
+}

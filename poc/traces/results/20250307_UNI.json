@@ -1,0 +1,54 @@
+{
+  "incident": "20250307_UNI",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700",
+      "kind": "vulnerable_code",
+      "evidence": "SamPrisonman.transfer(pair, 0) triggered by pair.skim(pair) (trace line 129) calls 0x7911425808e57b110D2451aB67B6980f9cA9D370::569937dd(0) which reverts (line 139); marketAndTIFFs ignores success=false and sets _balances[pair] = 0 - 0 = 0, allowing attacker to sync() reserve1 to 1 and drain 6.579305366497962415 WETH from the pair."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700",
+      "function": "transfer(address,uint256)",
+      "evidence": "Called with (pair, 0) via pair.skim(pair) at trace line 129, wiping _balances[pair] to 0 when the external 0x569937dd call reverted (line 139)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "transfer(address,uint256)",
+        "transferFrom(address,address,uint256)",
+        "balanceOf(address)",
+        "approve(address,uint256)",
+        "msgSend()",
+        "msgReceive()"
+      ],
+      "evidence": "SamPrisonman token contract; transfer(pair, 0) triggered by skim(pair) (line 129) wipes _balances[pair] to 0 due to unchecked call failure in marketAndTIFFs, enabling reserve manipulation and WETH drain."
+    },
+    {
+      "address": "0x76ea342bc038d665e8a116392c82552d2605eda1",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "getReserves()",
+        "swap(uint256,uint256,address,bytes)",
+        "skim(address)",
+        "sync()"
+      ],
+      "evidence": "Standard UniswapV2Pair (WETH/SBF) whose skim(pair), sync(), and swap() were used to exploit the buggy SamPrisonman token transfer logic (lines 97, 121, 156, 187)."
+    }
+  ],
+  "notes": "Although WETH was drained from the UniswapV2Pair (0x76ea342bc038d665e8a116392c82552d2605eda1), the vulnerability is in SamPrisonman's (0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700) transfer/_transfer/marketAndTIFFs logic."
+}

@@ -1,0 +1,42 @@
+{
+  "incident": "20240510_GFOX",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x11a4a5733237082a6c08772927ce0a2b5f8a86b6",
+      "kind": "both",
+      "evidence": "Unprotected setMerkleRoot(bytes32) allowed attacker to set a new Merkle root and call claim(address,uint256,bytes32[]) to transfer 1335339824388750000000000000 GFOX from 0x11a4a5733237082a6c08772927ce0a2b5f8a86b6 to attacker."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x11a4a5733237082a6c08772927ce0a2b5f8a86b6",
+      "function": "setMerkleRoot(bytes32)",
+      "evidence": "Called directly by attacker in trace (line 83) to overwrite the Merkle root."
+    },
+    {
+      "address": "0x11a4a5733237082a6c08772927ce0a2b5f8a86b6",
+      "function": "claim(address,uint256,bytes32[])",
+      "evidence": "Called by attacker in trace (line 85), triggering transfer of 1335339824388750000000000000 GFOX."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x8f1cece048cade6b8a05dfa2f90ee4025f4f2662",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "GalaxyFox (GFOX) ERC20 token; only standard balanceOf and transfer (from 0x11a4a5733237082a6c08772927ce0a2b5f8a86b6 to attacker) appear in the trace (lines 80, 89, 93)."
+    }
+  ],
+  "notes": "Real victim (0x11a4a5733237082a6c08772927ce0a2b5f8a86b6) is not among candidates; candidate 0x8f1cece048cade6b8a05dfa2f90ee4025f4f2662 is only the GFOX token contract."
+}

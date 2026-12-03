@@ -1,0 +1,34 @@
+{
+  "incident": "20231217_Bob",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x700ee24c350739e323dcf6a50ae3e7a3329c86ae",
+      "kind": "vulnerable_code",
+      "evidence": "Bob (BOBO_BOY) _transfer takes 3% sellFee when to==pair/router but still emits Transfer(full amount); attacker transfers Bob into cakeLP 0x7cafdaaa, calls skim(pair) (self-transfer taxes again), then swap/removeLiquidity. Pair WBNB is drained (~3.008 WBNB after DODO flash repay)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x700ee24c350739e323dcf6a50ae3e7a3329c86ae",
+      "function": "transfer(address,uint256)",
+      "evidence": "Direct attacker Bob::transfer to cakeLP 10 times; _transfer sell branch (BOBO_BOY.sol isMarket(to), sellFee=3) credits pair amount-fee while event uses full amount. Skim then Bob::transfer pair->pair, compounding the imbalance."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x700ee24c350739e323dcf6a50ae3e7a3329c86ae",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["transfer(address,uint256)", "approve(address,uint256)", "balanceOf(address)"],
+      "evidence": "Only candidate. Trace: 19x router FOT swaps, 10x Bob.transfer, 9x cakeLP.skim(self)+swap, 9x swapTokensForExactTokens to router, 9x removeLiquidityETHSupportingFeeOnTransferTokens. Token tax/skim mismatch vs Uniswap V2 reserves is the root cause; pancake pair/router/DODO are infra. Profit ~3.008 WBNB."
+    }
+  ],
+  "notes": "PoC PASS. cakeLP 0x7cafdaaa (Bob/WBNB) holds the drained WBNB but is a standard pair used for skim/swap, not the buggy contract. PoC comment naming pancake router as vulnerable is wrong."
+}

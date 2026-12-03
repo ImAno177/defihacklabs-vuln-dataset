@@ -1,0 +1,37 @@
+{
+  "incident": "20240716_Lifiprotocol",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+      "kind": "vulnerable_code",
+      "evidence": "LiFiDiamond proxy receives depositToGasZipERC20 call and delegatecalls to 0xf28a352377663ca134bd27b582b1a9a4dad7e534, which executes an arbitrary callTo.call(callData) to USDT.transferFrom(0xABE45eA636df7Ac90Fb7D8d8C74a081b169F92eF, attacker, 2276295880553)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+      "function": "depositToGasZipERC20((address,address,address,address,uint256,bytes,bool),uint256,address)",
+      "evidence": "Called directly by attacker on LiFiDiamond (trace line 85), delegatecalling 0xf28a352377663ca134bd27b582b1a9a4dad7e534::depositToGasZipERC20 (line 86) to perform arbitrary USDT.transferFrom (line 111)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "depositToGasZipERC20((address,address,address,address,uint256,bytes,bool),uint256,address)",
+        "receive()"
+      ],
+      "evidence": "LiFiDiamond proxy called directly by attacker at trace line 85; delegatecalls to GasZipFacet (0xf28a352377663ca134bd27b582b1a9a4dad7e534) which executes arbitrary callData draining 2,276,295.880553 USDT from approving user 0xABE45eA636df7Ac90Fb7D8d8C74a081b169F92eF."
+    }
+  ],
+  "notes": "Facet implementation 0xf28a352377663ca134bd27b582b1a9a4dad7e534 (delegatecall target) and drained user 0xabe45ea636df7ac90fb7d8d8c74a081b169f92ef are not in the candidate list."
+}

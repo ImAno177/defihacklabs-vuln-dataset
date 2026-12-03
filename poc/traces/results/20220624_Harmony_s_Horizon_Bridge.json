@@ -1,0 +1,44 @@
+{
+  "incident": "20220624_Harmony_s_Horizon_Bridge",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x2dccdb493827e15a5dc8f8b72147e6c4a5620857",
+      "kind": "fund_holder",
+      "evidence": "Lines 100-102: 0x715CdDa5e9Ad30A0cEd14940F9997EE611496De6::confirmTransaction(21107) calls 0x2dCCDB493827E15a5dC8f8b72147E6c4A5620857::unlockToken(...), which transfers 9981000000000 USDT from 0x2dCCDB493827E15a5dC8f8b72147E6c4A5620857 to ContractTest (0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x715cdda5e9ad30a0ced14940f9997ee611496de6",
+      "function": "submitTransaction(address,uint256,bytes)",
+      "evidence": "Line 89: pranked multisig owner 0xf845A7ee8477AD1FB4446651E548901a2635A915 calls submitTransaction(0x2dCCDB493827E15a5dC8f8b72147E6c4A5620857, 0, ...) on 0x715CdDa5e9Ad30A0cEd14940F9997EE611496De6."
+    },
+    {
+      "address": "0x715cdda5e9ad30a0ced14940f9997ee611496de6",
+      "function": "confirmTransaction(uint256)",
+      "evidence": "Line 98: pranked multisig owner 0x812d8622C6F3c45959439e7ede3C580dA06f8f25 calls confirmTransaction(21107) on 0x715CdDa5e9Ad30A0cEd14940F9997EE611496De6, triggering unlockToken on 0x2dCCDB493827E15a5dC8f8b72147E6c4A5620857 (line 100)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x715cdda5e9ad30a0ced14940f9997ee611496de6",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "required()",
+        "submitTransaction(address,uint256,bytes)",
+        "getConfirmations(uint256)",
+        "confirmTransaction(uint256)"
+      ],
+      "evidence": "Lines 84-109: 0x715CdDa5e9Ad30A0cEd14940F9997EE611496De6 is the 2-of-5 MultiSigWallet; the PoC uses vm.prank on two compromised signers to call submitTransaction (line 89) and confirmTransaction (line 98), which unlocks funds from 0x2dCCDB493827E15a5dC8f8b72147E6c4A5620857 (line 100). No smart-contract code bug in MultiSigWallet itself, and no funds were held in/drained from it."
+    }
+  ],
+  "notes": "Key-compromise exploit simulated via vm.prank on two multisig owners (lines 87, 96). The actual fund holder drained of 9981000000000 USDT is 0x2dccdb493827e15a5dc8f8b72147e6c4a5620857 (not among candidates)."
+}

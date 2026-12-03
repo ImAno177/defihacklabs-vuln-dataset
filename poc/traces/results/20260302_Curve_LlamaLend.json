@@ -1,0 +1,45 @@
+{
+  "incident": "20260302_Curve_LlamaLend",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 24566937) (gas: 54627995) - 0x07491D124ddB3Ef59a8938fCB3EE50F9FA0b9251::rate_write() returned EvmError: NotActivated",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0x865377367054516e17014ccded1e7d814edc9ce4",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "approve(address,uint256)"
+      ],
+      "evidence": "Only approve(address,uint256) was called on DOLA (0x865377367054516e17014CcdED1e7d814EDC9ce4) (logs/20260302_Curve_LlamaLend.log L134, L137) before the PoC reverted in rate_write()."
+    },
+    {
+      "address": "0xb45ad160634c528cc3d2926d9807104fa3157305",
+      "in_trace": true,
+      "role": "unclear",
+      "is_victim": "unclear",
+      "functions": [
+        "approve(address,uint256)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "In the partial trace before revert, sDOLA (0xb45ad160634c528Cc3D2926d9807104FA3157305) had approve() calls, a staticcall convertToAssets(), and a transfer() from alUSD_sDOLA swap (logs/20260302_Curve_LlamaLend.log L125-151, L197, L251). Because the PoC reverted at create_loan() -> rate_write() with EvmError: NotActivated before reaching sDOLA.redeem / DOLA_SAVINGS.stake / liquidateAllUsers, its victim status cannot be confirmed from the trace."
+    },
+    {
+      "address": "0xbc6da0fe9ad5f3b0d58160288917aa56653660e9",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "approve(address,uint256)"
+      ],
+      "evidence": "Only ERC-20 approve() and swap transfers (via alUSD_FRAXB3CRV_F and alUSD_sDOLA) were executed on alUSD (0xBC6DA0FE9aD5f3b0d58160288917AA56653660E9) in the partial trace."
+    }
+  ],
+  "notes": "PoC reverted inside crvUSD_Controller_2.create_loan() -> 0x07491D124ddB3Ef59a8938fCB3EE50F9FA0b9251::rate_write() with EvmError: NotActivated, before the main exploit steps (sDOLA redeem, DOLA_SAVINGS.stake, Curve LlamaLend liquidations) executed."
+}

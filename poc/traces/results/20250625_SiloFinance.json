@@ -1,0 +1,63 @@
+{
+  "incident": "20250625_SiloFinance",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": true,
+  "patch_note": "Added `/// forge-config: default.evm_version = \"cancun\"` above `contract ContractTest` in patched/20250625_SiloFinance/src/test/2025-06/SiloFinance_exp.sol because foundry.toml defaults to shanghai and Silo contracts use Cancun opcodes (EvmError: NotActivated).",
+  "victim_addresses": [
+    {
+      "address": "0xcbee4617abf667830fe3ee7dc8d6f46380829df9",
+      "kind": "vulnerable_code",
+      "evidence": "Silo leverage helper::openLeveragePosition() (line 92) and onFlashLoan() (line 98) trust user-supplied flashloanTarget and exchangeProxy targets, routing an arbitrary call into WETH Silo::borrow() (line 101)."
+    },
+    {
+      "address": "0x160287e2d3fdcde9e91317982fc1cc01c1f94085",
+      "kind": "fund_holder",
+      "evidence": "WETH Silo::borrow() (line 101) transferred 224 WETH (224000000000000000000) from 0x160287E2D3fdCDE9E91317982fc1Cc01C1f94085 to the attacker (line 153) on behalf of Collateral borrower."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xcbee4617abf667830fe3ee7dc8d6f46380829df9",
+      "function": "openLeveragePosition((address,uint256),bytes,(address,uint256,uint8))",
+      "evidence": "Called by SiloFinanceAttack at line 92 with flashloanTarget set to the attacker contract, triggering onFlashLoan."
+    },
+    {
+      "address": "0xcbee4617abf667830fe3ee7dc8d6f46380829df9",
+      "function": "onFlashLoan(address,address,uint256,uint256,bytes)",
+      "evidence": "Called by SiloFinanceAttack at line 98 with swapArgs pointing exchangeProxy to WETH Silo and calldata for WETH Silo::borrow()."
+    },
+    {
+      "address": "0x160287e2d3fdcde9e91317982fc1cc01c1f94085",
+      "function": "borrow(uint256,address,address)",
+      "evidence": "Invoked by Silo leverage helper at line 101; mints debt to Collateral borrower and transfers 224 WETH to Attacker (line 153)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x160287e2d3fdcde9e91317982fc1cc01c1f94085",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "borrow(uint256,address,address)",
+        "accrueInterestForConfig(address,uint256,uint256)"
+      ],
+      "evidence": "WETH Silo::borrow() at line 101 (delegating to 0xEF1BC66E0eA9717a3f2C969633A989D6BF41024B) transferred 224 WETH to the attacker (line 153)."
+    },
+    {
+      "address": "0xcbee4617abf667830fe3ee7dc8d6f46380829df9",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "openLeveragePosition((address,uint256),bytes,(address,uint256,uint8))",
+        "onFlashLoan(address,address,uint256,uint256,bytes)"
+      ],
+      "evidence": "Silo leverage helper::openLeveragePosition() (line 92) and onFlashLoan() (line 98) executed the attacker-supplied swap callback against WETH Silo::borrow() (line 101)."
+    }
+  ],
+  "notes": "With Cancun EVM enabled, PoC reproduces the exact 224 WETH exploit."
+}

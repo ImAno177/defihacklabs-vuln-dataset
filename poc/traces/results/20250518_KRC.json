@@ -1,0 +1,55 @@
+{
+  "incident": "20250518_KRC",
+  "agent": "agy-h2",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x1814a8443f37ddd7930a9d8bc4b48353fe589b58",
+      "kind": "vulnerable_code",
+      "evidence": "In trace lines 185-212 and KB.sol lines 4694-4709, calling KRC::transfer(pair, amount) triggers _transfer(sender, swap, amount) which burns 10% from pair 0xdBEAD75d3610209A093AF1D46d5296BBeFFd53f5 to 0x...dEaD and calls pair::sync() before transferring 90% to the pair, allowing the attacker to skim() back the tokens and inflate KRC price."
+    },
+    {
+      "address": "0xdbead75d3610209a093af1d46d5296bbeffd53f5",
+      "kind": "fund_holder",
+      "evidence": "PancakePair 0xdBEAD75d3610209A093AF1D46d5296BBeFFd53f5 holds the drained liquidity and suffers net outflow of 7,154.81 USDT and 1.866 KRC (trace_tool summary; pair::skim x16 and pair::swap)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x1814a8443f37ddd7930a9d8bc4b48353fe589b58",
+      "function": "transfer(address,uint256)",
+      "evidence": "Called 17 times directly by KRC_Exploit (e.g., trace lines 185, 241) to transfer KRC to pair 0xdBEAD75d3610209A093AF1D46d5296BBeFFd53f5, triggering the buggy pair-burn + sync() in KB._transfer."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xdbead75d3610209a093af1d46d5296bbeffd53f5",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "getReserves()",
+        "swap(uint256,uint256,address,bytes)",
+        "sync()",
+        "skim(address)"
+      ],
+      "evidence": "Standard PancakePair (PancakePair.sol) whose reserves are burned by KRC's _transfer hook and whose USDT (7,154.81 USDT net attacker gain) is drained via swap/skim/sync (trace lines 110-259)."
+    },
+    {
+      "address": "0x1814a8443f37ddd7930a9d8bc4b48353fe589b58",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "balanceOf(address)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "KRC token (KB.sol) whose transfer(address,uint256) -> _transfer() burns tokens directly from the pair to 0x...dEaD and calls pair.sync() when recipient == swap (trace lines 185-212, KB.sol lines 4694-4709)."
+    }
+  ],
+  "notes": ""
+}

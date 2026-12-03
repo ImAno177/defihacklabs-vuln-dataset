@@ -1,0 +1,60 @@
+{
+  "incident": "20250226_HenloKart",
+  "agent": "grok",
+  "chain": "base",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x27fafc210e4b240786d9ef3aa44399fb7e107f6f",
+      "kind": "both",
+      "evidence": "PoC [PASS]: attacker ETH +0.59. Trace line 81: HenloKart::commitToRace(..., betToken=0, betSize=0.01 ether, count=59) with no msg.value; inner fundCommitment moves 0.59 ETH from the proxy. Line 96: cancelCommitment refunds that 0.59 ETH to the attacker. Proxy is the ETH holder."
+    },
+    {
+      "address": "0x5e30de98d133f956e118233ed8e054e0f5e65781",
+      "kind": "vulnerable_code",
+      "evidence": "Hack-time implementation. Both commitToRace and cancelCommitment execute as [delegatecall] from the proxy (log lines 82, 97). Buggy ETH helper treats from==msg.sender as permission to spend contract ETH; inverted cancel lock lets the attacker refund immediately."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x27fafc210e4b240786d9ef3aa44399fb7e107f6f",
+      "function": "commitToRace(address,address,address,uint256,uint256,uint64,uint64)",
+      "evidence": "Direct attacker call (log line 81) delegatecalls impl; fundCommitment(attacker, 0x0, 0.59 ether) pulls ETH from HenloKart instead of requiring msg.value."
+    },
+    {
+      "address": "0x27fafc210e4b240786d9ef3aa44399fb7e107f6f",
+      "function": "cancelCommitment(bytes32)",
+      "evidence": "Direct attacker call (log line 96) immediately after commit; refundCommitment sends 0.59 ETH to the attacker."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x27fafc210e4b240786d9ef3aa44399fb7e107f6f",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["commitToRace(address,address,address,uint256,uint256,uint64,uint64)", "cancelCommitment(bytes32)"],
+      "evidence": "HenloKart ERC1967 proxy. Direct target of commitToRace and cancelCommitment; listed ETH loss address; 0.59 ETH refunded to attacker."
+    },
+    {
+      "address": "0xddb9fccd82c4f5fab67140effd8a744e5b3b101a",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "QLearningAgentV2 passed only as the `agent` argument to commitToRace (Historical hamster agent). No call to this address appears in the trace."
+    },
+    {
+      "address": "0x5e30de98d133f956e118233ed8e054e0f5e65781",
+      "in_trace": true,
+      "role": "proxy_or_impl_of_victim",
+      "is_victim": "yes",
+      "functions": ["commitToRace(address,address,address,uint256,uint256,uint64,uint64)", "cancelCommitment(bytes32)"],
+      "evidence": "HenloKart vulnerable implementation. Trace labels it and executes commitToRace/cancelCommitment via delegatecall. Source HenloKart.sol contains those functions."
+    }
+  ],
+  "notes": "Zero-value native-token commit funded from HenloKart's own ETH (count=59 * 0.01 ETH = 0.59 ETH), then cancel refunds it. Agent 0xddb9... is unused besides being an argument."
+}

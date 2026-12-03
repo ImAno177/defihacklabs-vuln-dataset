@@ -1,0 +1,47 @@
+{
+  "incident": "20260916_Flamincome",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xb8d6471ca573c92c7096ab8600347f6a9fe268a5",
+      "kind": "both",
+      "evidence": "Strategy's balanceOfY() (via delegatecall to 0xFf20DE3f3f4C7E9518035a968B4a3cEE500A2AFB::deposited()) counts tokens staked for Strategy in 0x24DfFd1949F888F91A0c8341Fc98a3F280a782a8 (lines 508, 551-572), inflating share value so Strategy::withdraw(address,uint256) transfers 18.44M USDT (18440584334345) out to FlamincomeExploit (lines 574-690)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xb8d6471ca573c92c7096ab8600347f6a9fe268a5",
+      "function": "balanceOfY()",
+      "evidence": "Lines 145-170 & 551-572: VaultYUSDT calls Strategy::balanceOfY(), which delegatecalls 0xFf20DE3f3f4C7E9518035a968B4a3cEE500A2AFB::deposited() and includes donated stakeFor() balance in 0x24DfFd1949F888F91A0c8341Fc98a3F280a782a8."
+    },
+    {
+      "address": "0xb8d6471ca573c92c7096ab8600347f6a9fe268a5",
+      "function": "withdraw(address,uint256)",
+      "evidence": "Lines 574-692: VaultYUSDT::withdrawAll() calls Strategy::withdraw(FlamincomeExploit, 18533250587282), which withdraws from Aave (0x3Ed3B47Dd13EC9a98b44e6204A523E766B225811) and transfers 18440584334345 USDT to FlamincomeExploit."
+    },
+    {
+      "address": "0x0461eeff7c856020e574c0c364fe968ca06bcc0f",
+      "function": "withdrawAll()",
+      "evidence": "Line 550: FlamincomeExploit calls VaultYUSDT::withdrawAll(), which reads Strategy::balanceOfY() and calls Strategy::withdraw()."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xb8d6471ca573c92c7096ab8600347f6a9fe268a5",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "balanceOfY()",
+        "withdraw(address,uint256)"
+      ],
+      "evidence": "Strategy contract whose balanceOfY() (via deposited() delegatecall) is inflated by stakeFor() at line 508 and whose withdraw(address,uint256) at line 574 drains 18440584334345 USDT to FlamincomeExploit."
+    }
+  ],
+  "notes": ""
+}

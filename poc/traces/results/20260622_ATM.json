@@ -1,0 +1,34 @@
+{
+  "incident": "20260622_ATM",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 105692847) after pair.burn succeeded; leftover pair.swap -> WBNB.transfer reverted (RPC header-for-hash-not-found on WBNB storage)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x9753a64fb7c233fdc43f04dab9cca88e1e229eba",
+      "kind": "fund_holder",
+      "evidence": "ATM/WBNB PancakePair. Attacker AtmLpBurnExploit.attack() calls burn(exploit) at log line 122. Pair held 4.004e23 LP (mistakenly sent by 0xbe8351c1...); burn emits Transfer of that LP to 0x0, then WBNB.transfer 1.603e21 and ATM.transfer ~1e26 to the exploit (Burn event line 141). Pair WBNB reserve falls to 5 wei."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x9753a64fb7c233fdc43f04dab9cca88e1e229eba",
+      "function": "burn(address)",
+      "evidence": "Direct attacker call at line 122. PancakePair.burn redeems the pair's own LP balance (standard V2). Returns 1603.99 WBNB + ~1e26 ATM before the later dust swap reverts."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x9753a64fb7c233fdc43f04dab9cca88e1e229eba",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["burn(address)"],
+      "evidence": "Only candidate. Source PancakePair.sol. LP owner 0xbe8351c1... already had 0 LP (line 115); pair.balanceOf(pair)=4.004e23 (line 111). burn() is stock UniswapV2/Pancake behavior for LP sent to the pair, not custom buggy logic. Subsequent pair.swap(4,0,...) at line 148 reverts on WBNB.transfer (RPC)."
+    }
+  ],
+  "notes": "PoC failed after the drain burn; WBNB dust swap hit a fork/RPC storage error. Human victim of the mistaken LP transfer is 0xbe8351c14e5108a57a545dfa8669fa31aa6adc68 (not a candidate). Pair is a fund-holder of that LP, not a logic bug."
+}

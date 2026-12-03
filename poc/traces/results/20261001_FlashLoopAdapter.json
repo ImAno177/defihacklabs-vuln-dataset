@@ -1,0 +1,74 @@
+{
+  "incident": "20261001_FlashLoopAdapter",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "fork_error",
+  "fail_reason": "HTTP error 429 rate limit on RPC when fetching account 0xb27C52c7f84819e3157993489741cB60786aE330, causing [FAIL: EvmError: Revert] at 0xeA51d7853EEFb32b6ee06b1C12E6dcCA88Be0fFE::balanceOf",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0xcfedf95a3653a128dfc2e4288758a1a1850d169f",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Not reached in partial trace because execution reverted at line 115 due to RPC 429 error."
+    },
+    {
+      "address": "0xe3b23e47df7cd85876ac6cb05bdb9d7cd5b28520",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Not reached in partial trace because execution reverted at line 115 due to RPC 429 error."
+    },
+    {
+      "address": "0x16bb8b912da187870c23ec6756bb3fad061283d8",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Not reached in partial trace because execution reverted at line 115 due to RPC 429 error."
+    },
+    {
+      "address": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Not reached in partial trace because execution reverted at line 115 due to RPC 429 error."
+    },
+    {
+      "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "flashLoan(address,uint256,bytes)"
+      ],
+      "evidence": "Morpho Blue contract used as flash-loan provider at line 106 (flashLoan 1400 WETH to AttackerModule)."
+    },
+    {
+      "address": "0x6a000f20005980200259b80c5102003040001068",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Not reached in partial trace because execution reverted at line 115 due to RPC 429 error."
+    },
+    {
+      "address": "0xea51d7853eefb32b6ee06b1c12e6dcca88be0ffe",
+      "in_trace": true,
+      "role": "unclear",
+      "is_victim": "unclear",
+      "functions": [
+        "balanceOf(address)"
+      ],
+      "evidence": "Called via staticcall at line 115 (balanceOf(0xCFeDF95a3653a128dFC2E4288758A1a1850D169f)) and reverted due to RPC 429 rate limit."
+    }
+  ],
+  "notes": "PoC failed on both initial run and --force retry with HTTP 429 rate limit on RPC when fetching account 0xb27C52c7f84819e3157993489741cB60786aE330. Partial trace only covers Morpho flashLoan and WETH approve before reverting."
+}

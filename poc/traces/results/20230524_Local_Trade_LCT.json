@@ -1,0 +1,65 @@
+{
+  "incident": "20230524_Local_Trade_LCT",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x303554d4d8bd01f18c6fa4a8df3ff57a96071a41",
+      "kind": "vulnerable_code",
+      "evidence": "PoC [PASS], attacker BNB 1 -> 384.24. Unprotected storeConstructor(0x0567F232...) at log line 79 delegatecalls impl 0x312DC370... then 0x925d400c(1) at line 83. Later getTokenPrice() returns 1 (line 90-93). Not a candidate."
+    },
+    {
+      "address": "0xce3e12bd77dd54e20a18cb1b94667f3e697bea06",
+      "kind": "fund_holder",
+      "evidence": "LCTExchange.buyTokens{value: 32650798} at log line 89 reads getTokenPrice()==1 and LCT.transfer(attacker, 3.265e25) from this contract (line 96). LCTExchange.sol:308 computes tokenAmount = msg.value / getLivePriceFromInheritance()."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x303554d4d8bd01f18c6fa4a8df3ff57a96071a41",
+      "function": "storeConstructor(address)",
+      "evidence": "Direct attacker call log line 79. Selector 0xb5863c10. No access check; sets oracle state via delegatecall to 0x312DC370..."
+    },
+    {
+      "address": "0x303554d4d8bd01f18c6fa4a8df3ff57a96071a41",
+      "function": "0x925d400c",
+      "evidence": "Direct attacker call log line 83 with arg 1. Returns 1. Subsequent getTokenPrice() is 1. Name not in candidate sources."
+    },
+    {
+      "address": "0xce3e12bd77dd54e20a18cb1b94667f3e697bea06",
+      "function": "buyTokens()",
+      "evidence": "Direct attacker call log line 89. Pays 32650798 wei and receives 3.265e25 LCT because live price is 1. Function exists in LCTExchange.sol:308."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xce3e12bd77dd54e20a18cb1b94667f3e697bea06",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["buyTokens()"],
+      "evidence": "LCTExchange. buyTokens at log line 89 staticcalls oracle getTokenPrice() (returns 1) and transfers 3.265e25 LCT from itself. Holds the sold LCT; the access-control bug is on oracle proxy 0x303554d4..., not this contract."
+    },
+    {
+      "address": "0x5c65badf7f97345b7b92776b22255c973234efe7",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["balanceOf(address)", "transfer(address,uint256)", "approve(address,uint256)", "transferFrom(address,address,uint256)"],
+      "evidence": "LCT ERC20. Exchange calls LCT.transfer(attacker, 3.265e25) at line 96; attacker then approve + Pancake swapExactTokensForETHSupportingFeeOnTransferTokens. LocalTraders.sol is standard ERC20, no abused hook."
+    },
+    {
+      "address": "0x0567f2323251f0aab15c8dfb1967e4e8a7d42aee",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "Chainlink EACAggregatorProxy used only as the address argument to storeConstructor (log line 79). No call into this contract. PoC comment: dummy owner address."
+    }
+  ],
+  "notes": "Root-cause AC is on price-oracle proxy 0x303554d4d8bd01f18c6fa4a8df3ff57a96071a41 (impl 0x312DC370..., not in candidates). LCTExchange is the fund holder that sold LCT at the poisoned price of 1 wei."
+}

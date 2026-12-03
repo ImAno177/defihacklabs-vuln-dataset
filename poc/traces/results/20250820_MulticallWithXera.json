@@ -1,0 +1,24 @@
+{
+  "incident": "20250820_MulticallWithXera",
+  "agent": "agy-h2",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0xca11bde05977b3631167028862be2a173976ca11",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "aggregate3((address,bool,bytes)[])"
+      ],
+      "evidence": "In trace line 81-82, Multicall3 0xcA11bde05977b3631167028862bE2a173976CA11::aggregate3((address,bool,bytes)[]) simply forwards a transferFrom call on token 0x93E99aE6692b07A36E7693f4ae684c266633b67d from 0x9a619Ae8995A220E8f3A1Df7478A5c8d2afFc542 (who had granted approval to Multicall3) to pair 0x231075E4AA60d28681a2d6D4989F8F739BAC15a0. Multicall3 behaves as intended generic infrastructure."
+    }
+  ],
+  "notes": "The drained funds belonged to 0x9a619Ae8995A220E8f3A1Df7478A5c8d2afFc542, which had an outstanding ERC20 approval to Multicall3 (0xcA11bde05977b3631167028862bE2a173976CA11) for token 0x93E99aE6692b07A36E7693f4ae684c266633b67d. Multicall3 itself is standard infrastructure, not a victim."
+}

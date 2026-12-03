@@ -1,0 +1,45 @@
+{
+  "incident": "20250713_UPENG",
+  "agent": "agy-h1",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x4303cddbef06b5820f10dbc00206f8bde6749e2f",
+      "kind": "vulnerable_code",
+      "evidence": "UPENG token contract exposes an unauthenticated burn(address,uint256) called by UPENGBurnSyncAttack at line 130 to burn 20986044280553431967741451 UPENG directly from UPENG/WBNB Pair (0xb29b0e...)."
+    },
+    {
+      "address": "0xb29b0e7545e7252e8db380c5c010cb1ef6990cac",
+      "kind": "fund_holder",
+      "evidence": "UPENG/WBNB Pair lost 1.500999999999999999 WBNB to profitReceiver via swap(0, 1500999999999999999, profitReceiver, 0x) at line 149 after UPENG::burn (line 130) and sync() (line 133)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x4303cddbef06b5820f10dbc00206f8bde6749e2f",
+      "function": "burn(address,uint256)",
+      "evidence": "Called at line 130 by UPENGBurnSyncAttack to burn UPENG/WBNB Pair's UPENG balance down to 1 wei, enabling the pair to be drained of WBNB."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xb29b0e7545e7252e8db380c5c010cb1ef6990cac",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "token0()",
+        "token1()",
+        "getReserves()",
+        "swap(uint256,uint256,address,bytes)",
+        "sync()"
+      ],
+      "evidence": "Labeled UPENG/WBNB Pair in the trace; its UPENG balance was burned via UPENG::burn (line 130) and its 1.501 WBNB was drained via sync() (line 133) and swap() (line 149)."
+    }
+  ],
+  "notes": "The vulnerable token contract UPENG (0x4303cddbef06b5820f10dbc00206f8bde6749e2f) is not among the candidates; candidate 0xb29b0e7545e7252e8db380c5c010cb1ef6990cac is the drained PancakePair (UPENG/WBNB Pair)."
+}

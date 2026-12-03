@@ -1,0 +1,105 @@
+{
+  "incident": "20231211_GoodCompound",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x7b7246c78e2f900d17646ff0cb2ec47d6ba10754",
+      "kind": "both",
+      "evidence": "Lines 235-258: After crashing the COMP price in Uniswap V2 pool 0xCFfDdeD873554F362Ac02f8Fb1f02E5ada10516f (lines 188-204), attacker triggers 0x0c6C80D2061afA35E160F3799411d83BDEEA0a5A::collectInterest([0x7b7246C78e2F900D17646FF0CB2EC47D6BA10754, ...], true), which calls collectUBIInterest on 0x7b7246C78e2F900D17646FF0CB2EC47D6BA10754 (GoodCompoundStaking), causing it to swap its COMP rewards at the manipulated price without slippage protection."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x7b7246c78e2f900d17646ff0cb2ec47d6ba10754",
+      "function": "collectUBIInterest(address)",
+      "evidence": "Line 257: GoodFundManager (0x0c6C80D2061afA35E160F3799411d83BDEEA0a5A)::collectInterest calls 0x7b7246C78e2F900D17646FF0CB2EC47D6BA10754::collectUBIInterest(0xa150a825d425B36329D8294eeF8bD0fE68f8F6E0), swapping COMP rewards on the manipulated pool (line 344)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x3d9819210a31b4961b30ef54be2aed79b9c9cd3b",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "enterMarkets(address[])",
+        "mintAllowed(address,address,uint256)",
+        "mintVerify(address,address,uint256,uint256)",
+        "borrowAllowed(address,address,uint256)",
+        "claimComp(address,address[])",
+        "repayBorrowAllowed(address,address,address,uint256)",
+        "redeemAllowed(address,address,uint256)",
+        "redeemVerify(address,address,uint256,uint256)"
+      ],
+      "evidence": "Lines 145, 206: Compound Comptroller used as lending infrastructure (enterMarkets, borrowAllowed, claimComp, redeemAllowed) during the flash-loan/borrow setup and COMP reward claim."
+    },
+    {
+      "address": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "approve(address,uint256)",
+        "transfer(address,uint256)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "Lines 125, 166, 191, 230: COMP ERC20 token transferred and swapped as part of the price manipulation and profit."
+    },
+    {
+      "address": "0x4ddc2d193948926d02f9b1fe9e1daa0718270ed5",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "mint()",
+        "redeem(uint256)"
+      ],
+      "evidence": "Lines 141, 1412+: Compound cETH used by the attacker as collateral (funded via deal in setUp, lines 96-108) to borrow COMP and redeemed at the end; not the vulnerable target."
+    },
+    {
+      "address": "0x70e36f6bf80a52b3b46b3af8e106cc0ed743e8e4",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "borrow(uint256)",
+        "repayBorrow(uint256)"
+      ],
+      "evidence": "Line 166+: Compound cCOMP used by the attacker to borrow 14995 COMP for dumping into the COMP/WETH pool and later repaid."
+    },
+    {
+      "address": "0x7b7246c78e2f900d17646ff0cb2ec47d6ba10754",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "collectUBIInterest(address)",
+        "getRouter()"
+      ],
+      "evidence": "Lines 257-345: GoodCompoundStaking proxy (delegatecalling 0x15759Ab2FA2195135BD9d9BFd85E39A8F8F8423C) executes collectUBIInterest, swapping its COMP rewards on the attacker-manipulated COMP/WETH pool without slippage protection."
+    },
+    {
+      "address": "0x5d3a536e4d6dbd6114cc1ead35777bab948e3643",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "borrowIndex()",
+        "totalBorrows()",
+        "borrowBalanceStored(address)",
+        "totalSupply()",
+        "balanceOf(address)",
+        "exchangeRateStored()",
+        "decimals()",
+        "mint(uint256)"
+      ],
+      "evidence": "Lines 208-297: Compound cDAI queried during claimComp and used by GoodCompoundStaking to mint cDAI with swapped proceeds."
+    }
+  ],
+  "notes": "Initial run failed with an RPC timeout; --force retry succeeded cleanly. ETH outflow on 0x4ddc2d193948926d02f9b1fe9e1daa0718270ed5 in trace_tool summary is an artifact of vm.store/deal in setUp()."
+}

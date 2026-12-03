@@ -1,0 +1,99 @@
+{
+  "incident": "20240223_BlueberryProtocol",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x08830038a6097c10f4a814274d5a68e64648d91c",
+      "kind": "fund_holder",
+      "evidence": "bOHM.borrow(8616071267266) (log line 123) then OHM.transfer(attacker, 8616071267266) at line 199. Auto-tool fund_loss of OHM from this bToken."
+    },
+    {
+      "address": "0x649127d0800a8c68290129f091564ad2f1d62de1",
+      "kind": "fund_holder",
+      "evidence": "bUSDC.borrow(913262603416) (log line 207) then USDC.transfer(attacker, 913262603416) at line 301. Fund_loss of USDC."
+    },
+    {
+      "address": "0xe61ad5b0e40c856e6c193120bd3fa28a432911b6",
+      "kind": "fund_holder",
+      "evidence": "bWBTC.borrow(686690100) then WBTC.transfer(attacker, 686690100) at line 427. Fund_loss of WBTC."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xffadb0bba4379dfabfb20ca6823f6ec439429ec2",
+      "function": "borrowAllowed(address,address,uint256)",
+      "evidence": "Comptroller borrowAllowed during each bToken.borrow (lines 128, 212, 316) calls oracle 0x16D43cAC::getUnderlyingPrice. OHM price returned 1.277e19 and USDC 1.000e18 (not Compound 36-decimals scaling), so 1 WETH collateral clears huge borrows."
+    },
+    {
+      "address": "0x08830038a6097c10f4a814274d5a68e64648d91c",
+      "function": "borrow(uint256)",
+      "evidence": "Direct bOHM.borrow(8616071267266); impl 0xba4aB757::borrow [delegatecall]; OHM leaves this market."
+    },
+    {
+      "address": "0x649127d0800a8c68290129f091564ad2f1d62de1",
+      "function": "borrow(uint256)",
+      "evidence": "Direct bUSDC.borrow(913262603416); impl 0xCa73Bb2d::borrow [delegatecall]."
+    },
+    {
+      "address": "0xe61ad5b0e40c856e6c193120bd3fa28a432911b6",
+      "function": "borrow(uint256)",
+      "evidence": "Direct bWBTC.borrow(686690100) drains WBTC cash."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xffadb0bba4379dfabfb20ca6823f6ec439429ec2",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["enterMarkets(address[])", "mintAllowed(address,address,uint256)", "mintVerify(address,address,uint256,uint256)", "borrowAllowed(address,address,uint256)", "borrowVerify(address,address,uint256)"],
+      "evidence": "Blueberry Comptroller/Unitroller. enterMarkets([bWETH]) then borrowAllowed on bOHM/bUSDC/bWBTC. Comptroller.sol borrowAllowed is stock Compound liquidity math; the mis-scaled getUnderlyingPrice lives on non-candidate oracle 0x16D43cAC32329ec286Dc14431e0c0E805e6F5174."
+    },
+    {
+      "address": "0x64aa3364f17a4d01c6f1751fd97c2bd3d7e7f1d5",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["approve(address,uint256)", "transfer(address,uint256)", "transferFrom(address,address,uint256)"],
+      "evidence": "OHM. Borrowed from bOHM and later swapped via Uniswap V3 exactOutputSingle to repay the Balancer WETH flash loan. Standard ERC20; price bug is in the oracle, not this token."
+    },
+    {
+      "address": "0x643d448cea0d3616f0b32e3718f563b164e7edd2",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["mint(uint256)", "getAccountSnapshot(address)"],
+      "evidence": "bWETH collateral. Attacker mints 1 WETH (log) to get 9999999999 bWETH shares; listed as fund_loss of bWETH because mint credits shares, not because WETH is stolen from this market."
+    },
+    {
+      "address": "0x08830038a6097c10f4a814274d5a68e64648d91c",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["borrow(uint256)", "getAccountSnapshot(address)", "underlying()"],
+      "evidence": "bOHM market cash (OHM) is transferred to the attacker after borrowAllowed returns 0. Impl 0xba4aB757."
+    },
+    {
+      "address": "0x649127d0800a8c68290129f091564ad2f1d62de1",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["borrow(uint256)", "getAccountSnapshot(address)", "underlying()"],
+      "evidence": "bUSDC drains 913262603416 USDC. USDC getUnderlyingPrice 1.000e18 (should be ~1e30 for 6-decimal Compound mantissa), so the borrow is cheap versus 1 WETH collateral."
+    },
+    {
+      "address": "0xe61ad5b0e40c856e6c193120bd3fa28a432911b6",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["borrow(uint256)", "getAccountSnapshot(address)", "underlying()"],
+      "evidence": "bWBTC drains 686690100 WBTC after the same underpriced liquidity check."
+    }
+  ],
+  "notes": "PoC PASS. Root-cause price scaling is in non-candidate oracle 0x16D43cAC getUnderlyingPrice (OHM 1.277e19 vs ~1e28 Compound mantissa; USDC 1e18 vs ~1e30). Balancer flash-loan and Uni V3 router are infra. Comptroller is the authorization path, not the buggy code."
+}

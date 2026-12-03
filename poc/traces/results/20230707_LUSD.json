@@ -1,0 +1,34 @@
+{
+  "incident": "20230707_LUSD",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xdec12a1dcbc1f741ccd02dfd862ab226f6383003",
+      "kind": "vulnerable_code",
+      "evidence": "Attacker flash-swaps CakeLP BTCB/USDT (0x3F803EC2) so getAmountsOut(tiny BTCB) is huge, then LOAN::supply(BTCB, 1.515e15) mints 10000.41 LUSD via router.getAmountsOut. Source Loan.sol supply() uses getAmountsOut as the USD price. Attacker redeems via LUSDPOOL.withdraw for USDT; net ~9464 USDT."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xdec12a1dcbc1f741ccd02dfd862ab226f6383003",
+      "function": "supply(address,uint256)",
+      "evidence": "Direct call LOAN::supply(BTCB, 1515366635982742); inner Router::getAmountsOut returns ~2.000e22 USDT-equivalent and LUSD::mint(attacker, 1.000e22). Loan.sol: usdtAmount = router.getAmountsOut(supplyAmount, path)[1]."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xdec12a1dcbc1f741ccd02dfd862ab226f6383003",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["supply(address,uint256)"],
+      "evidence": "Only candidate. Trace: nested DODO flashLoans, CakeLP.swap to borrow BTCB, repay 800k USDT in pancakeCall (skews reserves), LOAN.supply mints inflated LUSD, LUSDPOOL 0x637de69::withdraw burns LUSD for USDT (loss_addresses includes this pool). DODO pools and CakeLP are flash/oracle-manipulation infra. First run reverted on pool pair mint due to RPC timeout; --force retry PASSed."
+    }
+  ],
+  "notes": "PoC PASS on --force retry (first run reverted in LUSDPOOL.withdraw->addLiquidity pair mint after RPC timeout). USDT drained from LUSDPOOL 0x637de69 (not a candidate). LOAN also receives the tiny BTCB collateral."
+}

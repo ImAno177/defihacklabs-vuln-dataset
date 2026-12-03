@@ -1,0 +1,34 @@
+{
+  "incident": "20230731_GYMNET",
+  "agent": "grok2",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x6b869795937dd2b6f4e03d5a0ffd07a8ad8c095b",
+      "kind": "vulnerable_code",
+      "evidence": "Direct attacker target: GymRouter::swapExactTokensForTokensSupportingFeeOnTransferTokens x18 (summary). First call log ~198-219: proxy 0x6b869795 delegatecalls impl 0x177DD720 which GYMNET::transferFrom(victim 0x0C8bbd06, GymRouter, 2.882e21) then PancakeRouter-swaps that GYMNET into attacker CakeLP 0x8e1b75e6 along path [GYMNET, fakeUSDT]. Victims are holders who approved the router; their GYMNET is spent without them calling the router. Attacker later removeLiquidity and keeps ~117193 GYMNET."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x6b869795937dd2b6f4e03d5a0ffd07a8ad8c095b",
+      "function": "swapExactTokensForTokensSupportingFeeOnTransferTokens(uint256,uint256,address[],address)",
+      "evidence": "18 direct calls from GYMTest (log ~198-1320). Each call's 4th arg is a victim; impl 0x177DD720 [delegatecall] does GYMNET.transferFrom(that victim, GymRouter, amountIn=victim's full GYMNET balance) then swaps into fakeUSDT pair 0x8e1b75e6. Function exists on GymRouter.sol (verified source_dir)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x6b869795937dd2b6f4e03d5a0ffd07a8ad8c095b",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["swapExactTokensForTokensSupportingFeeOnTransferTokens(uint256,uint256,address[],address)"],
+      "evidence": "TransparentUpgradeableProxy labeled GymRouter. Direct_target + code_executed. Every exploit step is this swap: impl 0x177DD720 via [delegatecall] pulls GYMNET from the `to` victim (log ~204-207 first victim 0x0C8bbd06) and dumps it into attacker-seeded GYMNET-fakeUSDT CakeLP. Insufficient path/`to` validation. PancakePair 0xf5d3cba2 flashloan, PancakeRouter add/removeLiquidity, GYMNET token, fakeUSDT are infra."
+    }
+  ],
+  "notes": "First forge run hit RPC timeout on fakeUSDT storage and FAIL revert; retry --force PASSed (test_exit=0, attacker GYMNET after exploit 117193.506). Candidate is the proxy; implementation 0x177DD720 is not a candidate. Users who approved GymRouter hold the stolen GYMNET; the router itself is the buggy spender."
+}

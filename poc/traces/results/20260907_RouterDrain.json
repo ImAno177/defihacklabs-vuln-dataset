@@ -1,0 +1,75 @@
+{
+  "incident": "20260907_RouterDrain",
+  "agent": "agy-h1",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xa331fde028e6f17425ab9333c39ae43722340d24",
+      "kind": "vulnerable_code",
+      "evidence": "VulnRouter proxy (delegating to 0x241f743e2c654d4119e8d84fb8b6d86442fb9ba9) has factoryV3() == address(0) (line 83) and accepts arbitrary FakePool in selector 0x33411b5e (line 133), then uniswapV3SwapCallback (line 140) executes transferFrom(victim, FakePool, amount)."
+    },
+    {
+      "address": "0x241f743e2c654d4119e8d84fb8b6d86442fb9ba9",
+      "kind": "vulnerable_code",
+      "evidence": "Implementation contract of VulnRouter executed via delegatecall for factoryV3() (line 84), selector 0x33411b5e (line 134), and uniswapV3SwapCallback(int256,int256,bytes) (line 141)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xa331fde028e6f17425ab9333c39ae43722340d24",
+      "function": "0x33411b5e",
+      "evidence": "Permissionless swap entrypoint (lines 133, 170) that calls swap() on an unverified attacker-supplied FakePool address."
+    },
+    {
+      "address": "0xa331fde028e6f17425ab9333c39ae43722340d24",
+      "function": "uniswapV3SwapCallback(int256,int256,bytes)",
+      "evidence": "Re-entered by FakePool (lines 140, 177) without verifying msg.sender is a real V3 pool; decodes victim payer from callback data and calls transferFrom(victim, FakePool, amount)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xec98fbaafa8bcd79e8ddc3d3675f1d0ea16e7777",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "Kandura ERC20 token drained from EOA 0xe32d7274... via VulnRouter::uniswapV3SwapCallback calling transferFrom (line 546); standard token behavior, not the vulnerable contract."
+    },
+    {
+      "address": "0xf23e4a84a950e9adae4b95468a4857ca34ce7777",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "SATURN ERC20 token drained from EOA 0x50782465... via VulnRouter::uniswapV3SwapCallback calling transferFrom (line 1220+); standard token behavior, not the vulnerable contract."
+    },
+    {
+      "address": "0xb81139f4539bc3d726fa0b675024d319af676666",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "OCEAN ERC20 token drained from EOA 0x75ee8381... via VulnRouter::uniswapV3SwapCallback calling transferFrom (line 142); standard token behavior, not the vulnerable contract."
+    }
+  ],
+  "notes": "The vulnerable router (0xa331fde028e6f17425ab9333c39ae43722340d24) and its implementation (0x241f743e2c654d4119e8d84fb8b6d86442fb9ba9) are not among the candidates; all three candidates are the ERC20 tokens drained from victim EOAs that had approved the router."
+}

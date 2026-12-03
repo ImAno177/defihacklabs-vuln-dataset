@@ -1,0 +1,47 @@
+{
+  "incident": "20240309_UnizenIO",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xd3f64baa732061f8b3626ee44bab354f854877ac",
+      "kind": "vulnerable_code",
+      "evidence": "Lines 77-84: UnizenAggregator (0xd3f64BAa732061F8B3626ee44bab354f854877AC::1ef29a02, delegatecalling 0xA051Fc7D38bAa0ace811ad9DE4E9f7024e5d8A30) executes attacker-supplied calldata on DMTR (0x51cB253744189f11241becb29BeDd3F1b5384fdB::transferFrom) to steal 40.435e18 DMTR approved by user 0x7feAeE6094B8B630de3F7202d04C33f3BDC3828a."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xd3f64baa732061f8b3626ee44bab354f854877ac",
+      "function": "0x1ef29a02",
+      "evidence": "Lines 77-84: attacker calls 0xd3f64BAa732061F8B3626ee44bab354f854877AC::1ef29a02(...) which executes arbitrary transferFrom calldata against DMTR."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x51cb253744189f11241becb29bedd3f1b5384fdb",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "transferFrom(address,address,uint256)",
+        "transfer(address,uint256)",
+        "allowance(address,address)"
+      ],
+      "evidence": "Lines 79-85: 0x51cB253744189f11241becb29BeDd3F1b5384fdB (DimitraToken / DMTR) is a standard ERC20 token whose approved balance was drained via UnizenAggregator (0xd3f64BAa732061F8B3626ee44bab354f854877AC)."
+    },
+    {
+      "address": "0xf411903cbc70a74d22900a5de66a2dda66507255",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "0xf411903cbc70a74d22900a5de66a2dda66507255 (VraToken) does not appear in 20240309_UnizenIO.log."
+    }
+  ],
+  "notes": "Real vulnerable contract (UnizenAggregator 0xd3f64baa732061f8b3626ee44bab354f854877ac) is not among the candidates; the candidates are ERC20 tokens (DMTR and VRA)."
+}

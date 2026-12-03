@@ -1,0 +1,36 @@
+{
+  "incident": "20230802_CurveBurner",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x786b374b5eef874279f4b7b4de16940e57301a58",
+      "kind": "both",
+      "evidence": "Lines 501-555: CurveBurner (0x786B374B5eef874279f4B7b4de16940e57301A58)::execute() is callable by the attacker after imbalancing Curve3POOL, adding 227,079 USDT from CurveBurner into Curve3POOL without slippage protection and allowing the attacker to extract 36,700.27 USDT."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x786b374b5eef874279f4b7b4de16940e57301a58",
+      "function": "execute()",
+      "evidence": "Lines 501-555: attacker directly calls CurveBurner::execute() sandwiched between remove_liquidity_imbalance and add_liquidity on Curve3POOL."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x786b374b5eef874279f4b7b4de16940e57301a58",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "execute()"
+      ],
+      "evidence": "Lines 501-555: CurveBurner::execute() is directly called by ContractTest and deposits 227,079 USDT into Curve3POOL with no slippage protection, enabling the sandwich profit. (Note: trace_tool summary reported absent due to test_json_exit=1, but it is present in the text trace.)"
+    }
+  ],
+  "notes": "trace_tool.py reported candidate as absent because test_json_exit=1, but the text trace clearly shows CurveBurner (0x786B374B5eef874279f4B7b4de16940e57301A58)::execute() at lines 501-555."
+}

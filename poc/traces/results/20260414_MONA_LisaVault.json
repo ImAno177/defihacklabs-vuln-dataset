@@ -1,0 +1,55 @@
+{
+  "incident": "20260414_MONA_LisaVault",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 92429267) at ReferralRegistry.getDirectReferralCount during later NodeBuyer.setup (RPC header-for-hash-not-found); several vault.buyNode() calls did succeed",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xaea6e5ca6c1feeabbd3a114bcbca30a21424f76b",
+      "kind": "both",
+      "evidence": "LisaVault (not a candidate). NodeBuyer.setup calls vault.buyNode() (log line 322+). Vault pull 220 USDT, swaps 20 USDT for WBNB, pays 70 USDT to 0x1440a021... and 50 USDT to L2 0x9ce8d0eb... (lines 361/364). Multiple clone addresses each buy one node, bypassing a per-address node cap. First --force attempt completed several buyNode() before bindReferrer reverted."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xaea6e5ca6c1feeabbd3a114bcbca30a21424f76b",
+      "function": "buyNode()",
+      "evidence": "Selector 0xb9c4788c. Repeated from NodeBuyer clones (lines 322, 393, 464, 535, 606, 677). Pays L1/L2 referral USDT out of the vault."
+    },
+    {
+      "address": "0xb9d8f078043dbf3297416735a84ab87324190fec",
+      "function": "bindReferrer(address)",
+      "evidence": "NodeSubscriptionLisa.bindReferrer at setUp line 84 (L2=0xbeef) and each NodeBuyer.setup (e.g. line 309). Forwards to registry 0x651c11eb...bind. Needed so buyNode sees a referrer chain; not where funds leave."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x311838c073a865e8249f5c35e4cb2a5f815a36e8",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)", "balanceOf(address)"],
+      "evidence": "MONA token. Only used when Pancake removeLiquidity burns VAULT_OWNER LP (line 116 transfer of 3.838e24 MONA back to 0xdd0215b5...). Transfer restrictions are why LP removal is routed to the owner; this is not the vault bug."
+    },
+    {
+      "address": "0xd7ab8cc95eab59bab429242ec176feebaea88da3",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "BurnAddress source; never called. Auto-tool role absent."
+    },
+    {
+      "address": "0xb9d8f078043dbf3297416735a84ab87324190fec",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["bindReferrer(address)"],
+      "evidence": "NodeSubscriptionLisa. bindReferrer is executed (lines 84, 309, 380, ...). Source subscribeNode/claimLisa are not used; node purchase is LisaVault 0xaea6...buyNode. Helper only wires the referral registry. Final revert is registry getDirectReferralCount (line 739), an RPC storage miss."
+    }
+  ],
+  "notes": "True vault 0xaea6e5ca6c1feeabbd3a114bcbca30a21424f76b is not a candidate. Stage 1 is vm.prank(VAULT_OWNER) removeLiquidity of MONA/USDT pair 0x4dfb65e1... (~25857 USDT); that is insider LP withdrawal, not the contract bug. Stage 2 self-referral buyNode is the labeled vulnerability; PoC died mid-loop on RPC. Referral registry 0x651c11eb... is also not a candidate."
+}

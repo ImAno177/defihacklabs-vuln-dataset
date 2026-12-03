@@ -1,0 +1,83 @@
+{
+  "incident": "20260905_SecuredFi",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x35e9d8e0223a75e51a67aa731127c91ea0779fe2",
+      "kind": "vulnerable_code",
+      "evidence": "LendingMarketController proxy where attacker repeatedly called executeOrder(bytes32,uint256,uint8,uint256,uint256), cancelOrder(bytes32,uint256,uint48), and cleanUpFunds(bytes32,address) (lines 117-1684) to manipulate order/balance accounting and enable excess WBTC withdrawal."
+    },
+    {
+      "address": "0xb74749b2213916b1da3b869e41c7c57f1db69393",
+      "kind": "fund_holder",
+      "evidence": "TokenVault proxy holding WBTC reserves; WBTC balance dropped from 0.91170963 to 0.01271959 (net outflow 89,899,004 wei WBTC) via withdraw(bytes32,uint256) calls (e.g. line 1685, 1879)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x35e9d8e0223a75e51a67aa731127c91ea0779fe2",
+      "function": "executeOrder(bytes32,uint256,uint8,uint256,uint256)",
+      "evidence": "Called 24 times by attacker contracts (e.g. line 117, 230, 1407) to place/match orders in the exploited sequence."
+    },
+    {
+      "address": "0x35e9d8e0223a75e51a67aa731127c91ea0779fe2",
+      "function": "cancelOrder(bytes32,uint256,uint48)",
+      "evidence": "Called 7 times by attacker (e.g. line 1610) before cleanUpFunds."
+    },
+    {
+      "address": "0x35e9d8e0223a75e51a67aa731127c91ea0779fe2",
+      "function": "cleanUpFunds(bytes32,address)",
+      "evidence": "Called directly by attacker (line 1627) and internally by TokenVault::withdraw (line 1691), triggering cleanUpOrders, removeDepositAmount, and ZCToken increase."
+    },
+    {
+      "address": "0xb74749b2213916b1da3b869e41c7c57f1db69393",
+      "function": "withdraw(bytes32,uint256)",
+      "evidence": "Called 3 times by attacker (e.g. line 1685) to drain WBTC from TokenVault."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xb74749b2213916b1da3b869e41c7c57f1db69393",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "deposit(bytes32,uint256)",
+        "withdraw(bytes32,uint256)",
+        "addDepositAmount(address,bytes32,uint256)",
+        "removeDepositAmount(address,bytes32,uint256)"
+      ],
+      "evidence": "TokenVault proxy that holds protocol collateral; attacker deposited WBTC (line 101) and drained 89,899,004 wei WBTC via withdraw(bytes32,uint256) (lines 73-74, 1685-1883)."
+    },
+    {
+      "address": "0x35e9d8e0223a75e51a67aa731127c91ea0779fe2",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "executeOrder(bytes32,uint256,uint8,uint256,uint256)",
+        "cancelOrder(bytes32,uint256,uint48)",
+        "cleanUpFunds(bytes32,address)"
+      ],
+      "evidence": "LendingMarketController proxy whose order/cleanup logic (executeOrder, cancelOrder, cleanUpFunds at lines 117, 1610, 1627) was exploited to inflate withdrawable collateral."
+    },
+    {
+      "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "approve(address,uint256)",
+        "transfer(address,uint256)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "Standard WBTC ERC20 token contract used as collateral and drained from TokenVault (lines 98, 108, 1878); no vulnerability in WBTC itself."
+    }
+  ],
+  "notes": "SecuredFi protocol exploit: LendingMarketController (0x35e9d8e0223a75e51a67aa731127c91ea0779fe2) and TokenVault (0xb74749b2213916b1da3b869e41c7c57f1db69393) are both UUPS/diamond-style proxies delegating to protocol logic contracts."
+}

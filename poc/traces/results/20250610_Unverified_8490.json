@@ -1,0 +1,30 @@
+{
+  "incident": "20250610_Unverified_8490",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testPoC() (block: 51190821) (gas: 491517)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)", "approve(address,uint256)", "balanceOf(address)"],
+      "evidence": "USD1 (TransparentUpgradeableProxy, impl 0x3398385c). PancakeV3Pool 0xbaf9f711 flash-sends 9350e18 USD1 to AttackerC; attacker approves SmartRouter 0x13f4EA83. Standard stablecoin flash-loan inventory, not the unverified 0x8490 target."
+    },
+    {
+      "address": "0x0b9ddfca570305128d347a263d7061e1eb774444",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "Token 0x0B9dDfCA is tokenOut of the failed exactInputSingle. Router getPool returns 0x2C79bB81 then pair.swap reverts (archive RPC header-for-hash). No Token function executes. Source Token3.sol is a mode-restricted ERC20."
+    }
+  ],
+  "notes": "PoC FAIL during USD1->Token swap, before addr 0x8490AA88... call(0x5ff02eae). That unverified contract is the PoC's intended victim and is not a candidate. One --force retry; no environment patch."
+}

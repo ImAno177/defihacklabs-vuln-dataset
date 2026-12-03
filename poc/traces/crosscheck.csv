@@ -1,0 +1,561 @@
+pass,incident,address,poc_status,label_status,label_reason,label_type,label_functions,trace_is_victim,trace_functions,mismatch
+p1,20210830_Cream_Finance,0x2db6c82ce72c8d7d770ba1b5f5ed0b6e075066d6,pass,excluded,proxy_shell_only,,,yes,accrueInterest;borrow;registerCollateral,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20210830_Cream_Finance,0x2db6c82ce72c8d7d770ba1b5f5ed0b6e075066d6,pass,excluded,proxy_shell_only,,,yes,accrueInterest;borrow;registerCollateral,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20210830_Cream_Finance,0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8,pass,labeled,,reentrancy,borrow;doTransferOut,no,,"victim_mismatch(label=yes,trace=no)"
+p2,20210830_Cream_Finance,0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8,pass,excluded,source_mismatch,,,no,,
+p1,20210830_Cream_Finance,0xd06527d5e56a3495252a528c4987003b712860ee,pass,labeled,,reentrancy,borrow;borrowFresh,yes,borrow;mint,
+p2,20210830_Cream_Finance,0xd06527d5e56a3495252a528c4987003b712860ee,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;mint,"victim_mismatch(label=no,trace=yes)"
+p1,20220214_BuildFinance,0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583,fail,labeled,,access_control,execute;propose,yes,execute;proposalCount;propose;state;vote,
+p2,20220214_BuildFinance,0x5a6ebeb61a80b2a2a5e0b4d893d731358d888583,fail,labeled,,dao_governance,execute;propose;vote,yes,execute;proposalCount;propose;state;vote,
+p1,20220305_Bacon_Protocol,0x366049d336e73cfaf39c6a933780ca4c96ea084c,pass,excluded,source_mismatch,,,no,,
+p2,20220305_Bacon_Protocol,0x366049d336e73cfaf39c6a933780ca4c96ea084c,pass,excluded,source_mismatch,,,no,,
+p1,20220309_Fantasm_Finance,0x880672ab1d46d987e5d663fc7476cd8df3c9f937,pass,labeled,,business_logic_flaw,calcMint;mint,yes,collect;mint,
+p2,20220309_Fantasm_Finance,0x880672ab1d46d987e5d663fc7476cd8df3c9f937,pass,labeled,,logic_error,calcMint;mint,yes,collect;mint,
+p1,20220322_CompoundTUSDSweepTokenBypass,0x12392f67bdf24fae0af363c24ac620a2f67dad86,pass,excluded,proxy_shell_only,,,yes,sweepToken,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20220322_CompoundTUSDSweepTokenBypass,0x12392f67bdf24fae0af363c24ac620a2f67dad86,pass,excluded,proxy_shell_only,,,yes,sweepToken,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20220322_CompoundTUSDSweepTokenBypass,0x3363bae2fc44da742df13cd3ee94b6bb868ea376,pass,excluded,source_mismatch,,,no,,
+p2,20220322_CompoundTUSDSweepTokenBypass,0x3363bae2fc44da742df13cd3ee94b6bb868ea376,pass,excluded,source_mismatch,,,no,,
+p1,20220329_Ronin_Network,0x1a2a1c938ce3ec39b6d47113c7955baa9dd454f2,pass,excluded,proxy_shell_only,,,yes,receive;withdrawERC20For,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20220329_Ronin_Network,0x1a2a1c938ce3ec39b6d47113c7955baa9dd454f2,pass,excluded,proxy_shell_only,,,yes,receive;withdrawERC20For,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20220329_Ronin_Network,0x8407dc57739bcda7aa53ca6f12f82f9d51c2f21e,pass,excluded,offchain_or_key_compromise,,,no,receive;withdrawERC20For,
+p2,20220329_Ronin_Network,0x8407dc57739bcda7aa53ca6f12f82f9d51c2f21e,pass,excluded,vuln_not_in_this_contract,,,no,receive;withdrawERC20For,
+p1,20220428_DEUS_DAO,0x8129026c585bcfa530445a6267f9389057761a00,pass,labeled,,price_manipulation,getOnChainPrice;getPrice,yes,getOnChainPrice;getPrice,
+p2,20220428_DEUS_DAO,0x8129026c585bcfa530445a6267f9389057761a00,pass,labeled,,price_manipulation,getOnChainPrice,yes,getOnChainPrice;getPrice,
+p1,20220430_Saddle_Finance,0x07df2ad9878f8797b4055230bbae5c808b8259b3,pass,excluded,vuln_not_in_this_contract,,,no,flashLoan;onDeferredLiquidityCheck,
+p2,20220430_Saddle_Finance,0x07df2ad9878f8797b4055230bbae5c808b8259b3,pass,excluded,vuln_not_in_this_contract,,,no,flashLoan;onDeferredLiquidityCheck,
+p1,20220608_Optimism,0x76e2cfc1f5fa8f6a5b3fc4c8f4788f0116861f9b,fork_error,labeled,,access_control,createProxy,unclear,,
+p2,20220608_Optimism,0x76e2cfc1f5fa8f6a5b3fc4c8f4788f0116861f9b,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20220624_Harmony_s_Horizon_Bridge,0x715cdda5e9ad30a0ced14940f9997ee611496de6,pass,excluded,offchain_or_key_compromise,,,no,confirmTransaction;getConfirmations;required;submitTransaction,
+p2,20220624_Harmony_s_Horizon_Bridge,0x715cdda5e9ad30a0ced14940f9997ee611496de6,pass,excluded,vuln_not_in_this_contract,,,no,confirmTransaction;getConfirmations;required;submitTransaction,
+p1,20220928_MEVBOT,0x1e0447b19bb6ecfdae1e4ae1694b0c3659614e4e,pass,excluded,vuln_not_in_this_contract,,,no,operate,
+p2,20220928_MEVBOT,0x1e0447b19bb6ecfdae1e4ae1694b0c3659614e4e,pass,excluded,vuln_not_in_this_contract,,,no,operate,
+p1,20221209_NOVAToken,0xb5b27564d05db32cf4f25813d35b6e6de9210941,pass,excluded,offchain_or_key_compromise,,,yes,balanceOf;rewardHolders,"victim_mismatch(label=no,trace=yes)"
+p2,20221209_NOVAToken,0xb5b27564d05db32cf4f25813d35b6e6de9210941,pass,labeled,,rug_pull,rewardHolders,yes,balanceOf;rewardHolders,
+p1,20230111_RoeFinance,0x574ff39184dee9e46f6c3229b95e0e0938e398d0,pass,excluded,vuln_not_in_this_contract,,,no,borrow;deposit;getReserveNormalizedIncome;getReserveNormalizedVariableDebt,
+p2,20230111_RoeFinance,0x574ff39184dee9e46f6c3229b95e0e0938e398d0,pass,excluded,vuln_not_in_this_contract,,,no,borrow;deposit;getReserveNormalizedIncome;getReserveNormalizedVariableDebt,
+p1,20230111_RoeFinance,0x5f360c6b7b25dfbfa4f10039ea0f7ecfb9b02e60,pass,excluded,proxy_shell_only,,,yes,borrow;deposit,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20230111_RoeFinance,0x5f360c6b7b25dfbfa4f10039ea0f7ecfb9b02e60,pass,excluded,proxy_shell_only,,,yes,borrow;deposit,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20230111_RoeFinance,0x8a4236f5ef6158546c34bd7bc2908b8106ab1ea1,pass,excluded,vuln_not_in_this_contract,,,yes,getAssetPrice,"victim_mismatch(label=no,trace=yes)"
+p2,20230111_RoeFinance,0x8a4236f5ef6158546c34bd7bc2908b8106ab1ea1,pass,excluded,vuln_not_in_this_contract,,,yes,getAssetPrice,"victim_mismatch(label=no,trace=yes)"
+p1,20230116_MidasCapital,0xe150e792e0a18c9984a0630f051a607dee3c265d,pass,excluded,vuln_not_in_this_contract,,,yes,accrueInterest;borrow;borrowBalanceStored;exchangeRateStored;getAccountSnapshot;getCash;isCEther;liquidateBorrow;totalBorrows;underlying,"victim_mismatch(label=no,trace=yes)"
+p2,20230116_MidasCapital,0xe150e792e0a18c9984a0630f051a607dee3c265d,pass,excluded,vuln_not_in_this_contract,,,yes,accrueInterest;borrow;borrowBalanceStored;exchangeRateStored;getAccountSnapshot;getCash;isCEther;liquidateBorrow;totalBorrows;underlying,"victim_mismatch(label=no,trace=yes)"
+p1,20230203_Spherax_USDs,0x67b58013742ce6bb0cdc2ef3ce0a35c1d2f5f3c2,pass,excluded,source_mismatch,,,no,,
+p2,20230203_Spherax_USDs,0x67b58013742ce6bb0cdc2ef3ce0a35c1d2f5f3c2,pass,excluded,source_mismatch,,,no,,
+p1,20230203_Spherax_USDs,0xd74f5255d557944cf7dd0e45ff521520002d5748,pass,excluded,proxy_shell_only,,,yes,balanceOf;transfer,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20230203_Spherax_USDs,0xd74f5255d557944cf7dd0e45ff521520002d5748,pass,excluded,proxy_shell_only,,,yes,balanceOf;transfer,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20230217_Dexible,0x33e690aea97e4ef25f0d140f1bf044d663091daf,pass,labeled,,arbitrary_call,fill;selfSwap,yes,fill;selfSwap,
+p2,20230217_Dexible,0x33e690aea97e4ef25f0d140f1bf044d663091daf,pass,labeled,,arbitrary_call,fill;selfSwap,yes,fill;selfSwap,
+p1,20230217_Dexible,0xde62e1b0edaa55aac5ffbe21984d321706418024,pass,excluded,proxy_shell_only,,,yes,fill;selfSwap,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20230217_Dexible,0xde62e1b0edaa55aac5ffbe21984d321706418024,pass,excluded,proxy_shell_only,,,yes,fill;selfSwap,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20230514_landNFT,0x1a62fe088f46561be92bb5f6e83266289b94c154,fail,excluded,vuln_not_in_this_contract,,,unclear,balanceOf;mint,
+p2,20230514_landNFT,0x1a62fe088f46561be92bb5f6e83266289b94c154,fail,excluded,vuln_not_in_this_contract,,,unclear,balanceOf;mint,
+p1,20230623_SHIDO,0xaf0ca21363219c8f3d8050e7b61bb5f04e02f8d4,pass,labeled,,business_logic_flaw,claimTokens;lockTokens,yes,claimTokens;lockTokens,
+p2,20230623_SHIDO,0xaf0ca21363219c8f3d8050e7b61bb5f04e02f8d4,pass,labeled,,business_logic,claimTokens;lockTokens,yes,claimTokens;lockTokens,
+p1,20230707_LUSD,0xdec12a1dcbc1f741ccd02dfd862ab226f6383003,pass,labeled,,price_manipulation,supply,yes,supply,
+p2,20230707_LUSD,0xdec12a1dcbc1f741ccd02dfd862ab226f6383003,pass,labeled,,price_manipulation,supply,yes,supply,
+p1,20230730_Curve,0x6326debbaa15bcfe603d831e7d75f4fc10d9b43e,pass,labeled,,reentrancy,add_liquidity;remove_liquidity,yes,add_liquidity;balanceOf;exchange;remove_liquidity,
+p2,20230730_Curve,0x6326debbaa15bcfe603d831e7d75f4fc10d9b43e,pass,labeled,,reentrancy,add_liquidity;remove_liquidity,yes,add_liquidity;balanceOf;exchange;remove_liquidity,
+p1,20230730_Curve,0x8301ae4fc9c624d1d396cbdaa1ed877821d7c511,pass,labeled,,reentrancy,add_liquidity;remove_liquidity,no,,"victim_mismatch(label=yes,trace=no)"
+p2,20230730_Curve,0x8301ae4fc9c624d1d396cbdaa1ed877821d7c511,pass,labeled,,reentrancy,add_liquidity;remove_liquidity,no,,"victim_mismatch(label=yes,trace=no)"
+p1,20230802_CurveBurner,0x786b374b5eef874279f4b7b4de16940e57301a58,pass,labeled,,price_manipulation,execute,yes,execute,
+p2,20230802_CurveBurner,0x786b374b5eef874279f4b7b4de16940e57301a58,pass,labeled,,price_manipulation,execute,yes,execute,
+p1,20230829_EAC,0x64f291de10ecd36d5f7b64aaebc70943cface28e,pass,excluded,vuln_not_in_this_contract,,,yes,approve;balanceOf;transfer;transferFrom,"victim_mismatch(label=no,trace=yes)"
+p2,20230829_EAC,0x64f291de10ecd36d5f7b64aaebc70943cface28e,pass,excluded,vuln_not_in_this_contract,,,yes,approve;balanceOf;transfer;transferFrom,"victim_mismatch(label=no,trace=yes)"
+p1,20231217_Bob,0x700ee24c350739e323dcf6a50ae3e7a3329c86ae,pass,labeled,,price_manipulation,_transfer;isMarket,yes,approve;balanceOf;transfer,function_mismatch
+p2,20231217_Bob,0x700ee24c350739e323dcf6a50ae3e7a3329c86ae,pass,labeled,,double_credit_on_market_transfer,_transfer,yes,approve;balanceOf;transfer,function_mismatch
+p1,20240101_OrbitChain,0x1bf68a9d1eaee7826b3593c20a0ca93293cb489a,pass,excluded,offchain_or_key_compromise,,,yes,withdraw,"victim_mismatch(label=no,trace=yes)"
+p2,20240101_OrbitChain,0x1bf68a9d1eaee7826b3593c20a0ca93293cb489a,pass,excluded,vuln_not_in_this_contract,,,yes,withdraw,"victim_mismatch(label=no,trace=yes)"
+p1,20240213_MINER,0xe77ec1bf3a5c95bfe3be7bdbacfe3ac1c7e454cd,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20240213_MINER,0xe77ec1bf3a5c95bfe3be7bdbacfe3ac1c7e454cd,pass,labeled,,self_transfer_balance_inflation,_update,no,,"victim_mismatch(label=yes,trace=no)"
+p1,20240223_CompoundUni,0x50ce56a3239671ab62f185704caedf626352741e,pass,labeled,,price_manipulation,getUnderlyingPrice;isWithinAnchor;priceInternal;validate,no,getUnderlyingPrice,"victim_mismatch(label=yes,trace=no)"
+p2,20240223_CompoundUni,0x50ce56a3239671ab62f185704caedf626352741e,pass,labeled,,stale_price,getUnderlyingPrice;priceInternal;validate,no,getUnderlyingPrice,"victim_mismatch(label=yes,trace=no)"
+p1,20240610_UwULend,0x2409af0251dcb89ee3dee572629291f9b087c668,pass,excluded,proxy_shell_only,,,yes,borrow;deposit;getReserveNormalizedIncome;getReserveNormalizedVariableDebt;getUserAccountData;setUserUseReserveAsCollateral,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20240610_UwULend,0x2409af0251dcb89ee3dee572629291f9b087c668,pass,excluded,proxy_shell_only,,,yes,borrow;deposit;getReserveNormalizedIncome;getReserveNormalizedVariableDebt;getUserAccountData;setUserUseReserveAsCollateral,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20240716_Lifiprotocol,0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae,pass,excluded,proxy_shell_only,,,yes,depositToGasZipERC20;receive,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20240716_Lifiprotocol,0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae,pass,excluded,proxy_shell_only,,,yes,depositToGasZipERC20;receive,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20240813_VOW,0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb,pass,labeled,,insufficient_validation,doSetUSDRate;setUSDRate,yes,balanceOf;burn;transfer;transferFrom;usdRate,function_mismatch
+p2,20240813_VOW,0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb,pass,labeled,,Misconfiguration / Insufficient validation,doSetUSDRate;setUSDRate,yes,balanceOf;burn;transfer;transferFrom;usdRate,function_mismatch
+p1,20241107_CoW,0x9008d19f58aabd9ed0d60971565aa8510560ab41,pass,excluded,vuln_not_in_this_contract,,,yes,,"victim_mismatch(label=no,trace=yes)"
+p2,20241107_CoW,0x9008d19f58aabd9ed0d60971565aa8510560ab41,pass,excluded,vuln_not_in_this_contract,,,yes,,"victim_mismatch(label=no,trace=yes)"
+p1,20250118_Paribus,0x5b0ec471565e36e5a33c35b861dd752e16f3a8e7,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20250118_Paribus,0x5b0ec471565e36e5a33c35b861dd752e16f3a8e7,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20250318_DCFToken,0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb,pass,labeled,,price_manipulation,_transfer;burnPair,yes,approve;balanceOf;transfer;transferFrom,function_mismatch
+p2,20250318_DCFToken,0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb,pass,labeled,,Price Manipulation / Burn on Transfer to Pair,_transfer;burnPair,yes,approve;balanceOf;transfer;transferFrom,function_mismatch
+p1,20250320_BBXToken,0x67ca347e7b9387af4e81c36cca4eaf080dcb33e9,pass,labeled,,price_manipulation,_transfer,yes,approve;balanceOf;transfer;transferFrom,function_mismatch
+p2,20250320_BBXToken,0x67ca347e7b9387af4e81c36cca4eaf080dcb33e9,pass,labeled,,Price Manipulation / Missing State Update,_transfer,yes,approve;balanceOf;transfer;transferFrom,function_mismatch
+p1,20250820_MulticallWithXera,0xca11bde05977b3631167028862be2a173976ca11,pass,excluded,vuln_not_in_this_contract,,,no,aggregate3,
+p2,20250820_MulticallWithXera,0xca11bde05977b3631167028862be2a173976ca11,pass,excluded,vuln_not_in_this_contract,,,no,aggregate3,
+p1,20250831_Hexotic,0x204b937feaec333e9e6d72d35f1d131f187ecea1,pass,excluded,root_cause_unclear,,,yes,take,"victim_mismatch(label=no,trace=yes)"
+p2,20250831_Hexotic,0x204b937feaec333e9e6d72d35f1d131f187ecea1,pass,excluded,root_cause_unclear,,,yes,take,"victim_mismatch(label=no,trace=yes)"
+p1,20260515_AdsharesBridge,0xcfcecfe2bd2fed07a9145222e8a7ad9cf1ccd22a,fail,excluded,offchain_or_key_compromise,,,unclear,,
+p2,20260515_AdsharesBridge,0xcfcecfe2bd2fed07a9145222e8a7ad9cf1ccd22a,fail,labeled,,insufficient_validation,wrapTo,unclear,,
+p1,20260617_Aztec_V1,0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba,pass,labeled,,improper_validation,escapeHatch;processDepositsAndWithdrawals;processRollupProof;verifyProofAndUpdateState,yes,escapeHatch,
+p2,20260617_Aztec_V1,0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba,pass,labeled,,proof_verification_bypass,escapeHatch;verifyProofAndUpdateState,yes,escapeHatch,
+p1,20260915_RsETHSafeModule,0x40e93a52f6af9fcd3b476aedadd7feabd9f7aba8,pass,excluded,vuln_not_in_this_contract,,,yes,execTransactionFromModule;execTransactionFromModuleReturnData;isModuleEnabled,"victim_mismatch(label=no,trace=yes)"
+p2,20260915_RsETHSafeModule,0x40e93a52f6af9fcd3b476aedadd7feabd9f7aba8,pass,excluded,vuln_not_in_this_contract,,,yes,execTransactionFromModule;execTransactionFromModuleReturnData;isModuleEnabled,"victim_mismatch(label=no,trace=yes)"
+p1,20260916_Flamincome,0xb8d6471ca573c92c7096ab8600347f6a9fe268a5,pass,excluded,proxy_shell_only,,,yes,balanceOfY;withdraw,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20260916_Flamincome,0xb8d6471ca573c92c7096ab8600347f6a9fe268a5,pass,excluded,proxy_shell_only,,,yes,balanceOfY;withdraw,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20261101_Premia,0x45df5ea836a15b561937ae8373ab9ee984aea531,pass,excluded,proxy_shell_only,,,yes,trade,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20261101_Premia,0x45df5ea836a15b561937ae8373ab9ee984aea531,pass,excluded,proxy_shell_only,,,yes,trade,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20261001_FlashLoopAdapter,0xcfedf95a3653a128dfc2e4288758a1a1850d169f,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20261001_FlashLoopAdapter,0xcfedf95a3653a128dfc2e4288758a1a1850d169f,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20261001_FlashLoopAdapter,0xe3b23e47df7cd85876ac6cb05bdb9d7cd5b28520,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20261001_FlashLoopAdapter,0xe3b23e47df7cd85876ac6cb05bdb9d7cd5b28520,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20261001_FlashLoopAdapter,0x16bb8b912da187870c23ec6756bb3fad061283d8,fork_error,labeled,,Access Control / Arbitrary External Call,_start;_swap,unclear,,
+p2,20261001_FlashLoopAdapter,0x16bb8b912da187870c23ec6756bb3fad061283d8,fork_error,labeled,,access_control,_start;_swap,unclear,,
+p1,20261001_FlashLoopAdapter,0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20261001_FlashLoopAdapter,0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20261001_FlashLoopAdapter,0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb,fork_error,excluded,vuln_not_in_this_contract,,,no,flashLoan,
+p2,20261001_FlashLoopAdapter,0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb,fork_error,excluded,vuln_not_in_this_contract,,,no,flashLoan,
+p1,20261001_FlashLoopAdapter,0x6a000f20005980200259b80c5102003040001068,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20261001_FlashLoopAdapter,0x6a000f20005980200259b80c5102003040001068,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20261001_FlashLoopAdapter,0xea51d7853eefb32b6ee06b1c12e6dcca88be0ffe,fork_error,excluded,vuln_not_in_this_contract,,,unclear,balanceOf,
+p2,20261001_FlashLoopAdapter,0xea51d7853eefb32b6ee06b1c12e6dcca88be0ffe,fork_error,excluded,vuln_not_in_this_contract,,,unclear,balanceOf,
+p1,20260826_EnjinCryptoItems,0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p2,20260826_EnjinCryptoItems,0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p1,20260701_edel-xstock,0x3eeeb3cd20f844a578807fc457388ceb9a67faa6,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;supply,"victim_mismatch(label=no,trace=yes)"
+p2,20260701_edel-xstock,0x3eeeb3cd20f844a578807fc457388ceb9a67faa6,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;supply,"victim_mismatch(label=no,trace=yes)"
+p1,20260701_edel-xstock,0xbd497ee429d9d3e46446339286271b3714a83b29,pass,excluded,vuln_not_in_this_contract,,,yes,getAssetPrice,"victim_mismatch(label=no,trace=yes)"
+p2,20260701_edel-xstock,0xbd497ee429d9d3e46446339286271b3714a83b29,pass,excluded,vuln_not_in_this_contract,,,yes,getAssetPrice,"victim_mismatch(label=no,trace=yes)"
+p1,20260701_edel-xstock,0x1630f08370917e79df0b7572395a5e907508bbbc,pass,excluded,vuln_not_in_this_contract,,,no,approve;redeem;transfer,
+p2,20260701_edel-xstock,0x1630f08370917e79df0b7572395a5e907508bbbc,pass,excluded,vuln_not_in_this_contract,,,no,approve;redeem;transfer,
+p1,20260701_edel-xstock,0xe92f673ca36c5e2efd2de7628f815f84807e803f,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p2,20260701_edel-xstock,0xe92f673ca36c5e2efd2de7628f815f84807e803f,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p1,20260701_edel-xstock,0xc88fcd8b874fdb3256e8b55b3decb8c24eab4c02,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p2,20260701_edel-xstock,0xc88fcd8b874fdb3256e8b55b3decb8c24eab4c02,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p1,20260701_edel-xstock,0xdbd9232fee15351068fe02f0683146e16d9f2cea,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20260701_edel-xstock,0xdbd9232fee15351068fe02f0683146e16d9f2cea,pass,excluded,vuln_not_in_this_contract,,,no,,
+p1,20260701_edel-xstock,0x266e5923f6118f8b340ca5a23ae7f71897361476,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20260701_edel-xstock,0x266e5923f6118f8b340ca5a23ae7f71897361476,pass,excluded,vuln_not_in_this_contract,,,no,,
+p1,20260701_edel-xstock,0x93e62845c1dd5822ebc807ab71a5fb750decd15a,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20260701_edel-xstock,0x93e62845c1dd5822ebc807ab71a5fb750decd15a,pass,excluded,vuln_not_in_this_contract,,,no,,
+p1,20260701_edel-xstock,0x43680abf18cf54898be84c6ef78237cfbd441883,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20260701_edel-xstock,0x43680abf18cf54898be84c6ef78237cfbd441883,pass,excluded,vuln_not_in_this_contract,,,no,,
+p1,20260604_ATM_Token,0x659b44d603052132fd36cf048d9e0ba1e307ae3a,fail,excluded,vuln_not_in_this_contract,,,yes,getReserves;swap,"victim_mismatch(label=no,trace=yes)"
+p2,20260604_ATM_Token,0x659b44d603052132fd36cf048d9e0ba1e307ae3a,fail,excluded,vuln_not_in_this_contract,,,yes,getReserves;swap,"victim_mismatch(label=no,trace=yes)"
+p1,20260907_RouterDrain,0xec98fbaafa8bcd79e8ddc3d3675f1d0ea16e7777,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20260907_RouterDrain,0xec98fbaafa8bcd79e8ddc3d3675f1d0ea16e7777,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20260907_RouterDrain,0xf23e4a84a950e9adae4b95468a4857ca34ce7777,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20260907_RouterDrain,0xf23e4a84a950e9adae4b95468a4857ca34ce7777,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20260606_BOSS,0xe4021651f01a00b89410c64de39996da3974d779,pass,excluded,vuln_not_in_this_contract,,,yes,getReserves;mint;swap;sync;token0,"victim_mismatch(label=no,trace=yes)"
+p2,20260606_BOSS,0xe4021651f01a00b89410c64de39996da3974d779,pass,excluded,vuln_not_in_this_contract,,,yes,getReserves;mint;swap;sync;token0,"victim_mismatch(label=no,trace=yes)"
+p1,20260302_Curve_LlamaLend,0x865377367054516e17014ccded1e7d814edc9ce4,fail,excluded,vuln_not_in_this_contract,,,no,approve,
+p2,20260302_Curve_LlamaLend,0x865377367054516e17014ccded1e7d814edc9ce4,fail,excluded,vuln_not_in_this_contract,,,no,approve,
+p1,20260302_Curve_LlamaLend,0xb45ad160634c528cc3d2926d9807104fa3157305,fail,excluded,vuln_not_in_this_contract,,,unclear,approve;transfer,
+p2,20260302_Curve_LlamaLend,0xb45ad160634c528cc3d2926d9807104fa3157305,fail,excluded,vuln_not_in_this_contract,,,unclear,approve;transfer,
+p1,20260302_Curve_LlamaLend,0xbc6da0fe9ad5f3b0d58160288917aa56653660e9,fail,excluded,vuln_not_in_this_contract,,,no,approve,
+p2,20260302_Curve_LlamaLend,0xbc6da0fe9ad5f3b0d58160288917aa56653660e9,fail,excluded,vuln_not_in_this_contract,,,no,approve,
+p1,20210516_bEarn,0xb390b07fcf76678089cb12d8e615d5fe494b01fb,pass,labeled,,business_logic_flaw,deposit;emergencyWithdraw,yes,deposit;emergencyWithdraw,
+p2,20210516_bEarn,0xb390b07fcf76678089cb12d8e615d5fe494b01fb,pass,excluded,vuln_not_in_this_contract,,,yes,deposit;emergencyWithdraw,"victim_mismatch(label=no,trace=yes)"
+p1,20210516_bEarn,0x2bc4eb013ddee29d37920938b96d353171289b7c,pass,excluded,vuln_not_in_this_contract,,,no,flashLoan;getCash,
+p2,20210516_bEarn,0x2bc4eb013ddee29d37920938b96d353171289b7c,pass,excluded,vuln_not_in_this_contract,,,no,flashLoan;getCash,
+p1,20260528_DxSale,0xeb3a9c56d963b971d320f889be2fb8b59853e449,pass,excluded,source_mismatch,,,unclear,DXLOCKERLP;UserLockerCount,
+p2,20260528_DxSale,0xeb3a9c56d963b971d320f889be2fb8b59853e449,pass,excluded,source_mismatch,,,unclear,DXLOCKERLP;UserLockerCount,
+p1,20211015_Indexed_Finance,0xf00a38376c8668fc1f3cd3daeef42e0e44a7fcdb,pass,excluded,proxy_shell_only,,,yes,reindexPool;updateMinimumBalance,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20211015_Indexed_Finance,0xf00a38376c8668fc1f3cd3daeef42e0e44a7fcdb,pass,excluded,proxy_shell_only,,,yes,reindexPool;updateMinimumBalance,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20211015_Indexed_Finance,0xfa6de2697d59e88ed7fc4dfe5a33dac43565ea41,pass,excluded,proxy_shell_only,,,yes,exitPool;gulp;joinswapExternAmountIn;reindexTokens;setMinimumBalance;swapExactAmountIn,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20211015_Indexed_Finance,0xfa6de2697d59e88ed7fc4dfe5a33dac43565ea41,pass,excluded,proxy_shell_only,,,yes,exitPool;gulp;joinswapExternAmountIn;reindexTokens;setMinimumBalance;swapExactAmountIn,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20220905_ZoomproFinance,0x9ce084c378b3e65a164aeba12015ef3881e0f853,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20220905_ZoomproFinance,0x9ce084c378b3e65a164aeba12015ef3881e0f853,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20231102_BRAND,0x4d993ec7b44276615bb2f6f20361ab34fbf0ec49,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20231102_BRAND,0x4d993ec7b44276615bb2f6f20361ab34fbf0ec49,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20241013_MorphoBlue,0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101,pass,labeled,,business_logic_flaw,constructor;price,yes,price,
+p2,20241013_MorphoBlue,0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101,pass,excluded,deployment_misconfiguration,,,yes,price,"victim_mismatch(label=no,trace=yes)"
+p1,20241013_MorphoBlue,0x870ac11d48b15db9a138cf899d20f13f79ba00bc,pass,excluded,vuln_not_in_this_contract,,,no,borrowRate,
+p2,20241013_MorphoBlue,0x870ac11d48b15db9a138cf899d20f13f79ba00bc,pass,excluded,vuln_not_in_this_contract,,,no,borrowRate,
+p1,20240820_Coco,0xf563e86e461de100cfcfd8b65daa542d3d4b0550,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p2,20240820_Coco,0xf563e86e461de100cfcfd8b65daa542d3d4b0550,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p1,20240510_GFOX,0x8f1cece048cade6b8a05dfa2f90ee4025f4f2662,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p2,20240510_GFOX,0x8f1cece048cade6b8a05dfa2f90ee4025f4f2662,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p1,20250805_MyCoinMaster,0xef9a10d6abfd5d3aa345a008c0f9132ce4b23e70,fail,excluded,source_mismatch,,,yes,buyBYAdmin,"victim_mismatch(label=no,trace=yes)"
+p2,20250805_MyCoinMaster,0xef9a10d6abfd5d3aa345a008c0f9132ce4b23e70,fail,excluded,source_mismatch,,,yes,buyBYAdmin,"victim_mismatch(label=no,trace=yes)"
+p1,20250805_MyCoinMaster,0x0f1c6638561f29f489e24d234014f4deba1a9abd,fail,excluded,vuln_not_in_this_contract,,,no,mintTokens,
+p2,20250805_MyCoinMaster,0x0f1c6638561f29f489e24d234014f4deba1a9abd,fail,excluded,vuln_not_in_this_contract,,,no,mintTokens,
+p1,20250625_SiloFinance,0x160287e2d3fdcde9e91317982fc1cc01c1f94085,pass,excluded,vuln_not_in_this_contract,,,yes,accrueInterestForConfig;borrow,"victim_mismatch(label=no,trace=yes)"
+p2,20250625_SiloFinance,0x160287e2d3fdcde9e91317982fc1cc01c1f94085,pass,excluded,vuln_not_in_this_contract,,,yes,accrueInterestForConfig;borrow,"victim_mismatch(label=no,trace=yes)"
+p1,20250625_SiloFinance,0xcbee4617abf667830fe3ee7dc8d6f46380829df9,pass,labeled,,Arbitrary External Call / Insufficient Input Validation,_fillQuote;openLeveragePosition,yes,onFlashLoan;openLeveragePosition,
+p2,20250625_SiloFinance,0xcbee4617abf667830fe3ee7dc8d6f46380829df9,pass,labeled,,Arbitrary Call,_fillQuote;_openLeverage;openLeveragePosition,yes,onFlashLoan;openLeveragePosition,
+p1,20250518_KRC,0xdbead75d3610209a093af1d46d5296bbeffd53f5,pass,excluded,vuln_not_in_this_contract,,,yes,getReserves;skim;swap;sync,"victim_mismatch(label=no,trace=yes)"
+p2,20250518_KRC,0xdbead75d3610209a093af1d46d5296bbeffd53f5,pass,excluded,vuln_not_in_this_contract,,,yes,getReserves;skim;swap;sync,"victim_mismatch(label=no,trace=yes)"
+p1,20250518_KRC,0x1814a8443f37ddd7930a9d8bc4b48353fe589b58,pass,labeled,,deflationary_token,_transfer,yes,balanceOf;transfer,function_mismatch
+p2,20250518_KRC,0x1814a8443f37ddd7930a9d8bc4b48353fe589b58,pass,labeled,,deflationary_token,_transfer,yes,balanceOf;transfer,function_mismatch
+p1,20250426_ImpermaxV3,0xc1d49fa32d150b31c4a5bf1cbf23cf7ac99eaf7d,pass,excluded,vuln_not_in_this_contract,,,unclear,canBorrow;mint;redeem;restructureBadDebt,
+p2,20250426_ImpermaxV3,0xc1d49fa32d150b31c4a5bf1cbf23cf7ac99eaf7d,pass,labeled,,Logic Flaw / Flashloan-Manipulable Bad Debt Restructuring,restructureBadDebt,unclear,canBorrow;mint;redeem;restructureBadDebt,
+p1,20250426_ImpermaxV3,0xa68f6075ae62ebd514d1600cb5035fa0e2210ef8,pass,labeled,,price_manipulation,getPositionData;reinvest,yes,getPositionData;mint;redeem;reinvest;transferFrom,
+p2,20250426_ImpermaxV3,0xa68f6075ae62ebd514d1600cb5035fa0e2210ef8,pass,labeled,,Price Manipulation / Flawed Fee Collateral Valuation & Reinvestment,getPositionData;reinvest,yes,getPositionData;mint;redeem;reinvest;transferFrom,
+p1,20250416_Roar,0xbd2cd71630f2da85399565f6f2b49c9d4ce0e77f,pass,excluded,source_mismatch,,,unclear,,
+p2,20250416_Roar,0xbd2cd71630f2da85399565f6f2b49c9d4ce0e77f,pass,excluded,root_cause_unclear,,,unclear,,
+p1,20250416_Roar,0xb0415d55f2c87b7f99285848bd341c367feac1ea,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p2,20250416_Roar,0xb0415d55f2c87b7f99285848bd341c367feac1ea,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p1,20250307_UNI,0x76ea342bc038d665e8a116392c82552d2605eda1,pass,excluded,vuln_not_in_this_contract,,,no,getReserves;skim;swap;sync,
+p2,20250307_UNI,0x76ea342bc038d665e8a116392c82552d2605eda1,pass,excluded,vuln_not_in_this_contract,,,no,getReserves;skim;swap;sync,
+p1,20250307_UNI,0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700,pass,labeled,,business_logic_flaw,_transfer;marketAndTIFFs,yes,approve;balanceOf;msgReceive;msgSend;transfer;transferFrom,function_mismatch
+p2,20250307_UNI,0xddf309b8161aca09ea6bbf30dd7cbd6c474ff700,pass,labeled,,Logic Flaw / Arbitrary Balance Overwrite,_transfer;marketAndTIFFs,yes,approve;balanceOf;msgReceive;msgSend;transfer;transferFrom,function_mismatch
+p1,20261110_Unifund,0x04b5e13000c6e9a3255dc057091f3e3eeee7b0f0,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;sendTokensGetDoubleTokensBack;transferFrom,
+p2,20261110_Unifund,0x04b5e13000c6e9a3255dc057091f3e3eeee7b0f0,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;sendTokensGetDoubleTokensBack;transferFrom,
+p1,20260921_TheRedVillage,0xb172e15974feaae221ebc0860b578dd7b6b06b77,pass,excluded,vuln_not_in_this_contract,,,yes,upgradeTo,"victim_mismatch(label=no,trace=yes)"
+p2,20260921_TheRedVillage,0xb172e15974feaae221ebc0860b578dd7b6b06b77,pass,excluded,vuln_not_in_this_contract,,,yes,upgradeTo,"victim_mismatch(label=no,trace=yes)"
+p1,20260921_TheRedVillage,0xc97dcb0492412bfbbf47332f1b1b49e177e8f15c,pass,labeled,,access_control,forwardRequest,yes,forwardRequest,
+p2,20260921_TheRedVillage,0xc97dcb0492412bfbbf47332f1b1b49e177e8f15c,pass,labeled,,access_control,forwardRequest,yes,forwardRequest,
+p1,20260921_TheRedVillage,0x426d27190a2ddb87f1c6235f710e159a0a3774d4,pass,excluded,vuln_not_in_this_contract,,,yes,transferERC20In;transferERC20Out,"victim_mismatch(label=no,trace=yes)"
+p2,20260921_TheRedVillage,0x426d27190a2ddb87f1c6235f710e159a0a3774d4,pass,excluded,vuln_not_in_this_contract,,,yes,transferERC20In;transferERC20Out,"victim_mismatch(label=no,trace=yes)"
+p1,20260921_TheRedVillage,0x3f0b50b7a270de536d5de35c11c2613284c4304e,pass,excluded,vuln_not_in_this_contract,,,no,hasRole,
+p2,20260921_TheRedVillage,0x3f0b50b7a270de536d5de35c11c2613284c4304e,pass,excluded,vuln_not_in_this_contract,,,no,hasRole,
+p1,20260921_TheRedVillage,0x7ceb23fd6bc0add59e62ac25578270cff1b9f619,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer;transferFrom,
+p2,20260921_TheRedVillage,0x7ceb23fd6bc0add59e62ac25578270cff1b9f619,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer;transferFrom,
+p1,20260909_UnifiProtocol,0x36f20660b9947929ab3edd8727b5af60260333a7,pass,excluded,vuln_not_in_this_contract,,,no,approve;burnFrom;justBurn;mint;transfer,
+p2,20260909_UnifiProtocol,0x36f20660b9947929ab3edd8727b5af60260333a7,pass,excluded,vuln_not_in_this_contract,,,no,approve;burnFrom;justBurn;mint;transfer,
+p1,20260909_UnifiProtocol,0x1b8c6808b48c7a9b6997b6daef6401307b2b419a,pass,excluded,vuln_not_in_this_contract,,,no,redeem,
+p2,20260909_UnifiProtocol,0x1b8c6808b48c7a9b6997b6daef6401307b2b419a,pass,excluded,vuln_not_in_this_contract,,,no,redeem,
+p1,20260909_UnifiProtocol,0x58f876857a02d6762e0101bb5c46a8c1ed44dc16,pass,excluded,vuln_not_in_this_contract,,,no,swap,
+p2,20260909_UnifiProtocol,0x58f876857a02d6762e0101bb5c46a8c1ed44dc16,pass,excluded,vuln_not_in_this_contract,,,no,swap,
+p1,20260909_EnsoFinance,0xa0246c9032bc3a600820415ae600c6388619a14d,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer,
+p2,20260909_EnsoFinance,0xa0246c9032bc3a600820415ae600c6388619a14d,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer,
+p1,20260909_EnsoFinance,0x56feaccb7f750b997b36a68625c7c596f0b41a58,pass,excluded,vuln_not_in_this_contract,,,no,swap,
+p2,20260909_EnsoFinance,0x56feaccb7f750b997b36a68625c7c596f0b41a58,pass,excluded,vuln_not_in_this_contract,,,no,swap,
+p1,20260909_EnsoFinance,0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transferFrom,
+p2,20260909_EnsoFinance,0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transferFrom,
+p1,20260909_EnsoFinance,0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transferFrom,
+p2,20260909_EnsoFinance,0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transferFrom,
+p1,20231101_OnyxProtocol,0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750,pass,excluded,proxy_shell_only,,,yes,mint;redeem;redeemUnderlying,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20231101_OnyxProtocol,0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750,pass,excluded,proxy_shell_only,,,yes,mint;redeem;redeemUnderlying,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20231101_OnyxProtocol,0x6982508145454ce325ddbe47a25d4ec3d2311933,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p2,20231101_OnyxProtocol,0x6982508145454ce325ddbe47a25d4ec3d2311933,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p1,20231101_OnyxProtocol,0x45804880de22913dafe09f4980848ece6ecbaf78,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p2,20231101_OnyxProtocol,0x45804880de22913dafe09f4980848ece6ecbaf78,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p1,20231101_OnyxProtocol,0x514910771af9ca656af840dff83e8264ecf986ca,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p2,20231101_OnyxProtocol,0x514910771af9ca656af840dff83e8264ecf986ca,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p1,20231101_OnyxProtocol,0x8f35113cfaba700ed7a907d92b114b44421e412a,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;liquidateBorrow,"victim_mismatch(label=no,trace=yes)"
+p2,20231101_OnyxProtocol,0x8f35113cfaba700ed7a907d92b114b44421e412a,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;liquidateBorrow,"victim_mismatch(label=no,trace=yes)"
+p1,20231101_OnyxProtocol,0xbced4e924f28f43a24ceedec69ee21ed4d04d2dd,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;liquidateBorrow,"victim_mismatch(label=no,trace=yes)"
+p2,20231101_OnyxProtocol,0xbced4e924f28f43a24ceedec69ee21ed4d04d2dd,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;liquidateBorrow,"victim_mismatch(label=no,trace=yes)"
+p1,20231101_OnyxProtocol,0x0c19d213e9f2a5cbaa4ec6e8eac55a22276b0641,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;liquidateBorrow,"victim_mismatch(label=no,trace=yes)"
+p2,20231101_OnyxProtocol,0x0c19d213e9f2a5cbaa4ec6e8eac55a22276b0641,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;liquidateBorrow,"victim_mismatch(label=no,trace=yes)"
+p1,20231101_OnyxProtocol,0x830dacd5d0a62afa92c9bc6878461e9cd317b085,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;liquidateBorrow,"victim_mismatch(label=no,trace=yes)"
+p2,20231101_OnyxProtocol,0x830dacd5d0a62afa92c9bc6878461e9cd317b085,pass,excluded,vuln_not_in_this_contract,,,yes,borrow;liquidateBorrow,"victim_mismatch(label=no,trace=yes)"
+p1,20230412_MetaPoint,0x3b5e381130673f794a5cf67fbba48688386bea86,pass,excluded,vuln_not_in_this_contract,,,no,approve;transferFrom,
+p2,20230412_MetaPoint,0x3b5e381130673f794a5cf67fbba48688386bea86,pass,excluded,vuln_not_in_this_contract,,,no,approve;transferFrom,
+p1,20240531_Liquiditytokens,0x028c911c10c9e346158206991e02d09bd0a8a35b,fail,excluded,vuln_not_in_this_contract,,,no,join;nodeRefererOf;nodeUserOf,
+p2,20240531_Liquiditytokens,0x028c911c10c9e346158206991e02d09bd0a8a35b,fail,excluded,vuln_not_in_this_contract,,,no,join;nodeRefererOf;nodeUserOf,
+p1,20240531_Liquiditytokens,0xf585b5b4f22816baf7629aea55b701662630397b,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer,
+p2,20240531_Liquiditytokens,0xf585b5b4f22816baf7629aea55b701662630397b,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer,
+p1,20240531_Liquiditytokens,0xc0d8daa6516bab4efce440860987e735bab44160,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20240531_Liquiditytokens,0xc0d8daa6516bab4efce440860987e735bab44160,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20240531_Liquiditytokens,0xf7d142a354322c7560250caa0e2a06c89649e4c2,fail,excluded,vuln_not_in_this_contract,,,no,,
+p2,20240531_Liquiditytokens,0xf7d142a354322c7560250caa0e2a06c89649e4c2,fail,excluded,vuln_not_in_this_contract,,,no,,
+p1,20240531_Liquiditytokens,0x19b3f588bdc9a6f9ecb8255919b02f9adf053363,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20240531_Liquiditytokens,0x19b3f588bdc9a6f9ecb8255919b02f9adf053363,fail,labeled,,price_manipulation,_getAmountOut;_vowToLock;lock,unclear,,
+p1,20240309_UnizenIO,0x51cb253744189f11241becb29bedd3f1b5384fdb,pass,excluded,vuln_not_in_this_contract,,,no,allowance;balanceOf;transfer;transferFrom,
+p2,20240309_UnizenIO,0x51cb253744189f11241becb29bedd3f1b5384fdb,pass,excluded,vuln_not_in_this_contract,,,no,allowance;balanceOf;transfer;transferFrom,
+p1,20240309_UnizenIO,0xf411903cbc70a74d22900a5de66a2dda66507255,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20240309_UnizenIO,0xf411903cbc70a74d22900a5de66a2dda66507255,pass,excluded,vuln_not_in_this_contract,,,no,,
+p1,20240223_Zoomer,0x0d505c03d30e65f6e9b4ef88855a47a89e4b7676,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p2,20240223_Zoomer,0x0d505c03d30e65f6e9b4ef88855a47a89e4b7676,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p1,20251020_SharwaFinance,0xd3fde5af30da1f394d6e0d361b552648d0dff797,fail,labeled,,price_manipulation,decreaseLongPosition,yes,increaseLongPosition,function_mismatch
+p2,20251020_SharwaFinance,0xd3fde5af30da1f394d6e0d361b552648d0dff797,fail,excluded,vuln_not_in_this_contract,,,yes,increaseLongPosition,"victim_mismatch(label=no,trace=yes)"
+p1,20251020_SharwaFinance,0x6c247b1f6182318877311737bac0844baa518f5e,fail,excluded,vuln_not_in_this_contract,,,no,flashLoan,
+p2,20251020_SharwaFinance,0x6c247b1f6182318877311737bac0844baa518f5e,fail,excluded,vuln_not_in_this_contract,,,no,flashLoan,
+p1,20251020_SharwaFinance,0x7e859c254f431e566daab65f49b2449aa826e395,fail,excluded,vuln_not_in_this_contract,,,no,createMarginAccount,
+p2,20251020_SharwaFinance,0x7e859c254f431e566daab65f49b2449aa826e395,fail,excluded,vuln_not_in_this_contract,,,no,createMarginAccount,
+p1,20251020_SharwaFinance,0x02434cd23972c82fbabf610d157b41bfb45a45a3,fail,excluded,vuln_not_in_this_contract,,,no,provide;withdraw,
+p2,20251020_SharwaFinance,0x02434cd23972c82fbabf610d157b41bfb45a45a3,fail,excluded,vuln_not_in_this_contract,,,no,provide;withdraw,
+p1,20251020_SharwaFinance,0x35cb6a3b4963dae3cb7465c954ddfbe0cd13eb2b,fail,excluded,vuln_not_in_this_contract,,,no,provideERC20,
+p2,20251020_SharwaFinance,0x35cb6a3b4963dae3cb7465c954ddfbe0cd13eb2b,fail,excluded,vuln_not_in_this_contract,,,no,provideERC20,
+p1,20250713_UPENG,0xb29b0e7545e7252e8db380c5c010cb1ef6990cac,pass,excluded,vuln_not_in_this_contract,,,yes,getReserves;swap;sync;token0;token1,"victim_mismatch(label=no,trace=yes)"
+p2,20250713_UPENG,0xb29b0e7545e7252e8db380c5c010cb1ef6990cac,pass,excluded,vuln_not_in_this_contract,,,yes,getReserves;swap;sync;token0;token1,"victim_mismatch(label=no,trace=yes)"
+p1,20261115_ChainGames,0x3c499c542cef5e3811e1192ce70d8cc03d5c3359,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transferFrom,
+p2,20261115_ChainGames,0x3c499c542cef5e3811e1192ce70d8cc03d5c3359,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transferFrom,
+p1,20261115_ChainGames,0xd55fce7cdab84d84f2ef3f99816d765a2a94a509,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20261115_ChainGames,0xd55fce7cdab84d84f2ef3f99816d765a2a94a509,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20261115_ChainGames,0xa4e9cff312f719bf663cd88d2118aaa16a0b574f,fail,excluded,vuln_not_in_this_contract,,,no,swap,
+p2,20261115_ChainGames,0xa4e9cff312f719bf663cd88d2118aaa16a0b574f,fail,excluded,vuln_not_in_this_contract,,,no,swap,
+p1,20260905_SecuredFi,0xb74749b2213916b1da3b869e41c7c57f1db69393,pass,excluded,vuln_not_in_this_contract,,,yes,addDepositAmount;deposit;removeDepositAmount;withdraw,"victim_mismatch(label=no,trace=yes)"
+p2,20260905_SecuredFi,0xb74749b2213916b1da3b869e41c7c57f1db69393,pass,excluded,vuln_not_in_this_contract,,,yes,addDepositAmount;deposit;removeDepositAmount;withdraw,"victim_mismatch(label=no,trace=yes)"
+p1,20260905_SecuredFi,0x35e9d8e0223a75e51a67aa731127c91ea0779fe2,pass,labeled,,price_manipulation,_getFundsFromFutureValueVault;calculateTotalFundsInBaseCurrency;executeOrder;getMarketUnitPrice;updateBlockUnitPriceHistory,yes,cancelOrder;cleanUpFunds;executeOrder,
+p2,20260905_SecuredFi,0x35e9d8e0223a75e51a67aa731127c91ea0779fe2,pass,labeled,,Price Manipulation,_getFundsFromFutureValueVault;getMarketUnitPrice;updateBlockUnitPriceHistory,yes,cancelOrder;cleanUpFunds;executeOrder,function_mismatch
+p1,20260905_SecuredFi,0x2260fac5e5542a773aa44fbcfedf7c193bc2c599,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p2,20260905_SecuredFi,0x2260fac5e5542a773aa44fbcfedf7c193bc2c599,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p1,20260903_NotionalFinance,0x0a4721117040abf319b954abf13f654505c34920,pass,excluded,vuln_not_in_this_contract,,,yes,freeCollateralViewAggregateOnly;getCashGroups;mintfCashPair;settleMaturedAssets,"victim_mismatch(label=no,trace=yes)"
+p2,20260903_NotionalFinance,0x0a4721117040abf319b954abf13f654505c34920,pass,excluded,vuln_not_in_this_contract,,,yes,freeCollateralViewAggregateOnly;getCashGroups;mintfCashPair;settleMaturedAssets,"victim_mismatch(label=no,trace=yes)"
+p1,20260903_NotionalFinance,0xbba899578bd3fa3daa863a340f5600797993ef08,pass,excluded,vuln_not_in_this_contract,,,no,encodeAssetId;safeTransferFrom;setApprovalForAll,
+p2,20260903_NotionalFinance,0xbba899578bd3fa3daa863a340f5600797993ef08,pass,excluded,vuln_not_in_this_contract,,,no,encodeAssetId;safeTransferFrom;setApprovalForAll,
+p1,20260903_NotionalFinance,0x9abd0b8868546105f6f48298eadc1d9c82f7f683,pass,labeled,,integer_overflow,_convertToETH;convertBalancesToETH,yes,convertBalancesToETH;getBalances;portfolioSettleCash;withdraw,
+p2,20260903_NotionalFinance,0x9abd0b8868546105f6f48298eadc1d9c82f7f683,pass,labeled,,integer_overflow,_convertToETH;convertBalancesToETH,yes,convertBalancesToETH;getBalances;portfolioSettleCash;withdraw,
+p1,20260903_NotionalFinance,0xfabcdd7c1c3f7b892de64b2b52c4b786c4436dba,pass,excluded,vuln_not_in_this_contract,,,no,getActiveMaturities,
+p2,20260903_NotionalFinance,0xfabcdd7c1c3f7b892de64b2b52c4b786c4436dba,pass,excluded,vuln_not_in_this_contract,,,no,getActiveMaturities,
+p1,20260903_NotionalFinance,0x918fc5c7dc1d4ac8f6f3b4d7473153e62c0f045d,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20260903_NotionalFinance,0x918fc5c7dc1d4ac8f6f3b4d7473153e62c0f045d,pass,excluded,vuln_not_in_this_contract,,,no,,
+p1,20260805_StrongBlock,0x53ca51ba980b6475c13d158c1825013cf81038fc,pass,excluded,vuln_not_in_this_contract,,,yes,mineForVotesOnly;minerVotes;run;unmineForVotesOnly;upgradeTo,"victim_mismatch(label=no,trace=yes)"
+p2,20260805_StrongBlock,0x53ca51ba980b6475c13d158c1825013cf81038fc,pass,excluded,vuln_not_in_this_contract,,,yes,mineForVotesOnly;minerVotes;run;unmineForVotesOnly;upgradeTo,"victim_mismatch(label=no,trace=yes)"
+p1,20260805_StrongBlock,0xbddc7ef8baceace16dce005102639a4bb86cb8c1,pass,labeled,,governance_takeover,execute;propose;state,yes,castVote;execute;propose;queue;queuePeriodInSeconds;quorumVotesInWei;state;votingDelayInBlocks;votingPeriodInBlocks,
+p2,20260805_StrongBlock,0xbddc7ef8baceace16dce005102639a4bb86cb8c1,pass,labeled,,governance_attack,execute;state,yes,castVote;execute;propose;queue;queuePeriodInSeconds;quorumVotesInWei;state;votingDelayInBlocks;votingPeriodInBlocks,
+p1,20260805_StrongBlock,0x75c53809a047c3d422b91eda50a20914fbe91c61,pass,excluded,vuln_not_in_this_contract,,,no,acceptAdmin;admin;pendingAdmin;setPendingAdmin;upgrade,
+p2,20260805_StrongBlock,0x75c53809a047c3d422b91eda50a20914fbe91c61,pass,excluded,vuln_not_in_this_contract,,,no,acceptAdmin;admin;pendingAdmin;setPendingAdmin;upgrade,
+p1,20260805_StrongBlock,0x990f341946a3fdb507ae7e52d17851b87168017c,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;decimals;symbol;transfer,
+p2,20260805_StrongBlock,0x990f341946a3fdb507ae7e52d17851b87168017c,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;decimals;symbol;transfer,
+p1,20260805_StrongBlock,0xdc0327d50e6c73db2f8117760592c8bbf1cdcf38,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;decimals;symbol;transfer;transferFrom,
+p2,20260805_StrongBlock,0xdc0327d50e6c73db2f8117760592c8bbf1cdcf38,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;decimals;symbol;transfer;transferFrom,
+p1,20260622_ATM,0x9753a64fb7c233fdc43f04dab9cca88e1e229eba,fail,excluded,vuln_not_in_this_contract,,,yes,burn,"victim_mismatch(label=no,trace=yes)"
+p2,20260622_ATM,0x9753a64fb7c233fdc43f04dab9cca88e1e229eba,fail,excluded,vuln_not_in_this_contract,,,yes,burn,"victim_mismatch(label=no,trace=yes)"
+p1,20260414_MONA_LisaVault,0x311838c073a865e8249f5c35e4cb2a5f815a36e8,fail,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p2,20260414_MONA_LisaVault,0x311838c073a865e8249f5c35e4cb2a5f815a36e8,fail,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p1,20260414_MONA_LisaVault,0xd7ab8cc95eab59bab429242ec176feebaea88da3,fail,excluded,vuln_not_in_this_contract,,,no,,
+p2,20260414_MONA_LisaVault,0xd7ab8cc95eab59bab429242ec176feebaea88da3,fail,excluded,vuln_not_in_this_contract,,,no,,
+p1,20260414_MONA_LisaVault,0xb9d8f078043dbf3297416735a84ab87324190fec,fail,excluded,vuln_not_in_this_contract,,,no,bindReferrer,
+p2,20260414_MONA_LisaVault,0xb9d8f078043dbf3297416735a84ab87324190fec,fail,excluded,vuln_not_in_this_contract,,,no,bindReferrer,
+p1,20211123_Ploutoz,0x844fa82f1e54824655470970f7004dd90546bb28,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;decimals;transfer;transferFrom,
+p2,20211123_Ploutoz,0x844fa82f1e54824655470970f7004dd90546bb28,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;decimals;transfer;transferFrom,
+p1,20211123_Ploutoz,0x6b011d0d53b0da6ace2a3f436fd197a4e35f47ef,fail,excluded,vuln_not_in_this_contract,,,no,swapExactTokensForTokens,
+p2,20211123_Ploutoz,0x6b011d0d53b0da6ace2a3f436fd197a4e35f47ef,fail,excluded,vuln_not_in_this_contract,,,no,swapExactTokensForTokens,
+p1,20211123_Ploutoz,0x539ff593840387439196721cb2ce5a94051daeb6,fail,excluded,proxy_shell_only,,,yes,borrow,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20211123_Ploutoz,0x539ff593840387439196721cb2ce5a94051daeb6,fail,excluded,proxy_shell_only,,,yes,borrow,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20211123_Ploutoz,0xd90efadea37a6db7f6eac73cc9627ca87ac7f705,fail,excluded,proxy_shell_only,,,unclear,,
+p2,20211123_Ploutoz,0xd90efadea37a6db7f6eac73cc9627ca87ac7f705,fail,excluded,proxy_shell_only,,,unclear,,
+p1,20211123_Ploutoz,0xbfa0ed8a55d0d83ed92a9a96c35d59a54d238872,fail,excluded,proxy_shell_only,,,unclear,,
+p2,20211123_Ploutoz,0xbfa0ed8a55d0d83ed92a9a96c35d59a54d238872,fail,excluded,proxy_shell_only,,,unclear,,
+p1,20211123_Ploutoz,0x1ef256e054c838b0c5a544149459c7f719ff7a8d,fail,excluded,proxy_shell_only,,,unclear,,
+p2,20211123_Ploutoz,0x1ef256e054c838b0c5a544149459c7f719ff7a8d,fail,excluded,proxy_shell_only,,,unclear,,
+p1,20211123_Ploutoz,0x1a66c619943280df31d1f466ada5bc4fb9f19117,fail,excluded,proxy_shell_only,,,unclear,,
+p2,20211123_Ploutoz,0x1a66c619943280df31d1f466ada5bc4fb9f19117,fail,excluded,proxy_shell_only,,,unclear,,
+p1,20211123_Ploutoz,0x27b6031e9cbb9a383acf2f7d7168ba052ccaecfb,fail,excluded,proxy_shell_only,,,unclear,,
+p2,20211123_Ploutoz,0x27b6031e9cbb9a383acf2f7d7168ba052ccaecfb,fail,excluded,proxy_shell_only,,,unclear,,
+p1,20221201_APC,0x2aa504586d6cab3c59fa629f74c586d78b93a025,fail,excluded,vuln_not_in_this_contract,,,yes,approve;balanceOf;transfer;transferFrom,"victim_mismatch(label=no,trace=yes)"
+p2,20221201_APC,0x2aa504586d6cab3c59fa629f74c586d78b93a025,fail,excluded,vuln_not_in_this_contract,,,yes,approve;balanceOf;transfer;transferFrom,"victim_mismatch(label=no,trace=yes)"
+p1,20220816_Circle,0xae461ca67b15dc8dc81ce7615e0320da1a9ab8d5,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;burn;transfer,
+p2,20220816_Circle,0xae461ca67b15dc8dc81ce7615e0320da1a9ab8d5,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;burn;transfer,
+p1,20220816_Circle,0x1eb4cf3a948e7d72a198fe073ccb8c7a948cd853,pass,excluded,vuln_not_in_this_contract,,,no,flashLoan,
+p2,20220816_Circle,0x1eb4cf3a948e7d72a198fe073ccb8c7a948cd853,pass,excluded,vuln_not_in_this_contract,,,no,flashLoan,
+p1,20220816_Circle,0x57ab1ec28d129707052df4df418d58a2d46d5f51,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20220816_Circle,0x57ab1ec28d129707052df4df418d58a2d46d5f51,pass,excluded,vuln_not_in_this_contract,,,no,,
+p1,20220816_Circle,0x5ef30b9986345249bc32d8928b7ee64de9435e39,pass,excluded,vuln_not_in_this_contract,,,no,flux;frob;urns,
+p2,20220816_Circle,0x5ef30b9986345249bc32d8928b7ee64de9435e39,pass,excluded,vuln_not_in_this_contract,,,no,flux;frob;urns,
+p1,20220816_Circle,0x9759a6ac90977b93b58547b4a71c78317f391a28,pass,excluded,vuln_not_in_this_contract,,,no,exit;join,
+p2,20220816_Circle,0x9759a6ac90977b93b58547b4a71c78317f391a28,pass,excluded,vuln_not_in_this_contract,,,no,exit;join,
+p1,20220816_Circle,0x35d1b3f3d7966a1dfe207aa4514c12a259a0492b,pass,excluded,vuln_not_in_this_contract,,,no,flux;frob;heal;ilks;move;slip;suck;urns,
+p2,20220816_Circle,0x35d1b3f3d7966a1dfe207aa4514c12a259a0492b,pass,excluded,vuln_not_in_this_contract,,,no,flux;frob;heal;ilks;move;slip;suck;urns,
+p1,20220816_Circle,0xa81598667ac561986b70ae11bbe2dd5348ed4327,pass,excluded,vuln_not_in_this_contract,,,yes,exit,"victim_mismatch(label=no,trace=yes)"
+p2,20220816_Circle,0xa81598667ac561986b70ae11bbe2dd5348ed4327,pass,excluded,vuln_not_in_this_contract,,,yes,exit,"victim_mismatch(label=no,trace=yes)"
+p1,20220816_Circle,0x89b78cfa322f6c5de0abceecab66aee45393cc5a,pass,excluded,vuln_not_in_this_contract,,,no,sellGem,
+p2,20220816_Circle,0x89b78cfa322f6c5de0abceecab66aee45393cc5a,pass,excluded,vuln_not_in_this_contract,,,no,sellGem,
+p1,20220816_Circle,0x0a59649758aa4d66e25f08dd01271e891fe52199,pass,excluded,vuln_not_in_this_contract,,,no,join,
+p2,20220816_Circle,0x0a59649758aa4d66e25f08dd01271e891fe52199,pass,excluded,vuln_not_in_this_contract,,,no,join,
+p1,20220412_ElephantMoney,0xe283d0e3b8c102badf5e8166b73e02d96d92f688,fork_error,excluded,vuln_not_in_this_contract,,,unclear,balanceOf,
+p2,20220412_ElephantMoney,0xe283d0e3b8c102badf5e8166b73e02d96d92f688,fork_error,excluded,vuln_not_in_this_contract,,,unclear,balanceOf,
+p1,20220412_ElephantMoney,0xdd325c38b12903b727d16961e61333f4871a70e0,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20220412_ElephantMoney,0xdd325c38b12903b727d16961e61333f4871a70e0,fork_error,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20231205_MAMO,0x5813d7818c9d8f29a9a96b00031ef576e892def4,pass,excluded,vuln_not_in_this_contract,,,no,getReserves;swap,
+p2,20231205_MAMO,0x5813d7818c9d8f29a9a96b00031ef576e892def4,pass,excluded,vuln_not_in_this_contract,,,no,getReserves;swap,
+p1,20231205_MAMO,0x4341bdced3908a45835c67a2dbbde2d2daa6645d,pass,labeled,,price_manipulation,balanceOf;getTreasury;giveaway,yes,balanceOf;giveawayOne,
+p2,20231205_MAMO,0x4341bdced3908a45835c67a2dbbde2d2daa6645d,pass,labeled,,price_manipulation,balanceOf;giveaway;giveawayOne,yes,balanceOf;giveawayOne,
+p1,20231024_MaestroRouter2,0xaaee1a9723aadb7afa2810263653a34ba2c21c7a,pass,excluded,vuln_not_in_this_contract,,,no,allowance;approve;balanceOf;transferFrom,
+p2,20231024_MaestroRouter2,0xaaee1a9723aadb7afa2810263653a34ba2c21c7a,pass,excluded,vuln_not_in_this_contract,,,no,allowance;approve;balanceOf;transferFrom,
+p1,20231013_BelugaDex,0x15a024061c151045ba483e9243291dee6ee5fd8a,pass,labeled,,price_manipulation,_quoteIdealToAmount;deposit;swap;withdraw,yes,deposit;swap;withdraw,
+p2,20231013_BelugaDex,0x15a024061c151045ba483e9243291dee6ee5fd8a,pass,labeled,,price_manipulation,_quoteFrom;_withdrawFrom;swap;withdraw,yes,deposit;swap;withdraw,
+p1,20231008_pSeudoEth,0x2033b54b6789a963a02bfcbd40a46816770f1161,pass,excluded,vuln_not_in_this_contract,,,no,getReserves;skim;swap,
+p2,20231008_pSeudoEth,0x2033b54b6789a963a02bfcbd40a46816770f1161,pass,excluded,vuln_not_in_this_contract,,,no,getReserves;skim;swap,
+p1,20230711_Libertify,0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b,timeout,labeled,,reentrancy,_deposit;_swap;deposit;userSwap,yes,deposit;exit,
+p2,20230711_Libertify,0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b,timeout,labeled,,reentrancy,_deposit;deposit,yes,deposit;exit,
+p1,20230711_Libertify,0x1111111254fb6c44bac0bed2854e76f90643097d,timeout,excluded,vuln_not_in_this_contract,,,no,swap,
+p2,20230711_Libertify,0x1111111254fb6c44bac0bed2854e76f90643097d,timeout,excluded,vuln_not_in_this_contract,,,no,swap,
+p1,20230524_Local_Trade_LCT,0xce3e12bd77dd54e20a18cb1b94667f3e697bea06,pass,excluded,vuln_not_in_this_contract,,,yes,buyTokens,"victim_mismatch(label=no,trace=yes)"
+p2,20230524_Local_Trade_LCT,0xce3e12bd77dd54e20a18cb1b94667f3e697bea06,pass,excluded,vuln_not_in_this_contract,,,yes,buyTokens,"victim_mismatch(label=no,trace=yes)"
+p1,20230524_Local_Trade_LCT,0x5c65badf7f97345b7b92776b22255c973234efe7,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20230524_Local_Trade_LCT,0x5c65badf7f97345b7b92776b22255c973234efe7,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20230524_Local_Trade_LCT,0x0567f2323251f0aab15c8dfb1967e4e8a7d42aee,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20230524_Local_Trade_LCT,0x0567f2323251f0aab15c8dfb1967e4e8a7d42aee,pass,excluded,vuln_not_in_this_contract,,,no,,
+p1,20230227_LaunchZone,0x0ccee62efec983f3ec4bad3247153009fb483551,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20230227_LaunchZone,0x0ccee62efec983f3ec4bad3247153009fb483551,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20230227_LaunchZone,0x3b78458981eb7260d1f781cb8be2caac7027dbe2,fail,excluded,vuln_not_in_this_contract,,,no,allowance;balanceOf;transferFrom,
+p2,20230227_LaunchZone,0x3b78458981eb7260d1f781cb8be2caac7027dbe2,fail,excluded,vuln_not_in_this_contract,,,no,allowance;balanceOf;transferFrom,
+p1,20230227_LaunchZone,0x3a6d8ca21d1cf76f653a67577fa0d27453350dd8,fail,excluded,vuln_not_in_this_contract,,,no,getAmountsOut;swapExactTokensForTokens,
+p2,20230227_LaunchZone,0x3a6d8ca21d1cf76f653a67577fa0d27453350dd8,fail,excluded,vuln_not_in_this_contract,,,no,getAmountsOut;swapExactTokensForTokens,
+p1,20241114_vETH,0x280a8955a11fcd81d72ba1f99d265a48ce39ac2e,pass,excluded,vuln_not_in_this_contract,,,yes,cashIn;cashOut;takeLoan;transfer,"victim_mismatch(label=no,trace=yes)"
+p2,20241114_vETH,0x280a8955a11fcd81d72ba1f99d265a48ce39ac2e,pass,excluded,vuln_not_in_this_contract,,,yes,cashIn;cashOut;takeLoan;transfer,"victim_mismatch(label=no,trace=yes)"
+p1,20241114_vETH,0xaefef41f5a0bb29fe3d1330607b48fbba55904ce,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p2,20241114_vETH,0xaefef41f5a0bb29fe3d1330607b48fbba55904ce,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p1,20240420_Rico,0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b,pass,excluded,proxy_shell_only,,,yes,flash,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20240420_Rico,0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b,pass,excluded,proxy_shell_only,,,yes,flash,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20240420_Rico,0x912ce59144191c1204e64559fe8253a0e49e6548,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p2,20240420_Rico,0x912ce59144191c1204e64559fe8253a0e49e6548,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p1,20240420_Rico,0xf97f4df75117a78c1a5a0dbb814af92458539fb4,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p2,20240420_Rico,0xf97f4df75117a78c1a5a0dbb814af92458539fb4,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p1,20240420_Rico,0x5979d7b546e38e414f7e9822514be443a4800529,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p2,20240420_Rico,0x5979d7b546e38e414f7e9822514be443a4800529,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer,
+p1,20240311_Binemon,0xe56842ed550ff2794f010738554db45e60730371,pass,labeled,,access_control,swapTokensForEth;sweepTokenForMarketing,yes,approve;balanceOf;sweepTokenForMarketing;transfer;transferFrom,
+p2,20240311_Binemon,0xe56842ed550ff2794f010738554db45e60730371,pass,labeled,,access_control,sweepTokenForMarketing,yes,approve;balanceOf;sweepTokenForMarketing;transfer;transferFrom,
+p1,20240223_BlueberryProtocol,0xffadb0bba4379dfabfb20ca6823f6ec439429ec2,pass,excluded,vuln_not_in_this_contract,,,no,borrowAllowed;borrowVerify;enterMarkets;mintAllowed;mintVerify,
+p2,20240223_BlueberryProtocol,0xffadb0bba4379dfabfb20ca6823f6ec439429ec2,pass,excluded,vuln_not_in_this_contract,,,no,borrowAllowed;borrowVerify;enterMarkets;mintAllowed;mintVerify,
+p1,20240223_BlueberryProtocol,0x64aa3364f17a4d01c6f1751fd97c2bd3d7e7f1d5,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p2,20240223_BlueberryProtocol,0x64aa3364f17a4d01c6f1751fd97c2bd3d7e7f1d5,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p1,20240223_BlueberryProtocol,0x643d448cea0d3616f0b32e3718f563b164e7edd2,pass,excluded,proxy_shell_only,,,no,getAccountSnapshot;mint,
+p2,20240223_BlueberryProtocol,0x643d448cea0d3616f0b32e3718f563b164e7edd2,pass,excluded,proxy_shell_only,,,no,getAccountSnapshot;mint,
+p1,20240223_BlueberryProtocol,0x08830038a6097c10f4a814274d5a68e64648d91c,pass,excluded,proxy_shell_only,,,yes,borrow;getAccountSnapshot;underlying,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20240223_BlueberryProtocol,0x08830038a6097c10f4a814274d5a68e64648d91c,pass,excluded,proxy_shell_only,,,yes,borrow;getAccountSnapshot;underlying,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20240223_BlueberryProtocol,0x649127d0800a8c68290129f091564ad2f1d62de1,pass,excluded,proxy_shell_only,,,yes,borrow;getAccountSnapshot;underlying,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20240223_BlueberryProtocol,0x649127d0800a8c68290129f091564ad2f1d62de1,pass,excluded,proxy_shell_only,,,yes,borrow;getAccountSnapshot;underlying,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20240223_BlueberryProtocol,0xe61ad5b0e40c856e6c193120bd3fa28a432911b6,pass,excluded,proxy_shell_only,,,yes,borrow;getAccountSnapshot;underlying,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20240223_BlueberryProtocol,0xe61ad5b0e40c856e6c193120bd3fa28a432911b6,pass,excluded,proxy_shell_only,,,yes,borrow;getAccountSnapshot;underlying,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20250813_coinbase,0xdf31a70a21a1931e02033dbba7deace6c45cfd0f,fail,excluded,vuln_not_in_this_contract,,,unclear,execute,
+p2,20250813_coinbase,0xdf31a70a21a1931e02033dbba7deace6c45cfd0f,fail,labeled,,arbitrary_call,basicSellToPool,unclear,execute,
+p1,20250813_coinbase,0x68bbed6a47194eff1cf514b50ea91895597fc91e,fail,excluded,vuln_not_in_this_contract,,,no,,
+p2,20250813_coinbase,0x68bbed6a47194eff1cf514b50ea91895597fc91e,fail,excluded,vuln_not_in_this_contract,,,no,,
+p1,20250610_Unverified_8490,0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer,
+p2,20250610_Unverified_8490,0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer,
+p1,20250610_Unverified_8490,0x0b9ddfca570305128d347a263d7061e1eb774444,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20250610_Unverified_8490,0x0b9ddfca570305128d347a263d7061e1eb774444,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20250528_Corkprotocol,0x5287e8915445aee78e10190559d8dd21e0e9ea88,fail,labeled,,access_control,beforeSwap,unclear,getReserves;swap,
+p2,20250528_Corkprotocol,0x5287e8915445aee78e10190559d8dd21e0e9ea88,fail,labeled,,access_control,beforeSwap,unclear,getReserves;swap,
+p1,20250528_Corkprotocol,0xccd90f6435dd78c4ecced1fa4db0d7242548a2a9,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20250528_Corkprotocol,0xccd90f6435dd78c4ecced1fa4db0d7242548a2a9,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20250528_Corkprotocol,0x05816980faec123deae7233326a1041f372f4466,fail,excluded,vuln_not_in_this_contract,,,unclear,approve;balanceOf;transferFrom,
+p2,20250528_Corkprotocol,0x05816980faec123deae7233326a1041f372f4466,fail,excluded,vuln_not_in_this_contract,,,unclear,approve;balanceOf;transferFrom,
+p1,20250528_Corkprotocol,0x96e0121d1cb39a46877aae11db85bc661f88d5fa,fail,excluded,vuln_not_in_this_contract,,,unclear,getDeployedSwapAssets,
+p2,20250528_Corkprotocol,0x96e0121d1cb39a46877aae11db85bc661f88d5fa,fail,excluded,vuln_not_in_this_contract,,,unclear,getDeployedSwapAssets,
+p1,20250528_Corkprotocol,0xf0da8927df8d759d5ba6d3d714b1452135d99cfc,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20250528_Corkprotocol,0xf0da8927df8d759d5ba6d3d714b1452135d99cfc,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20250528_Corkprotocol,0x000000000004444c5dc75cb358380d2e3de08a90,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20250528_Corkprotocol,0x000000000004444c5dc75cb358380d2e3de08a90,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20250528_Corkprotocol,0x7b285955ddcbaa597155968f9c4e901bb4c99263,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20250528_Corkprotocol,0x7b285955ddcbaa597155968f9c4e901bb4c99263,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20250528_Corkprotocol,0x55b90b37416dc0bd936045a8110d1af3b6bf0fc3,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p2,20250528_Corkprotocol,0x55b90b37416dc0bd936045a8110d1af3b6bf0fc3,fail,excluded,vuln_not_in_this_contract,,,unclear,,
+p1,20250226_HenloKart,0x27fafc210e4b240786d9ef3aa44399fb7e107f6f,pass,labeled,,business_logic_flaw,cancelCommitment;commitToRace;transferEth,yes,cancelCommitment;commitToRace,
+p2,20250226_HenloKart,0x27fafc210e4b240786d9ef3aa44399fb7e107f6f,pass,excluded,proxy_shell_only,,,yes,cancelCommitment;commitToRace,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20250226_HenloKart,0xddb9fccd82c4f5fab67140effd8a744e5b3b101a,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20250226_HenloKart,0xddb9fccd82c4f5fab67140effd8a744e5b3b101a,pass,excluded,vuln_not_in_this_contract,,,no,,
+p1,20250226_HenloKart,0x5e30de98d133f956e118233ed8e054e0f5e65781,pass,labeled,,business_logic_flaw,cancelCommitment;commitToRace;transferEth,yes,cancelCommitment;commitToRace,
+p2,20250226_HenloKart,0x5e30de98d133f956e118233ed8e054e0f5e65781,pass,labeled,,logic_flaw,cancelCommitment;commitToRace;transferEth,yes,cancelCommitment;commitToRace,
+p1,20260525_New_Market_Trading,0xa081b9f72d586624f2eaa1eacf53c1a268810e4e,fail,excluded,vuln_not_in_this_contract,,,yes,execTransactionFromModule,"victim_mismatch(label=no,trace=yes)"
+p2,20260525_New_Market_Trading,0xa081b9f72d586624f2eaa1eacf53c1a268810e4e,fail,excluded,vuln_not_in_this_contract,,,yes,execTransactionFromModule,"victim_mismatch(label=no,trace=yes)"
+p1,20260525_New_Market_Trading,0xce16f69375520ab01377ce7b88f5ba8c48f8d666,fail,excluded,vuln_not_in_this_contract,,,no,,
+p2,20260525_New_Market_Trading,0xce16f69375520ab01377ce7b88f5ba8c48f8d666,fail,excluded,vuln_not_in_this_contract,,,no,,
+p1,20260525_New_Market_Trading,0x66a9893cc07d91d95644aedd05d03f95e1dba8af,fail,excluded,vuln_not_in_this_contract,,,no,execute,
+p2,20260525_New_Market_Trading,0x66a9893cc07d91d95644aedd05d03f95e1dba8af,fail,excluded,vuln_not_in_this_contract,,,no,execute,
+p1,20260421_KipseliPropAMM,0xd35c6717cca1e04696b694dcb1643ac3620d2152,fail,excluded,vuln_not_in_this_contract,,,unclear,quote,
+p2,20260421_KipseliPropAMM,0xd35c6717cca1e04696b694dcb1643ac3620d2152,fail,excluded,vuln_not_in_this_contract,,,unclear,quote,
+p1,20210527_JulSwap,0x32dffc3fe8e3ef3571bf8a72c0d0015c5373f41d,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p2,20210527_JulSwap,0x32dffc3fe8e3ef3571bf8a72c0d0015c5373f41d,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p1,20210527_JulSwap,0xbd67d157502a23309db761c41965600c2ec788b2,pass,excluded,vuln_not_in_this_contract,,,no,addLiquidityBNB;swapBNBForExactTokens;swapExactTokensForBNB,
+p2,20210527_JulSwap,0xbd67d157502a23309db761c41965600c2ec788b2,pass,excluded,vuln_not_in_this_contract,,,no,addLiquidityBNB;swapBNBForExactTokens;swapExactTokensForBNB,
+p1,20210527_JulSwap,0x41a2f9ab325577f92e8653853c12823b35fb35c4,pass,labeled,,price_manipulation,addBNB,yes,addBNB,
+p2,20210527_JulSwap,0x41a2f9ab325577f92e8653853c12823b35fb35c4,pass,labeled,,price_manipulation,addBNB,yes,addBNB,
+p1,20231209_BCT,0x88b3eb62e363d9f153beab49c5c2ef2e785a375a,pass,excluded,vuln_not_in_this_contract,,,yes,getReserves;swap,"victim_mismatch(label=no,trace=yes)"
+p2,20231209_BCT,0x88b3eb62e363d9f153beab49c5c2ef2e785a375a,pass,excluded,vuln_not_in_this_contract,,,yes,getReserves;swap,"victim_mismatch(label=no,trace=yes)"
+p1,20231209_BCT,0x70ca72bb4a1386439a2a51476f2335a31005ebe8,pass,labeled,,price_manipulation,_transfer;bindInviter;promoteReward;takeAllFee,yes,balanceOf;inviter;transfer,function_mismatch
+p2,20231209_BCT,0x70ca72bb4a1386439a2a51476f2335a31005ebe8,pass,labeled,,price_manipulation,_transfer;bindInviter;promoteReward;takeAllFee,yes,balanceOf;inviter;transfer,function_mismatch
+p1,20231101_SwampFinance,0x33adbf5f1ec364a4ea3a5ca8f310b597b8afdee3,fail,labeled,,business_logic_flaw,deposit,unclear,,
+p2,20231101_SwampFinance,0x33adbf5f1ec364a4ea3a5ca8f310b597b8afdee3,fail,labeled,,business_logic,deposit,unclear,,
+p1,20231101_SwampFinance,0xa8bb71facdd46445644c277f9499dd22f6f0a30c,fail,excluded,vuln_not_in_this_contract,,,no,approve;deposit,
+p2,20231101_SwampFinance,0xa8bb71facdd46445644c277f9499dd22f6f0a30c,fail,excluded,vuln_not_in_this_contract,,,no,approve;deposit,
+p1,20231101_SwampFinance,0xfd36e2c2a6789db23113685031d7f16329158384,fail,excluded,vuln_not_in_this_contract,,,no,borrowAllowed;enterMarkets;mintAllowed;mintVerify,
+p2,20231101_SwampFinance,0xfd36e2c2a6789db23113685031d7f16329158384,fail,excluded,vuln_not_in_this_contract,,,no,borrowAllowed;enterMarkets;mintAllowed;mintVerify,
+p1,20231101_SwampFinance,0xfd5840cd36d94d7229439859c0112a4185bc0255,fail,excluded,vuln_not_in_this_contract,,,no,mint,
+p2,20231101_SwampFinance,0xfd5840cd36d94d7229439859c0112a4185bc0255,fail,excluded,vuln_not_in_this_contract,,,no,mint,
+p1,20231101_SwampFinance,0xa07c5b74c9b40447a954e1466938b865b6bbea36,fail,excluded,vuln_not_in_this_contract,,,no,borrow,
+p2,20231101_SwampFinance,0xa07c5b74c9b40447a954e1466938b865b6bbea36,fail,excluded,vuln_not_in_this_contract,,,no,borrow,
+p1,20231101_SwampFinance,0xda937ddd1f2bd57f507f5764a4f9550c750f7b31,fail,labeled,,business_logic_flaw,_farm;deposit;earn,unclear,,
+p2,20231101_SwampFinance,0xda937ddd1f2bd57f507f5764a4f9550c750f7b31,fail,labeled,,business_logic,_farm;deposit;earn,unclear,,
+p1,20230731_GYMNET,0x6b869795937dd2b6f4e03d5a0ffd07a8ad8c095b,pass,labeled,,insufficient_validation,swapExactTokensForTokensSupportingFeeOnTransferTokens,yes,swapExactTokensForTokensSupportingFeeOnTransferTokens,
+p2,20230731_GYMNET,0x6b869795937dd2b6f4e03d5a0ffd07a8ad8c095b,pass,labeled,,incorrect_logic,swapExactTokensForTokensSupportingFeeOnTransferTokens,yes,swapExactTokensForTokensSupportingFeeOnTransferTokens,
+p1,20230328_Thena,0xf4c8e32eadec4bfe97e0f595add0f4450a863a11,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20230328_Thena,0xf4c8e32eadec4bfe97e0f595add0f4450a863a11,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20230328_Thena,0x2952beb1326accbb5243725bd4da2fc937bca087,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transferFrom,
+p2,20230328_Thena,0x2952beb1326accbb5243725bd4da2fc937bca087,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transferFrom,
+p1,20230328_Thena,0x20a304a7d126758dfe6b243d0fc515f83bca8431,pass,excluded,vuln_not_in_this_contract,,,no,getAmountsOut;quoteRemoveLiquidity;removeLiquidity;swapExactTokensForTokens,
+p2,20230328_Thena,0x20a304a7d126758dfe6b243d0fc515f83bca8431,pass,excluded,vuln_not_in_this_contract,,,no,getAmountsOut;quoteRemoveLiquidity;removeLiquidity;swapExactTokensForTokens,
+p1,20230227_swapX,0x34ea3f7162e6f6ed16bd171267ec180fd5c848da,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer,
+p2,20230227_swapX,0x34ea3f7162e6f6ed16bd171267ec180fd5c848da,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer,
+p1,20240926_Bedrock_DeFi,0x047d41f2544b7f63a8e991af2068a363d210d6da,pass,labeled,,business_logic_flaw,_amounts;_mint;mint,yes,mint,
+p2,20240926_Bedrock_DeFi,0x047d41f2544b7f63a8e991af2068a363d210d6da,pass,excluded,proxy_shell_only,,,yes,mint,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20240926_Bedrock_DeFi,0x702696b2aa47fd1d4feaaf03ce273009dc47d901,pass,labeled,,business_logic_flaw,_amounts;_mint;mint,yes,mint,
+p2,20240926_Bedrock_DeFi,0x702696b2aa47fd1d4feaaf03ce273009dc47d901,pass,labeled,,Business Logic Flaw,_amounts;_mint;mint,yes,mint,
+p1,20240926_Bedrock_DeFi,0x004e9c3ef86bc1ca1f0bb5c7662861ee93350568,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;mint,
+p2,20240926_Bedrock_DeFi,0x004e9c3ef86bc1ca1f0bb5c7662861ee93350568,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;mint,
+p1,20240915_WXETA,0x05c2dd9cf547c6cccf91245346e6e1bc9926cae7,fail,excluded,proxy_shell_only,,,yes,balanceOf;initialize;mint,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20240915_WXETA,0x05c2dd9cf547c6cccf91245346e6e1bc9926cae7,fail,excluded,proxy_shell_only,,,yes,balanceOf;initialize;mint,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20240606_SteamSwap,0xbd0df7d2383b1ac64afeafdd298e640efd9864e0,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20240606_SteamSwap,0xbd0df7d2383b1ac64afeafdd298e640efd9864e0,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20240512_TGC,0x523aa213fe806778ffa597b6409382fffcc12de2,pass,excluded,vuln_not_in_this_contract,,,no,allowance;approve;balanceOf;transfer;transferFrom,
+p2,20240512_TGC,0x523aa213fe806778ffa597b6409382fffcc12de2,pass,excluded,vuln_not_in_this_contract,,,no,allowance;approve;balanceOf;transfer;transferFrom,
+p1,20260609_TOPBPool,0xb501d26ba74eab601576b62617cf41042bef6865,pass,labeled,,access_control,_canExecute;_unsafeExecuteVote;_vote;vote,yes,newVote;vote;votesLength,
+p2,20260609_TOPBPool,0xb501d26ba74eab601576b62617cf41042bef6865,pass,excluded,proxy_shell_only,,,yes,newVote;vote;votesLength,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20260609_TOPBPool,0xb935c3d80229d5d92f3761b17cd81dc2610e3a45,pass,labeled,,access_control,_canExecute;_unsafeExecuteVote;_vote;vote,yes,newVote;vote;votesLength,
+p2,20260609_TOPBPool,0xb935c3d80229d5d92f3761b17cd81dc2610e3a45,pass,labeled,,governance_manipulation,_canExecute;_vote,yes,newVote;vote;votesLength,function_mismatch
+p1,20260609_TOPBPool,0x3ac1856376c25a7aebbad1c2a10db63b5dbb7306,pass,excluded,vuln_not_in_this_contract,,,no,forward;mint;onApprove;onTransfer,
+p2,20260609_TOPBPool,0x3ac1856376c25a7aebbad1c2a10db63b5dbb7306,pass,excluded,vuln_not_in_this_contract,,,no,forward;mint;onApprove;onTransfer,
+p1,20260609_TOPBPool,0xde3a93028f2283cc28756b3674bd657eafb992f4,pass,excluded,vuln_not_in_this_contract,,,no,forward;mint;onApprove;onTransfer,
+p2,20260609_TOPBPool,0xde3a93028f2283cc28756b3674bd657eafb992f4,pass,excluded,vuln_not_in_this_contract,,,no,forward;mint;onApprove;onTransfer,
+p1,20260609_TOPBPool,0x0fa3e014fa2e751f78e53dca766fac2223327329,pass,excluded,vuln_not_in_this_contract,,,yes,getBalance;swapExactAmountIn,"victim_mismatch(label=no,trace=yes)"
+p2,20260609_TOPBPool,0x0fa3e014fa2e751f78e53dca766fac2223327329,pass,excluded,vuln_not_in_this_contract,,,yes,getBalance;swapExactAmountIn,"victim_mismatch(label=no,trace=yes)"
+p1,20260609_TOPBPool,0x0ebd5ec91680d3b0cedbb1d5bb61851154d3edb6,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;balanceOfAt;generateTokens;totalSupplyAt;transferFrom,
+p2,20260609_TOPBPool,0x0ebd5ec91680d3b0cedbb1d5bb61851154d3edb6,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;balanceOfAt;generateTokens;totalSupplyAt;transferFrom,
+p1,20260521_MureDistribution,0x365083717efb17f3895290ba38f20f568c7a4d8a,pass,labeled,,improper_validation,_distribute;_transferAssets,yes,distribute,function_mismatch
+p2,20260521_MureDistribution,0x365083717efb17f3895290ba38f20f568c7a4d8a,pass,labeled,,signature_verification_bypass,_distribute;distributable,yes,distribute,function_mismatch
+p1,20260521_MureDistribution,0x29b0a315924e05ac0c898a63d96daa33cfd1cac7,pass,excluded,vuln_not_in_this_contract,,,yes,,"victim_mismatch(label=no,trace=yes)"
+p2,20260521_MureDistribution,0x29b0a315924e05ac0c898a63d96daa33cfd1cac7,pass,excluded,vuln_not_in_this_contract,,,yes,,"victim_mismatch(label=no,trace=yes)"
+p1,20260521_MureDistribution,0x1fc122fe8b6fa6b8598799baf687539b5d3b2783,pass,excluded,vuln_not_in_this_contract,,,no,approve;transferFrom,
+p2,20260521_MureDistribution,0x1fc122fe8b6fa6b8598799baf687539b5d3b2783,pass,excluded,vuln_not_in_this_contract,,,no,approve;transferFrom,
+p1,20210903_DAO_Maker,0x9fa69536d1cda4a04cfb50688294de75b505a9ae,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p2,20210903_DAO_Maker,0x9fa69536d1cda4a04cfb50688294de75b505a9ae,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p1,20210204_Yearn_YDai,0xacd43e627e64355f1861cec6d3a6688b31a6f952,pass,labeled,,price_manipulation,earn,yes,balanceOf;deposit;earn;withdrawAll,
+p2,20210204_Yearn_YDai,0xacd43e627e64355f1861cec6d3a6688b31a6f952,pass,labeled,,price_manipulation,earn,yes,balanceOf;deposit;earn;withdrawAll,
+p1,20231211_GoodCompound,0x3d9819210a31b4961b30ef54be2aed79b9c9cd3b,pass,excluded,vuln_not_in_this_contract,,,no,borrowAllowed;claimComp;enterMarkets;mintAllowed;mintVerify;redeemAllowed;redeemVerify;repayBorrowAllowed,
+p2,20231211_GoodCompound,0x3d9819210a31b4961b30ef54be2aed79b9c9cd3b,pass,excluded,vuln_not_in_this_contract,,,no,borrowAllowed;claimComp;enterMarkets;mintAllowed;mintVerify;redeemAllowed;redeemVerify;repayBorrowAllowed,
+p1,20231211_GoodCompound,0xc00e94cb662c3520282e6f5717214004a7f26888,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p2,20231211_GoodCompound,0xc00e94cb662c3520282e6f5717214004a7f26888,pass,excluded,vuln_not_in_this_contract,,,no,approve;transfer;transferFrom,
+p1,20231211_GoodCompound,0x4ddc2d193948926d02f9b1fe9e1daa0718270ed5,pass,excluded,vuln_not_in_this_contract,,,no,mint;redeem,
+p2,20231211_GoodCompound,0x4ddc2d193948926d02f9b1fe9e1daa0718270ed5,pass,excluded,vuln_not_in_this_contract,,,no,mint;redeem,
+p1,20231211_GoodCompound,0x70e36f6bf80a52b3b46b3af8e106cc0ed743e8e4,pass,excluded,vuln_not_in_this_contract,,,no,borrow;repayBorrow,
+p2,20231211_GoodCompound,0x70e36f6bf80a52b3b46b3af8e106cc0ed743e8e4,pass,excluded,vuln_not_in_this_contract,,,no,borrow;repayBorrow,
+p1,20231211_GoodCompound,0x7b7246c78e2f900d17646ff0cb2ec47d6ba10754,pass,labeled,,price_manipulation,collectUBIInterest;redeemUnderlyingToDAI,yes,collectUBIInterest;getRouter,
+p2,20231211_GoodCompound,0x7b7246c78e2f900d17646ff0cb2ec47d6ba10754,pass,labeled,,price_manipulation,collectUBIInterest;redeemUnderlyingToDAI,yes,collectUBIInterest;getRouter,
+p1,20231211_GoodCompound,0x5d3a536e4d6dbd6114cc1ead35777bab948e3643,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;borrowBalanceStored;borrowIndex;decimals;exchangeRateStored;mint;totalBorrows;totalSupply,
+p2,20231211_GoodCompound,0x5d3a536e4d6dbd6114cc1ead35777bab948e3643,pass,excluded,vuln_not_in_this_contract,,,no,balanceOf;borrowBalanceStored;borrowIndex;decimals;exchangeRateStored;mint;totalBorrows;totalSupply,
+p1,20231202_bZxProtocol,0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b,fail,excluded,proxy_shell_only,,,yes,approve;burn;mint;tokenPrice;transfer;transferFrom,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20231202_bZxProtocol,0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b,fail,excluded,proxy_shell_only,,,yes,approve;burn;mint;tokenPrice;transfer;transferFrom,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20231202_bZxProtocol,0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20231202_bZxProtocol,0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e,fail,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20231202_bZxProtocol,0xb983e01458529665007ff7e0cddecdb74b967eb6,fail,excluded,vuln_not_in_this_contract,,,yes,borrow,"victim_mismatch(label=no,trace=yes)"
+p2,20231202_bZxProtocol,0xb983e01458529665007ff7e0cddecdb74b967eb6,fail,excluded,vuln_not_in_this_contract,,,yes,borrow,"victim_mismatch(label=no,trace=yes)"
+p1,20231202_bZxProtocol,0x2ffa85f655752fb2acb210287c60b9ef335f5b6e,fail,excluded,vuln_not_in_this_contract,,,yes,borrow,"victim_mismatch(label=no,trace=yes)"
+p2,20231202_bZxProtocol,0x2ffa85f655752fb2acb210287c60b9ef335f5b6e,fail,excluded,vuln_not_in_this_contract,,,yes,borrow,"victim_mismatch(label=no,trace=yes)"
+p1,20231202_bZxProtocol,0xd8ee69652e4e4838f2531732a46d1f7f584f0b7f,fail,excluded,proxy_shell_only,,,yes,borrowOrTradeFromPool;getPoolPrincipalStored;settleInterest;withdrawCollateral,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20231202_bZxProtocol,0xd8ee69652e4e4838f2531732a46d1f7f584f0b7f,fail,excluded,proxy_shell_only,,,yes,borrowOrTradeFromPool;getPoolPrincipalStored;settleInterest;withdrawCollateral,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20231011_BH,0xcc61cc9f2632314c9d452aca79104ddf680952b5,fail,excluded,vuln_not_in_this_contract,,,unclear,approve;balanceOf,
+p2,20231011_BH,0xcc61cc9f2632314c9d452aca79104ddf680952b5,fail,excluded,vuln_not_in_this_contract,,,unclear,approve;balanceOf,
+p1,20230911_0x0DEX,0x29d2bcf0d70f95ce16697e645e2b76d218d66109,pass,excluded,vuln_not_in_this_contract,,,no,,
+p2,20230911_0x0DEX,0x29d2bcf0d70f95ce16697e645e2b76d218d66109,pass,excluded,vuln_not_in_this_contract,,,no,,
+p1,20230911_0x0DEX,0x3d18ad735f949febd59bbfcb5864ee0157607616,pass,labeled,,business_logic_flaw,swapOnWithdrawal;withdraw,yes,deposit;getCurrentRingIndex;getRingHash;swapOnWithdrawal,
+p2,20230911_0x0DEX,0x3d18ad735f949febd59bbfcb5864ee0157607616,pass,labeled,,incorrect_logic,swapOnWithdrawal;withdraw,yes,deposit;getCurrentRingIndex;getRingHash;swapOnWithdrawal,
+p1,20230602_NST_Simple_Swap,0x83ee54ccf462255ea3ec56fa8de6797d679276e7,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p2,20230602_NST_Simple_Swap,0x83ee54ccf462255ea3ec56fa8de6797d679276e7,pass,excluded,vuln_not_in_this_contract,,,no,approve;balanceOf;transfer;transferFrom,
+p1,20240608_YYStoken,0xe814cc2b4dbfe652c04f2e008ced18875c76f510,fail,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p2,20240608_YYStoken,0xe814cc2b4dbfe652c04f2e008ced18875c76f510,fail,excluded,vuln_not_in_this_contract,,,no,balanceOf;transfer,
+p1,20240401_OpenLeverage,0xf436f8fe7b26d87eb74e5446acec2e8ad4075e47,fail,excluded,proxy_shell_only,,,yes,borrow;liquidate,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20240401_OpenLeverage,0xf436f8fe7b26d87eb74e5446acec2e8ad4075e47,fail,excluded,proxy_shell_only,,,yes,borrow;liquidate,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20240401_OpenLeverage,0xb7e2713cf55cf4b469b5a8421ae6fc0ed18f1467,fail,excluded,vuln_not_in_this_contract,,,no,transfer,
+p2,20240401_OpenLeverage,0xb7e2713cf55cf4b469b5a8421ae6fc0ed18f1467,fail,excluded,vuln_not_in_this_contract,,,no,transfer,
+p1,20240401_OpenLeverage,0x71f1158d76af5b6762d5ebcdee19105eab2c77d2,fail,excluded,vuln_not_in_this_contract,,,no,create_lock,
+p2,20240401_OpenLeverage,0x71f1158d76af5b6762d5ebcdee19105eab2c77d2,fail,excluded,proxy_shell_only,,,no,create_lock,
+p1,20240401_OpenLeverage,0x7c5e04894410e98b1788fbdb181ffacbf8e60617,fail,excluded,proxy_shell_only,,,no,accrueInterest;borrowBehalf;repayBorrowEndByOpenLev,
+p2,20240401_OpenLeverage,0x7c5e04894410e98b1788fbdb181ffacbf8e60617,fail,excluded,proxy_shell_only,,,no,accrueInterest;borrowBehalf;repayBorrowEndByOpenLev,
+p1,20240401_OpenLeverage,0x6a75ac4b8d8e76d15502e69be4cb6325422833b4,fail,excluded,proxy_shell_only,,,yes,marginTrade;payoffTrade,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p2,20240401_OpenLeverage,0x6a75ac4b8d8e76d15502e69be4cb6325422833b4,fail,excluded,proxy_shell_only,,,yes,marginTrade;payoffTrade,proxy_shell(label excluded proxy source; trace hits proxy->impl)
+p1,20240401_OpenLeverage,0x1111111254eeb25477b68fb85ed929f73a960582,fail,excluded,vuln_not_in_this_contract,,,no,swap,
+p2,20240401_OpenLeverage,0x1111111254eeb25477b68fb85ed929f73a960582,fail,excluded,vuln_not_in_this_contract,,,no,swap,
+p1,20250721_BoJLeverageMarket,0x0b326e95e6ea0b50284b3e44b750fda4b4364e82,pass,labeled,,Liquidity Index Manipulation / Donation Attack,_handleFlashLoanRepayment;cumulateToLiquidityIndex,yes,borrow;deposit;flashLoan;withdraw,function_mismatch
+p2,20250721_BoJLeverageMarket,0x0b326e95e6ea0b50284b3e44b750fda4b4364e82,pass,labeled,,Liquidity Index Manipulation,_handleFlashLoanRepayment;cumulateToLiquidityIndex,yes,borrow;deposit;flashLoan;withdraw,function_mismatch
+p1,20250721_BoJLeverageMarket,0xf441a52fc1898febb78fba81eed3002cbb45d571,pass,labeled,,Liquidity Index Manipulation / Donation Attack,_handleFlashLoanRepayment;cumulateToLiquidityIndex,yes,borrow;deposit;flashLoan;getReserveNormalizedIncome;withdraw,function_mismatch
+p2,20250721_BoJLeverageMarket,0xf441a52fc1898febb78fba81eed3002cbb45d571,pass,labeled,,Liquidity Index Manipulation,_handleFlashLoanRepayment;cumulateToLiquidityIndex,yes,borrow;deposit;flashLoan;getReserveNormalizedIncome;withdraw,function_mismatch
+p1,20250721_BoJLeverageMarket,0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb,pass,excluded,vuln_not_in_this_contract,,,no,flashLoan,
+p2,20250721_BoJLeverageMarket,0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb,pass,excluded,vuln_not_in_this_contract,,,no,flashLoan,
+p1,20250721_BoJLeverageMarket,0x51c4547a7b1739f6b226b24acc33d8f6f7596cbb,pass,excluded,vuln_not_in_this_contract,,,no,burn;handleRepayment;mint;transferUnderlyingTo,
+p2,20250721_BoJLeverageMarket,0x51c4547a7b1739f6b226b24acc33d8f6f7596cbb,pass,excluded,vuln_not_in_this_contract,,,no,burn;handleRepayment;mint;transferUnderlyingTo,
+p1,20250721_BoJLeverageMarket,0x940181a94a35a4569e4529a3cdfb74e38fd98631,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p2,20250721_BoJLeverageMarket,0x940181a94a35a4569e4529a3cdfb74e38fd98631,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p1,20250721_BoJLeverageMarket,0xbaa5cc21fd487b8fcc2f632f3f4e8d37262a0842,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p2,20250721_BoJLeverageMarket,0xbaa5cc21fd487b8fcc2f632f3f4e8d37262a0842,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p1,20250721_BoJLeverageMarket,0x4ed4e862860bed51a9570b96d89af5e1b0efefed,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p2,20250721_BoJLeverageMarket,0x4ed4e862860bed51a9570b96d89af5e1b0efefed,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p1,20250721_BoJLeverageMarket,0x0b3e328455c4059eeb9e3f84b5543f74e24e7e1b,pass,excluded,vuln_not_in_this_contract,,,no,transfer,
+p2,20250721_BoJLeverageMarket,0x0b3e328455c4059eeb9e3f84b5543f74e24e7e1b,pass,excluded,vuln_not_in_this_contract,,,no,transfer,

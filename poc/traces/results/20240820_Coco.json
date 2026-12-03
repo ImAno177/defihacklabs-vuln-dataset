@@ -1,0 +1,25 @@
+{
+  "incident": "20240820_Coco",
+  "agent": "agy-h2",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0xf563e86e461de100cfcfd8b65daa542d3d4b0550",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "transfer(address,uint256)",
+        "balanceOf(address)"
+      ],
+      "evidence": "In the trace (lines 98-111), 0xF563E86e461dE100CfCfD8b65dAA542d3d4B0550 is only called via transfer(AttackerC, 3639118756532953773112984) from pair 0xF31cb18759FE8356348c81268b859d2a32bf2117::swap and balanceOf staticcalls, acting solely as the ERC20 token bought in the swap."
+    }
+  ],
+  "notes": "PoC passes but only pranks EOA 0x51057dB447A6834c8FC4E9541db9c04304eF81D7 to approve AttackerC for BSC-USD (0x55d398326f99059fF775485246999027B3197955) and swaps BSC-USD for COCO on PancakePair 0xF31cb18759FE8356348c81268b859d2a32bf2117; no vulnerability in COCO is triggered in the trace."
+}

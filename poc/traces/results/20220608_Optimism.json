@@ -1,0 +1,22 @@
+{
+  "incident": "20220608_Optimism",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "fork_error",
+  "fail_reason": "vm.createSelectFork: failed to get block number: 10607735; latest block number: 160314785 (non-archive optimism RPC). Patch retry: tls handshake eof to optimism.llamarpc.com",
+  "patched": true,
+  "patch_note": "Copied Optimism_exp.sol and changed only createSelectFork from alias \"optimism\" to https://optimism.llamarpc.com (same block 10_607_735). Direct URL TLS handshake failed inside poc-grok. Original alias hits the local optimism proxy which is a non-archive node.",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0x76e2cfc1f5fa8f6a5b3fc4c8f4788f0116861f9b",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "setUp() reverts on createSelectFork before testExploit. Candidate is Gnosis Safe ProxyFactory.sol with createProxy(address,bytes); the PoC would loop proxy.createProxy(0xE7145dd6..., \"0x\") until address 0x4f3a120E72C76c22ae802D129F599BFDbc31cb81. No executed trace to confirm."
+    }
+  ],
+  "notes": "Wintermute Optimism Safe CREATE2 race PoC. Fork never instantiated (archive state for optimism block 10607735 unavailable). No exploit trace, so no victim_addresses. Do not treat ProxyFactory as confirmed vulnerable_code without a passing run."
+}

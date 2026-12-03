@@ -1,0 +1,101 @@
+{
+  "incident": "20231202_bZxProtocol",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 18695728) (gas: 19746)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b",
+      "kind": "vulnerable_code",
+      "evidence": "iYFI LoanToken proxy (impl 0x624f7f89414011b276C60EA2337bFba936D1CbBE). After prank-burn of last 5 shares, pool YFI balance and totalSupply are 0; attacker mint(5) then donates 1.936e19 flash-loaned YFI, inflating iYFI tokenPrice. That 5 wei is then used as collateral."
+    },
+    {
+      "address": "0xb983e01458529665007ff7e0cddecdb74b967eb6",
+      "kind": "fund_holder",
+      "evidence": "iETH.borrow succeeds for 38.09 ETH (log line 238) using 5 wei iYFI as collateral; iETH::receive{value: 38089742649328258427}."
+    },
+    {
+      "address": "0x2ffa85f655752fb2acb210287c60b9ef335f5b6e",
+      "kind": "fund_holder",
+      "evidence": "iWBTC.borrow succeeds for 22651422 WBTC (log line 402) with the same 5 wei iYFI collateral before the PoC reverts."
+    },
+    {
+      "address": "0xd8ee69652e4e4838f2531732a46d1f7f584f0b7f",
+      "kind": "vulnerable_code",
+      "evidence": "bzX protocol. borrowOrTradeFromPool values 5 wei iYFI at the inflated tokenPrice; withdrawCollateral (log line 330) returns the 5 wei shares despite the open iETH loan (rounding)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b",
+      "function": "mint(address,uint256)",
+      "evidence": "Log line 164 iYFI::mint(attacker, 5) on an empty pool (totalSupply 0, YFI balance 0) mints 5 shares at 1e18 price; donation afterward inflates tokenPrice."
+    },
+    {
+      "address": "0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b",
+      "function": "burn(address,uint256)",
+      "evidence": "Log line 124 iYFI::burn(originalAttackContract, 5) empties the last shares so the following mint is against a zero pool."
+    },
+    {
+      "address": "0xb983e01458529665007ff7e0cddecdb74b967eb6",
+      "function": "borrow(bytes32,uint256,uint256,uint256,address,address,address,bytes)",
+      "evidence": "Log line 238 iETH::borrow(..., 38089742649328258427, ..., 5, iYFI, ...) steals the iETH cash against inflated iYFI collateral."
+    },
+    {
+      "address": "0x2ffa85f655752fb2acb210287c60b9ef335f5b6e",
+      "function": "borrow(bytes32,uint256,uint256,uint256,address,address,address,bytes)",
+      "evidence": "Log line 402 iWBTC::borrow(..., 22651422, ..., 5, iYFI, ...) returns LoanOpenData; WBTC balanceOf attacker is 22651422 before the Sushi swap reverts."
+    },
+    {
+      "address": "0xd8ee69652e4e4838f2531732a46d1f7f584f0b7f",
+      "function": "withdrawCollateral(bytes32,address,uint256)",
+      "evidence": "Log line 330 bzX::withdrawCollateral(loanId, attacker, 5) returns the 5 iYFI after the iETH borrow, so the same shares collateralize iWBTC next."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["burn(address,uint256)", "mint(address,uint256)", "approve(address,uint256)", "transferFrom(address,address,uint256)", "transfer(address,uint256)", "tokenPrice()"],
+      "evidence": "iYFI. Empty-pool mint of 5 shares then YFI.transfer(iYFI, 1.936e19) donation (log line 229). tokenPrice() is later read while opening iETH/iWBTC loans. Impl 0x624f7f89 via delegatecall."
+    },
+    {
+      "address": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["approve(address,uint256)", "transfer(address,uint256)", "transferFrom(address,address,uint256)", "balanceOf(address)"],
+      "evidence": "YFI underlying. Flash-swapped from YFI_WETH pair 0x088ee500, approved to iYFI, donated into iYFI. No YFI-token bug; pair is flash-loan infra."
+    },
+    {
+      "address": "0xb983e01458529665007ff7e0cddecdb74b967eb6",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["borrow(bytes32,uint256,uint256,uint256,address,address,address,bytes)"],
+      "evidence": "iETH (trace-tool absent flag is checksum; log shows iETH::borrow). 38.09 ETH leaves this market. Auto-roles missed it; text trace is authoritative."
+    },
+    {
+      "address": "0x2ffa85f655752fb2acb210287c60b9ef335f5b6e",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["borrow(bytes32,uint256,uint256,uint256,address,address,address,bytes)"],
+      "evidence": "iWBTC.borrow pulls 22651422 WBTC to the attacker (log line 402-496). Trace-tool listed absent; the named iWBTC::borrow call is in the log."
+    },
+    {
+      "address": "0xd8ee69652e4e4838f2531732a46d1f7f584f0b7f",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["borrowOrTradeFromPool(address,bytes32,bool,uint256,address[4],uint256[5],bytes)", "withdrawCollateral(bytes32,address,uint256)", "settleInterest(bytes32)", "getPoolPrincipalStored(address)"],
+      "evidence": "bzX. Opens loans against inflated iYFI via borrowOrTradeFromPool and returns collateral via withdrawCollateral rounding. Trace-tool listed absent; settleInterest/borrowOrTradeFromPool/withdrawCollateral are in the log."
+    }
+  ],
+  "notes": "PoC FAIL at SushiRouter.swapExactTokensForTokens after iWBTC.borrow (log line 497). Donation inflation plus bzX collateral rounding still executed: iETH 38.09 ETH and iWBTC 0.226 WBTC were borrowed. Flash pair YFI_WETH is infra."
+}

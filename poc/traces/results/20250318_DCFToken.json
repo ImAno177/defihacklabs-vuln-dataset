@@ -1,0 +1,44 @@
+{
+  "incident": "20250318_DCFToken",
+  "agent": "agy-h1",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb",
+      "kind": "vulnerable_code",
+      "evidence": "DCF token transfer(address,uint256) (_transfer in DCF.sol lines 145-161) burns 3.93e19 DCF from pairAddress 0x8487f8... (line 410) and calls 0x8487f8...::sync() (line 411) when transferring to the pair, manipulating reserves."
+    },
+    {
+      "address": "0x8487f846d59f8fb4f1285c64086b47e2626c01b6",
+      "kind": "fund_holder",
+      "evidence": "BUSD/DCF PancakePair had its DCF reserves burned (line 410) and synced (line 411), then 7.261e25 BUSD swapped out to Attack_Contract via swap() (line 420)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb",
+      "function": "transfer(address,uint256)",
+      "evidence": "Attack_Contract transfers DCF to pair 0x8487f8... (lines 289-419), triggering burnPair() (line 410) and sync() (line 411) on the pair, enabling BUSD drain."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)",
+        "transfer(address,uint256)",
+        "balanceOf(address)"
+      ],
+      "evidence": "DCF.sol _transfer (lines 145-161) calls burnPair() and sync() when to == pairAddress; in the trace, Attack_Contract's transfer to 0x8487f8... burns 3.93e19 DCF from the pair (line 410) and syncs it (line 411) before draining BUSD (line 420)."
+    }
+  ],
+  "notes": "Initial cached run failed with RPC error (-32000 header for hash not found); --force re-run passed."
+}

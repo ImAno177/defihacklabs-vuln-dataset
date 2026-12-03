@@ -1,0 +1,64 @@
+{
+ "incident": "20230328_Thena",
+ "agent": "agy",
+ "chain": "bsc",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "victim_addresses": [
+  {
+   "address": "0x39E29f4FB13AeC505EF32Ee6Ff7cc16e2225B11F",
+   "kind": "both",
+   "evidence": "ThenaRewardPool (not a candidate). Attacker's only direct vulnerable call is pool.unstake(BUSD,0,attacker,true); inside the pool harvests THENA, approves the router and swaps THENA->BUSD and wUSDR->USDC using the pool's own balances (trace lines 148-260), net BUSD gain 1.0198e22 to attacker."
+  }
+ ],
+ "exploited_functions": [
+  {
+   "address": "0x39E29f4FB13AeC505EF32Ee6Ff7cc16e2225B11F",
+   "function": "unstake(address,uint256,address,bool)",
+   "evidence": "Sole attacker-called non-static function on the pool; triggers harvest + approve + swapExactTokensForTokens with zero min-out using pool funds (sandwichable)."
+  }
+ ],
+ "candidates": [
+  {
+   "address": "0xf4c8e32eadec4bfe97e0f595add0f4450a863a11",
+   "in_trace": true,
+   "role": "token_only",
+   "is_victim": "no",
+   "functions": [
+    "transfer",
+    "transferFrom",
+    "approve",
+    "balanceOf"
+   ],
+   "evidence": "THENA token: harvested rewards (transfer to pool), approved and swapped by the pool; standard ERC20 behavior, own logic not abused."
+  },
+  {
+   "address": "0x2952beb1326accbb5243725bd4da2fc937bca087",
+   "in_trace": true,
+   "role": "token_only",
+   "is_victim": "no",
+   "functions": [
+    "balanceOf",
+    "approve",
+    "transferFrom"
+   ],
+   "evidence": "wUSDR token: held by pool and swapped to USDC by the pool via router; normal ERC20 calls only."
+  },
+  {
+   "address": "0x20a304a7d126758dfe6b243d0fc515f83bca8431",
+   "in_trace": true,
+   "role": "exploit_path_infra",
+   "is_victim": "no",
+   "functions": [
+    "swapExactTokensForTokens(uint256,uint256,(address,address,bool)[],address,uint256)",
+    "removeLiquidity(address,address,bool,uint256,uint256,uint256,address,uint256)",
+    "quoteRemoveLiquidity",
+    "getAmountsOut"
+   ],
+   "evidence": "Thena router executes swaps requested by the ThenaRewardPool (caller is the pool, with amountOutMin 0); it is just the swap venue."
+  }
+ ],
+ "notes": "Real victim ThenaRewardPool 0x39E29f4F... is not among the candidates. Pool source not verified in provided source dirs; function name taken from the PoC interface and trace."
+}

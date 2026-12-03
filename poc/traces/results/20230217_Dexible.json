@@ -1,0 +1,68 @@
+{
+  "incident": "20230217_Dexible",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xde62e1b0edaa55aac5ffbe21984d321706418024",
+      "kind": "vulnerable_code",
+      "evidence": "Lines 133-159: Attacker calls Dexible (0xDE62E1b0edAa55aAc5ffBE21984D321706418024)::selfSwap(...), which calls fill(...) and executes arbitrary routerData (TRU::transferFrom from 0x58f5F0684C381fCFC203D77B2BbA468eBb29B098 to ContractTest for 1796093750000000 TRU), abusing Dexible's token approvals."
+    },
+    {
+      "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "kind": "vulnerable_code",
+      "evidence": "Lines 134, 136: Implementation contract of Dexible proxy 0xDE62E1b0edAa55aAc5ffBE21984D321706418024, executed via delegatecall for both selfSwap and fill."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xde62e1b0edaa55aac5ffbe21984d321706418024",
+      "function": "selfSwap((address,(uint112,address),(uint112,address),(address,address,(uint112,address),bytes)[]))",
+      "evidence": "Line 133: direct attacker call to Dexible::selfSwap with malicious routerData targeting TRU::transferFrom."
+    },
+    {
+      "address": "0xde62e1b0edaa55aac5ffbe21984d321706418024",
+      "function": "fill(((address,(address,address,uint256)),(uint112,address),(uint112,address),(address,address,(uint112,address),bytes)[]),(bool,bool,address,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256))",
+      "evidence": "Line 135: selfSwap calls Dexible::fill, which executes the arbitrary routerData call (line 155: TRU::transferFrom)."
+    },
+    {
+      "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "function": "selfSwap((address,(uint112,address),(uint112,address),(address,address,(uint112,address),bytes)[]))",
+      "evidence": "Line 134: delegatecall target of 0xDE62E1b0edAa55aAc5ffBE21984D321706418024::selfSwap."
+    },
+    {
+      "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "function": "fill(((address,(address,address,uint256)),(uint112,address),(uint112,address),(address,address,(uint112,address),bytes)[]),(bool,bool,address,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256))",
+      "evidence": "Line 136: delegatecall target of 0xDE62E1b0edAa55aAc5ffBE21984D321706418024::fill."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "in_trace": true,
+      "role": "proxy_or_impl_of_victim",
+      "is_victim": "yes",
+      "functions": [
+        "selfSwap((address,(uint112,address),(uint112,address),(address,address,(uint112,address),bytes)[]))",
+        "fill(((address,(address,address,uint256)),(uint112,address),(uint112,address),(address,address,(uint112,address),bytes)[]),(bool,bool,address,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256))"
+      ],
+      "evidence": "Lines 134, 136: 0x33e690aEa97E4Ef25F0d140F1bf044d663091DAf is the implementation of Dexible proxy 0xDE62E1b0edAa55aAc5ffBE21984D321706418024, executed via delegatecall during selfSwap and fill."
+    },
+    {
+      "address": "0xde62e1b0edaa55aac5ffbe21984d321706418024",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "selfSwap((address,(uint112,address),(uint112,address),(address,address,(uint112,address),bytes)[]))",
+        "fill(((address,(address,address,uint256)),(uint112,address),(uint112,address),(address,address,(uint112,address),bytes)[]),(bool,bool,address,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256))"
+      ],
+      "evidence": "Lines 133-159: Attacker calls selfSwap on Dexible proxy 0xDE62E1b0edAa55aAc5ffBE21984D321706418024, which calls fill and executes arbitrary routerData to transferFrom 1796093750000000 TRU from 0x58f5F0684C381fCFC203D77B2BbA468eBb29B098 to ContractTest."
+    }
+  ],
+  "notes": "0x58f5F0684C381fCFC203D77B2BbA468eBb29B098 is the user wallet whose approved TRU balance was drained via Dexible."
+}

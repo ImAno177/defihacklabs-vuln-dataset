@@ -1,0 +1,22 @@
+{
+  "incident": "20260515_AdsharesBridge",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: vm.createSelectFork: backend: failed replaying transaction; EVM error; unsupported transaction type 0x04] setUp() (gas: 0)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0xcfcecfe2bd2fed07a9145222e8a7ad9cf1ccd22a",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "unclear",
+      "functions": [],
+      "evidence": "PoC reverted in setUp() at vm.createSelectFork(\"mainnet\", 0x8844b4ec371c4b13d7fac701b5d546a7c2fba12621a9596dd14b662b14408789) due to unsupported transaction type 0x04 (logs/20260515_AdsharesBridge.log lines 74-75), so no exploit trace was produced."
+    }
+  ],
+  "notes": "Retried once with --force; forge test fails in setUp() replaying the fork tx due to Foundry EVM error: unsupported transaction type 0x04."
+}

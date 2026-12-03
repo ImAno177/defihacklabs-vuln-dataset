@@ -1,0 +1,37 @@
+{
+  "incident": "20220430_Saddle_Finance",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x824dcd7b044d60df2e89b1bb888e66d8bcf41491",
+      "kind": "both",
+      "evidence": "Lines 212 and 302: attacker swaps 14.8e24 sUSD -> 9.657e24 token1 and swaps back 9.657e24 token1 -> 16.86e24 sUSD via 0x824dcD7b044D60df2e89B1bB888e66D8BCf41491::swap (delegatecalling 0x88Cc4aA0dd6Cf126b00C012dDa9f6F4fd9388b17), extracting ~2.06M sUSD from the Saddle MetaSwap pool."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x824dcd7b044d60df2e89b1bb888e66d8bcf41491",
+      "function": "swap(uint8,uint8,uint256,uint256,uint256)",
+      "evidence": "Lines 212 and 302: two consecutive swap() calls on Saddle MetaSwap 0x824dcD7b044D60df2e89B1bB888e66D8BCf41491 yield 16.86e24 sUSD from 14.80e24 sUSD."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x07df2ad9878f8797b4055230bbae5c808b8259b3",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "flashLoan(address,address,uint256,bytes)",
+        "onDeferredLiquidityCheck(bytes)"
+      ],
+      "evidence": "Lines 82 and 92: 0x07df2ad9878F8797B4055230bbAE5C808b8259b3 is Euler's FlashLoan adaptor (verified in contracts/adaptors/FlashLoan.sol); attacker uses flashLoan() to borrow 15e12 USDC and repays it in full at lines 464-480."
+    }
+  ],
+  "notes": "Real victim (Saddle MetaSwap 0x824dcd7b044d60df2e89b1bb888e66d8bcf41491) is not among the candidates; the only candidate is the Euler FlashLoan adaptor."
+}

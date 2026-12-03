@@ -1,0 +1,36 @@
+{
+  "incident": "20260617_Aztec_V1",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba",
+      "kind": "both",
+      "evidence": "Attacker calls escapeHatch(bytes,bytes,bytes) three times on AztecRollup (0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba) at logs/20260617_Aztec_V1.log lines 87, 234, and 380, draining 150000 DAI, 1158 ETH, and 46963295 renBTC directly from it."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba",
+      "function": "escapeHatch(bytes,bytes,bytes)",
+      "evidence": "Direct attacker calls AztecRollup::escapeHatch(bytes,bytes,bytes) at logs/20260617_Aztec_V1.log lines 87, 234, and 380, verified in RollupProcessor.sol:347."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "escapeHatch(bytes,bytes,bytes)"
+      ],
+      "evidence": "Attacker calls escapeHatch(bytes,bytes,bytes) on 0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba (logs/20260617_Aztec_V1.log lines 87, 234, 380), triggering transfers of 150000 DAI, 1158 ETH, and 46963295 renBTC from it to the attacker."
+    }
+  ],
+  "notes": ""
+}

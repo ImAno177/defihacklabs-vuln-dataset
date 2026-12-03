@@ -1,0 +1,28 @@
+{
+  "incident": "20231024_MaestroRouter2",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [
+    {
+      "address": "0x80a64c6d7f12c47b7c66c5b4e20e72bc1fcd5d9e",
+      "function": "0x9239127f",
+      "evidence": "Seven direct attacker calls MaestroRouter2::9239127f; each delegatecalls logic 0x8eae9827b45bcc6570c4e82b9e4fe76692b2ff7a then Mog.transferFrom(victim, attacker, balance). First call log line 90 drains 0x4189ad96... of 7.644e27 Mog."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xaaee1a9723aadb7afa2810263653a34ba2c21c7a",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["approve(address,uint256)", "transferFrom(address,address,uint256)", "allowance(address,address)", "balanceOf(address)"],
+      "evidence": "Mog token. Router 0x80a64c6d::0x9239127f is an arbitrary call that invokes Mog.transferFrom using victims' infinite allowances to the router (log lines 92, 104, 116, 128, 140, 152, 164). Token tax Transfer-to-self amount 0 is incidental; stolen Mog is sold on Uniswap for 14.04 WETH. Pair 0xc2eab7d33d... is WETH fund_loss from that swap."
+    }
+  ],
+  "notes": "PoC PASS. Real vulnerable contract is MaestroRouter2 proxy 0x80a64c6d (logic 0x8eae9827), not among candidates. Users who approved the router lost Mog; the Mog token itself is not the bug."
+}

@@ -1,0 +1,34 @@
+{
+  "incident": "20230412_MetaPoint",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x724dbea8a0ec7070de448ef4af3b95210bdc8df6",
+      "kind": "vulnerable_code",
+      "evidence": "PoC [PASS], attacker WBNB +83.94. Victim helper 0x724dbe...::approve() at log line 77 has no access control and calls POT.approve(attacker, type(uint256).max). Same public approve() on the other 10 helper addresses in the PoC list."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x724dbea8a0ec7070de448ef4af3b95210bdc8df6",
+      "function": "approve()",
+      "evidence": "Direct attacker call at log line 77. approve() forwards POT.approve(attacker, max). Repeated on 0xe5cbd1..., 0xc25474..., 0x592337..., 0x68531f..., 0x807d99..., 0xa56622..., 0x8acb88..., 0xe8d650..., 0x435444..., 0x52aed7..."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x3b5e381130673f794a5cf67fbba48688386bea86",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["approve(address,uint256)", "transferFrom(address,address,uint256)"],
+      "evidence": "POT/MetaPoint token. After helpers call POT.approve(attacker, max), attacker POT.transferFrom(helper, this) x10 (first at log line 136, 913e18 from 0xe5cbd1...). Standard ERC20 allowance spend in MetaPoint.sol; the missing access control is on the helper contracts, not this token."
+    }
+  ],
+  "notes": "Candidate POT is not the root-cause contract. Root cause is public approve() on 11 victim helper contracts (first 0x724dbea8...) that grant unlimited POT allowance. Attacker then dumps POT via Pancake POT->USDT->WBNB. First helper 0x724dbe... had 0 POT so was not transferFrom'd."
+}

@@ -1,0 +1,66 @@
+{
+  "incident": "20241114_vETH",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x280a8955a11fcd81d72ba1f99d265a48ce39ac2e",
+      "kind": "both",
+      "evidence": "VirtualToken (vETH) minted 300e18 unbacked vETH into the vETH-BIF pair via takeLoan() (line 143) when called by Vulnerable Factory::addVirtualLiquidity() (line 140), and paid out 32692.717 ETH via cashOut() (line 204) vs 32560.204 ETH deposited via cashIn() (line 105), suffering a net loss of 132.513467878004258374 ETH."
+    },
+    {
+      "address": "0x62f250cf7021e1cf76c765dec8ec623fe173a1b5",
+      "kind": "vulnerable_code",
+      "evidence": "Vulnerable Factory::addVirtualLiquidity() (line 140) is callable by anyone and invokes vETH::takeLoan() (line 143) to inject 300e18 unbacked vETH into the vETH-BIF Uniswap V2 pair."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x62f250cf7021e1cf76c765dec8ec623fe173a1b5",
+      "function": "addVirtualLiquidity(address,address,uint256,uint256)",
+      "evidence": "Called directly by attacker at line 140, triggering vETH::takeLoan() to mint 300e18 vETH to the pair."
+    },
+    {
+      "address": "0x280a8955a11fcd81d72ba1f99d265a48ce39ac2e",
+      "function": "takeLoan(address,uint256)",
+      "evidence": "Called by Vulnerable Factory at line 143; mints 300e18 unbacked vETH to the vETH-BIF pair."
+    },
+    {
+      "address": "0x280a8955a11fcd81d72ba1f99d265a48ce39ac2e",
+      "function": "cashOut(uint256)",
+      "evidence": "Called by Dex Interface at line 204 to unwrap 32692.717 vETH into ETH, draining 132.513 ETH net from vETH."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x280a8955a11fcd81d72ba1f99d265a48ce39ac2e",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "cashIn()",
+        "transfer(address,uint256)",
+        "takeLoan(address,uint256)",
+        "cashOut(uint256)"
+      ],
+      "evidence": "vETH (VirtualToken) minted 300e18 unbacked vETH via takeLoan() (line 143) and lost 132.513467878004258374 ETH net when Dex Interface unwrapped vETH via cashOut() (line 204)."
+    },
+    {
+      "address": "0xaefef41f5a0bb29fe3d1330607b48fbba55904ce",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "approve(address,uint256)",
+        "transfer(address,uint256)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "BIF (LamboToken proxy) only executed standard ERC20 approve/transfer/transferFrom calls (lines 113, 135, 147, 173, 179, 186) during swaps and liquidity addition; its own logic was not exploited."
+    }
+  ],
+  "notes": "Vulnerable Factory (0x62f250cf7021e1cf76c765dec8ec623fe173a1b5) is not among the batch candidates; it exposes addVirtualLiquidity() which calls vETH::takeLoan()."
+}

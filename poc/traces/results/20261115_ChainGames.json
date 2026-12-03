@@ -1,0 +1,61 @@
+{
+  "incident": "20261115_ChainGames",
+  "agent": "agy-h1",
+  "chain": "polygon",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 97338783) (gas: 168548311)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x4b197ce70af7faece9544ef29b76c1cccd54d7ac",
+      "kind": "vulnerable_code",
+      "evidence": "ValidatorShare proxy (delegating to 0x8e6E4194804951d8Fb79d2c98a69bEEe72d1F07E); restake() was called 285 times by fresh ShareRecycler contracts after receiving shares via transfer(), inflating shares from 1e21 to 9.422e24 before testExploit() reverted."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x4b197ce70af7faece9544ef29b76c1cccd54d7ac",
+      "function": "restake()",
+      "evidence": "Called 285 times by newly deployed ShareRecycler contracts (e.g., lines 271, 368, 465 of trace) via delegatecall to 0x8e6E4194804951d8Fb79d2c98a69bEEe72d1F07E, minting unbacked shares each round."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "USDC token contract (FiatTokenV2_2 proxy); only used by ChainGamesExp to approve Uniswap V3 Router (line 145) and transferFrom 2e9 USDC into pool 0xA4e9CFf312F719Bf663CD88d2118Aaa16A0B574f (line 162)."
+    },
+    {
+      "address": "0xd55fce7cdab84d84f2ef3f99816d765a2a94a509",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "transfer(address,uint256)",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "CHAIN ERC20 token contract (ChainTokenMatic proxy); transferred from Uniswap V3 pool 0xA4e9CFf312F719Bf663CD88d2118Aaa16A0B574f during initial swap (line 152), approved to StakeManager 0x1CB1f66BDe215161d4b6598DDc2dEfBBc009C5A4 (line 178), and pulled via transferFrom in buyVoucher (line 239)."
+    },
+    {
+      "address": "0xa4e9cff312f719bf663cd88d2118aaa16a0b574f",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "swap(address,bool,int256,uint160,bytes)"
+      ],
+      "evidence": "Uniswap V3 USDC/CHAIN pool; only used once during setup via exactInputSingle -> swap() (line 151) to swap 2e9 USDC for ~3.824e23 CHAIN."
+    }
+  ],
+  "notes": "PoC testExploit() partially executed and reverted with EvmError: Revert at round 286 during 0x4B197ce70aF7FaECE9544EF29B76c1cCcD54d7aC::transfer (gas: 168548311) before reaching sellVoucher() and unstakeClaimTokens(). The real victim is NOT among the three candidates: ValidatorShare proxy 0x4b197ce70af7faece9544ef29b76c1cccd54d7ac (impl 0x8e6E4194804951d8Fb79d2c98a69bEEe72d1F07E) holds the vulnerable restake() logic, and StakeManager proxy 0x1cb1f66bde215161d4b6598ddc2defbbc009c5a4 (impl 0x33620783Bf4decAd8b3225522D5A3258bcA42a78) holds the staked CHAIN pool."
+}

@@ -1,0 +1,22 @@
+{
+  "incident": "20240608_YYStoken",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 39436701) (gas: 64764)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [],
+  "exploited_functions": [],
+  "candidates": [
+    {
+      "address": "0xe814cc2b4dbfe652c04f2e008ced18875c76f510",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": ["transfer(address,uint256)", "balanceOf(address)"],
+      "evidence": "YYSCoin. Trace reaches pair 0x4200A9B8::swap which calls YYS::transfer(attacker, ~4.224e24). _transfer then staticcalls sell/invest contract 0xcC0F0f41::userRewardInfo(attacker), which reverts (invest() earlier also reverted after Register). Token transfer is the AMM hop, not the sell-loop drain."
+    }
+  ],
+  "notes": "PoC FAIL before YYStoken_Sell.sell(). Direct attacker calls include invest(address,uint256) and pair.swap; the business-logic drain is sell() on 0xcC0F0f41 (not a candidate), which burns LP and pays USDT. Candidate token is only in the buy-from-pair path. One --force retry; archive RPC errors on 0xcC0F0f41 storage."
+}

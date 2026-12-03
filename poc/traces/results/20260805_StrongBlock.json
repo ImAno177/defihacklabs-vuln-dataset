@@ -1,0 +1,130 @@
+{
+  "incident": "20260805_StrongBlock",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x53ca51ba980b6475c13d158c1825013cf81038fc",
+      "kind": "both",
+      "evidence": "Attacker stakes STRNGR via StrongPoolV5::mineForVotesOnly (line 141) to gain voting power, votes on a malicious governance proposal, immediately withdraws via unmineForVotesOnly (line 189), upgrades StrongPoolV5 to MaliciousServiceImpl (line 287), and drains 32695.76 STRONG and 383447.17 STRNGR via StrongPoolV5::run() (lines 300-312)."
+    },
+    {
+      "address": "0xbddc7ef8baceace16dce005102639a4bb86cb8c1",
+      "kind": "vulnerable_code",
+      "evidence": "Attacker uses temporary vote-mined power to propose, castVote, queue, and execute proposal 1 on Governor (0xbddc7ef8baceace16dce005102639a4bb86cb8c1, lines 164-273), transferring Upgrader admin to the attacker."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x53ca51ba980b6475c13d158c1825013cf81038fc",
+      "function": "mineForVotesOnly(uint256)",
+      "evidence": "Direct attacker call StrongPoolV5::mineForVotesOnly(200984369011219461632018) at logs/20260805_StrongBlock.log line 141 grants 200984.37e18 voting power."
+    },
+    {
+      "address": "0x53ca51ba980b6475c13d158c1825013cf81038fc",
+      "function": "unmineForVotesOnly(uint256)",
+      "evidence": "Direct attacker call StrongPoolV5::unmineForVotesOnly(200984369011219461632018) at logs/20260805_StrongBlock.log line 189 immediately withdraws staked STRNGR after casting the vote."
+    },
+    {
+      "address": "0xbddc7ef8baceace16dce005102639a4bb86cb8c1",
+      "function": "propose(address[],uint256[],string[],bytes[],string)",
+      "evidence": "Direct attacker call Governor::propose(...) at logs/20260805_StrongBlock.log line 164 creates proposal 1 to call Upgrader::setPendingAdmin(attacker)."
+    },
+    {
+      "address": "0xbddc7ef8baceace16dce005102639a4bb86cb8c1",
+      "function": "castVote(uint256,bool)",
+      "evidence": "Direct attacker call Governor::castVote(1, true) at logs/20260805_StrongBlock.log line 180 passes proposal 1."
+    },
+    {
+      "address": "0xbddc7ef8baceace16dce005102639a4bb86cb8c1",
+      "function": "queue(uint256)",
+      "evidence": "Direct attacker call Governor::queue(1) at logs/20260805_StrongBlock.log line 248 queues proposal 1."
+    },
+    {
+      "address": "0xbddc7ef8baceace16dce005102639a4bb86cb8c1",
+      "function": "execute(uint256)",
+      "evidence": "Direct attacker call Governor::execute(1) at logs/20260805_StrongBlock.log line 263 executes Upgrader::setPendingAdmin(attacker)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x53ca51ba980b6475c13d158c1825013cf81038fc",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "mineForVotesOnly(uint256)",
+        "minerVotes(address)",
+        "unmineForVotesOnly(uint256)",
+        "upgradeTo(address)",
+        "run()"
+      ],
+      "evidence": "StrongPoolV5 allows un-timelocked vote mining/unmining (lines 141, 189) and holds the 32695.76 STRONG and 383447.17 STRNGR reserves swept by the attacker after upgrading it (lines 287, 300-312)."
+    },
+    {
+      "address": "0xbddc7ef8baceace16dce005102639a4bb86cb8c1",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "quorumVotesInWei()",
+        "propose(address[],uint256[],string[],bytes[],string)",
+        "votingDelayInBlocks()",
+        "castVote(uint256,bool)",
+        "votingPeriodInBlocks()",
+        "state(uint256)",
+        "queue(uint256)",
+        "queuePeriodInSeconds()",
+        "execute(uint256)"
+      ],
+      "evidence": "Governor accepts the attacker's proposal and vote using borrowed/transient STRNGR votes (lines 164-187) and executes Upgrader::setPendingAdmin(attacker) (lines 263-265)."
+    },
+    {
+      "address": "0x75c53809a047c3d422b91eda50a20914fbe91c61",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "admin()",
+        "setPendingAdmin(address)",
+        "pendingAdmin()",
+        "acceptAdmin()",
+        "upgrade(address,address)"
+      ],
+      "evidence": "Upgrader is the admin proxy-upgrader controlled by Governor; once Governor executes setPendingAdmin(attacker), the attacker calls acceptAdmin() and upgrade(StrongPoolV5, MaliciousServiceImpl) (lines 265-291)."
+    },
+    {
+      "address": "0x990f341946a3fdb507ae7e52d17851b87168017c",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "symbol()",
+        "balanceOf(address)",
+        "decimals()",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "STRONG ERC20 token; only standard balanceOf/symbol/decimals/transfer calls appear in the trace (lines 88-93, 292, 296, 304)."
+    },
+    {
+      "address": "0xdc0327d50e6c73db2f8117760592c8bbf1cdcf38",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "symbol()",
+        "balanceOf(address)",
+        "decimals()",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)",
+        "transfer(address,uint256)"
+      ],
+      "evidence": "STRNGR ERC20 token; only standard ERC20 approve/transfer/transferFrom/view calls appear in the trace (lines 95-100, 118, 138, 143, 197, 203, 209, 309)."
+    }
+  ],
+  "notes": "json/20260805_StrongBlock.json failed due to an RPC timeout during the JSON trace run (test_json_exit=1), so trace_tool.py reported candidates as absent; all findings above are directly from the complete text trace in logs/20260805_StrongBlock.log (test_exit=0)."
+}

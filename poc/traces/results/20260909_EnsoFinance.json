@@ -1,0 +1,82 @@
+{
+  "incident": "20260909_EnsoFinance",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x173cae63801b32752271e32147d0d2e3a77bebe8",
+      "kind": "vulnerable_code",
+      "evidence": "StrategyController (delegating to 0xd8d22509c1fe47516d8f82a28cfd728111f57ef1) accepts FARM deposit via deposit() and values it via oracle 0xcd341d9199f86d3696ff206689d1b00be4d59f05, allowing attacker to mint 1.966e20 StrategyVault shares and drain StrategyVault assets via withdrawWETH()."
+    },
+    {
+      "address": "0x890ed1ee6d435a35d51081ded97ff7ce53be5942",
+      "kind": "fund_holder",
+      "evidence": "StrategyVault holds the underlying tokens (UNI, AAVE, MKR) transferred out to Exploit during StrategyController::withdrawWETH() (lines 771-1557 of log)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x173cae63801b32752271e32147d0d2e3a77bebe8",
+      "function": "deposit(address,address,uint256,uint256,bytes)",
+      "evidence": "Line 99: Exploit calls StrategyController::deposit(...) which delegatecalls 0xd8D22509C1fe47516D8F82A28CFd728111F57Ef1::deposit(...) and mints 196630119575139246852 StrategyVault shares."
+    },
+    {
+      "address": "0x173cae63801b32752271e32147d0d2e3a77bebe8",
+      "function": "withdrawWETH(address,address,uint256,uint256,bytes)",
+      "evidence": "Line 771: Exploit calls StrategyController::withdrawWETH(...) which delegatecalls 0xd8D22509C1fe47516D8F82A28CFd728111F57Ef1::withdrawWETH(...) to burn shares and transfer UNI/AAVE/MKR out of StrategyVault."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xa0246c9032bc3a600820415ae600c6388619a14d",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "transfer(address,uint256)",
+        "balanceOf(address)",
+        "approve(address,uint256)"
+      ],
+      "evidence": "FARM ERC20 token swapped from UniV2 WETH/FARM (line 86) and deposited into StrategyVault via GenericRouter (line 437)."
+    },
+    {
+      "address": "0x56feaccb7f750b997b36a68625c7c596f0b41a58",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "swap(uint256,uint256,address,bytes)"
+      ],
+      "evidence": "UniV2 WETH/FARM pair used only for a standard swap of 0.6828 WETH to 268.42 FARM at line 85."
+    },
+    {
+      "address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "AAVE ERC20 token drained from StrategyVault and swapped to WETH on Uniswap V2 at lines 1596-1627."
+    },
+    {
+      "address": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)"
+      ],
+      "evidence": "MKR ERC20 token drained from StrategyVault and swapped to WETH on Uniswap V2 at lines 1628-1650."
+    }
+  ],
+  "notes": "Real victim contracts (StrategyController 0x173cAe63801B32752271E32147D0d2e3a77BEbE8 / impl 0xd8D22509C1fe47516D8F82A28CFd728111F57Ef1 and StrategyVault 0x890ed1Ee6d435a35d51081ded97Ff7CE53Be5942) are not among the candidates."
+}

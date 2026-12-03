@@ -1,0 +1,97 @@
+{
+  "incident": "20260903_NotionalFinance",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x0a4721117040abf319b954abf13f654505c34920",
+      "kind": "vulnerable_code",
+      "evidence": "Notional1155::safeTransferFrom with value=340282366920938463463374607431768211455 (2^128-1) calls Portfolios::mintfCashPair on 0x0a4721117040abf319b954abf13f654505c34920 (logs/20260903_NotionalFinance.log line 213), bypassing free-collateral checks (line 238 returns 0) and crediting unbacked fCash that is later settled via settleMaturedAssets(address) (lines 359, 397)."
+    },
+    {
+      "address": "0x9abd0b8868546105f6f48298eadc1d9c82f7f683",
+      "kind": "fund_holder",
+      "evidence": "Escrow (0x9abd0b8868546105f6f48298eadc1d9c82f7f683) holds and transfers out 69257372677950923155658 DAI and 1658524864122 USDC to attacker helpers via withdraw(address,uint128) at logs/20260903_NotionalFinance.log lines 368-390 and 406-427."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x0a4721117040abf319b954abf13f654505c34920",
+      "function": "mintfCashPair(address,address,uint8,uint32,uint128)",
+      "evidence": "Called via Notional1155::safeTransferFrom at logs/20260903_NotionalFinance.log lines 186, 213, 263, 292 (verified in Portfolios.sol:503), minting unbacked fCash pairs."
+    },
+    {
+      "address": "0x0a4721117040abf319b954abf13f654505c34920",
+      "function": "settleMaturedAssets(address)",
+      "evidence": "Called at logs/20260903_NotionalFinance.log lines 359 and 397 to settle the forged matured fCash into withdrawable cash in Escrow."
+    },
+    {
+      "address": "0x9abd0b8868546105f6f48298eadc1d9c82f7f683",
+      "function": "withdraw(address,uint128)",
+      "evidence": "Called at logs/20260903_NotionalFinance.log lines 368 and 406 to drain DAI and USDC from Escrow."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x0a4721117040abf319b954abf13f654505c34920",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "mintfCashPair(address,address,uint8,uint32,uint128)",
+        "getCashGroups(uint8[])",
+        "freeCollateralViewAggregateOnly(address)",
+        "settleMaturedAssets(address)"
+      ],
+      "evidence": "Portfolios contract whose mintfCashPair (lines 186, 213, 263, 292) and freeCollateralViewAggregateOnly (line 238) allow minting unbacked fCash with 2^128-1 notional and settling it via settleMaturedAssets (lines 359, 397)."
+    },
+    {
+      "address": "0xbba899578bd3fa3daa863a340f5600797993ef08",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "setApprovalForAll(address,bool)",
+        "encodeAssetId(uint8,uint8,uint32,uint8)",
+        "safeTransferFrom(address,address,uint256,uint256,bytes)"
+      ],
+      "evidence": "Notional1155 ERC1155 entry point called by the attacker (lines 135-156, 184, 211, 261, 290) to forward safeTransferFrom into Portfolios::mintfCashPair."
+    },
+    {
+      "address": "0x9abd0b8868546105f6f48298eadc1d9c82f7f683",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "getBalances(address)",
+        "convertBalancesToETH(int256[])",
+        "portfolioSettleCash(address,int256[])",
+        "withdraw(address,uint128)"
+      ],
+      "evidence": "Escrow contract holding the drained funds; portfolioSettleCash (lines 361, 399) and withdraw (lines 368, 406) transfer 69257.37 DAI and 1658524.86 USDC out to attacker helpers."
+    },
+    {
+      "address": "0xfabcdd7c1c3f7b892de64b2b52c4b786c4436dba",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "getActiveMaturities()"
+      ],
+      "evidence": "CashGroup contract only called via staticcall getActiveMaturities() at logs/20260903_NotionalFinance.log line 162."
+    },
+    {
+      "address": "0x918fc5c7dc1d4ac8f6f3b4d7473153e62c0f045d",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "Never called in the trace; only appears in getCashGroups return data at logs/20260903_NotionalFinance.log lines 301-332."
+    }
+  ],
+  "notes": ""
+}

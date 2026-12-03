@@ -1,0 +1,121 @@
+{
+  "incident": "20260701_edel-xstock",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xbd497ee429d9d3e46446339286271b3714a83b29",
+      "kind": "vulnerable_code",
+      "evidence": "Edel's AaveOracle::getAssetPrice(wGOOGLx) queried wGOOGLx::convertToAssets(1e18) (logs/20260701_edel-xstock.log L303-310), allowing same-tx GOOGLx donation to wGOOGLx to inflate wGOOGLx collateral valuation."
+    },
+    {
+      "address": "0x3eeeb3cd20f844a578807fc457388ceb9a67faa6",
+      "kind": "vulnerable_code",
+      "evidence": "Edel Pool Proxy::supply() and borrow() relied on the manipulable oracle price, enabling the attacker to borrow USDC (384,215.57 USDC), wSPYx, wQQQx, wMSTRx, wNVDAx, and wTSLAx after inflating wGOOGLx collateral (logs/20260701_edel-xstock.log L6513-7185)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xbd497ee429d9d3e46446339286271b3714a83b29",
+      "function": "getAssetPrice(address)",
+      "evidence": "Called by Edel Pool Proxy during borrow() health factor checks to price wGOOGLx via mutable ERC4626 convertToAssets(1e18) (logs/20260701_edel-xstock.log L303-310); defined in AaveOracle.sol L101."
+    },
+    {
+      "address": "0x3eeeb3cd20f844a578807fc457388ceb9a67faa6",
+      "function": "borrow(address,uint256,uint256,uint16,address)",
+      "evidence": "Called 44 times to loop wGOOGLx and then drain USDC and wrapped xStock reserves using the inflated wGOOGLx collateral valuation (logs/20260701_edel-xstock.log L278, L6513-7185)."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x3eeeb3cd20f844a578807fc457388ceb9a67faa6",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "supply(address,uint256,address,uint16)",
+        "borrow(address,uint256,uint256,uint16,address)"
+      ],
+      "evidence": "Edel Pool Proxy executed 41 supply() and 44 borrow() calls, allowing the attacker to drain USDC and wrapped xStock reserves against inflated wGOOGLx collateral (logs/20260701_edel-xstock.log L278, L6513-7185)."
+    },
+    {
+      "address": "0xbd497ee429d9d3e46446339286271b3714a83b29",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "getAssetPrice(address)"
+      ],
+      "evidence": "Edel's price oracle (0xBd497eE429D9D3E46446339286271b3714a83B29) priced wGOOGLx via wGOOGLx::convertToAssets(1e18) during borrow() checks (logs/20260701_edel-xstock.log L303-310), enabling the donation inflation attack."
+    },
+    {
+      "address": "0x1630f08370917e79df0b7572395a5e907508bbbc",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "approve(address,uint256)",
+        "transfer(address,uint256)",
+        "redeem(uint256,address,address)"
+      ],
+      "evidence": "wGOOGLx ERC4626 wrapper token; attacker redeemed wGOOGLx for GOOGLx and donated GOOGLx back to wGOOGLx to manipulate the oracle's convertToAssets() read (logs/20260701_edel-xstock.log L6472-6498)."
+    },
+    {
+      "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "transfer(address,uint256)"
+      ],
+      "evidence": "GOOGLx underlying token; transferred to wGOOGLx in the donation step (logs/20260701_edel-xstock.log L6498)."
+    },
+    {
+      "address": "0xc88fcd8b874fdb3256e8b55b3decb8c24eab4c02",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "transfer(address,uint256)"
+      ],
+      "evidence": "wSPYx wrapped xStock token borrowed from Edel Pool Proxy (logs/20260701_edel-xstock.log L6597)."
+    },
+    {
+      "address": "0xdbd9232fee15351068fe02f0683146e16d9f2cea",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "wQQQx wrapped xStock token borrowed from Edel Pool Proxy (logs/20260701_edel-xstock.log L6711)."
+    },
+    {
+      "address": "0x266e5923f6118f8b340ca5a23ae7f71897361476",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "wMSTRx wrapped xStock token borrowed from Edel Pool Proxy (logs/20260701_edel-xstock.log L6847)."
+    },
+    {
+      "address": "0x93e62845c1dd5822ebc807ab71a5fb750decd15a",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "wNVDAx wrapped xStock token borrowed from Edel Pool Proxy (logs/20260701_edel-xstock.log L7005)."
+    },
+    {
+      "address": "0x43680abf18cf54898be84c6ef78237cfbd441883",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "wTSLAx wrapped xStock token borrowed from Edel Pool Proxy (logs/20260701_edel-xstock.log L7185)."
+    }
+  ],
+  "notes": "Actual drained reserve balances were held in Edel eToken contracts (eUSDC 0xa66C648965781a67cae928fECdD413b32E081E38, ewSPYx 0x3B707b904841579d81e0e5bd71e65DaA269E7B5F, etc.), which are not among the listed candidates."
+}

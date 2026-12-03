@@ -1,0 +1,36 @@
+{
+  "incident": "20240223_CompoundUni",
+  "agent": "agy-h1",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x35a18000230da775cac24873d00ff85bccded550",
+      "kind": "fund_holder",
+      "evidence": "Lines 165-215: Attacker deposits 193020.25496 USDC into cUSDC (0x39AA39c021dfbaE8faC545936693aC917d5E7563) and borrows 19788 UNI from cUniToken (0x35A18000230DA775CAc24873d00Ff85BccdeD550) using Compound's stale/lower UNI oracle price ($8.34 at line 163), then swaps the UNI on Uniswap V3 for 194293.561859 USDC (lines 219-240), leaving bad debt in Compound."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x35a18000230da775cac24873d00ff85bccded550",
+      "function": "borrow(uint256)",
+      "evidence": "Line 165: ContractTest calls cUniToken::borrow(19788000000000000000000) while Compound's oracle reports UNI at $8.34 (line 175) vs ~$9.82 on Uniswap V3."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x50ce56a3239671ab62f185704caedf626352741e",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "getUnderlyingPrice(address)"
+      ],
+      "evidence": "Lines 157, 163, 175, 185, 195: 0x50ce56A3239671Ab62f185704Caedf626352741e is Compound's price oracle queried via staticcall (getUnderlyingPrice) during borrowAllowed; it returns a stale/lower UNI price ($8.34), but it holds no funds and its code is not directly exploited—the bad debt is left in Compound's cUniToken (0x35A18000230DA775CAc24873d00Ff85BccdeD550, not in candidates)."
+    }
+  ],
+  "notes": "Oracle-lag / bad-debt arbitrage: Compound's price oracle (0x50ce56A3239671Ab62f185704Caedf626352741e) priced UNI at $8.34 while Uniswap V3 priced it at ~$9.82, allowing the attacker to borrow 19788 UNI from cUniToken (0x35A18000230DA775CAc24873d00Ff85BccdeD550) against USDC collateral and swap for 1273.306899 USDC profit."
+}

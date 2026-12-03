@@ -1,0 +1,47 @@
+{
+  "incident": "20231209_BCT",
+  "agent": "grok2",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x70ca72bb4a1386439a2a51476f2335a31005ebe8",
+      "kind": "vulnerable_code",
+      "evidence": "BCT Token.sol _transfer/takeAllFee: uniswapV2Pair is the BUSD pair (constructor _baseToken=0x55d39832). Transfers not involving that pair take 50% to payToken 0x8eBeb2bf. Log ~104-106: WBNB-BCT pair 0x88b3eb62::swap -> BCT::transfer(test, 1.169e16) emits 50/50 split to 0x8eBeb2bf and recipient. bindInviter on 1e15/5e14 wallet transfers (log ~118, 122) plus promoteReward on the BUSD pair let the attacker desync pair balances and skim."
+    },
+    {
+      "address": "0x88b3eb62e363d9f153beab49c5c2ef2e785a375a",
+      "kind": "fund_holder",
+      "evidence": "PancakePair WBNB/BCT. loss_addresses for BCT; Tool::buy sends WBNB then pair.swap(60e18,0,tool) (log ~322) and later pancakeCall dumps BCT in / WBNB out. End log ~17037-17056: pair WBNB balance 1.879e16 then attacker WBNB 1.015e19 after 20 BNB flash repay. Pair code is standard; drain is the BCT tax/inviter hook."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x70ca72bb4a1386439a2a51476f2335a31005ebe8",
+      "function": "transfer(address,uint256)",
+      "evidence": "Direct attacker BCT::transfer x9 (summary) and pair-initiated transfers. First hop log ~104: pair 0x88b3eb62 calls BCT.transfer(test, 1.169e16) and takeAllFee's else-branch (not uniswapV2Pair) moves 50% to 0x8eBeb2bf. Init transfers of 1e15/5e14 (log ~118, 122-123) hit bindInviter. Function is Token.sol transfer->_transfer."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x88b3eb62e363d9f153beab49c5c2ef2e785a375a",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["swap(uint256,uint256,address,bytes)", "getReserves()"],
+      "evidence": "PancakePair.sol. fund_loss of BCT. Router and Tool::buy call swap (log ~103, ~322). Holds WBNB drained to ~0.018 BNB (log ~17037) while attacker nets 10.15 BNB. Standard V2 swap/sync; not the buggy contract."
+    },
+    {
+      "address": "0x70ca72bb4a1386439a2a51476f2335a31005ebe8",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["transfer(address,uint256)", "inviter(address)", "balanceOf(address)"],
+      "evidence": "BCT token (Token.sol). Direct_target and profit_token. transfer applies 50% tax when from/to is the WBNB pair 0x88b3eb62 (not stored uniswapV2Pair 0x5A25B857 BUSD pair). pancakeCall reads inviter() x5 (log ~293-309) then Tool.buy/skim against those invitees. Cake LP 0x5A25B857 skim/swap, PancakeRouter, WBNB, BUSD, flash pair 0x1B96B923 are infra."
+    }
+  ],
+  "notes": "PoC PASS, attacker WBNB profit 10.154835184214484706 after 20 WBNB flash repay (log ~74, 17057). DeFiHackLabs header names pair 0x88b3eb62 as the vulnerable contract; the bug is BCT takeAllFee/bindInviter/promoteReward. Attacker leftover BCT ~0.026 (trace_tool profit_tokens)."
+}

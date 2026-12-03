@@ -1,0 +1,52 @@
+{
+  "incident": "20230711_Libertify",
+  "agent": "agy-h1",
+  "chain": "polygon",
+  "poc_status": "timeout",
+  "fail_reason": "forge test -vvvv text trace timed out (test_exit=124 after >900s), though forge test --json succeeded (test_json_exit=0, status=Success)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b",
+      "kind": "both",
+      "evidence": "LibertiVault proxy; JSON trace summary shows attacker called deposit(uint256,address,bytes) x4 (reentering via 1inch router callback) and exit() x2, causing net outflow of both WETH (0x7ceb23fd6bc0add59e62ac25578270cff1b9f619) and USDT (0xc2132d05d31c914a87c6611c10748aeb04b58e8f) from 0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b (attacker net gain: 56234454518 USDT, 123835984391882505334 WETH)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b",
+      "function": "deposit(uint256,address,bytes)",
+      "evidence": "Called 4 times by attacker (JSON trace summary + LibertiVault.sol:144); forwards swap data to 1inch router without reentrancy guard, enabling reentrant deposit() to inflate shares."
+    },
+    {
+      "address": "0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b",
+      "function": "exit()",
+      "evidence": "Called 2 times by attacker (JSON trace summary + LibertiVault.sol:170) to withdraw inflated shares in WETH and USDT."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "deposit(uint256,address,bytes)",
+        "exit()"
+      ],
+      "evidence": "LibertiVault proxy; trace_tool JSON summary shows direct calls to deposit(uint256,address,bytes) x4 and exit() x2, and fund_loss of both WETH and USDT."
+    },
+    {
+      "address": "0x1111111254fb6c44bac0bed2854e76f90643097d",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "swap(address,(address,address,address,address,uint256,uint256,uint256,bytes),bytes)"
+      ],
+      "evidence": "1inch AggregationRouterV4 executed swap(...) as DEX aggregator infrastructure during LibertiVault::deposit(), invoking attacker's callback; not the victim."
+    }
+  ],
+  "notes": "forge test --json completed with status=Success and produced the full JSON trace arena (json/20230711_Libertify.json), while the subsequent forge test -vvvv text trace timed out (test_exit=124)."
+}

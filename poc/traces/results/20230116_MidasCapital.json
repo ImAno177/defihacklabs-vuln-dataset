@@ -1,0 +1,75 @@
+{
+  "incident": "20230116_MidasCapital",
+  "agent": "agy-h1",
+  "chain": "polygon",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x3803527dcd92ac3e72a0a164db82734daba47fac",
+      "kind": "vulnerable_code",
+      "evidence": "Midas Curve LP price oracle implementation (called via oraclePrice 0xcC6Aa628516BB46391B05B16E5058c877461cc76::getUnderlyingPrice at line 828-829) that read Curve virtual_price during curvePool::remove_liquidity callback (line 811), inflating WMATIC_STMATIC collateral value."
+    },
+    {
+      "address": "0xe150e792e0a18c9984a0630f051a607dee3c265d",
+      "kind": "fund_holder",
+      "evidence": "FJEUR Midas market contract from which attacker borrowed 425500000000000000000000 jEUR (line 1715) using the inflated WMATIC_STMATIC collateral valuation during Curve read-only reentrancy."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x3803527dcd92ac3e72a0a164db82734daba47fac",
+      "function": "getUnderlyingPrice(address)",
+      "evidence": "Called during curvePool::remove_liquidity callback (lines 812, 829) and unitroller::borrowAllowed (line 1760), returning inflated collateral price for WMATIC_STMATIC."
+    },
+    {
+      "address": "0xe150e792e0a18c9984a0630f051a607dee3c265d",
+      "function": "borrow(uint256)",
+      "evidence": "Called at line 1715 inside the Curve remove_liquidity callback to borrow 425500000000000000000000 jEUR against inflated collateral."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xe150e792e0a18c9984a0630f051a607dee3c265d",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": [
+        "accrueInterest()",
+        "borrow(uint256)",
+        "liquidateBorrow(address,uint256,address)",
+        "getAccountSnapshot(address)",
+        "exchangeRateStored()",
+        "getCash()",
+        "underlying()",
+        "isCEther()",
+        "totalBorrows()",
+        "borrowBalanceStored(address)"
+      ],
+      "evidence": "FJEUR Midas market contract; attacker borrowed 4.255e23 jEUR via borrow(uint256) (line 1715) using inflated Curve LP collateral value, then self-liquidated via liquidateBorrow (line 5396)."
+    },
+    {
+      "address": "0x23f43c1002eeb2b146f286105a9a2fc75bf770a4",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "mint(uint256)",
+        "redeem(uint256)",
+        "accrueInterest()",
+        "getCash()",
+        "totalBorrows()",
+        "totalReserves()",
+        "totalFuseFees()",
+        "totalAdminFees()",
+        "underlying()",
+        "asCTokenExtensionInterface()",
+        "exchangeRateStored()"
+      ],
+      "evidence": "WMATIC_STMATIC collateral cToken market; attacker deposited 1.318e23 STMATCI_F via mint (line 199) and redeemed 1.027e23 STMATCI_F via redeem (line 8523) after self-liquidation. The vulnerability was in the price oracle reading Curve virtual_price, not in WMATIC_STMATIC, and WMATIC_STMATIC did not suffer net underlying loss."
+    }
+  ],
+  "notes": "Read-only reentrancy on CurvePool (0xfb6fe7802ba9290ef8b00ca16af4bc26eb663a28) exploited Midas Capital's Curve LP price oracle (0x3803527dcd92ac3e72a0a164db82734daba47fac), allowing over-borrowing from FJCHF, FJEUR, FJGBP, and FAGEUR. Only FJEUR and WMATIC_STMATIC are in the candidate list."
+}

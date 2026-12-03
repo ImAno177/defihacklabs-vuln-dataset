@@ -1,0 +1,60 @@
+{
+  "incident": "20210830_Cream_Finance",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x2db6c82ce72c8d7d770ba1b5f5ed0b6e075066d6",
+      "kind": "both",
+      "evidence": "crAMP CErc20Delegator (impl 0x3c710b981f5ef28da1807ce7ed3f2a28580e0754). Attacker calls borrow(1.948e25 AMP) at log line 134; AMP ERC777 tokensReceived (line 216) fires during doTransferOut before Borrow is emitted (line 246), so accountBorrows is still 0 when the callback reenters crETH.borrow. AMP Transfer from crAMP at line 243."
+    },
+    {
+      "address": "0xd06527d5e56a3495252a528c4987003b712860ee",
+      "kind": "fund_holder",
+      "evidence": "crETH CEther: attacker mints 500 ETH (line 92) then, inside AMP tokensReceived, borrows 354 ETH (line 217, Borrow event line 236). Auto-tool lists crETH as a net-outflow address; attacker net-gains ~254 WETH plus crETH tokens."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x2db6c82ce72c8d7d770ba1b5f5ed0b6e075066d6",
+      "function": "borrow(uint256)",
+      "evidence": "Line 134 borrow(19480000000000000000000000) delegatecalls impl 0x3c710b...; AMP tokensReceived reenters before Borrow log at line 246. CToken.borrowFresh does doTransferOut then writes accountBorrows."
+    },
+    {
+      "address": "0xd06527d5e56a3495252a528c4987003b712860ee",
+      "function": "borrow(uint256)",
+      "evidence": "Reentered from tokensReceived at line 217 for 354 ETH while crAMP borrow is unfinished; this is the ETH drain. An earlier 1 ETH borrow at line 107 is setup."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x2db6c82ce72c8d7d770ba1b5f5ed0b6e075066d6",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["accrueInterest()", "borrow(uint256)", "registerCollateral(address)"],
+      "evidence": "crAMP proxy. borrow() transfers AMP (ERC777) before updating accountBorrows; tokensReceived at line 216 reenters crETH. Also registerCollateral during borrowAllowed (line 138). Source is CErc20Delegator."
+    },
+    {
+      "address": "0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "CCollateralCapErc20CheckRepayDelegate source is not executed. crAMP implementation in this trace is 0x3c710b981f5ef28da1807ce7ed3f2a28580e0754, not this address."
+    },
+    {
+      "address": "0xd06527d5e56a3495252a528c4987003b712860ee",
+      "in_trace": true,
+      "role": "fund_holder_victim",
+      "is_victim": "yes",
+      "functions": ["mint()", "borrow(uint256)"],
+      "evidence": "crETH: mint{value: 500e18} at line 92, borrow(1e18) at line 107, then borrow(354e18) at line 217 during the AMP callback. ETH cash leaves this market; its own borrow is used as designed given a stale crAMP snapshot."
+    }
+  ],
+  "notes": "Classic Cream/AMP ERC777 reentrancy (block 13125070). Uniswap UNI/WETH pair 0xd3d2e269... is flash-loan infra; AMP 0xff208177... is the hook token, not the bug. Comptroller 0x3d5bc3c8... is not a candidate."
+}

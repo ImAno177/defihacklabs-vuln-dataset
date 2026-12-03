@@ -1,0 +1,47 @@
+{
+  "incident": "20210516_bEarn",
+  "agent": "grok",
+  "chain": "bsc",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xb390b07fcf76678089cb12d8e615d5fe494b01fb",
+      "kind": "vulnerable_code",
+      "evidence": "PoC [PASS]: attacker BUSD +123089.10. Trace: Cream flashLoan then BvaultsBank::deposit(13, ~7.804e24) x10 and emergencyWithdraw(13) x10 (log lines 107, 204, ...). Each cycle delegatecalls impl 0x31B38ba0...; wantLockedTotal/sharesTotal in emergencyWithdraw lets the attacker pull more BUSD than deposited. Net BUSD outflow is from Alpaca ibBUSD 0x7c9e73d4..., not a candidate."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xb390b07fcf76678089cb12d8e615d5fe494b01fb",
+      "function": "deposit(uint256,uint256)",
+      "evidence": "Direct attacker call x10 inside executeOperation (first at log line 107). BvaultsBank.sol deposit(_pid,_wantAmt) transfers want and mints strategy shares."
+    },
+    {
+      "address": "0xb390b07fcf76678089cb12d8e615d5fe494b01fb",
+      "function": "emergencyWithdraw(uint256)",
+      "evidence": "Direct attacker call x10 (first at log line 204). emergencyWithdraw computes amount = user.shares * wantLockedTotal / sharesTotal and transfers that BUSD out, inflating across the loop."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xb390b07fcf76678089cb12d8e615d5fe494b01fb",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["deposit(uint256,uint256)", "emergencyWithdraw(uint256)"],
+      "evidence": "BvaultsBank proxy. Attacker deposit/emergencyWithdraw pid 13 ten times after Cream flash-loan; functions exist in BvaultsBank.sol. Share/want accounting is the bug. Runtime impl is 0x31B38ba067c8B9C63ECA3fE14d724ffe10b6A2B2 (delegatecall), not the later Sourcify impl."
+    },
+    {
+      "address": "0x2bc4eb013ddee29d37920938b96d353171289b7c",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["getCash()", "flashLoan(address,uint256,bytes)"],
+      "evidence": "CreamFi CErc20Delegator. Attacker getCash() then flashLoan(this, 7.804e24 BUSD); BUSD is repaid via transfer at the end. Flash-loan source, not the share-inflation bug."
+    }
+  ],
+  "notes": "First two runs failed with BSC RPC storage errors (Alpaca Config getWrappedNativeAddr). Third run [PASS]. Profit is BUSD; the ibBUSD 0x7c9e73d4... is the BUSD loss address (strategy vault), not in the candidate list. Historical harvest-based write-up is the same BvaultsBank pid-13 surface; this PoC uses deposit/emergencyWithdraw share inflation."
+}

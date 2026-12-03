@@ -1,0 +1,36 @@
+{
+  "incident": "20220928_MEVBOT",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xbadc0defafcf6d4239bdf0b66da4d7bd36fcf05a",
+      "kind": "both",
+      "evidence": "Lines 86-97: 0xbaDc0dEfAfCF6d4239BDF0b66da4D7Bd36fCF05A::callFunction (delegatecalling 0xDd6Bd08c29fF3EF8780bF6A10D8b620A93AC5705) executes arbitrary attacker-supplied data to approve WETH to ContractTest, which then drains 1101.36 WETH via transferFrom at line 102."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xbadc0defafcf6d4239bdf0b66da4d7bd36fcf05a",
+      "function": "callFunction(address,(address,uint256),bytes)",
+      "evidence": "Lines 86-90: callFunction() lacks caller/sender validation on dYdX SoloMargin callbacks and approves WETH to ContractTest."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x1e0447b19bb6ecfdae1e4ae1694b0c3659614e4e",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": [
+        "operate((address,uint256)[],(uint8,uint256,(bool,uint8,uint8,uint256),uint256,uint256,address,uint256,bytes)[])"
+      ],
+      "evidence": "Lines 83-86: 0x1E0447b19BB6EcFdAe1e4AE1694b0C3659614e4e is dYdX SoloMargin (verified in SoloMargin.sol), used only as a relay via actionType 8 (Call) to invoke callFunction on the MEV bot 0xbaDc0dEfAfCF6d4239BDF0b66da4D7Bd36fCF05A."
+    }
+  ],
+  "notes": "Real victim (MEV bot 0xbadc0defafcf6d4239bdf0b66da4d7bd36fcf05a, impl 0xdd6bd08c29ff3ef8780bf6a10d8b620a93ac5705) is not among candidates; the sole candidate is dYdX SoloMargin."
+}

@@ -1,0 +1,47 @@
+{
+  "incident": "20220428_DEUS_DAO",
+  "agent": "agy-h2",
+  "chain": "fantom",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x8129026c585bcfa530445a6267f9389057761a00",
+      "kind": "vulnerable_code",
+      "evidence": "Oracle::getPrice() (line 341) calls getOnChainPrice() which reads manipulable spot reserves and getAmountOut() of Solidly pair 0x5821573d8F04947952e76d94f3ABC6d7b43bF8d0 (lines 342-349), returning an inflated LP price (2.08e25) used by borrow()."
+    },
+    {
+      "address": "0x8d643d954798392403eea19db8108f595bb8b730",
+      "kind": "vulnerable_code",
+      "evidence": "Lending contract's borrow() (line 339) relies on Oracle::getPrice() to value collateral and mints 17246885701212305622476302 DEI to the attacker (lines 358-364)."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x8129026c585bcfa530445a6267f9389057761a00",
+      "function": "getPrice(uint256,uint256,bytes,(uint256,address,address)[])",
+      "evidence": "Line 341: Called during borrow() (line 339); validates against manipulable spot getOnChainPrice() and returns inflated LP price."
+    },
+    {
+      "address": "0x8d643d954798392403eea19db8108f595bb8b730",
+      "function": "borrow(address,uint256,uint256,uint256,bytes,(uint256,address,address)[])",
+      "evidence": "Line 339: Attacker calls borrow() after manipulating Solidly pair 0x5821573d8F04947952e76d94f3ABC6d7b43bF8d0, minting 1.724e25 DEI."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x8129026c585bcfa530445a6267f9389057761a00",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "getOnChainPrice()",
+        "getPrice(uint256,uint256,bytes,(uint256,address,address)[])"
+      ],
+      "evidence": "Oracle contract whose getOnChainPrice() (called directly at line 325 and inside getPrice() at line 341) computes LP price from spot reserves of Solidly pair 0x5821573d8F04947952e76d94f3ABC6d7b43bF8d0, enabling over-borrowing in borrow()."
+    }
+  ],
+  "notes": "0x8d643d954798392403eea19db8108f595bb8b730 (DEUS lending contract) is also part of the vulnerable protocol (not in candidates)."
+}

@@ -1,0 +1,66 @@
+{
+  "incident": "20251020_SharwaFinance",
+  "agent": "grok",
+  "chain": "arbitrum",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] test_exploit_sequence() (block: 391402007) — attackTx1 completed; attackTx2 Uniswap V3 exactInputSingle(WBTC->USDC) reverted after vm.roll(391402388)",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xd3fde5af30da1f394d6e0d361b552648d0dff797",
+      "kind": "vulnerable_code",
+      "evidence": "Trace line 229: AttackContract calls TradeRouter::increaseLongPosition(18, WBTC, 36200000), which forwards to FacadeTradeRouter 0xB84945Ec... then borrowSwapOutput; getAmountIn uses UniV3 quoter quoteExactOutput on pool 0x0E483131... (spot). That is the position-open path the exploit abuses. decreaseLongPosition was never reached because tx2 reverted."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xd3fde5af30da1f394d6e0d361b552648d0dff797",
+      "function": "increaseLongPosition(uint256,address,uint256)",
+      "evidence": "Direct attacker call in attackTx1 (log line 229). TradeRouter.sol forwards to facadeTradeRouter.increaseLongPosition; inner borrowSwapOutput borrows ~3.995e10 USDC and prices the WBTC fill via UniV3 quoter."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xd3fde5af30da1f394d6e0d361b552648d0dff797",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": ["increaseLongPosition(uint256,address,uint256)"],
+      "evidence": "Public TradeRouter wrapper. Attacker calls increaseLongPosition; it onlyApprovedOrOwner-gates then facadeTradeRouter.increaseLongPosition. Source TradeRouter.sol also exposes decreaseLongPosition which the PoC intends in tx2 but never executed."
+    },
+    {
+      "address": "0x6c247b1f6182318877311737bac0844baa518f5e",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["flashLoan(address,uint256,bytes)"],
+      "evidence": "Morpho flash-loan provider. attackTx1 flashLoan(USDC, 4e10) and attackTx2 flashLoan(WBTC, 3.7e9); callback onMorphoFlashLoan. Standard flash-loan infra."
+    },
+    {
+      "address": "0x7e859c254f431e566daab65f49b2449aa826e395",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["createMarginAccount()"],
+      "evidence": "MarginAccountManager. Attacker calls createMarginAccount() once to mint margin NFT id 18, then isApprovedOrOwner staticcalls. Account factory, not the bug."
+    },
+    {
+      "address": "0x02434cd23972c82fbabf610d157b41bfb45a45a3",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["provide(uint256)", "withdraw(uint256)"],
+      "evidence": "SF-LP-USDC LiquidityPool. Attacker provide(FLASHLOAN_USDC) then withdraw(balanceOf) inside the same flash callback (log line 1020). LP shares show as a net-gain token only because the reverted test left intermediate balances; pool logic is not the exploited bug."
+    },
+    {
+      "address": "0x35cb6a3b4963dae3cb7465c954ddfbe0cd13eb2b",
+      "in_trace": true,
+      "role": "exploit_path_infra",
+      "is_victim": "no",
+      "functions": ["provideERC20(uint256,address,uint256)"],
+      "evidence": "MarginTradingRouter. Attacker provideERC20(id 18, USDC, 2.2e9) to post collateral. transferFrom + oneClickProxy.provideERC20; collateral deposit helper, not the pricing bug."
+    }
+  ],
+  "notes": "PoC is a two-tx sequence (open long at block 391402007, dump WBTC and decreaseLongPosition after vm.roll to 391402388). vm.roll does not update fork storage, so UniV3 WBTC/USDC swap in attackTx2 reverts. attackTx1 fully ran: Morpho flash, createMarginAccount, LP provide, provideERC20, increaseLongPosition (borrow ~39953 USDC / buy 0.362 WBTC via UniV3 spot quote). Vulnerable code is TradeRouter + FacadeTradeRouter 0xB84945Ec1C4E9973CB108a6ba76fA6D46856E679 (not a candidate)."
+}

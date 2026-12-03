@@ -1,0 +1,49 @@
+{
+  "incident": "20210204_Yearn_YDai",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xacd43e627e64355f1861cec6d3a6688b31a6f952",
+      "kind": "both",
+      "evidence": "Exploit repeatedly calls deposit(uint256), earn(), and withdrawAll() on yVault 0xACd43E627e64355f1861cEC6d3a6688B31a6F952 (trace lines 136, 174, 324, 566, 604, 754) around Curve 3pool add_liquidity/remove_liquidity_imbalance calls, exploiting yVault's balance() valuation via Strategy 0x9c211BFa6DC329C5E757A223Fb72F5481D676DC1 to extract 349,852 3CRV and 185,137 USDT."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xacd43e627e64355f1861cec6d3a6688b31a6f952",
+      "function": "deposit(uint256)",
+      "evidence": "Called directly by Exploit (trace lines 136, 566, 994) after imbalancing Curve 3pool to mint yDAI shares using manipulated balance()."
+    },
+    {
+      "address": "0xacd43e627e64355f1861cec6d3a6688b31a6f952",
+      "function": "earn()",
+      "evidence": "Called directly by Exploit (trace lines 174, 604, 1032) to push deposited DAI into Controller 0x9E65Ad11b299CA0Abefc2799dDB6314Ef2d91080 and Strategy 0x9c211BFa6DC329C5E757A223Fb72F5481D676DC1."
+    },
+    {
+      "address": "0xacd43e627e64355f1861cec6d3a6688b31a6f952",
+      "function": "withdrawAll()",
+      "evidence": "Called directly by Exploit (trace lines 324, 754) after re-imbalancing Curve 3pool, burning yDAI shares and withdrawing DAI from Controller/Strategy."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0xacd43e627e64355f1861cec6d3a6688b31a6f952",
+      "in_trace": true,
+      "role": "vulnerable_contract",
+      "is_victim": "yes",
+      "functions": [
+        "balanceOf(address)",
+        "deposit(uint256)",
+        "earn()",
+        "withdrawAll()"
+      ],
+      "evidence": "yVault 0xACd43E627e64355f1861cEC6d3a6688B31a6F952 is called directly by Exploit via deposit(uint256), earn(), and withdrawAll() (trace lines 136, 174, 324, etc.) and verified in yVault.sol; its share calculation relies on Strategy/Curve 3pool balances manipulable within a transaction."
+    }
+  ],
+  "notes": ""
+}

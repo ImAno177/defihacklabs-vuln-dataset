@@ -1,0 +1,39 @@
+{
+  "incident": "20220305_Bacon_Protocol",
+  "agent": "grok",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0xb8919522331c59f5c16bdfaa6a121a6e03a91f62",
+      "kind": "both",
+      "evidence": "PoC [PASS]. Attacker USDC net +957786585605. Trace: USDC-WETH pair swap flash then 0xb891::lend(2120000000000) x3 (log 95, 105, 115) each delegatecalling impl 0x781ad73f...; ERC777 tokensReceived reenters lend before mint completes; then 0xb891::redeem(8465943180104) (log 144) transfers 7336924997605 USDC out of 0xb891 (log 152). Loss address of profit token is 0xb891."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0xb8919522331c59f5c16bdfaa6a121a6e03a91f62",
+      "function": "lend(uint256)",
+      "evidence": "Direct attacker call x3 inside uniswapV2Call (log 95/105/115). lend pulls USDC then mints ERC777 pool tokens, invoking tokensReceived which reenters lend before the first mint finishes."
+    },
+    {
+      "address": "0xb8919522331c59f5c16bdfaa6a121a6e03a91f62",
+      "function": "redeem(uint256)",
+      "evidence": "Direct attacker call x1 at log 144 after inflated mint; redeem burns 8465943180104 shares and pays 7336924997605 USDC from the pool."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x366049d336e73cfaf39c6a933780ca4c96ea084c",
+      "in_trace": false,
+      "role": "not_in_trace",
+      "is_victim": "no",
+      "functions": [],
+      "evidence": "Never appears in the forge -vvvv log. Sourcify labels it Pool16 (lend/redeem with nonReentrant). Runtime victim is proxy 0xb8919522331c59f5c16bdfaa6a121a6e03a91f62 with impl 0x781ad73f140815763d9a4d4752daf9203361d07d."
+    }
+  ],
+  "notes": "Victim is not among candidates. Candidate 0x366049 is a later Pool16; this PoC exploits the ERC777 lend reentrancy on Bacon pool token proxy 0xb891 (IBacon in Bacon_exp.sol). Uniswap V2 pair 0xb4e16d01 is flash-swap infra; USDC is the profit token."
+}

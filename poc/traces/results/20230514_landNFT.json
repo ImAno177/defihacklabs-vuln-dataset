@@ -1,0 +1,42 @@
+{
+ "incident": "20230514_landNFT",
+ "agent": "agy",
+ "chain": "bsc",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 28208132); landNFT.mint reverted mid-loop after minting tokenIds 824-916 (cause not shown in trace: possible MAX_SUPPLY/gas limit)",
+ "patched": false,
+ "patch_note": "",
+ "victim_addresses": [
+  {
+   "address": "0x2e599883715D2f92468Fa5ae3F9aab4E930E3aC7",
+   "kind": "vulnerable_code",
+   "evidence": "Miner (not a candidate): attacker EOA-like test contract calls Miner::mint([attacker],[200]) with no privilege and Miner forwards to landNFT::mint (which is onlyMiner), minting NFTs 824.. to the attacker (trace lines 91-373). Hence access control is missing in Miner.mint(address[],uint256[]). Unverified in provided sources."
+  }
+ ],
+ "exploited_functions": [
+  {
+   "address": "0x2e599883715D2f92468Fa5ae3F9aab4E930E3aC7",
+   "function": "mint(address[],uint256[])",
+   "evidence": "Direct attacker call; internally calls landNFT::mint(attacker,200)."
+  },
+  {
+   "address": "0x1a62fe088f46561be92bb5f6e83266289b94c154",
+   "function": "mint(address,uint256)",
+   "evidence": "Called by Miner during the exploit; source line 1596 'mint(address player,uint256 amount) external whenNotPaused() onlyMiner' with _safeMint, so it works as designed and is merely the minting sink."
+  }
+ ],
+ "candidates": [
+  {
+   "address": "0x1a62fe088f46561be92bb5f6e83266289b94c154",
+   "in_trace": true,
+   "role": "unclear",
+   "is_victim": "unclear",
+   "functions": [
+    "mint(address,uint256)",
+    "balanceOf(address)"
+   ],
+   "evidence": "landNFT is the asset being illegitimately minted (Transfer from zero address, tokenIds 824+), but its mint is guarded by onlyMiner and behaved correctly; the missing authorization sits in the Miner contract (0x2e59...) which is not a candidate. Tokens' supply is inflated (the harmed asset) so it may be labelled an affected asset but not the code bug."
+  }
+ ],
+ "notes": "PoC only partially reproduces (reverts after about 93 of 200 mints). The real vulnerable contract looks to be the Miner 0x2e599883715D2f92468Fa5ae3F9aab4E930E3aC7 (from PoC label and trace), not in the candidate list."
+}

@@ -1,0 +1,44 @@
+{
+  "incident": "20261110_Unifund",
+  "agent": "agy-h2",
+  "chain": "ethereum",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "victim_addresses": [
+    {
+      "address": "0x152ad66bd57da8d539abaaf98d7c378621c36227",
+      "kind": "both",
+      "evidence": "Unifund core contract (delegating to 0x489176b37cb9da4149940707ce39135adc41cec5) allows attacker to create a fund with custom PathTokens (lines 209-221), swap via swapExactTokensForTokens() through attacker-controlled UniV2 pairs (lines 249-343 & 620-680), and withdraw 10.256 ETH via finish() and withdraw() (lines 681-696), draining ~4.628 WETH from 0x152ad66bd57da8d539abaaf98d7c378621c36227."
+    }
+  ],
+  "exploited_functions": [
+    {
+      "address": "0x152ad66bd57da8d539abaaf98d7c378621c36227",
+      "function": "swapExactTokensForTokens(uint64,uint256,uint256,address[],uint256)",
+      "evidence": "Lines 249, 298 & 618: UnifundExploit calls swapExactTokensForTokens() on 0x152ad66BD57DA8d539abaaF98D7C378621C36227 to swap WETH through attacker-created PathToken pairs."
+    },
+    {
+      "address": "0x152ad66bd57da8d539abaaf98d7c378621c36227",
+      "function": "withdraw(uint64,address)",
+      "evidence": "Lines 357 & 691-696: UnifundExploit calls withdraw(42, 0x0) on 0x152ad66BD57DA8d539abaaF98D7C378621C36227, receiving 10256273094768302374 wei."
+    }
+  ],
+  "candidates": [
+    {
+      "address": "0x04b5e13000c6e9a3255dc057091f3e3eeee7b0f0",
+      "in_trace": true,
+      "role": "token_only",
+      "is_victim": "no",
+      "functions": [
+        "balanceOf(address)",
+        "approve(address,uint256)",
+        "transferFrom(address,address,uint256)",
+        "sendTokensGetDoubleTokensBack(uint256)"
+      ],
+      "evidence": "Unifund ERC20 token bought by attacker on UniV2 (line 101) and used to pay the group creation deposit into 0x152ad66BD57DA8d539abaaF98D7C378621C36227 (line 222); sendTokensGetDoubleTokensBack(0) at line 240 burns 0 tokens."
+    }
+  ],
+  "notes": "The real victim contract (0x152ad66bd57da8d539abaaf98d7c378621c36227, with delegatecall impl 0x489176b37cb9da4149940707ce39135adc41cec5) is not among the candidates."
+}

@@ -1,0 +1,39 @@
+{
+ "incident": "20221201_APC",
+ "agent": "agy",
+ "chain": "bsc",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 23527906); revert in pair 0x3DE032D5...::mint called from router addLiquidity inside APC.transferFrom hook",
+ "patched": false,
+ "patch_note": "",
+ "victim_addresses": [
+  {
+   "address": "0x2aa504586d6cab3c59fa629f74c586d78b93a025",
+   "kind": "vulnerable_code",
+   "evidence": "Trace lines 134-210: swap on unverified 0x5a88114F... pulls APC via APC::transferFrom(attacker->0x5a88..), APC's own transfer hook then approves router, swaps its APC to USDT and addLiquidity (token self-swapAndLiquify path, source has private swapAndLiquify). Partial reproduction only; attacker still net-gains APC in the earlier swap (5.26e23)."
+  }
+ ],
+ "exploited_functions": [
+  {
+   "address": "0x2aa504586d6cab3c59fa629f74c586d78b93a025",
+   "function": "transferFrom(address,address,uint256)",
+   "evidence": "line 140 transferFrom triggers swap-and-liquify (Approval to router, router swap + addLiquidity) before reverting at pair mint; source has _transfer/swapAndLiquify"
+  }
+ ],
+ "candidates": [
+  {
+   "address": "0x2aa504586d6cab3c59fa629f74c586d78b93a025",
+   "in_trace": true,
+   "role": "vulnerable_contract",
+   "is_victim": "yes",
+   "functions": [
+    "approve(address,uint256)",
+    "transfer(address,uint256)",
+    "transferFrom(address,address,uint256)",
+    "balanceOf(address)"
+   ],
+   "evidence": "APC token executes swap-and-liquify (router swap and addLiquidity of its own balance) from within transfer/transferFrom, observed lines 140-210; flagged revert is in the pair mint step so the PoC does not complete. Victim call is plausible but only partially confirmed."
+  }
+ ],
+ "notes": "PoC fails (revert) so the full drain isn't reproduced. Pair 0x3DE032D5D11c94d2d79dBa0c34D7851FFAA05DD8 (APC/USDT) holds the drained funds but is not a candidate. Unverified helper 0x5a88114F02bfFb04a9A13a776f592547B3080237 (swap(address,address,uint256), delegates to 0xc6Fc79db...) is the exploited entry point and may itself be the real vulnerable contract; its source was not available."
+}
