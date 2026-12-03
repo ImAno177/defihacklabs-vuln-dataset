@@ -3189,7 +3189,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "ok"
   },
   {
@@ -3202,7 +3202,7 @@
           98,
           102
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/bsc/20221001_BabySwap/0x8317c460c22a9958c27b4b6403b98d2ef4e2ad32_BabySmartRouter/contracts/router/BabySmartRouter.sol"
       }
     ],
@@ -3212,7 +3212,7 @@
     "address": "0x8317c460c22a9958c27b4b6403b98d2ef4e2ad32",
     "incident": "20221001_BabySwap",
     "date": "20221001",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -3234,7 +3234,7 @@
           1094,
           1095
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/bsc/20230630_Biswap/0x839b0afd0a0528ea184448e890cbaaffd99c1dbf_V3Migrator/V3Migrator.sol"
       }
     ],
@@ -3244,7 +3244,7 @@
     "address": "0x839b0AFD0a0528ea184448E890cbaAFFD99C1dbf",
     "incident": "20230630_Biswap",
     "date": "20230630",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -3668,7 +3668,7 @@
         "lines": [
           409
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20240110_LQDX/0x364f17a23ae4350319b7491224d10df5796190bc_LiquidXv2Zap/contracts/LiquidXv2Zap.sol"
       }
     ],
@@ -3678,7 +3678,7 @@
     "address": "0x364f17a23ae4350319b7491224d10df5796190bc",
     "incident": "20240110_LQDX",
     "date": "20240110",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -3853,7 +3853,7 @@
           73,
           91
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20230703_AzukiDAO/0x8189afbe7b0e81dae735ef027cd31371b3974feb_Bean/contracts/Bean.sol"
       }
     ],
@@ -3863,7 +3863,7 @@
     "address": "0x8189afbe7b0e81dae735ef027cd31371b3974feb",
     "incident": "20230703_AzukiDAO",
     "date": "20230703",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "signature",
     "vuln_type": "signature_related",
     "vulnerable_functions": [
@@ -3996,7 +3996,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "fixed"
   },
   {
@@ -4523,7 +4523,7 @@
           178,
           194
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/arbitrum/20240531_MixedSwapRouter/0x58637aaac44e2a2f190d9e1976e236d86d691542_MixedSwapRouter/contracts/swap/MixedSwapRouter.sol"
       }
     ],
@@ -4533,7 +4533,7 @@
     "address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
     "incident": "20240531_MixedSwapRouter",
     "date": "20240531",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -4556,7 +4556,7 @@
           286,
           295
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/arbitrum/20240420_Rico/0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b_Vat/implementation_source/src/vat.sol"
       }
     ],
@@ -4566,7 +4566,7 @@
     "address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
     "incident": "20240420_Rico",
     "date": "20240420",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -4574,7 +4574,7 @@
     ],
     "is_proxy": true,
     "implementation_at_hack": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "ok"
   },
   {
@@ -4748,7 +4748,7 @@
           1345,
           1347
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/arbitrum/20260522_FractalProtocol/0x80e1a981285181686a3951b05ded454734892a09_Vault/implementation_source/Vault.sol"
       }
     ],
@@ -4758,7 +4758,7 @@
     "address": "0x80e1a981285181686a3951b05ded454734892a09",
     "incident": "20260522_FractalProtocol",
     "date": "20260522",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation+flash_loan+business_logic",
     "vulnerable_functions": [
@@ -4901,7 +4901,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "fixed"
   },
   {
@@ -5080,7 +5080,7 @@
           86,
           182
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/arbitrum/20250813_BeefyZapRouter/0xf49f7bb6f4f50d272a0914a671895c4384696e5a_BeefyZapRouter/contracts/zaps/BeefyZapRouter.sol"
       }
     ],
@@ -5090,7 +5090,7 @@
     "address": "0xf49f7bb6f4f50d272a0914a671895c4384696e5a",
     "incident": "20250813_BeefyZapRouter",
     "date": "20250813",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -5469,7 +5469,7 @@
           594,
           599
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/avalanche/20230217_Platypusdefi/0xff6934aac9c94e1c39358d4fdcf70aeca77d0ab0_MasterPlatypusV4/implementation_source/contracts/MasterPlatypusV4.sol"
       }
     ],
@@ -5479,7 +5479,7 @@
     "address": "0xff6934aac9c94e1c39358d4fdcf70aeca77d0ab0",
     "incident": "20230217_Platypusdefi",
     "date": "20230217",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -5886,7 +5886,7 @@
           160,
           187
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/base/20260921_InternetToken/0x837dbabc4f5fa78baf177597edbda09645822032_LiquidityUnifier/contracts/liquidity/LiquidityUnifier.sol"
       }
     ],
@@ -5896,7 +5896,7 @@
     "address": "0x837dbabc4f5fa78baf177597edbda09645822032",
     "incident": "20260921_InternetToken",
     "date": "20260921",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -6052,7 +6052,7 @@
         "lines": [
           2045
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/base/20250123_ODOS/0xb6333e994fd02a9255e794c177efbdeb1fe779c7_OdosLimitOrderRouter.sol"
       }
     ],
@@ -6062,7 +6062,7 @@
     "address": "0xb6333e994fd02a9255e794c177efbdeb1fe779c7",
     "incident": "20250123_ODOS",
     "date": "20250123",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "input_validation",
     "vuln_type": "input_validation+arbitrary_call",
     "vulnerable_functions": [
@@ -6070,7 +6070,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "ok"
   },
   {
@@ -6401,7 +6401,7 @@
           644,
           645
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20230210_Sheep/0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4_CoinToken.sol"
       }
     ],
@@ -6411,7 +6411,7 @@
     "address": "0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4",
     "incident": "20230210_Sheep",
     "date": "20230210",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -6657,7 +6657,7 @@
         "lines": [
           2969
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20210603_PancakeHunny/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300_HunnyMinter.sol"
       }
     ],
@@ -6667,7 +6667,7 @@
     "address": "0x109ea28dbdea5e6ec126fbc8c33845dfe812a300",
     "incident": "20210603_PancakeHunny",
     "date": "20210603",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -6823,7 +6823,7 @@
           584,
           893
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20250619_BankrollStack/0x16d0a151297a0393915239373897bcc955882110_BankrollNetworkStack.sol"
       }
     ],
@@ -6833,7 +6833,7 @@
     "address": "0x16d0a151297a0393915239373897bcc955882110",
     "incident": "20250619_BankrollStack",
     "date": "20250619",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -6982,7 +6982,7 @@
           575,
           576
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20230206_FDP/0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07_FIREDRAKE.sol"
       }
     ],
@@ -6992,7 +6992,7 @@
     "address": "0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07",
     "incident": "20230206_FDP",
     "date": "20230206",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -7375,7 +7375,7 @@
           620,
           627
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20250813_Grizzifi/0x21ab8943380b752306abf4d49c203b011a89266b_Grizzifi.sol"
       }
     ],
@@ -7385,7 +7385,7 @@
     "address": "0x21ab8943380b752306abf4d49c203b011a89266b",
     "incident": "20250813_Grizzifi",
     "date": "20250813",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -7441,7 +7441,7 @@
           670,
           673
         ],
-        "category": "other",
+        "category": "reentrancy",
         "path": "contracts/bsc/20260911_ORB/0x24b6308ab84b182d0598b73d21a42f4c2bb33c18_ORBCore.sol"
       }
     ],
@@ -7451,7 +7451,7 @@
     "address": "0x24b6308ab84b182d0598b73d21a42f4c2bb33c18",
     "incident": "20260911_ORB",
     "date": "20260911",
-    "dasp_category": "other",
+    "dasp_category": "reentrancy",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -7931,7 +7931,7 @@
           800,
           806
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20221020_HEALTH/0x32b166e082993af6598a89397e82e123ca44e74e_token.sol"
       }
     ],
@@ -7941,7 +7941,7 @@
     "address": "0x32b166e082993af6598a89397e82e123ca44e74e",
     "incident": "20221020_HEALTH",
     "date": "20221020",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -8354,7 +8354,7 @@
           148,
           161
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/bsc/20261017_TIPMine/0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993_TIPMine/TIP/1015/TIPMine.sol"
       }
     ],
@@ -8364,7 +8364,7 @@
     "address": "0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993",
     "incident": "20261017_TIPMine",
     "date": "20261017",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -8449,7 +8449,7 @@
           1178,
           1384
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20250426_Lifeprotocol/0x42e2773508e2ae8ff9434bea599812e28449e2cd_LifeProtocolContract.sol"
       }
     ],
@@ -8459,7 +8459,7 @@
     "address": "0x42e2773508e2ae8ff9434bea599812e28449e2cd",
     "incident": "20250426_Lifeprotocol",
     "date": "20250426",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation+flash_loan",
     "vulnerable_functions": [
@@ -8800,7 +8800,7 @@
         "lines": [
           75
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20221001_RL_Token/0x4bbfae575dd47bcfd5770ab4bc54eb83db088888_RLToken/contracts/demo/LpIncentive.sol"
       }
     ],
@@ -8810,7 +8810,7 @@
     "address": "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
     "incident": "20221001_RL_Token",
     "date": "20221001",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan",
     "vulnerable_functions": [
@@ -10077,7 +10077,7 @@
           654,
           659
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20250619_SinstakeZombie/0x7314729d691fd074dbba03ca3c6ef3be61b31d34_SinstakeNetworkZombie.sol"
       }
     ],
@@ -10087,7 +10087,7 @@
     "address": "0x7314729d691fd074dbba03ca3c6ef3be61b31d34",
     "incident": "20250619_SinstakeZombie",
     "date": "20250619",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -10541,7 +10541,7 @@
           52,
           56
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/bsc/20250327_YziAI/0x7fdff64bf87bad52e6430bda30239bd182389ee3_YziLabs.sol"
       }
     ],
@@ -10551,7 +10551,7 @@
     "address": "0x7fdff64bf87bad52e6430bda30239bd182389ee3",
     "incident": "20250327_YziAI",
     "date": "20250327",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -11043,7 +11043,7 @@
           221,
           298
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20210519_PancakeBunny/0x8cb88701790f650f273c8bb2cc4c5f439cd65219_BunnyMinterV2/implementation_source/contracts/bunny/BunnyMinterV2.sol"
       },
       {
@@ -11051,7 +11051,7 @@
           110,
           111
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20210519_PancakeBunny/0x8cb88701790f650f273c8bb2cc4c5f439cd65219_BunnyMinterV2/implementation_source/contracts/dashboard/calculator/PriceCalculatorBSC.sol"
       }
     ],
@@ -11061,7 +11061,7 @@
     "address": "0x8cb88701790f650f273c8bb2cc4c5f439cd65219",
     "incident": "20210519_PancakeBunny",
     "date": "20210519",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan+business_logic",
     "vulnerable_functions": [
@@ -11250,7 +11250,7 @@
           207,
           248
         ],
-        "category": "other",
+        "category": "front_running",
         "path": "contracts/bsc/20240401_ATM/0x986058ec93756e57b4e55b406dd0bee24bcd95e3_ATMToken/contracts/ATMToken.sol"
       }
     ],
@@ -11260,7 +11260,7 @@
     "address": "0x986058ec93756e57b4e55b406dd0bee24bcd95e3",
     "incident": "20240401_ATM",
     "date": "20260604",
-    "dasp_category": "other",
+    "dasp_category": "front_running",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation+flash_loan",
     "vulnerable_functions": [
@@ -11348,7 +11348,7 @@
           608,
           609
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/bsc/20261018_AlpsCon/0x9b210da482217afc24074e57f6f8337fe07f0124_AiTradeHubContract/contracts/AITradeHub/AITradeHubContract.sol"
       }
     ],
@@ -11358,7 +11358,7 @@
     "address": "0x9b210da482217afc24074e57f6f8337fe07f0124",
     "incident": "20261018_AlpsCon",
     "date": "20261018",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -11381,7 +11381,7 @@
           181,
           182
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20210428_Uranium/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff_UraniumPair/home/camille/Project/swap/uranium/swap-core/contracts/UraniumPair.sol"
       }
     ],
@@ -11391,7 +11391,7 @@
     "address": "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
     "incident": "20210428_Uranium",
     "date": "20210428",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -11577,7 +11577,7 @@
           1075,
           1215
         ],
-        "category": "other",
+        "category": "front_running",
         "path": "contracts/bsc/20231030_LaEeb/0xa2b8a15a07385ea933088c6bcbb38b84c1051a58_LaEeb.sol"
       }
     ],
@@ -11587,7 +11587,7 @@
     "address": "0xa2b8a15a07385ea933088c6bcbb38b84c1051a58",
     "incident": "20231030_LaEeb",
     "date": "20231030",
-    "dasp_category": "other",
+    "dasp_category": "front_running",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation",
     "vulnerable_functions": [
@@ -11705,7 +11705,7 @@
           978,
           1199
         ],
-        "category": "other",
+        "category": "front_running",
         "path": "contracts/bsc/20240401_ATM/0xa5957e0e2565dc93880da7be32abcbdf55788888_Token.sol"
       }
     ],
@@ -11715,7 +11715,7 @@
     "address": "0xa5957e0e2565dc93880da7be32abcbdf55788888",
     "incident": "20240401_ATM",
     "date": "20240401",
-    "dasp_category": "other",
+    "dasp_category": "front_running",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation+flash_loan",
     "vulnerable_functions": [
@@ -11798,7 +11798,7 @@
         "lines": [
           94
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20230222_DYNA/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9_StakingDYNA/contracts/staking/StakingDYNA.sol"
       }
     ],
@@ -11808,7 +11808,7 @@
     "address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
     "incident": "20230222_DYNA",
     "date": "20230222",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan+business_logic",
     "vulnerable_functions": [
@@ -12039,7 +12039,7 @@
           18,
           45
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/bsc/20260407_SquidMulticallAllowanceDrain/0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4_SquidMulticall/contracts/router/SquidMulticall.sol"
       }
     ],
@@ -12049,7 +12049,7 @@
     "address": "0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4",
     "incident": "20260407_SquidMulticallAllowanceDrain",
     "date": "20260407",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -12335,7 +12335,7 @@
           249,
           258
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/bsc/20261104_TENDRIL/0xb1afdfd850da168f2cc9f742e11cdda5273973d2_TENDRIL.sol"
       }
     ],
@@ -12345,7 +12345,7 @@
     "address": "0xb1afdfd850da168f2cc9f742e11cdda5273973d2",
     "incident": "20261104_TENDRIL",
     "date": "20261104",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -12661,7 +12661,7 @@
           1234,
           1275
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20220909_DPC/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe_DPC.sol"
       }
     ],
@@ -12671,7 +12671,7 @@
     "address": "0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe",
     "incident": "20220909_DPC",
     "date": "20220909",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -12759,7 +12759,7 @@
           849,
           852
         ],
-        "category": "other",
+        "category": "front_running",
         "path": "contracts/bsc/20230717_NewFi/0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411_StakedV3/StakedV3.sol"
       }
     ],
@@ -12769,7 +12769,7 @@
     "address": "0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411",
     "incident": "20230717_NewFi",
     "date": "20230717",
-    "dasp_category": "other",
+    "dasp_category": "front_running",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation",
     "vulnerable_functions": [
@@ -13202,7 +13202,7 @@
           745,
           753
         ],
-        "category": "other",
+        "category": "reentrancy",
         "path": "contracts/bsc/20260911_ORB/0xc4d27261c06407053cad16cb825ecc0eee7ee7d7_ORBToken.sol"
       }
     ],
@@ -13212,7 +13212,7 @@
     "address": "0xc4d27261c06407053cad16cb825ecc0eee7ee7d7",
     "incident": "20260911_ORB",
     "date": "20260911",
-    "dasp_category": "other",
+    "dasp_category": "reentrancy",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -13267,7 +13267,7 @@
           1109,
           1125
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20221027_VTF_Token/0xc6548caf18e20f88cc437a52b6d388b0d54d830d_VTF.sol"
       }
     ],
@@ -13277,7 +13277,7 @@
     "address": "0xc6548caf18e20f88cc437a52b6d388b0d54d830d",
     "incident": "20221027_VTF_Token",
     "date": "20221027",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan+business_logic",
     "vulnerable_functions": [
@@ -13334,7 +13334,7 @@
           1097,
           1098
         ],
-        "category": "other",
+        "category": "front_running",
         "path": "contracts/bsc/20230529_BabyDogeCoin/0xc748673057861a797275cd8a068abb95a902e8de_CoinToken.sol"
       }
     ],
@@ -13344,7 +13344,7 @@
     "address": "0xc748673057861a797275cd8a068abb95a902e8de",
     "incident": "20230529_BabyDogeCoin",
     "date": "20230529",
-    "dasp_category": "other",
+    "dasp_category": "front_running",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation",
     "vulnerable_functions": [
@@ -13593,7 +13593,7 @@
           435,
           510
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20260327_EST_Token/0xd4524be41cd452576ab9ff7b68a0b89af8498a91_ESTToken.sol"
       }
     ],
@@ -13603,7 +13603,7 @@
     "address": "0xd4524be41cd452576ab9ff7b68a0b89af8498a91",
     "incident": "20260327_EST_Token",
     "date": "20260327",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation+flash_loan+business_logic",
     "vulnerable_functions": [
@@ -14048,7 +14048,7 @@
         "lines": [
           1196
         ],
-        "category": "other",
+        "category": "front_running",
         "path": "contracts/bsc/20231115_EHX/0xe1747a23c44f445062078e3c528c9f4c28c50a51_Token.sol"
       }
     ],
@@ -14058,7 +14058,7 @@
     "address": "0xe1747a23c44f445062078e3c528c9f4c28c50a51",
     "incident": "20231115_EHX",
     "date": "20231115",
-    "dasp_category": "other",
+    "dasp_category": "front_running",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation",
     "vulnerable_functions": [
@@ -14113,7 +14113,7 @@
           876,
           1113
         ],
-        "category": "other",
+        "category": "reentrancy",
         "path": "contracts/bsc/20260911_GDC/0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822_GDCToken/contracts/gdc/GDCToken.sol"
       }
     ],
@@ -14123,7 +14123,7 @@
     "address": "0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822",
     "incident": "20260911_GDC",
     "date": "20260911",
-    "dasp_category": "other",
+    "dasp_category": "reentrancy",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -14307,7 +14307,7 @@
           865,
           868
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20220421_Zeed_Finance/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea_YEED.sol"
       }
     ],
@@ -14317,7 +14317,7 @@
     "address": "0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea",
     "incident": "20220421_Zeed_Finance",
     "date": "20220421",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan",
     "vulnerable_functions": [
@@ -14371,7 +14371,7 @@
           288,
           504
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/bsc/20250620_Gangsterfinance/0xe968d2e4adc89609773571301abec3399d163c3b_TokenVault.sol"
       }
     ],
@@ -14381,7 +14381,7 @@
     "address": "0xe968d2e4adc89609773571301abec3399d163c3b",
     "incident": "20250620_Gangsterfinance",
     "date": "20250620",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan+business_logic",
     "vulnerable_functions": [
@@ -15046,7 +15046,7 @@
         "lines": [
           200
         ],
-        "category": "other",
+        "category": "reentrancy",
         "path": "contracts/bsc/20230926_XSDWETHpool/0xfadda925e10d07430f5d7461689fd90d3d81bb48_Router/contracts/UniswapFork/Router.sol"
       }
     ],
@@ -15056,7 +15056,7 @@
     "address": "0xfadda925e10d07430f5d7461689fd90d3d81bb48",
     "incident": "20230926_XSDWETHpool",
     "date": "20230926",
-    "dasp_category": "other",
+    "dasp_category": "reentrancy",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan",
     "vulnerable_functions": [
@@ -15172,7 +15172,7 @@
         "lines": [
           66
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20240320_Paraswap/0x00000000fdac7708d0d360bddc1bc7d097f47439_AugustusV6/src/util/UniswapV3Utils.sol"
       }
     ],
@@ -15182,7 +15182,7 @@
     "address": "0x00000000fdac7708d0d360bddc1bc7d097f47439",
     "incident": "20240320_Paraswap",
     "date": "20240320",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -15330,7 +15330,7 @@
         "lines": [
           94
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20240828_AAVE/0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3_ParaSwapRepayAdapter/@aave/periphery-v3/contracts/adapters/paraswap/BaseParaSwapBuyAdapter.sol"
       }
     ],
@@ -15340,7 +15340,7 @@
     "address": "0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3",
     "incident": "20240828_AAVE",
     "date": "20240828",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -15620,7 +15620,7 @@
         "lines": [
           5890
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20250311_ZeroExSettler/0x0d0e364aa7852291883c162b22d6d81f6355428f_MainnetSettler.sol"
       }
     ],
@@ -15630,7 +15630,7 @@
     "address": "0x0d0e364aa7852291883c162b22d6d81f6355428f",
     "incident": "20250311_ZeroExSettler",
     "date": "20250311",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -15981,7 +15981,7 @@
           228,
           231
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20261028_ZkLinkNova/0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002_Arbitrator/implementation_source/contracts/Arbitrator.sol"
       }
     ],
@@ -15991,7 +15991,7 @@
     "address": "0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002",
     "incident": "20261028_ZkLinkNova",
     "date": "20261028",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -16385,7 +16385,7 @@
           760,
           761
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20260809_USM/0x2a7fff44c19f39468064ab5e5c304de01d591675_USM/contracts/USM.sol"
       }
     ],
@@ -16395,7 +16395,7 @@
     "address": "0x2a7fff44c19f39468064ab5e5c304de01d591675",
     "incident": "20260809_USM",
     "date": "20260809",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -16634,7 +16634,7 @@
           96,
           117
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20221225_Rubic/0x3335a88bb18fd3b6824b59af62b50ce494143333_RubicProxy/contracts/RubicProxy.sol"
       }
     ],
@@ -16644,7 +16644,7 @@
     "address": "0x3335a88bb18fd3b6824b59af62b50ce494143333",
     "incident": "20221225_Rubic",
     "date": "20221225",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -16665,7 +16665,7 @@
           102,
           121
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20221225_Rubic/0x33388cf69e032c6f60a420b37e44b1f5443d3333_RubicProxy/contracts/RubicProxy.sol"
       }
     ],
@@ -16675,7 +16675,7 @@
     "address": "0x33388cf69e032c6f60a420b37e44b1f5443d3333",
     "incident": "20221225_Rubic",
     "date": "20221225",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -16762,7 +16762,7 @@
         "lines": [
           46
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20230217_Dexible/0x33e690aea97e4ef25f0d140f1bf044d663091daf_Dexible/contracts/dexible/baseContracts/SwapHandler.sol"
       }
     ],
@@ -16772,7 +16772,7 @@
     "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
     "incident": "20230217_Dexible",
     "date": "20230217",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -17255,7 +17255,7 @@
           333,
           341
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20260905_Reddio/0x4315990d9eeaffdfafd49958b4851f203fa1126f_Diamond/implementation_source/InvestmentManagerFacet_47f018dc/contracts/facets/investments/InvestmentManagerFacet.sol"
       }
     ],
@@ -17265,7 +17265,7 @@
     "address": "0x4315990d9eeaffdfafd49958b4851f203fa1126f",
     "incident": "20260905_Reddio",
     "date": "20260905",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "cross_share_class_balance_double_count_via_permissionless_registererc20",
     "vulnerable_functions": [
@@ -17320,7 +17320,7 @@
           658,
           659
         ],
-        "category": "other",
+        "category": "reentrancy",
         "path": "contracts/ethereum/20221110_DFXFinance/0x46161158b1947d9149e066d6d31af1283b2d377c_Curve/contracts/Curve.sol"
       }
     ],
@@ -17330,7 +17330,7 @@
     "address": "0x46161158b1947d9149e066d6d31af1283b2d377c",
     "incident": "20221110_DFXFinance",
     "date": "20221110",
-    "dasp_category": "other",
+    "dasp_category": "reentrancy",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan",
     "vulnerable_functions": [
@@ -17352,7 +17352,7 @@
           266,
           416
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20240117_BmiZapper/0x4622aff8e521a444c9301da0efd05f6b482221b8_BMIZapper/BMIZapper.sol"
       }
     ],
@@ -17362,7 +17362,7 @@
     "address": "0x4622aff8e521a444c9301da0efd05f6b482221b8",
     "incident": "20240117_BmiZapper",
     "date": "20240117",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -17451,7 +17451,7 @@
           1190,
           1191
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20261017_BiFi/0x47be3d1def039bd85e7570864bb5148e7491a65f_TokenHandler.sol"
       }
     ],
@@ -17461,7 +17461,7 @@
     "address": "0x47be3d1def039bd85e7570864bb5148e7491a65f",
     "incident": "20261017_BiFi",
     "date": "20261017",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -17656,7 +17656,7 @@
           31,
           34
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20231206_TIME/0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29_TokenERC20/contracts/openzeppelin-presets/metatx/ERC2771ContextUpgradeable.sol"
       },
       {
@@ -17664,7 +17664,7 @@
           272,
           279
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20231206_TIME/0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29_TokenERC20/contracts/token/TokenERC20.sol"
       }
     ],
@@ -17674,7 +17674,7 @@
     "address": "0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29",
     "incident": "20231206_TIME",
     "date": "20231206",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -17682,7 +17682,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "fixed"
   },
   {
@@ -17695,7 +17695,7 @@
           162,
           164
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20250815_SizeFlashLoanLooping/0x4b356dc596dd508836bd9e8fe5acad81f8cf9019_FlashLoanLoopingV1_7/src/zaps/FlashLoanLoopingV1_7.sol"
       }
     ],
@@ -17705,7 +17705,7 @@
     "address": "0x4b356dc596dd508836bd9e8fe5acad81f8cf9019",
     "incident": "20250815_SizeFlashLoanLooping",
     "date": "20250815",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -17797,7 +17797,7 @@
           917,
           924
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20250306_RnsPay/0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f_RnsPay.sol"
       }
     ],
@@ -17807,7 +17807,7 @@
     "address": "0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f",
     "incident": "20250306_RnsPay",
     "date": "20250306",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -17895,14 +17895,14 @@
           141,
           149
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20261118_sBOLD/0x50bd66d59911f5e086ec87ae43c811e0d059dd11_sBold/contracts/libraries/logic/SwapLogic.sol"
       },
       {
         "lines": [
           146
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20261118_sBOLD/0x50bd66d59911f5e086ec87ae43c811e0d059dd11_sBold/contracts/sBold.sol"
       }
     ],
@@ -17912,7 +17912,7 @@
     "address": "0x50bd66d59911f5e086ec87ae43c811e0d059dd11",
     "incident": "20261118_sBOLD",
     "date": "20261118",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -18034,7 +18034,7 @@
           537,
           543
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20230218_RevertFinance/0x531110418d8591c92e9cbbfc722db8ffb604fafd_V3Utils/src/V3Utils.sol"
       }
     ],
@@ -18044,7 +18044,7 @@
     "address": "0x531110418d8591c92e9cbbfc722db8ffb604fafd",
     "incident": "20230218_RevertFinance",
     "date": "20230218",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "input_validation",
     "vuln_type": "input_validation+arbitrary_call",
     "vulnerable_functions": [
@@ -18104,7 +18104,7 @@
           2503,
           4346
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20261006_SetProtocol_2/0x54e8371c1ec43e58fb53d4ef4ed463c17ba8a6be_RebalancingSetTokenV3.sol"
       }
     ],
@@ -18114,7 +18114,7 @@
     "address": "0x54e8371c1ec43e58fb53d4ef4ed463c17ba8a6be",
     "incident": "20261006_SetProtocol_2",
     "date": "20261006",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -18338,7 +18338,7 @@
           350,
           352
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20261025_Yapeswap/0x5d35809b5558fbd8efa18ae1b202db1973b95ddb_WorkersUnion/contracts/core/governance/WorkersUnion.sol"
       }
     ],
@@ -18348,7 +18348,7 @@
     "address": "0x5d35809b5558fbd8efa18ae1b202db1973b95ddb",
     "incident": "20261025_Yapeswap",
     "date": "20261025",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -18602,7 +18602,7 @@
           389,
           453
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20240228_Seneca/0x65c210c59b43eb68112b7a4f75c8393c36491f06_Chamber/contracts/Chamber2.sol"
       }
     ],
@@ -18612,7 +18612,7 @@
     "address": "0x65c210c59b43eb68112b7a4f75c8393c36491f06",
     "incident": "20240228_Seneca",
     "date": "20240228",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -18962,7 +18962,7 @@
           457,
           466
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20260617_Aztec_V1/0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba_RollupProcessor.sol"
       }
     ],
@@ -18972,7 +18972,7 @@
     "address": "0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba",
     "incident": "20260617_Aztec_V1",
     "date": "20260617",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "escapehatch_proof_forgery_permissionless_rollupprocessor_exit",
     "vulnerable_functions": [
@@ -19187,7 +19187,7 @@
           134,
           175
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20261024_X100Senate/0x79f35a33fe2813414851c4ae8daeacd14d822a46_Freezer/project/contracts/Senate.sol"
       }
     ],
@@ -19197,7 +19197,7 @@
     "address": "0x79f35a33fe2813414851c4ae8daeacd14d822a46",
     "incident": "20261024_X100Senate",
     "date": "20261024",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -19251,7 +19251,7 @@
           295,
           296
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20250618_BankrollStackPlus/0x7b3611b0affc27d212a68293831d3b55354b802f_BankrollNetworkStackPlus.sol"
       }
     ],
@@ -19261,7 +19261,7 @@
     "address": "0x7b3611b0affc27d212a68293831d3b55354b802f",
     "incident": "20250618_BankrollStackPlus",
     "date": "20250618",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -19269,7 +19269,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "ok"
   },
   {
@@ -19448,7 +19448,7 @@
         "lines": [
           279
         ],
-        "category": "other",
+        "category": "front_running",
         "path": "contracts/ethereum/20231110_grok/0x8390a1da07e376ef7add4be859ba74fb83aa02d5_GROK.sol"
       }
     ],
@@ -19458,7 +19458,7 @@
     "address": "0x8390a1da07e376ef7add4be859ba74fb83aa02d5",
     "incident": "20231110_grok",
     "date": "20231110",
-    "dasp_category": "other",
+    "dasp_category": "front_running",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation+input_validation",
     "vulnerable_functions": [
@@ -19974,14 +19974,14 @@
         "lines": [
           76
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20251103_BalancerV2/0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd_ComposableStablePool/@balancer-labs/v2-pool-utils/contracts/BaseGeneralPool.sol"
       },
       {
         "lines": [
           685
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20251103_BalancerV2/0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd_ComposableStablePool/@balancer-labs/v2-pool-utils/contracts/BasePool.sol"
       }
     ],
@@ -19991,7 +19991,7 @@
     "address": "0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd",
     "incident": "20251103_BalancerV2",
     "date": "20251103",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -20317,7 +20317,7 @@
           339,
           340
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20240712_DoughFina/0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6_ConnectorDeleverageParaswap/contracts/connectors/ConnectorDeleverageParaswap.sol"
       }
     ],
@@ -20327,7 +20327,7 @@
     "address": "0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6",
     "incident": "20240712_DoughFina",
     "date": "20240712",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -20350,7 +20350,7 @@
           404,
           405
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20210915_NowSwap_Platform/0xa0ff0e694275023f4986dc3ca12a6eb5d6056c62_NimbusPair.sol"
       }
     ],
@@ -20360,7 +20360,7 @@
     "address": "0xa0ff0e694275023f4986dc3ca12a6eb5d6056c62",
     "incident": "20210915_NowSwap_Platform",
     "date": "20210915",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -20545,7 +20545,7 @@
           132,
           136
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20250305_1inch_FusionV1_Settlement/0xa88800cd213da5ae406ce248380802bd53b47647_Settlement/contracts/Settlement.sol"
       }
     ],
@@ -20555,7 +20555,7 @@
     "address": "0xa88800cd213da5ae406ce248380802bd53b47647",
     "incident": "20250305_1inch_FusionV1_Settlement",
     "date": "20250305",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "other",
     "vuln_type": "arbitrary_yul_calldata",
     "vulnerable_functions": [
@@ -20563,7 +20563,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "ok"
   },
   {
@@ -20611,7 +20611,7 @@
           66,
           245
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20260607_AmbientCrocSwapDex/0xaaaaaaaaa24eeeb8d57d431224f73832bc34f688_CrocSwapDex/contracts/mixins/LevelBook.sol"
       }
     ],
@@ -20621,7 +20621,7 @@
     "address": "0xaaaaaaaaa24eeeb8d57d431224f73832bc34f688",
     "incident": "20260607_AmbientCrocSwapDex",
     "date": "20260607",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan+business_logic",
     "vulnerable_functions": [
@@ -20644,7 +20644,7 @@
           318,
           319
         ],
-        "category": "other",
+        "category": "front_running",
         "path": "contracts/ethereum/20210204_Yearn_YDai/0xacd43e627e64355f1861cec6d3a6688b31a6f952_yVault.sol"
       }
     ],
@@ -20654,7 +20654,7 @@
     "address": "0xacd43e627e64355f1861cec6d3a6688b31a6f952",
     "incident": "20210204_Yearn_YDai",
     "date": "20210204",
-    "dasp_category": "other",
+    "dasp_category": "front_running",
     "vuln_category": "price_manipulation",
     "vuln_type": "price_manipulation",
     "vulnerable_functions": [
@@ -21071,7 +21071,7 @@
           260,
           262
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20250330_LeverageSIR/0xb91ae2c8365fd45030aba84a4666c4db074e53e7_Vault/src/Vault.sol"
       }
     ],
@@ -21081,7 +21081,7 @@
     "address": "0xb91ae2c8365fd45030aba84a4666c4db074e53e7",
     "incident": "20250330_LeverageSIR",
     "date": "20250330",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -21090,7 +21090,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "ok"
   },
   {
@@ -21105,7 +21105,7 @@
           261,
           265
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20220802_Nomad_Bridge/0xb92336759618f55bd0f8313bd843604592e27bd8_Replica/packages/contracts-core/contracts/Replica.sol"
       }
     ],
@@ -21115,7 +21115,7 @@
     "address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
     "incident": "20220802_Nomad_Bridge",
     "date": "20220802",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -21375,7 +21375,7 @@
           156,
           180
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20230224_EFVault/0xbdb515028a6fa6cd1634b5a9651184494abfd336_EFVault/implementation_source/contracts/core/Vault.sol"
       }
     ],
@@ -21385,7 +21385,7 @@
     "address": "0xbdb515028a6fa6cd1634b5a9651184494abfd336",
     "incident": "20230224_EFVault",
     "date": "20230224",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -21470,7 +21470,7 @@
           406,
           407
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20210915_Nimbus_Platform/0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1_NimbusPair.sol"
       }
     ],
@@ -21480,7 +21480,7 @@
     "address": "0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1",
     "incident": "20210915_Nimbus_Platform",
     "date": "20210915",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -21828,14 +21828,14 @@
         "lines": [
           107
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20250625_SiloFinance/0xcbee4617abf667830fe3ee7dc8d6f46380829df9_LeverageUsingSiloFlashloanWithGeneralSwap/silo-core/contracts/leverage/LeverageUsingSiloFlashloan.sol"
       },
       {
         "lines": [
           36
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20250625_SiloFinance/0xcbee4617abf667830fe3ee7dc8d6f46380829df9_LeverageUsingSiloFlashloanWithGeneralSwap/silo-core/contracts/leverage/modules/GeneralSwapModule.sol"
       }
     ],
@@ -21845,7 +21845,7 @@
     "address": "0xcbee4617abf667830fe3ee7dc8d6f46380829df9",
     "incident": "20250625_SiloFinance",
     "date": "20250625",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "input_validation",
     "vuln_type": "input_validation+arbitrary_call",
     "vulnerable_functions": [
@@ -21854,7 +21854,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "ok"
   },
   {
@@ -21928,7 +21928,7 @@
           31,
           49
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20230207_CowSwap/0xcd07a7695e3372acd2b2077557de93e667b92bd8_SwapGuard/contracts/SwapGuard.sol"
       }
     ],
@@ -21938,7 +21938,7 @@
     "address": "0xcd07a7695e3372acd2b2077557de93e667b92bd8",
     "incident": "20230207_CowSwap",
     "date": "20230207",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "input_validation",
     "vuln_type": "input_validation+arbitrary_call",
     "vulnerable_functions": [
@@ -22090,7 +22090,7 @@
         "lines": [
           75
         ],
-        "category": "other",
+        "category": "reentrancy",
         "path": "contracts/ethereum/20240903_Penpiexyz_io/0xd20c245e1224fc2e8652a283a8f5cae1d83b353a_PendleMarketRegisterHelper/implementation_source/contracts/pendle/PendleMarketRegisterHelper.sol"
       }
     ],
@@ -22100,7 +22100,7 @@
     "address": "0xd20c245e1224fc2e8652a283a8f5cae1d83b353a",
     "incident": "20240903_Penpiexyz_io",
     "date": "20240903",
-    "dasp_category": "other",
+    "dasp_category": "reentrancy",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -22122,7 +22122,7 @@
           46,
           143
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20221109_BrahTOPG/0xd248b30a3207a766d318c7a87f5cf334a439446d_Zapper/src/Zapper.sol"
       }
     ],
@@ -22132,7 +22132,7 @@
     "address": "0xd248b30a3207a766d318c7a87f5cf334a439446d",
     "incident": "20221109_BrahTOPG",
     "date": "20221109",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -22217,7 +22217,7 @@
           57,
           58
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20220618_SNOOD/0xd45740ab9ec920bedbd9bab2e863519e59731941_SchnoodleV9/implementation_source/contracts/imports/SchnoodleV9Base.sol"
       }
     ],
@@ -22227,7 +22227,7 @@
     "address": "0xd45740ab9ec920bedbd9bab2e863519e59731941",
     "incident": "20220618_SNOOD",
     "date": "20220618",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -22342,7 +22342,7 @@
           68,
           76
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20251103_BalancerV2/0xdacf5fa19b1f720111609043ac67a9818262850c_ComposableStablePool/@balancer-labs/v2-pool-utils/contracts/BaseGeneralPool.sol"
       },
       {
@@ -22350,7 +22350,7 @@
           680,
           685
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20251103_BalancerV2/0xdacf5fa19b1f720111609043ac67a9818262850c_ComposableStablePool/@balancer-labs/v2-pool-utils/contracts/BasePool.sol"
       }
     ],
@@ -22360,7 +22360,7 @@
     "address": "0xdacf5fa19b1f720111609043ac67a9818262850c",
     "incident": "20251103_BalancerV2",
     "date": "20251103",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -22519,7 +22519,7 @@
           855,
           866
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20240202_ADC/0xde46fcf6ab7559e4355b8ee3d7fba0f2730cddd8_MainPool/MainPool.sol"
       }
     ],
@@ -22529,7 +22529,7 @@
     "address": "0xde46fcf6ab7559e4355b8ee3d7fba0f2730cddd8",
     "incident": "20240202_ADC",
     "date": "20240202",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "input_validation",
     "vuln_type": "insufficient_validation",
     "vulnerable_functions": [
@@ -22971,7 +22971,7 @@
         "lines": [
           135
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20220326_Auctus/0xe7597f774fd0a15a617894dc39d45a28b97afa4f_ACOWriter/ACOWriter.sol"
       }
     ],
@@ -22981,7 +22981,7 @@
     "address": "0xe7597f774fd0a15a617894dc39d45a28b97afa4f",
     "incident": "20220326_Auctus",
     "date": "20220326",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -23099,7 +23099,7 @@
           5852,
           5855
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/ethereum/20220723_Audius/0xea10fd3536fce6a5d40d55c790b96df33b26702f_Staking.sol"
       }
     ],
@@ -23109,7 +23109,7 @@
     "address": "0xea10fd3536fce6a5d40d55c790b96df33b26702f",
     "incident": "20220723_Audius",
     "date": "20220723",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "erc20_uninitialized_governance_torage_collision",
     "vulnerable_functions": [
@@ -23320,7 +23320,7 @@
         "lines": [
           837
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20250328_Alkimiya_IO/0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde_SilicaPools/contracts/SilicaPools.sol"
       }
     ],
@@ -23330,7 +23330,7 @@
     "address": "0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde",
     "incident": "20250328_Alkimiya_IO",
     "date": "20250328",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan+business_logic",
     "vulnerable_functions": [
@@ -23512,7 +23512,7 @@
           124,
           125
         ],
-        "category": "other",
+        "category": "unchecked_low_level_calls",
         "path": "contracts/ethereum/20260806_UnistreetLaunchpad/0xfb60cd0b36ad4bd839b91767a6ad9055ab6ad825_LaunchpadFactoryAuto/contracts/LaunchpadFactoryAuto.sol"
       }
     ],
@@ -23522,7 +23522,7 @@
     "address": "0xfb60cd0b36ad4bd839b91767a6ad9055ab6ad825",
     "incident": "20260806_UnistreetLaunchpad",
     "date": "20260806",
-    "dasp_category": "other",
+    "dasp_category": "unchecked_low_level_calls",
     "vuln_category": "input_validation",
     "vuln_type": "input_validation+arbitrary_call",
     "vulnerable_functions": [
@@ -23616,7 +23616,7 @@
         "lines": [
           633
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/ethereum/20261009_EtherVista/0xfdd05552f1377aa488afed744c8024358af02041_EtherVistaPair.sol"
       }
     ],
@@ -23626,7 +23626,7 @@
     "address": "0xfdd05552f1377aa488afed744c8024358af02041",
     "incident": "20261009_EtherVista",
     "date": "20261009",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -23634,7 +23634,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "ok"
   },
   {
@@ -23781,7 +23781,7 @@
           1273,
           1387
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/fantom/20220309_Fantasm_Finance/0x880672ab1d46d987e5d663fc7476cd8df3c9f937_Pool.sol"
       }
     ],
@@ -23791,7 +23791,7 @@
     "address": "0x880672ab1d46d987e5d663fc7476cd8df3c9f937",
     "incident": "20220309_Fantasm_Finance",
     "date": "20220309",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -23813,7 +23813,7 @@
           105,
           137
         ],
-        "category": "other",
+        "category": "reentrancy",
         "path": "contracts/flow/20261116_MOREDeFi/0xbc92aac2dbbf42215248b5688eb3d3d2b32f2c8d_Pool/implementation_source/contracts/protocol/libraries/logic/FlashLoanLogic.sol"
       }
     ],
@@ -23823,7 +23823,7 @@
     "address": "0xbc92aac2dbbf42215248b5688eb3d3d2b32f2c8d",
     "incident": "20261116_MOREDeFi",
     "date": "20261116",
-    "dasp_category": "other",
+    "dasp_category": "reentrancy",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -23831,7 +23831,7 @@
     ],
     "is_proxy": true,
     "implementation_at_hack": "0x91eb147463a84112a57dad27a180cdfdd628806b",
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "ok"
   },
   {
@@ -23908,7 +23908,7 @@
           193,
           238
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/hyperliquid/20260916_PrimeFinance/0x04edbf3904789d80b0c991e0b66577f2208a2be6_DataStreamConsumer/contracts/prime/oracles/chainlink/DataStreamConsumer.sol"
       }
     ],
@@ -23918,7 +23918,7 @@
     "address": "0x04edbf3904789d80b0c991e0b66577f2208a2be6",
     "incident": "20260916_PrimeFinance",
     "date": "20260916",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "oracle",
     "vuln_type": "oracle",
     "vulnerable_functions": [
@@ -23940,7 +23940,7 @@
           103,
           120
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/linea/20260405_PerpPair/0xb68396dd4230253d27589e2004ac37389836ae17_PerpPair/src/perpModules/internalPerpLogic.sol"
       }
     ],
@@ -23950,7 +23950,7 @@
     "address": "0xb68396dd4230253d27589e2004ac37389836ae17",
     "incident": "20260405_PerpPair",
     "date": "20260405",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "other",
     "vuln_type": "virtual_amm_manipulation",
     "vulnerable_functions": [
@@ -24366,7 +24366,7 @@
           697,
           698
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/polygon/20261009_BitBay/0x048e88311ca84876aea086125825492e2af2e5a0_UsdcDaiV4Vault/StableVault.sol"
       }
     ],
@@ -24376,7 +24376,7 @@
     "address": "0x048e88311ca84876aea086125825492e2af2e5a0",
     "incident": "20261009_BitBay",
     "date": "20261009",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "unknown",
     "vulnerable_functions": [
@@ -24428,7 +24428,7 @@
           766,
           772
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/polygon/20210628_SafeDollar/0x17684f4d5385fac79e75ceafc93f22d90066ed5c_SdoRewardPool.sol"
       }
     ],
@@ -24438,7 +24438,7 @@
     "address": "0x17684f4d5385fac79e75ceafc93f22d90066ed5c",
     "incident": "20210628_SafeDollar",
     "date": "20210628",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "business_logic",
     "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
@@ -24520,7 +24520,7 @@
         "lines": [
           2250
         ],
-        "category": "other",
+        "category": "front_running",
         "path": "contracts/polygon/20230930_FireBirdPair/0x5d53c9f5017198333c625840306d7544516618e4_FirebirdReserveFund/implementation_source/FirebirdReserveFund.sol"
       }
     ],
@@ -24530,7 +24530,7 @@
     "address": "0x5d53c9f5017198333c625840306d7544516618e4",
     "incident": "20230930_FireBirdPair",
     "date": "20230930",
-    "dasp_category": "other",
+    "dasp_category": "front_running",
     "vuln_category": "flash_loan",
     "vuln_type": "flash_loan",
     "vulnerable_functions": [
@@ -24616,7 +24616,7 @@
           34,
           36
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/polygon/20221024_MulticallWithoutCheck/0x940ce652a51ebadb5df09d605dbeda95fdcf697b_Multicall/contracts/Multicall.sol"
       }
     ],
@@ -24626,7 +24626,7 @@
     "address": "0x940ce652a51ebadb5df09d605dbeda95fdcf697b",
     "incident": "20221024_MulticallWithoutCheck",
     "date": "20221024",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "arbitrary_call",
     "vuln_type": "arbitrary_external_call",
     "vulnerable_functions": [
@@ -24634,7 +24634,7 @@
     ],
     "is_proxy": false,
     "implementation_at_hack": null,
-    "label_conflict": false,
+    "label_conflict": true,
     "audit_status": "ok"
   },
   {
@@ -24781,7 +24781,7 @@
           26,
           30
         ],
-        "category": "other",
+        "category": "access_control",
         "path": "contracts/polygon/20260921_TheRedVillage/0xc97dcb0492412bfbbf47332f1b1b49e177e8f15c_PolygonTRVRouter/implementation_source/contracts/trv_v3.2/polygon/system/router/TRVRouter.sol"
       }
     ],
@@ -24791,7 +24791,7 @@
     "address": "0xc97dcb0492412bfbbf47332f1b1b49e177e8f15c",
     "incident": "20260921_TheRedVillage",
     "date": "20260921",
-    "dasp_category": "other",
+    "dasp_category": "access_control",
     "vuln_category": "other",
     "vuln_type": "ungated_polygontrvrouter_forwardrequest_relays_an_attacker_supplied_upgradeto_through_the_router_s_authorizeupgrade_role_on_the_seasonservice_uups_proxy_installing_a_malicious_implementation_that_uses_the_proxy_s_trvzookeeper_roles_to_pull_every_player_s_approved_weth_and_sweep_the_vault",
     "vulnerable_functions": [
@@ -24878,7 +24878,7 @@
           173,
           203
         ],
-        "category": "other",
+        "category": "arithmetic",
         "path": "contracts/polygon/20260625_OceanBPoolSideStaking/0xe7832a036da14dc3bbcec5f73a8193221e9f0da5_BPool/contracts/pools/balancer/BMath.sol"
       }
     ],
@@ -24888,7 +24888,7 @@
     "address": "0xe7832a036da14dc3bbcec5f73a8193221e9f0da5",
     "incident": "20260625_OceanBPoolSideStaking",
     "date": "20260625",
-    "dasp_category": "other",
+    "dasp_category": "arithmetic",
     "vuln_category": "other",
     "vuln_type": "bpool_single_sided_join_exit_math_with_sidestaking_gulp_accounting",
     "vulnerable_functions": [
@@ -25033,5 +25033,258 @@
     "implementation_at_hack": null,
     "label_conflict": false,
     "audit_status": "added"
+  },
+  {
+    "name": "EthVault",
+    "path": "contracts/ethereum/20240101_OrbitChain/0x1bf68a9d1eaee7826b3593c20a0ca93293cb489a_EthVault/EthVault.impl.sol",
+    "source": "https://github.com/HelayLiu/AccessControlVulnerabilities/tree/a96ad42a1a974b635f9ddecc9025c74f8a9a566f",
+    "vulnerabilities": [
+      {
+        "lines": [
+          102,
+          124,
+          125
+        ],
+        "category": "access_control",
+        "path": "contracts/ethereum/20240101_OrbitChain/0x1bf68a9d1eaee7826b3593c20a0ca93293cb489a_EthVault/EthVault.impl.sol"
+      }
+    ],
+    "sample_id": "ac_helayliu/ethereum@0x1bf68a9d1eaee7826b3593c20a0ca93293cb489a",
+    "subset": "ac_helayliu",
+    "chain": "ethereum",
+    "address": "0x1bf68a9d1eaee7826b3593c20a0ca93293cb489a",
+    "incident": "20240101_OrbitChain",
+    "date": "20240101",
+    "dasp_category": "access_control",
+    "vuln_category": "access_control",
+    "vuln_type": "access_control",
+    "vulnerable_functions": [
+      "withdraw"
+    ],
+    "is_proxy": true,
+    "implementation_at_hack": "0xc3430bc8c2c05fc6b42114bf7f82a3e2f3ee9454",
+    "label_conflict": true,
+    "audit_status": "added_v10"
+  },
+  {
+    "name": "Governance",
+    "path": "contracts/ethereum/20220723_Audius/0x4deca517d6817b6510798b7328f2314d3003abac_Governance/implementation_source/Governance.sol",
+    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/tree/8a2b37f17377c1c7584cfbe63621dbe01200cfaf",
+    "vulnerabilities": [
+      {
+        "lines": [
+          422,
+          5430,
+          5437
+        ],
+        "category": "access_control",
+        "path": "contracts/ethereum/20220723_Audius/0x4deca517d6817b6510798b7328f2314d3003abac_Governance/implementation_source/Governance.sol"
+      }
+    ],
+    "sample_id": "defihacklabs/ethereum@0x4deca517d6817b6510798b7328f2314d3003abac",
+    "subset": "defihacklabs",
+    "chain": "ethereum",
+    "address": "0x4deca517d6817b6510798b7328f2314d3003abac",
+    "incident": "20220723_Audius",
+    "date": "20220723",
+    "dasp_category": "access_control",
+    "vuln_category": "storage_collision_reinitialization",
+    "vuln_type": "access_control",
+    "vulnerable_functions": [
+      "initialize"
+    ],
+    "is_proxy": true,
+    "implementation_at_hack": "0x35dd16dfa4ea1522c29ddd087e8f076cad0ae5e8",
+    "label_conflict": false,
+    "audit_status": "added_v10"
+  },
+  {
+    "name": "NToken",
+    "path": "contracts/ethereum/20220710_Omni_NFT/0x4e21f48add00e579b774cdad1656c6625c280381_NToken/contracts/protocol/tokenization/NToken.sol",
+    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/tree/8a2b37f17377c1c7584cfbe63621dbe01200cfaf",
+    "vulnerabilities": [
+      {
+        "lines": [
+          106,
+          116
+        ],
+        "category": "reentrancy",
+        "path": "contracts/ethereum/20220710_Omni_NFT/0x4e21f48add00e579b774cdad1656c6625c280381_NToken/contracts/protocol/tokenization/NToken.sol"
+      }
+    ],
+    "sample_id": "defihacklabs/ethereum@0x4e21f48add00e579b774cdad1656c6625c280381",
+    "subset": "defihacklabs",
+    "chain": "ethereum",
+    "address": "0x4e21f48add00e579b774cdad1656c6625c280381",
+    "incident": "20220710_Omni_NFT",
+    "date": "20220710",
+    "dasp_category": "reentrancy",
+    "vuln_category": "erc721_reentrancy",
+    "vuln_type": "reentrancy",
+    "vulnerable_functions": [
+      "burn"
+    ],
+    "is_proxy": false,
+    "implementation_at_hack": null,
+    "label_conflict": false,
+    "audit_status": "added_v10"
+  },
+  {
+    "name": "landNFT",
+    "path": "contracts/bsc/20230514_landNFT/0x1a62fe088f46561be92bb5f6e83266289b94c154_landNFT/landNFT.sol",
+    "source": "https://github.com/HelayLiu/AccessControlVulnerabilities/tree/a96ad42a1a974b635f9ddecc9025c74f8a9a566f",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1592
+        ],
+        "category": "access_control",
+        "path": "contracts/bsc/20230514_landNFT/0x1a62fe088f46561be92bb5f6e83266289b94c154_landNFT/landNFT.sol"
+      }
+    ],
+    "sample_id": "ac_helayliu/bsc@0x1a62fe088f46561be92bb5f6e83266289b94c154",
+    "subset": "ac_helayliu",
+    "chain": "bsc",
+    "address": "0x1a62fe088f46561be92bb5f6e83266289b94c154",
+    "incident": "20230514_landNFT",
+    "date": "20230514",
+    "dasp_category": "access_control",
+    "vuln_category": "missing_or_misconfigured_access_control",
+    "vuln_type": "Privilege Escalation",
+    "vulnerable_functions": [
+      "mint"
+    ],
+    "is_proxy": false,
+    "implementation_at_hack": null,
+    "label_conflict": true,
+    "audit_status": "added_v10"
+  },
+  {
+    "name": "Forwarder",
+    "path": "contracts/ethereum/20231206_TIME/0xc82bbe41f2cf04e3a8efa18f7032bdd7f6d98a81_Forwarder/contracts/Forwarder.sol",
+    "source": "https://github.com/HelayLiu/AccessControlVulnerabilities/tree/a96ad42a1a974b635f9ddecc9025c74f8a9a566f",
+    "vulnerabilities": [
+      {
+        "lines": [
+          42,
+          51,
+          52,
+          53
+        ],
+        "category": "access_control",
+        "path": "contracts/ethereum/20231206_TIME/0xc82bbe41f2cf04e3a8efa18f7032bdd7f6d98a81_Forwarder/contracts/Forwarder.sol"
+      }
+    ],
+    "sample_id": "ac_helayliu/ethereum@0xc82bbe41f2cf04e3a8efa18f7032bdd7f6d98a81",
+    "subset": "ac_helayliu",
+    "chain": "ethereum",
+    "address": "0xc82bbe41f2cf04e3a8efa18f7032bdd7f6d98a81",
+    "incident": "20231206_TIME",
+    "date": "20231206",
+    "dasp_category": "access_control",
+    "vuln_category": "arbitrary_call",
+    "vuln_type": "arbitrary_address_spoofing",
+    "vulnerable_functions": [
+      "execute"
+    ],
+    "is_proxy": false,
+    "implementation_at_hack": null,
+    "label_conflict": true,
+    "audit_status": "added_v10"
+  },
+  {
+    "name": "OErc20Delegate",
+    "path": "contracts/ethereum/20231101_OnyxProtocol/0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750_OErc20Delegate/implementation_source/OErc20Delegate.sol",
+    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/tree/8a2b37f17377c1c7584cfbe63621dbe01200cfaf",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1931
+        ],
+        "category": "arithmetic",
+        "path": "contracts/ethereum/20231101_OnyxProtocol/0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750_OErc20Delegate/implementation_source/OErc20Delegate.sol"
+      }
+    ],
+    "sample_id": "defihacklabs/ethereum@0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+    "subset": "defihacklabs",
+    "chain": "ethereum",
+    "address": "0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+    "incident": "20231101_OnyxProtocol",
+    "date": "20231101",
+    "dasp_category": "arithmetic",
+    "vuln_category": "precision_loss_truncation",
+    "vuln_type": "precision_loss",
+    "vulnerable_functions": [
+      "exchangeRateStoredInternal",
+      "redeem",
+      "redeemFresh",
+      "redeemUnderlying"
+    ],
+    "is_proxy": true,
+    "implementation_at_hack": "0x9dcb6bc351ab416f35aeab1351776e2ad295abc4",
+    "label_conflict": false,
+    "audit_status": "added_v10"
+  },
+  {
+    "name": "THB_Roulette",
+    "path": "contracts/bsc/20221001_Thunder_Brawl/0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c_THB_Roulette.sol",
+    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/tree/8a2b37f17377c1c7584cfbe63621dbe01200cfaf",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1532,
+          1537
+        ],
+        "category": "reentrancy",
+        "path": "contracts/bsc/20221001_Thunder_Brawl/0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c_THB_Roulette.sol"
+      }
+    ],
+    "sample_id": "defihacklabs/bsc@0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c",
+    "subset": "defihacklabs",
+    "chain": "bsc",
+    "address": "0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c",
+    "incident": "20221001_Thunder_Brawl",
+    "date": "20221001",
+    "dasp_category": "reentrancy",
+    "vuln_category": "erc721_reentrancy",
+    "vuln_type": "reentrancy",
+    "vulnerable_functions": [
+      "reward"
+    ],
+    "is_proxy": false,
+    "implementation_at_hack": null,
+    "label_conflict": false,
+    "audit_status": "added_v10"
+  },
+  {
+    "name": "SwapXProxy",
+    "path": "contracts/bsc/20230227_LaunchZone/0x0ccee62efec983f3ec4bad3247153009fb483551_SwapXProxy/home/sylva/code/davidsylva/bscex/bscx-amm-plus-project/bscex-amm-plus/contracts/SwapXProxy.sol",
+    "source": "https://github.com/HelayLiu/AccessControlVulnerabilities/tree/a96ad42a1a974b635f9ddecc9025c74f8a9a566f",
+    "vulnerabilities": [
+      {
+        "lines": [
+          66,
+          88
+        ],
+        "category": "access_control",
+        "path": "contracts/bsc/20230227_LaunchZone/0x0ccee62efec983f3ec4bad3247153009fb483551_SwapXProxy/home/sylva/code/davidsylva/bscex/bscx-amm-plus-project/bscex-amm-plus/contracts/SwapXProxy.sol"
+      }
+    ],
+    "sample_id": "ac_helayliu/bsc@0x0ccee62efec983f3ec4bad3247153009fb483551",
+    "subset": "ac_helayliu",
+    "chain": "bsc",
+    "address": "0x0ccee62efec983f3ec4bad3247153009fb483551",
+    "incident": "20230227_LaunchZone",
+    "date": "20230227",
+    "dasp_category": "access_control",
+    "vuln_category": "arbitrary_external_call",
+    "vuln_type": "Access Control",
+    "vulnerable_functions": [
+      "swap"
+    ],
+    "is_proxy": false,
+    "implementation_at_hack": null,
+    "label_conflict": true,
+    "audit_status": "added_v10"
   }
 ]

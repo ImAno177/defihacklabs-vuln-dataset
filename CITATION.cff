@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: If you use this dataset, please cite it using these metadata.
 type: dataset
 title: "DeFiHackLabs vulnerable-contract dataset"
-version: "9"
+version: "10"
 date-released: "2026-12-03"
 url: "https://github.com/ImAno177/defihacklabs-vuln-dataset"
 repository-code: "https://github.com/ImAno177/defihacklabs-vuln-dataset"
@@ -11,7 +11,7 @@ authors:
   - family-names: "Dương"
     given-names: "Chí"
 abstract: >
-  Line-level labels for 772 vulnerable Solidity contracts: 637 victim
+  Line-level labels for 780 vulnerable Solidity contracts: 641 victim
   contracts of real DeFi incidents reproduced in DeFiHackLabs, plus
   access-control samples from the HelayLiu/ACToolBench collection
   (DeFiHackLabs, CVE and Code4rena rows). Each sample has the verified

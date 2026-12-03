@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Build the GitHub repository tree (vulnerable samples only) from the v9 package.
-usage: build_repo.py <pkg_v9 dir> <out repo dir>"""
+"""Build the GitHub repository tree (vulnerable samples only) from the v10 package.
+usage: build_repo.py <pkg dir> <out repo dir>"""
 import json, csv, os, re, shutil, sys, glob, collections
 PKG, OUT = sys.argv[1].rstrip("/") + "/", sys.argv[2].rstrip("/") + "/"
 DHL_COMMIT = "8a2b37f17377c1c7584cfbe63621dbe01200cfaf"; HL_COMMIT = "a96ad42a1a974b635f9ddecc9025c74f8a9a566f"
@@ -53,7 +53,8 @@ os.makedirs(OUT + "labels", exist_ok=True)
 json.dump(vulns, open(OUT + "labels/vulnerabilities.json", "w"), indent=2, ensure_ascii=False)
 first = ["sample_id", "subset", "chain", "address", "incident", "incident_name", "date", "repo_path", "main_file", "main_contract", "lines", "vulnerable_function", "vulnerable_functions",
          "dasp_category", "vuln_category", "vuln_type", "vuln_type_raw", "vuln_type_notion", "vuln_type_readme", "dasp_notion_tag", "dasp_notion_tag_source",
-         "vuln_type_rootcause", "vuln_category_rootcause", "dasp_rootcause", "label_conflict", "conflict_resolution", "main_label_source", "label_source",
+         "vuln_type_rootcause", "vuln_category_rootcause", "dasp_rootcause", "label_conflict", "conflict_resolution", "conflict_note", "main_label_source", "label_source",
+         "label_provenance", "human_corroborated", "ref72_match", "ref72_function_agree", "ref148_match", "ref148_function_agree", "ref266_match", "ref266_function_agree", "ccb_match", "ccb_function_agree", "dasp_thay_repo",
          "poc_path", "poc_trace_status", "poc_trace_check", "trace_entry_functions", "poc_trace_note",
          "is_proxy", "implementation", "implementation_at_hack", "impl_verified_at_fork", "compiler", "source_origin", "duplicate_addresses", "also_incidents",
          "audit_status", "audit_reason", "confidence", "line_agreement", "rationale", "sources"]
@@ -61,6 +62,6 @@ rest = sorted({k for m in out_meta for k in m} - set(first))
 with open(OUT + "labels/metadata.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=first + rest); w.writeheader()
     for m in out_meta:
-        w.writerow({k: ("|".join(map(str, v)) if isinstance(v, list) and k in ("dasp_notion_tag", "sources", "duplicate_addresses", "also_incidents", "vulnerable_functions", "trace_entry_functions", "evidence_urls", "poc_calls") else
+        w.writerow({k: ("|".join(map(str, v)) if isinstance(v, list) and k in ("dasp_notion_tag", "sources", "duplicate_addresses", "also_incidents", "vulnerable_functions", "trace_entry_functions", "evidence_urls", "poc_calls", "label_provenance", "dasp_thay_repo", "ref_aliases", "ref_category_disagree") else
                         json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else ("true" if v is True else "false" if v is False else "" if v is None else v)) for k, v in m.items()})
 print("samples", len(V), "single-file", sum(1 for e in vulns if e["path"].endswith(".sol") and e["path"].count("/") == 3), "dirs", len(used))

@@ -1,0 +1,28 @@
+{
+  "ContractName": "OErc20Delegate",
+  "CompilerVersion": "v0.5.17+commit.d19bba13",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x9dcb6bc351ab416f35aeab1351776e2ad295abc4",
+  "Implementations": [],
+  "implementation_at_hack": "0x9dcb6bc351ab416f35aeab1351776e2ad295abc4",
+  "source_origin": "sourcify_full",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+  "fork_block": 18476512,
+  "slot_read": "skipped",
+  "source_files": [
+    "contracts/OErc20Delegator.sol",
+    "contracts/OTokenInterfaces.sol",
+    "contracts/InterestRateModel.sol",
+    "contracts/ComptrollerInterface.sol",
+    "contracts/EIP20NonStandardInterface.sol"
+  ],
+  "implementation_source_files": [],
+  "ProxyContractName": "OErc20Delegator",
+  "ProxyCompilerVersion": "v0.5.16+commit.9c3226ce",
+  "impl_evidence": "eth_call implementation() at PoC fork block 18476512"
+}

@@ -1,8 +1,8 @@
-# DeFiHackLabs vulnerable-contract dataset (v9, vulnerable samples only)
+# DeFiHackLabs vulnerable-contract dataset (v10, vulnerable samples only)
 
-Line-level labels for 772 vulnerable Solidity contracts: 637 DeFiHackLabs victim contracts plus 42 + 20 + 73 HelayLiu/ACToolBench access-control samples (DeFiHackLabs, CVE, Code4rena). Each sample has verified source, vulnerable function(s), root-cause line(s), a DASP category, the official incident tag, and evidence.
+Line-level labels for 780 vulnerable Solidity contracts: 641 DeFiHackLabs victim contracts plus 46 + 20 + 73 HelayLiu/ACToolBench access-control samples (DeFiHackLabs, CVE, Code4rena). Each sample has verified source, vulnerable function(s), root-cause line(s), a DASP category, the official incident tag, provenance flags, and evidence.
 
-This repository is private and holds the vulnerable side only. The balanced Kaggle package (same 772 vulnerable rows + 772 secure contracts) is `chdngnice/defihacklabs-labeled-vuln-dataset` (private), v9. v9 audits v8 (800 rows became 772): [AUDIT.md](AUDIT.md). Review sheet: [`audit/SPOT_CHECK.csv`](audit/SPOT_CHECK.csv) (seed `20261126`).
+This repository is private and holds the vulnerable side only. The balanced Kaggle package is still v9 (`chdngnice/defihacklabs-labeled-vuln-dataset`, private). v10 adds thầy-reference alignment on top of the v9 audit: [AUDIT.md](AUDIT.md). Human review sheets: [`audit/SPOT_CHECK.csv`](audit/SPOT_CHECK.csv) (seed `20261126`) and [`audit/V10_REVIEW.csv`](audit/V10_REVIEW.csv).
 
 ## Counts
 
@@ -10,25 +10,25 @@ Tables: [stats.md](stats.md).
 
 | | |
 |---|---|
-| Samples | 772 |
-| Subsets | defihacklabs 637, ac_code4rena 73, ac_helayliu 42, ac_cve_extra 20 |
-| DASP (main) | other 491, access_control 188, reentrancy 50, arithmetic 32, bad_randomness 7, front_running 3, denial_of_service 1 |
-| DASP (root cause) | other 439, access_control 226, reentrancy 57, arithmetic 42, bad_randomness 5, front_running 2, denial_of_service 1 |
-| Fine category | access_control 188, other 123, price_manipulation 114, business_logic 97, input_validation 71, reentrancy 50, flash_loan 50, arithmetic 26, oracle 19, arbitrary_call 16, signature 7, bad_randomness 7, front_running 3, denial_of_service 1 |
-| Audit status | ok 748, fixed 22, added 2 (30 v8 rows dropped; [AUDIT.md](AUDIT.md)) |
-| `label_conflict` | 29 (resolution: rootcause 19, both_compatible 10). Official tag and root cause disagree; the root cause is the main label. |
-| Proxies | 87, each checked at the PoC fork block (`impl_verified_at_fork`: rpc_match 71, agy_rpc:match 13, rpc_refetched_at_fork 2, fetched_at_fork 1) |
-| Line agreement (p1 vs p2) | intersection 547, exact 187, adjudicated 35, single_pass 3 |
-| Agent confidence | high 709, medium 63 (agent-assigned) |
-| Coverage | 654 of 915 DeFiHackLabs incidents have their own sample (661 counting incidents whose identical code is kept under another incident) |
-| Size | Solidity lines per sample min / median / max = 78 / 1,678 / 261,876; `.sol` files 1 / 2 / 2,090; labeled lines 1 / 2 / 10; 32 samples have labels in more than one file |
+| Samples | 780 |
+| Subsets | defihacklabs 641, ac_code4rena 73, ac_helayliu 46, ac_cve_extra 20 |
+| DASP (main) | other 392, access_control 222, arithmetic 68, reentrancy 59, unchecked_low_level_calls 19, front_running 12, bad_randomness 7, denial_of_service 1 |
+| DASP (root cause) | other 440, access_control 230, reentrancy 59, arithmetic 43, bad_randomness 5, front_running 2, denial_of_service 1 |
+| Audit status | ok 748, fixed 22, added_v10 8, added 2 ([AUDIT.md](AUDIT.md)) |
+| `label_conflict` | 46. Official tag and root cause disagree; the root cause is the main label. |
+| Provenance | ai_only 403, human_corroborated 377 (`label_provenance` names the human sources) |
+| Gold id lists | [`gold/ref72_ids.csv`](gold/ref72_ids.csv) 67, [`gold/human_corroborated_ids.csv`](gold/human_corroborated_ids.csv) 377 |
+| Exclusions | [`labels/excluded.csv`](labels/excluded.csv) (why a candidate address is not a sample) |
+| Agent confidence | high/medium are agent-assigned; treat as hints only |
 
-DASP has no class for price manipulation, oracle, flash-loan or business-logic bugs, so 491 rows are `other`. Use `vuln_category`.
+DASP has no class for price manipulation, oracle, flash-loan or business-logic bugs, so many rows stay `other`. Use `vuln_category`.
 
-External agreement, counts only (files not bundled; [eval/](eval/)):
+External agreement, counts only (reference files not bundled; [eval/thay_refs_summary.md](eval/thay_refs_summary.md), [eval/ccb_overlap_summary.md](eval/ccb_overlap_summary.md)):
 
-- CyberChainBench: 386 of 541 cases overlap by address (71.3%); of those, the function name matches 322 (83.4%).
-- ref72 Notion-marked set: 63 of 72 matched; function overlap 60/63; main `dasp_category` is one of the reference categories in 43/63. DASP disagreement notes: [eval/](eval/).
+- CyberChainBench: 371 of 541 address overlap; function name matches 323 of those.
+- thầy notion_marked (72): 68 matched; function overlap 65/68.
+- thầy high_confidence (148): 139 matched; function overlap 127/139.
+- thầy all (266): 249 matched; function overlap 208/249. Unmatched reasons are listed in the eval summary.
 
 ## Quickstart
 
@@ -69,8 +69,11 @@ contracts/<chain>/<incident>/<address>_<Name>/      multi-file tree + config.jso
 contracts/code4rena/<contest>/<finding>_<Name>      Code4rena (no chain/address)
 contracts/<chain>/cve_access_control/               CVE access-control rows
 labels/vulnerabilities.json   SmartBugs-style labels
-labels/metadata.csv           all columns
+labels/metadata.csv           all columns (incl. provenance / ref* match)
+labels/excluded.csv           candidate addresses not kept, with reason
+gold/                         id lists corroborated by thầy refs or CCB
 audit/SPOT_CHECK.csv          120-row review sheet (seed 20261126)
+audit/V10_REVIEW.csv          category disagreements with thầy refs
 audit/                        audit log, RPC proxy check, agent records, prompts
 poc/<incident>/               DeFiHackLabs Foundry PoC used by the sample (Apache-2.0)
 poc/traces/                   Foundry re-run summaries (no raw -vvvv logs)
@@ -79,7 +82,7 @@ scripts/                      validate.py, spot-check sampler, eval and audit sc
 AUDIT.md  stats.md  CITATION.cff
 ```
 
-328 single-file samples, 444 multi-file trees (imports as verified on the explorer). Proxies keep the proxy file and implementation under `implementation_source/`. Paths are relative to the repository root.
+329 single-file samples, 451 multi-file trees (imports as verified on the explorer). Proxies keep the proxy file and implementation under `implementation_source/`. Paths are relative to the repository root.
 
 ## Label schema
 
@@ -130,7 +133,8 @@ Labeled lines may span files (one `vulnerabilities[]` entry per file). `labels/m
 | `poc_path`, `repo_poc_path`, `poc_trace_status`, `poc_trace_check`, `trace_entry_functions`, `poc_trace_note` | DeFiHackLabs PoC path and the copy under `poc/`; Foundry trace fields when a PoC was re-run |
 | `is_proxy`, `implementation`, `implementation_at_hack`, `impl_verified_at_fork` | proxy handling |
 | `duplicate_addresses`, `also_incidents` | identical code that was deduplicated into this sample |
-| `audit_status`, `audit_reason` | v9 audit outcome (`ok`, `fixed`, or `added`) |
+| `audit_status`, `audit_reason` | audit outcome (`ok`, `fixed`, `added`, `added_v10`) |
+| `label_provenance`, `human_corroborated`, `ref72_match`, `ref148_match`, `ref266_match`, `ccb_match` | human vs AI provenance and overlap with thầy refs / CyberChainBench |
 | `rationale`, `evidence_quote`, `sources`, `confidence`, `line_agreement` | evidence (PoC URL at the pinned DeFiHackLabs commit, post-mortems) |
 
 ## Method
@@ -154,7 +158,7 @@ flowchart TD
   L --> N["RPC check of each proxy at the fork block"]
   L --> O["Review of flags and conflicts"]
   L --> P["Dedup identical code"]
-  M --> Q["772 labeled samples"]
+  M --> Q["780 labeled samples"]
   N --> Q
   O --> Q
   P --> Q
@@ -195,4 +199,4 @@ Labels, metadata, audit records and documentation: [CC BY 4.0](LICENSE-CC-BY-4.0
 
 Citation ([CITATION.cff](CITATION.cff)):
 
-> Dương, Chí. 2026. *DeFiHackLabs vulnerable-contract dataset* (v9). https://github.com/ImAno177/defihacklabs-vuln-dataset
+> Dương, Chí. 2026. *DeFiHackLabs vulnerable-contract dataset* (v10). https://github.com/ImAno177/defihacklabs-vuln-dataset

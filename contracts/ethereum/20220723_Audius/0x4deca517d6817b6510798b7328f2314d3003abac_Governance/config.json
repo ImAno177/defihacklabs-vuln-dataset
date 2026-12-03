@@ -1,0 +1,28 @@
+{
+  "ContractName": "Governance",
+  "CompilerVersion": "v0.5.17+commit.d19bba13",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "istanbul",
+  "Proxy": "1",
+  "Implementation": "0x35dd16dfa4ea1522c29ddd087e8f076cad0ae5e8",
+  "Implementations": [
+    "0x1c91af03a390b4c619b444425b3119e553b5b44b"
+  ],
+  "implementation_at_hack": "0x35dd16dfa4ea1522c29ddd087e8f076cad0ae5e8",
+  "source_origin": "sourcify_partial",
+  "implementation_latest": "0x1c91af03a390b4c619b444425b3119e553b5b44b",
+  "ProxyContractName": "AudiusAdminUpgradeabilityProxy",
+  "ProxyCompilerVersion": "v0.5.17+commit.d19bba13",
+  "chain": "ethereum",
+  "chainId": 1,
+  "address": "0x4deca517d6817b6510798b7328f2314d3003abac",
+  "fork_block": 15201793,
+  "slot_read": "ok",
+  "source_files": [
+    "AudiusAdminUpgradeabilityProxy.sol"
+  ],
+  "implementation_source_files": [
+    "implementation_source/Governance.sol"
+  ]
+}

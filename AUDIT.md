@@ -1,3 +1,24 @@
+# Audit (v10)
+
+v10 keeps the v9 audit and adds thầy-reference alignment.
+
+| change | detail |
+|---|---|
+| Samples | 772 → 780 (`added_v10` 8) |
+| Professor CSV rows restored | OrbitChain `0x1bf68a9d…`, TIME Forwarder `0xc82bbe41…`, landNFT `0x1a62fe08…`, LaunchZone `0x0ccee62e…` |
+| From ref266 | Audius Governance, Omni NFT NToken, OnyxProtocol, Thunder Brawl |
+| Not added from ref266 (14) | reasons in `labels/excluded.csv` and `eval/thay_refs_summary.md` (vuln not in this contract, proxy impl unverified, source mismatch, covered by twin) |
+| Provenance columns | `label_provenance`, `human_corroborated`, `ref72_match`, `ref148_match`, `ref266_match`, `ccb_match` (+ function-agree flags) |
+| Gold id lists | `gold/ref72_ids.csv` (67), `gold/human_corroborated_ids.csv` (377) — ids only |
+| Exclusion log | `labels/excluded.csv` (994 rows) |
+| DASP Notion tags | filled on 777/780; `dasp_category=other` 491 → 392 |
+| Review sheet | `audit/V10_REVIEW.csv` (21 category disagreements with thầy refs, empty verdict columns for human) |
+| Agreement (counts) | see `eval/thay_refs_summary.md` and `eval/ccb_overlap_summary.md` |
+
+Blind labels for the 8 new rows: Antigravity `gemini-4-hydrogen-medium`, two passes. Root-cause rule unchanged. Kaggle not updated.
+
+---
+
 # Audit (v9)
 
 v9 is a full audit of the 800 v8 vulnerable rows. Every row has a status, reason, detail, and automated-check flags in [`audit/audit_log.csv`](audit/audit_log.csv). Remaining `label_conflict` rows, including `conflict_resolution`, `vuln_type_notion`, and `vuln_type_rootcause`, are in [`labels/metadata.csv`](labels/metadata.csv). Labels changed only on evidence. No category or function-set change was made by a single agent; those changes went through two blind passes.
