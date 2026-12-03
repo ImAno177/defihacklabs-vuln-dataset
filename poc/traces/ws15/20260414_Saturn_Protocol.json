@@ -1,0 +1,20 @@
+{
+ "incident": "20260414_Saturn_Protocol",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "compile_error",
+ "fail_reason": "Error: Compiler run failed:\nError (8936): Invalid character in string. If you are trying to use Unicode characters, use a unicode\"...\" string literal.",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x2005e0ca201a37694125ff267ae57872bea0a0ce",
+   "address": "0x2005e0ca201a37694125ff267ae57872bea0a0ce",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status compile_error (Error: Compiler run failed:\nError (8936): Invalid character in string. If you are trying to use Unicode characters, use ); 0x2005e0ca201a37694125ff267ae57872bea0a0ce has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

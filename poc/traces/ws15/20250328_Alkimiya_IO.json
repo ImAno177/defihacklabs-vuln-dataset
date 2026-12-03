@@ -1,0 +1,26 @@
+{
+ "incident": "20250328_Alkimiya_IO",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde",
+   "address": "0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "collateralizedMint",
+    "safeTransferFrom",
+    "startPool",
+    "endPool",
+    "redeemShort"
+   ],
+   "poc_trace_note": "logs/20250328_Alkimiya_IO.log L93: collateralizedMint() executes on 0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde; in the labeled source it calls _collateralizedMint (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

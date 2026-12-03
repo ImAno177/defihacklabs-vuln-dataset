@@ -1,0 +1,24 @@
+{
+ "incident": "20250817_AutoPooledTradingBot",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x879e993e2e37de3b47f38c13858e1f337d51448b",
+   "address": "0x879e993e2e37de3b47f38c13858e1f337d51448b",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "deposit",
+    "withdrawInvestment",
+    "emergencyWithdrawAll"
+   ],
+   "poc_trace_note": "logs/20250817_AutoPooledTradingBot.log L105: labeled emergencyWithdrawAll() executes on 0x879e993e2e37de3b47f38c13858e1f337d51448b."
+  }
+ ],
+ "notes": ""
+}

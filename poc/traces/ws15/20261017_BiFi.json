@@ -1,0 +1,22 @@
+{
+ "incident": "20261017_BiFi",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get storage for 0xdAC17F958D2ee523a2206206994597C13D831ec7 at 49784443915320261189887103614045882155521089248264299114442679287293484801912: Max retries exceeded HTTP error 429 with body: {\"id\":32,\"jsonr",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x47be3d1def039bd85e7570864bb5148e7491a65f",
+   "address": "0x47be3d1def039bd85e7570864bb5148e7491a65f",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "deposit"
+   ],
+   "poc_trace_note": "logs/20261017_BiFi.log L116: deposit() executes on 0x47be3d1def039bd85e7570864bb5148e7491a65f; in the labeled source it calls _checkFirstAction (name-level call graph, not path-checked); PoC status fork_error."
+  }
+ ],
+ "notes": ""
+}

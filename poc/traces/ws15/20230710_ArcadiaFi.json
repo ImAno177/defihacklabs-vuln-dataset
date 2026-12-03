@@ -1,0 +1,20 @@
+{
+ "incident": "20230710_ArcadiaFi",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/optimism@0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109",
+   "address": "0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109",
+   "poc_trace_check": "not_in_trace",
+   "trace_entry_functions": [],
+   "poc_trace_note": "0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109 never appears in logs/20230710_ArcadiaFi.log; attacker direct calls: 0x4200000000000000000000000000000000000006::approve(address,uint256); 0x7f5c764cbc14f9669b88837ca1490cca17c31607::approve(address,uint256); 0x00cb53780ea58503d3059fc02ddd596d0be926cb::0xfdd6858c; 0x794a61358d6845594f94dc1db02a252b5b4814ad::flashLoan(address,address[],uint256[],uint256[],address,bytes,uint16)."
+  }
+ ],
+ "notes": ""
+}

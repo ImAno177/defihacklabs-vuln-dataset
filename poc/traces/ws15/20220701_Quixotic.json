@@ -1,0 +1,20 @@
+{
+ "incident": "20220701_Quixotic",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get block number: 13591383; latest block number: 160357862] setUp() (gas: 0) [FAIL: vm.createSelectFork: failed to get block number: 13591383; latest block number: 160357862] setUp() (gas: 0)### 20220701_Quixotic src/test/2022-07/Quixotic_exp.sol start 2026-12-03T16:14:13+00:00",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/optimism@0x065e8a87b8f11aed6facf9447abe5e8c5d7502b6",
+   "address": "0x065e8a87b8f11aed6facf9447abe5e8c5d7502b6",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get block number: 13591383; latest block number: 160357862] setUp() (gas: 0) [FAIL: vm.createSelectFork: faile); 0x065e8a87b8f11aed6facf9447abe5e8c5d7502b6 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

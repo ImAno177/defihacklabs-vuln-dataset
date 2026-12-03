@@ -1,0 +1,20 @@
+{
+ "incident": "20250618_BankrollStackPlus",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 22734354) (gas: 1240381)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x7b3611b0affc27d212a68293831d3b55354b802f",
+   "address": "0x7b3611b0affc27d212a68293831d3b55354b802f",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 22734354) (gas: 1240381)); 0x7b3611b0affc27d212a68293831d3b55354b802f has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

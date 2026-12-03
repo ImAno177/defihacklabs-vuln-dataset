@@ -1,0 +1,27 @@
+{
+ "incident": "20251103_BalancerV2",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "compile_error",
+ "fail_reason": "Error: Compiler run failed:\nError (6275): Source \"@balancer-labs/v2-solidity-utils/contracts/math/FixedPoint.sol\" not found: File not found. Searched the following locations: \"/home/foundry/work/20251103_BalancerV2\".",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd",
+   "address": "0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status compile_error (Error: Compiler run failed:\nError (6275): Source \"@balancer-labs/v2-solidity-utils/contracts/math/FixedPoint.sol\" not fo); 0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd has no executed functions in the partial trace."
+  },
+  {
+   "sample_id": "defihacklabs/ethereum@0xdacf5fa19b1f720111609043ac67a9818262850c",
+   "address": "0xdacf5fa19b1f720111609043ac67a9818262850c",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status compile_error (Error: Compiler run failed:\nError (6275): Source \"@balancer-labs/v2-solidity-utils/contracts/math/FixedPoint.sol\" not fo); 0xdacf5fa19b1f720111609043ac67a9818262850c has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

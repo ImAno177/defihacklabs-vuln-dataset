@@ -1,0 +1,27 @@
+{
+ "incident": "20240913_OTSeaStaking",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xf2c8e860ca12cde3f3195423ecf54427a4f30916",
+   "address": "0xf2c8e860ca12cde3f3195423ecf54427a4f30916",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "distribute",
+    "claim",
+    "withdraw",
+    "0x8c574b48",
+    "0xb8f4bd7b",
+    "getCurrentEpoch"
+   ],
+   "poc_trace_note": "logs/20240913_OTSeaStaking.log L85,96: labeled claim() executes on 0xf2c8e860ca12cde3f3195423ecf54427a4f30916."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+ "incident": "20260916_Startale",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x000000b8f5f723a680d3d7ee624fe0bc84a6e05a",
+   "address": "0x000000b8f5f723a680d3d7ee624fe0bc84a6e05a",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "initializeAccount",
+    "isInitialized"
+   ],
+   "poc_trace_note": "logs/20260916_Startale.log L222,241: labeled initializeAccount() executes on 0x000000b8f5f723a680d3d7ee624fe0bc84a6e05a."
+  }
+ ],
+ "notes": ""
+}

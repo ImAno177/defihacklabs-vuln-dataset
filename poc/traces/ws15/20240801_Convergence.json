@@ -1,0 +1,22 @@
+{
+ "incident": "20240801_Convergence",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x2b083beaac310cc5e190b1d2507038ccb03e7606",
+   "address": "0x2b083beaac310cc5e190b1d2507038ccb03e7606",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "claimMultipleStaking"
+   ],
+   "poc_trace_note": "logs/20240801_Convergence.log L77,78: labeled claimMultipleStaking() executes on 0x2b083beaac310cc5e190b1d2507038ccb03e7606 via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

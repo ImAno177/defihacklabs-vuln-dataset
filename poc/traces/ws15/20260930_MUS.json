@@ -1,0 +1,20 @@
+{
+ "incident": "20260930_MUS",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: vm.createSelectFork: backend: failed replaying transaction; EVM error; unsupported transaction type 0x03] setUp() (gas: 0)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x9bdf81e6066d32764b7e75a1b5577237e06d9364",
+   "address": "0x9bdf81e6066d32764b7e75a1b5577237e06d9364",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: vm.createSelectFork: backend: failed replaying transaction; EVM error; unsupported transaction type 0x03] setUp()); 0x9bdf81e6066d32764b7e75a1b5577237e06d9364 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

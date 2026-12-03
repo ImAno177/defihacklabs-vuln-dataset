@@ -1,0 +1,22 @@
+{
+ "incident": "20261006_SetProtocol_2",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 26131886) (gas: 59997517)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x54e8371c1ec43e58fb53d4ef4ed463c17ba8a6be",
+   "address": "0x54e8371c1ec43e58fb53d4ef4ed463c17ba8a6be",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "currentSet"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 26131886) (gas: 59997517)); partial trace shows only currentSet on 0x54e8371c1ec43e58fb53d4ef4ed463c17ba8a6be, none reaching actualizeFee, calculateNewUnitShares."
+  }
+ ],
+ "notes": ""
+}

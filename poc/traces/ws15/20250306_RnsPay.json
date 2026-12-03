@@ -1,0 +1,22 @@
+{
+ "incident": "20250306_RnsPay",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f",
+   "address": "0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "pay"
+   ],
+   "poc_trace_note": "logs/20250306_RnsPay.log L87: pay() executes on 0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f; in the labeled source it calls _convert (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

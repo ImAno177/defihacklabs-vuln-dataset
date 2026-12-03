@@ -1,0 +1,24 @@
+{
+ "incident": "20241001_FireToken",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testPoC() (block: 20869374) (gas: 886967)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x18775475f50557b96c63e8bbf7d75bfeb412082d",
+   "address": "0x18775475f50557b96c63e8bbf7d75bfeb412082d",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "approve",
+    "transfer",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20241001_FireToken.log L137,153: transfer() executes on 0x18775475f50557b96c63e8bbf7d75bfeb412082d; in the labeled source it calls _transfer (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

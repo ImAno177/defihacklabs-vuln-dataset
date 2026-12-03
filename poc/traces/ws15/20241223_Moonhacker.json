@@ -1,0 +1,22 @@
+{
+ "incident": "20241223_Moonhacker",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 129697250) (gas: 726578)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/optimism@0xd9b45e2c389b6ad55dd3631abc1de6f2d2229847",
+   "address": "0xd9b45e2c389b6ad55dd3631abc1de6f2d2229847",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "executeOperation"
+   ],
+   "poc_trace_note": "logs/20241223_Moonhacker.log L151: labeled executeOperation() executes on 0xd9b45e2c389b6ad55dd3631abc1de6f2d2229847; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

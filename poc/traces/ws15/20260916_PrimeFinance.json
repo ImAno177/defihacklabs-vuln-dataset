@@ -1,0 +1,23 @@
+{
+ "incident": "20260916_PrimeFinance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/hyperliquid@0x04edbf3904789d80b0c991e0b66577f2208a2be6",
+   "address": "0x04edbf3904789d80b0c991e0b66577f2208a2be6",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "verifyReport",
+    "latestRoundData"
+   ],
+   "poc_trace_note": "logs/20260916_PrimeFinance.log L94,118: labeled verifyReport() executes on 0x04edbf3904789d80b0c991e0b66577f2208a2be6."
+  }
+ ],
+ "notes": ""
+}

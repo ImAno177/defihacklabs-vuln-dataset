@@ -1,0 +1,27 @@
+{
+ "incident": "20260831_BalancerV1BPool",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 25872273) (gas: 1056965085)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x2257aaac34bcb27900291f7b84ee2565a6cbac57",
+   "address": "0x2257aaac34bcb27900291f7b84ee2565a6cbac57",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "swapExactAmountIn",
+    "joinswapPoolAmountOut",
+    "exitswapPoolAmountIn",
+    "getBalance",
+    "totalSupply",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20260831_BalancerV1BPool.log L748,753: labeled joinswapPoolAmountOut() executes on 0x2257aaac34bcb27900291f7b84ee2565a6cbac57; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,22 @@
+{
+ "incident": "20260316_unverified",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: custom error 0xfc1dfe57: 00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000084220266b6000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/polygon@0x13046f513802de93f3fc48f0cdb2cb7df22ec01a",
+   "address": "0x13046f513802de93f3fc48f0cdb2cb7df22ec01a",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "bridge"
+   ],
+   "poc_trace_note": "logs/20260316_unverified.log arena json: labeled bridge() executes on 0x13046f513802de93f3fc48f0cdb2cb7df22ec01a; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

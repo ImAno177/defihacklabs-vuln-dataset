@@ -1,0 +1,26 @@
+{
+ "incident": "20240125_NBLGAME",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/optimism@0x5499178919c79086fd580d6c5f332a4253244d91",
+   "address": "0x5499178919c79086fd580d6c5f332a4253244d91",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "unlockSlot",
+    "depositNft",
+    "onERC721Received",
+    "depositNbl",
+    "withdrawNft"
+   ],
+   "poc_trace_note": "logs/20240125_NBLGAME.log L169,178: labeled withdrawNft() executes on 0x5499178919c79086fd580d6c5f332a4253244d91."
+  }
+ ],
+ "notes": ""
+}

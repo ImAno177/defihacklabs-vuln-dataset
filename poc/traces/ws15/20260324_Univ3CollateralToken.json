@@ -1,0 +1,22 @@
+{
+ "incident": "20260324_Univ3CollateralToken",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/optimism@0x833a17fa29bc2772e4302823b7d39edd7c4bb79a",
+   "address": "0x833a17fa29bc2772e4302823b7d39edd7c4bb79a",
+   "poc_trace_check": "mismatch_function",
+   "trace_entry_functions": [
+    "depositedPositions"
+   ],
+   "poc_trace_note": "logs/20260324_Univ3CollateralToken.log arena json: on 0x833a17fa29bc2772e4302823b7d39edd7c4bb79a the trace executes depositedPositions; none is or (by name-level call graph) reaches labeled balanceOf, deposit."
+  }
+ ],
+ "notes": ""
+}

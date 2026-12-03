@@ -1,0 +1,20 @@
+{
+ "incident": "20240329_PrismaFi",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get storage for 0xC5842df170b8C8D09EB851A8D5DB3dfa00669E3F at 78005844782142759945314665838688165823725118133862236457613371073575101609966: MPP HTTP request to http://172.17.0.1:18540/ failed: HTTP request failed: error sending request: error sending request: operation timed out] setUp() ",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xcc7218100da61441905e0c327749972e3cbee9ee",
+   "address": "0xcc7218100da61441905e0c327749972e3cbee9ee",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get storage for 0xC5842df170b8C8D09EB851A8D5DB3dfa00669E3F at 780058447821427599453146658386881658237251181338); 0xcc7218100da61441905e0c327749972e3cbee9ee has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

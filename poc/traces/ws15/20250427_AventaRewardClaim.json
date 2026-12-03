@@ -1,0 +1,22 @@
+{
+ "incident": "20250427_AventaRewardClaim",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 22358982) (gas: 702633)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x33b860fc7787e9e4813181b227eaffa0cada4c73",
+   "address": "0x33b860fc7787e9e4813181b227eaffa0cada4c73",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "claim"
+   ],
+   "poc_trace_note": "logs/20250427_AventaRewardClaim.log L146: labeled claim() executes on 0x33b860fc7787e9e4813181b227eaffa0cada4c73; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

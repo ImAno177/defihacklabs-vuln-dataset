@@ -1,0 +1,25 @@
+{
+ "incident": "20230202_BonqDAO",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testAttackTx1() (block: 38792977) (gas: 3543087)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/polygon@0x8f55d884cad66b79e1a131f6bcb0e66f4fd84d5b",
+   "address": "0x8f55d884cad66b79e1a131f6bcb0e66f4fd84d5b",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "depositStake",
+    "submitValue",
+    "getStakeAmount",
+    "getCurrentValue"
+   ],
+   "poc_trace_note": "logs/20230202_BonqDAO.log L308,350: labeled getCurrentValue() executes on 0x8f55d884cad66b79e1a131f6bcb0e66f4fd84d5b (staticcall only); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

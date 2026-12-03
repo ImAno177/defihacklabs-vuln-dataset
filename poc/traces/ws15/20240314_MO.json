@@ -1,0 +1,23 @@
+{
+ "incident": "20240314_MO",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: custom error 0xe450d38c: 0000000000000000000000007fa9385be102ac3eac297483dd6233d62b3e14960000000000000000000000000000000000000000000000000000000003b44c8c000000000000000000000000000000000000000000000000000000008ce3d377] testExploit() (block: 117395511) (gas: 16205255)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/optimism@0xae7b6514af26bcb2332fea53b8dd57bc13a7838e",
+   "address": "0xae7b6514af26bcb2332fea53b8dd57bc13a7838e",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "borrow",
+    "redeem"
+   ],
+   "poc_trace_note": "logs/20240314_MO.log L127,202: labeled borrow() executes on 0xae7b6514af26bcb2332fea53b8dd57bc13a7838e; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

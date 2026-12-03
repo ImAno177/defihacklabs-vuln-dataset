@@ -1,0 +1,33 @@
+{
+ "incident": "20260831_FloatProtocol",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 25874401) (gas: 1129762)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x85cbed523459b7f6f81c11e710df969703a8a70c",
+   "address": "0x85cbed523459b7f6f81c11e710df969703a8a70c",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "deposit",
+    "getTotalAmounts",
+    "totalSupply",
+    "token0",
+    "token1"
+   ],
+   "poc_trace_note": "logs/20260831_FloatProtocol.log L181: labeled deposit() executes on 0x85cbed523459b7f6f81c11e710df969703a8a70c; PoC status fail."
+  },
+  {
+   "sample_id": "defihacklabs/ethereum@0xc86b1e7fa86834cac1468937cdd53ba3ccbc1153",
+   "address": "0xc86b1e7fa86834cac1468937cdd53ba3ccbc1153",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 25874401) (gas: 1129762)); 0xc86b1e7fa86834cac1468937cdd53ba3ccbc1153 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

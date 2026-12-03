@@ -1,0 +1,22 @@
+{
+ "incident": "20260912_SpiralHookV2",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 25974145) (gas: 59094644)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x1725577dc9b1ee2d95db49c2193226471594aacc",
+   "address": "0x1725577dc9b1ee2d95db49c2193226471594aacc",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "lastSwapBlockOf"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 25974145) (gas: 59094644)); partial trace shows only lastSwapBlockOf on 0x1725577dc9b1ee2d95db49c2193226471594aacc, none reaching borrow, noSameBlockSwap."
+  }
+ ],
+ "notes": ""
+}

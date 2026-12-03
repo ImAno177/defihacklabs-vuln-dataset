@@ -1,0 +1,27 @@
+{
+ "incident": "20221118_Polynomial",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get block number: 39343642; latest block number: 160358333] setUp() (gas: 0) [FAIL: vm.createSelectFork: failed to get block number: 39343642; latest block number: 160358333] setUp() (gas: 0)### 20221118_Polynomial src/test/2022-11/Polynomial_exp.sol start 2026-12-03T16:30:40+00:00",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/optimism@0xb162f01c5bda7a68292410aaa059e7ce28d77c82",
+   "address": "0xb162f01c5bda7a68292410aaa059e7ce28d77c82",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get block number: 39343642; latest block number: 160358333] setUp() (gas: 0) [FAIL: vm.createSelectFork: faile); 0xb162f01c5bda7a68292410aaa059e7ce28d77c82 has no executed functions in the partial trace."
+  },
+  {
+   "sample_id": "defihacklabs/optimism@0xdeeb242e045e5827edf526399bd13e7ffeba4281",
+   "address": "0xdeeb242e045e5827edf526399bd13e7ffeba4281",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get block number: 39343642; latest block number: 160358333] setUp() (gas: 0) [FAIL: vm.createSelectFork: faile); 0xdeeb242e045e5827edf526399bd13e7ffeba4281 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+ "incident": "20261028_ZkLinkNova",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 26294187) (gas: 59367380)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002",
+   "address": "0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "primaryChainGateway",
+    "claimMessage"
+   ],
+   "poc_trace_note": "logs/20261028_ZkLinkNova.log L119,120: labeled claimMessage() executes on 0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002 via delegatecall to impl; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

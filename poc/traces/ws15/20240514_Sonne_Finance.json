@@ -1,0 +1,29 @@
+{
+ "incident": "20240514_Sonne_Finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/optimism@0xe3b81318b1b6776f0877c3770afddff97b9f5fe5",
+   "address": "0xe3b81318b1b6776f0877c3770afddff97b9f5fe5",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "_setReserveFactor",
+    "_setInterestRateModel",
+    "mint",
+    "redeemUnderlying",
+    "isCToken",
+    "symbol",
+    "balanceOf",
+    "getAccountSnapshot"
+   ],
+   "poc_trace_note": "logs/20240514_Sonne_Finance.log L163: mint() executes on 0xe3b81318b1b6776f0877c3770afddff97b9f5fe5; in the labeled source it calls mintFresh (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

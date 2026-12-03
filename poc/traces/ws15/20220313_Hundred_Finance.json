@@ -1,0 +1,29 @@
+{
+ "incident": "20220313_Hundred_Finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 21120319) (gas: 34206)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/gnosis@0x090a00a2de0ea83def700b5e216f87a5d4f394fe",
+   "address": "0x090a00a2de0ea83def700b5e216f87a5d4f394fe",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 21120319) (gas: 34206)); 0x090a00a2de0ea83def700b5e216f87a5d4f394fe has no executed functions in the partial trace."
+  },
+  {
+   "sample_id": "defihacklabs/gnosis@0x243e33aa7f6787154a8e59d3c27a66db3f8818ee",
+   "address": "0x243e33aa7f6787154a8e59d3c27a66db3f8818ee",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "mint"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 21120319) (gas: 34206)); partial trace shows only mint on 0x243e33aa7f6787154a8e59d3c27a66db3f8818ee, none reaching borrowFresh."
+  }
+ ],
+ "notes": ""
+}

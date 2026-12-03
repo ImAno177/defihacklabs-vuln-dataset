@@ -1,0 +1,26 @@
+{
+ "incident": "20250101_LAURAToken",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x05641e33fd15baf819729df55500b07b82eb8e89",
+   "address": "0x05641e33fd15baf819729df55500b07b82eb8e89",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "approve",
+    "balanceOf",
+    "transfer",
+    "transferFrom",
+    "removeLiquidityWhenKIncreases"
+   ],
+   "poc_trace_note": "logs/20250101_LAURAToken.log L168,169: labeled removeLiquidityWhenKIncreases() executes on 0x05641e33fd15baf819729df55500b07b82eb8e89 via delegatecall to impl."
+  }
+ ],
+ "notes": ""
+}

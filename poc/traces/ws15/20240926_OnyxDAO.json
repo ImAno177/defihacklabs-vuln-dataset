@@ -1,0 +1,20 @@
+{
+ "incident": "20240926_OnyxDAO",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testPoC() (block: 20834657) (gas: 2189609)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xf10bc5be84640236c71173d1809038af4ee19002",
+   "address": "0xf10bc5be84640236c71173d1809038af4ee19002",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testPoC() (block: 20834657) (gas: 2189609)); 0xf10bc5be84640236c71173d1809038af4ee19002 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

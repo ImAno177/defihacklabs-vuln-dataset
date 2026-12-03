@@ -1,0 +1,27 @@
+{
+ "incident": "20240923_PestoToken",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xe81c4a73bfddb1ddadf7d64734061be58d4c0b4c",
+   "address": "0xe81c4a73bfddb1ddadf7d64734061be58d4c0b4c",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "transfer",
+    "approve",
+    "transferFrom",
+    "receive",
+    "fallback/receive",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20240923_PestoToken.log L87,125: transfer() executes on 0xe81c4a73bfddb1ddadf7d64734061be58d4c0b4c; in the labeled source it calls _transfer (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

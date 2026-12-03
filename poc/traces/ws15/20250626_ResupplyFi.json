@@ -1,0 +1,26 @@
+{
+ "incident": "20250626_ResupplyFi",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 22785460) (gas: 33993374)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x6e90c85a495d54c6d7e1f3400fef1f6e59f86bd6",
+   "address": "0x6e90c85a495d54c6d7e1f3400fef1f6e59f86bd6",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "addCollateralVault",
+    "borrow",
+    "convexPid",
+    "convexBooster",
+    "name"
+   ],
+   "poc_trace_note": "logs/20250626_ResupplyFi.log L313: labeled borrow() executes on 0x6e90c85a495d54c6d7e1f3400fef1f6e59f86bd6; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

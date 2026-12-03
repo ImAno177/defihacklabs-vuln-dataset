@@ -1,0 +1,23 @@
+{
+ "incident": "20250623_GradientMakerPool",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x37ea5f691bce8459c66ffceeb9cf34ffa32fdadc",
+   "address": "0x37ea5f691bce8459c66ffceeb9cf34ffa32fdadc",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "provideLiquidity",
+    "withdrawLiquidity"
+   ],
+   "poc_trace_note": "logs/20250623_GradientMakerPool.log L120: labeled provideLiquidity() executes on 0x37ea5f691bce8459c66ffceeb9cf34ffa32fdadc."
+  }
+ ],
+ "notes": ""
+}

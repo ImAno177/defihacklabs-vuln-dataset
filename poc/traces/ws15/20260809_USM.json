@@ -1,0 +1,23 @@
+{
+ "incident": "20260809_USM",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x2a7fff44c19f39468064ab5e5c304de01d591675",
+   "address": "0x2a7fff44c19f39468064ab5e5c304de01d591675",
+   "poc_trace_check": "confirmed_rootcause_via_entry",
+   "trace_entry_functions": [
+    "fund",
+    "defund"
+   ],
+   "poc_trace_note": "logs/20260809_USM.log L118,147: defund() executes on 0x2a7fff44c19f39468064ab5e5c304de01d591675; in the labeled source it calls ethFromDefund (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

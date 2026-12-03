@@ -1,0 +1,25 @@
+{
+ "incident": "20261025_Yapeswap",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x5d35809b5558fbd8efa18ae1b202db1973b95ddb",
+   "address": "0x5d35809b5558fbd8efa18ae1b202db1973b95ddb",
+   "poc_trace_check": "confirmed_rootcause_via_entry",
+   "trace_entry_functions": [
+    "proposeTx",
+    "manualVote",
+    "schedule",
+    "execute"
+   ],
+   "poc_trace_note": "logs/20261025_Yapeswap.log L207,208: manualVote() executes on 0x5d35809b5558fbd8efa18ae1b202db1973b95ddb; in the labeled source it calls getVotingStatus (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

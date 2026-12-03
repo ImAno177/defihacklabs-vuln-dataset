@@ -1,0 +1,20 @@
+{
+ "incident": "20260405_PerpPair",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 30067820) (gas: 1024263613)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/linea@0xb68396dd4230253d27589e2004ac37389836ae17",
+   "address": "0xb68396dd4230253d27589e2004ac37389836ae17",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 30067820) (gas: 1024263613)); 0xb68396dd4230253d27589e2004ac37389836ae17 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

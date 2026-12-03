@@ -1,0 +1,23 @@
+{
+ "incident": "20250725_WhereIsMyDragonTreasure",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x32c87193c2cc9961f2283fca3ca11a483d8e426b",
+   "address": "0x32c87193c2cc9961f2283fca3ca11a483d8e426b",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "onERC1155Received",
+    "data"
+   ],
+   "poc_trace_note": "logs/20250725_WhereIsMyDragonTreasure.log L2590: onERC1155Received() executes on 0x32c87193c2cc9961f2283fca3ca11a483d8e426b; in the labeled source it calls _checkBurnAndTransfer (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

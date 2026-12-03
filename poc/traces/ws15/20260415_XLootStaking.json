@@ -1,0 +1,20 @@
+{
+ "incident": "20260415_XLootStaking",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x9d87ff196646a99bddb16876066aa863900118b4",
+   "address": "0x9d87ff196646a99bddb16876066aa863900118b4",
+   "poc_trace_check": "not_in_trace",
+   "trace_entry_functions": [],
+   "poc_trace_note": "0x9d87ff196646a99bddb16876066aa863900118b4 never appears in logs/20260415_XLootStaking.log; attacker direct calls: none."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,22 @@
+{
+ "incident": "20241120_MainnetSettler",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710",
+   "address": "0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "execute"
+   ],
+   "poc_trace_note": "logs/20241120_MainnetSettler.log L81: execute() executes on 0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710; in the labeled source it calls basicSellToPool (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

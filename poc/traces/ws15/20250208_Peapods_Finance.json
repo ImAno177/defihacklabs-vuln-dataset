@@ -1,0 +1,29 @@
+{
+ "incident": "20250208_Peapods_Finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x7d48d6d775fada207291b37e3eaa68cc865bf9eb",
+   "address": "0x7d48d6d775fada207291b37e3eaa68cc865bf9eb",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "depositFromPairedLpToken"
+   ],
+   "poc_trace_note": "logs/20250208_Peapods_Finance.log L108: labeled depositFromPairedLpToken() executes on 0x7d48d6d775fada207291b37e3eaa68cc865bf9eb."
+  },
+  {
+   "sample_id": "defihacklabs/ethereum@0xdbb20a979a92cccce15229e41c9b082d5b5d7e31",
+   "address": "0xdbb20a979a92cccce15229e41c9b082d5b5d7e31",
+   "poc_trace_check": "not_in_trace",
+   "trace_entry_functions": [],
+   "poc_trace_note": "0xdbb20a979a92cccce15229e41c9b082d5b5d7e31 never appears in logs/20250208_Peapods_Finance.log; attacker direct calls: 0xe592427a0aece92de3edee1f18e0157c05861564::exactInputSingle((address,address,uint24,address,uint256,uint256,uint256,uint160)); 0x88e08adb69f2618adf1a3ff6cc43c671612d1ca4::transfer(address,uint256); 0x80e9c48ec41af7a0ed6cf4f3ac979f3538021608::swap(uint256,uint256,address,bytes); 0x88e08adb69f2618adf1a3ff6cc43c671612d1ca4::approve(address,uint256)."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,25 @@
+{
+ "incident": "20230523_LFI_Token",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 43025776) (gas: 42851196)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/polygon@0xfc604b6fd73a1bc60d31be111f798dd0d4137812",
+   "address": "0xfc604b6fd73a1bc60d31be111f798dd0d4137812",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "stake",
+    "balanceOf",
+    "claimRewards",
+    "transfer"
+   ],
+   "poc_trace_note": "logs/20230523_LFI_Token.log L134,135: labeled claimRewards() executes on 0xfc604b6fd73a1bc60d31be111f798dd0d4137812 via delegatecall to impl; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,25 @@
+{
+ "incident": "20260623_RoyalRoyalties",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 89018050) (gas: 91302)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/polygon@0xd5b297c08d890376b6cbdba6023a39ffbdf65c78",
+   "address": "0xd5b297c08d890376b6cbdba6023a39ffbdf65c78",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "getTierTotalSupply",
+    "getIsOwnedTokensBackfillComplete",
+    "safeBatchTransferFrom",
+    "tierBalanceOf"
+   ],
+   "poc_trace_note": "logs/20260623_RoyalRoyalties.log L140: safeBatchTransferFrom() executes on 0xd5b297c08d890376b6cbdba6023a39ffbdf65c78; in the labeled source it calls _beforeTokenTransfer (name-level call graph, not path-checked); PoC status fail."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,31 @@
+{
+ "incident": "20241029_BUBAI",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x88a5705156d73f26e552d591c087b5fa901873d0",
+   "address": "0x88a5705156d73f26e552d591c087b5fa901873d0",
+   "poc_trace_check": "not_in_trace",
+   "trace_entry_functions": [],
+   "poc_trace_note": "0x88a5705156d73f26e552d591c087b5fa901873d0 never appears in logs/20241029_BUBAI.log; attacker direct calls: none."
+  },
+  {
+   "sample_id": "defihacklabs/ethereum@0xb0f34ba1617bb7c2528e570070b8770e544b003e",
+   "address": "0xb0f34ba1617bb7c2528e570070b8770e544b003e",
+   "poc_trace_check": "mismatch_function",
+   "trace_entry_functions": [
+    "approve",
+    "balanceOf",
+    "transferFrom"
+   ],
+   "poc_trace_note": "logs/20241029_BUBAI.log L83,91: on 0xb0f34ba1617bb7c2528e570070b8770e544b003e the trace executes approve, balanceOf, transferFrom; none is or (by name-level call graph) reaches labeled stuckToken."
+  }
+ ],
+ "notes": ""
+}

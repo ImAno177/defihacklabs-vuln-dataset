@@ -1,0 +1,20 @@
+{
+ "incident": "20261008_X7Finance",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get account for 0x000000000000000000000000000000000000dEaD: Max retries exceeded HTTP error 429 with body: {\"id\":22,\"jsonrpc\":\"2.0\",\"error\":{\"message\":\"You reached Public endpoint rate limit, please upgr",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x70000299ee8910ccacd97b1bb560e34f49c9e4f7",
+   "address": "0x70000299ee8910ccacd97b1bb560e34f49c9e4f7",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get account for 0x000000000000000000000000000000000000dEaD: Max retries exceeded HTTP error 429 with body: {\"i); 0x70000299ee8910ccacd97b1bb560e34f49c9e4f7 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+ "incident": "20260909_EtherFiAtomicQueue",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 25952623) (gas: 60278160)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xd45884b592e316eb816199615a95c182f75dea07",
+   "address": "0xd45884b592e316eb816199615a95c182f75dea07",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "updateAtomicRequest",
+    "solve"
+   ],
+   "poc_trace_note": "logs/20260909_EtherFiAtomicQueue.log L87,110: labeled solve() executes on 0xd45884b592e316eb816199615a95c182f75dea07; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

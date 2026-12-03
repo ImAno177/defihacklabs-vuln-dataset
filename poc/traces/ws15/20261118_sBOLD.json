@@ -1,0 +1,23 @@
+{
+ "incident": "20261118_sBOLD",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testControl_DepositRedeemNoProfit() (block: 26441928) (gas: 1056949354)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x50bd66d59911f5e086ec87ae43c811e0d059dd11",
+   "address": "0x50bd66d59911f5e086ec87ae43c811e0d059dd11",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [
+    "deposit",
+    "getSBoldRate"
+   ],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testControl_DepositRedeemNoProfit() (block: 26441928) (gas: 1056949354)); partial trace shows only deposit, getSBoldRate on 0x50bd66d59911f5e086ec87ae43c811e0d059dd11, none reaching _execute, swap."
+  }
+ ],
+ "notes": ""
+}

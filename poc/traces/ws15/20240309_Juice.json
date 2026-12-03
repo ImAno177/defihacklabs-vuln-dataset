@@ -1,0 +1,23 @@
+{
+ "incident": "20240309_Juice",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x8584ddbd1e28bca4bc6fb96bafe39f850301940e",
+   "address": "0x8584ddbd1e28bca4bc6fb96bafe39f850301940e",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "stake",
+    "harvest"
+   ],
+   "poc_trace_note": "logs/20240309_Juice.log L108: labeled stake() executes on 0x8584ddbd1e28bca4bc6fb96bafe39f850301940e."
+  }
+ ],
+ "notes": ""
+}

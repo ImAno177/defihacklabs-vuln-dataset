@@ -1,0 +1,23 @@
+{
+ "incident": "20220801_Reaper_Farm",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get account for 0xb564899Ba911c4F6a25A7aecC4B8808A487Dc8c2: MPP HTTP request to http://172.17.0.1:18545/ failed: HTTP request failed: error sending request: error sending request: operation timed out \u001b[3",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "ac_helayliu/fantom@0xcda5dea176f2df95082f4dadb96255bdb2bc7c7d",
+   "address": "0xcda5dea176f2df95082f4dadb96255bdb2bc7c7d",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "redeem",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20220801_Reaper_Farm.log L99: labeled redeem() executes on 0xcda5dea176f2df95082f4dadb96255bdb2bc7c7d; PoC status fork_error."
+  }
+ ],
+ "notes": ""
+}

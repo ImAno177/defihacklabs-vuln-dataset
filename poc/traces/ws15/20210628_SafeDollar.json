@@ -1,0 +1,23 @@
+{
+ "incident": "20210628_SafeDollar",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 16225172) (gas: 20383965)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/polygon@0x17684f4d5385fac79e75ceafc93f22d90066ed5c",
+   "address": "0x17684f4d5385fac79e75ceafc93f22d90066ed5c",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "deposit",
+    "withdraw"
+   ],
+   "poc_trace_note": "logs/20210628_SafeDollar.log L146,205: labeled deposit() executes on 0x17684f4d5385fac79e75ceafc93f22d90066ed5c; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,32 @@
+{
+ "incident": "20260317_dTRINITY_dLEND",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x6598dad18bda89a0e58a1f427c8cebc0de90f153",
+   "address": "0x6598dad18bda89a0e58a1f427c8cebc0de90f153",
+   "poc_trace_check": "confirmed_internal_fn",
+   "trace_entry_functions": [
+    "deposit",
+    "1913f161",
+    "withdraw",
+    "186dea44",
+    "getReserveNormalizedIncome",
+    "flashLoan",
+    "2e7263ea",
+    "setUserUseReserveAsCollateral",
+    "bf697a26",
+    "borrow",
+    "1e6473f9"
+   ],
+   "poc_trace_note": "logs/20260317_dTRINITY_dLEND.log L213,214: flashLoan() executes on 0x6598dad18bda89a0e58a1f427c8cebc0de90f153; in the labeled source it calls _handleFlashLoanRepayment, cumulateToLiquidityIndex (name-level call graph, not path-checked)."
+  }
+ ],
+ "notes": ""
+}

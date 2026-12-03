@@ -1,0 +1,27 @@
+{
+ "incident": "20250428_tcdp",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 22364243) (gas: 630553)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0xda4c9ee8373fd1095379a3dd457a0c78968aaf03",
+   "address": "0xda4c9ee8373fd1095379a3dd457a0c78968aaf03",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "approve",
+    "transferFrom",
+    "burn",
+    "isCompound",
+    "totalSupply",
+    "balanceOf"
+   ],
+   "poc_trace_note": "logs/20250428_tcdp.log L161,166: labeled transferFrom() executes on 0xda4c9ee8373fd1095379a3dd457a0c78968aaf03; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

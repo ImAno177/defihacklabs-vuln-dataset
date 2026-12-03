@@ -1,0 +1,27 @@
+{
+ "incident": "20240714_Minterest",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: E205] testExpolit() (block: 66416576) (gas: 642247)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/mantle@0x5edbd8808f48ffc9e6d4c0d6845e0a0b4711fd5c",
+   "address": "0x5edbd8808f48ffc9e6d4c0d6845e0a0b4711fd5c",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "approve",
+    "maxFlashLoan",
+    "flashLoan",
+    "lendRUSDY",
+    "getAccountSnapshot",
+    "underlying"
+   ],
+   "poc_trace_note": "logs/20240714_Minterest.log L127,128: labeled flashLoan() executes on 0x5edbd8808f48ffc9e6d4c0d6845e0a0b4711fd5c via delegatecall to impl; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

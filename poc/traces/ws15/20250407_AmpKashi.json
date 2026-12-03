@@ -1,0 +1,24 @@
+{
+ "incident": "20250407_AmpKashi",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "could not instantiate forked environment with provider 172.17.0.1; MPP HTTP request to http://172.17.0.1:18540/ failed: HTTP request failed: error sending request: error sending request: operation timed out] setUp() (gas: 0) [FAIL: vm.creat",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x63d4026cbc902e538618b9aa51a4d05ef48ef5a4",
+   "address": "0x63d4026cbc902e538618b9aa51a4d05ef48ef5a4",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "accrue",
+    "addCollateral",
+    "borrow"
+   ],
+   "poc_trace_note": "logs/20250407_AmpKashi.log arena json: labeled borrow() executes on 0x63d4026cbc902e538618b9aa51a4d05ef48ef5a4; PoC status fork_error."
+  }
+ ],
+ "notes": ""
+}

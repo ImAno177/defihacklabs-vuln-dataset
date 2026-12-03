@@ -1,0 +1,20 @@
+{
+ "incident": "20250913_Kame",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fork_error",
+ "fail_reason": "failed to get block number: 167791782; latest block number: 246765525] setUp() (gas: 0) [FAIL: vm.createSelectFork: failed to get block number: 167791782; latest block number: 246765525] setUp() (gas: 0)### 20250913_Kame src/test/2025-09/Kame_exp.sol start 2026-12-03T16:30:37+00:00",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/sei@0x14bb98581ac1f1a43fd148db7d7d793308dc4d80",
+   "address": "0x14bb98581ac1f1a43fd148db7d7d793308dc4d80",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fork_error (failed to get block number: 167791782; latest block number: 246765525] setUp() (gas: 0) [FAIL: vm.createSelectFork: fail); 0x14bb98581ac1f1a43fd148db7d7d793308dc4d80 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+ "incident": "20240816_OMPx_Contract",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x09a80172ed7335660327cd664876b5df6fe06108",
+   "address": "0x09a80172ed7335660327cd664876b5df6fe06108",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "purchase",
+    "buyBack"
+   ],
+   "poc_trace_note": "logs/20240816_OMPx_Contract.log L112,141: labeled buyBack() executes on 0x09a80172ed7335660327cd664876b5df6fe06108."
+  }
+ ],
+ "notes": ""
+}

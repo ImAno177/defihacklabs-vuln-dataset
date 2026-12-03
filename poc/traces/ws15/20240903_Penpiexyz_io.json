@@ -1,0 +1,39 @@
+{
+ "incident": "20240903_Penpiexyz_io",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testPoC_A() (block: 20671877) (gas: 16552985)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x6e799758cee75dae3d84e09d40dc416ecf713652",
+   "address": "0x6e799758cee75dae3d84e09d40dc416ecf713652",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "registerPool",
+    "createReceipt",
+    "depositMarket",
+    "batchHarvestMarketRewards",
+    "withdrawMarket",
+    "0x1fed6955",
+    "0x323b309a",
+    "0xce7319ae"
+   ],
+   "poc_trace_note": "logs/20240903_Penpiexyz_io.log L304,305: labeled batchHarvestMarketRewards() executes on 0x6e799758cee75dae3d84e09d40dc416ecf713652 via delegatecall to impl; PoC status fail."
+  },
+  {
+   "sample_id": "defihacklabs/ethereum@0xd20c245e1224fc2e8652a283a8f5cae1d83b353a",
+   "address": "0xd20c245e1224fc2e8652a283a8f5cae1d83b353a",
+   "poc_trace_check": "confirmed_partial_trace",
+   "trace_entry_functions": [
+    "registerPenpiePool",
+    "0xbbf92ba3"
+   ],
+   "poc_trace_note": "logs/20240903_Penpiexyz_io.log L122,123: labeled registerPenpiePool() executes on 0xd20c245e1224fc2e8652a283a8f5cae1d83b353a via delegatecall to impl; PoC status fail."
+  }
+ ],
+ "notes": ""
+}

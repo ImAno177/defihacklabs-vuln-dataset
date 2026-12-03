@@ -1,0 +1,20 @@
+{
+ "incident": "20260706_SummerFi",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "fail",
+ "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 25471347) (gas: 57115609)",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x98c49e13bf99d7cad8069faa2a370933ec9ecf17",
+   "address": "0x98c49e13bf99d7cad8069faa2a370933ec9ecf17",
+   "poc_trace_check": "unclear_poc_not_passed",
+   "trace_entry_functions": [],
+   "poc_trace_note": "PoC status fail ([FAIL: EvmError: Revert] testExploit() (block: 25471347) (gas: 57115609)); 0x98c49e13bf99d7cad8069faa2a370933ec9ecf17 has no executed functions in the partial trace."
+  }
+ ],
+ "notes": ""
+}

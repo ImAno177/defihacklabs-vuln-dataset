@@ -1,0 +1,27 @@
+{
+ "incident": "20250716_StrategyLlamaLendConvex",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x75b7db3e11138134fe4744553b5e5e3d6546d289",
+   "address": "0x75b7db3e11138134fe4744553b5e5e3d6546d289",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "deposit",
+    "deployFunds",
+    "redeem",
+    "freeFunds",
+    "availableDepositLimit",
+    "availableWithdrawLimit"
+   ],
+   "poc_trace_note": "logs/20250716_StrategyLlamaLendConvex.log L160: labeled deposit() executes on 0x75b7db3e11138134fe4744553b5e5e3d6546d289."
+  }
+ ],
+ "notes": ""
+}

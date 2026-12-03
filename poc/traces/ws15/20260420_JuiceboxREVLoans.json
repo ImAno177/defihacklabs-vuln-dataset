@@ -1,0 +1,25 @@
+{
+ "incident": "20260420_JuiceboxREVLoans",
+ "agent": "x1",
+ "model": "researchx-executor (rule-based trace review, no external LLM)",
+ "driver": "x1/analyze_x1.py",
+ "poc_status": "pass",
+ "fail_reason": "",
+ "patched": false,
+ "patch_note": "",
+ "samples": [
+  {
+   "sample_id": "defihacklabs/ethereum@0x1880d832aa283d05b8eab68877717e25fbd550bb",
+   "address": "0x1880d832aa283d05b8eab68877717e25fbd550bb",
+   "poc_trace_check": "confirmed",
+   "trace_entry_functions": [
+    "borrowFrom",
+    "receive",
+    "fallback/receive",
+    "totalBorrowedFrom"
+   ],
+   "poc_trace_note": "logs/20260420_JuiceboxREVLoans.log L155,241: labeled borrowFrom() executes on 0x1880d832aa283d05b8eab68877717e25fbd550bb."
+  }
+ ],
+ "notes": ""
+}
