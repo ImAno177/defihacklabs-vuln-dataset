@@ -1,0 +1,132 @@
+### ac_code4rena__2023-07-lens__M8 start 2026-12-03T14:57:47+00:00
+     │                                                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint160' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-lens/M8_FollowNFT/FollowNFT.sol:4317:69
+     │
+4317 │         _followDataByFollowTokenId[followTokenId].followTimestamp = uint48(block.timestamp);
+     │                                                                     ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint48' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-lens/M8_FollowNFT/FollowNFT.sol:4320:81
+     │
+4320 │             _followDataByFollowTokenId[followTokenId].originalFollowTimestamp = uint48(block.timestamp);
+     │                                                                                 ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint48' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-lens/M8_FollowNFT/FollowNFT.sol:4326:40
+     │
+4326 │                 uint48 mintTimestamp = uint48(StorageLib.getTokenData(followTokenId).mintTimestamp);
+     │                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint48' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-lens/M8_FollowNFT/FollowNFT.sol:4436:32
+     │
+4436 │         uint48 mintTimestamp = uint48(StorageLib.getTokenData(followTokenId).mintTimestamp);
+     │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint48' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-lens/M8_FollowNFT/FollowNFT.sol:4438:71
+     │
+4438 │         _followDataByFollowTokenId[followTokenId].followerProfileId = uint160(followerProfileId);
+     │                                                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint160' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-07-lens__M8/LensHandles_poc.t.sol:LensHandles_poc
+[PASS] test_approve_bypassesOwnerTokenGuardianViaOperator() (gas: 338838)
+Traces:
+  [343638] LensHandles_poc::test_approve_bypassesOwnerTokenGuardianViaOperator()
+    ├─ [98303] LensHandles::mintHandle(0x00000000000000000000000000000000000A11cE, "alice")
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x00000000000000000000000000000000000A11cE, tokenId: 70564938991660933374592024341600875602376452319261984317470407481576058979585 [7.056e76])
+    │   ├─ emit HandleMinted(handle: "alice", namespace: "lens", handleId: 70564938991660933374592024341600875602376452319261984317470407481576058979585 [7.056e76], to: 0x00000000000000000000000000000000000A11cE, timestamp: 1)
+    │   └─ ← [Return] 70564938991660933374592024341600875602376452319261984317470407481576058979585 [7.056e76]
+    ├─ [2600] LensHandles::ownerOf(70564938991660933374592024341600875602376452319261984317470407481576058979585 [7.056e76]) [staticcall]
+    │   └─ ← [Return] 0x00000000000000000000000000000000000A11cE
+    ├─ [0] VM::assertEq(0x00000000000000000000000000000000000A11cE, 0x00000000000000000000000000000000000A11cE) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::startPrank(0x00000000000000000000000000000000000A11cE, 0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Return]
+    ├─ [45897] LensHandles::DANGER__disableTokenGuardian()
+    │   ├─ emit TokenGuardianStateChanged(wallet: 0x00000000000000000000000000000000000A11cE, enabled: false, tokenGuardianDisablingTimestamp: 86401 [8.64e4], timestamp: 1)
+    │   └─ ← [Stop]
+    ├─ [0] VM::warp(86402 [8.64e4])
+    │   └─ ← [Return]
+    ├─ [48945] LensHandles::setApprovalForAll(OperatorContract: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], true)
+    │   ├─ emit ApprovalForAll(owner: 0x00000000000000000000000000000000000A11cE, operator: OperatorContract: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], approved: true)
+    │   └─ ← [Stop]
+    ├─ [28651] LensHandles::enableTokenGuardian()
+    │   ├─ emit TokenGuardianStateChanged(wallet: 0x00000000000000000000000000000000000A11cE, enabled: true, tokenGuardianDisablingTimestamp: 0, timestamp: 86402 [8.64e4])
+    │   └─ ← [Stop]
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x00000000000000000000000000000000000A11cE, 0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(GuardianEnabled())
+    │   └─ ← [Return]
+    ├─ [24624] LensHandles::approve(0x0000000000000000000000000000000000000B0b, 70564938991660933374592024341600875602376452319261984317470407481576058979585 [7.056e76])
+    │   └─ ← [Revert] GuardianEnabled()
+    ├─ [55174] OperatorContract::callApprove(LensHandles: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 0x0000000000000000000000000000000000000B0b, 70564938991660933374592024341600875602376452319261984317470407481576058979585 [7.056e76])
+    │   ├─ [29800] LensHandles::approve(0x0000000000000000000000000000000000000B0b, 70564938991660933374592024341600875602376452319261984317470407481576058979585 [7.056e76])
+    │   │   ├─ emit Approval(owner: 0x00000000000000000000000000000000000A11cE, approved: 0x0000000000000000000000000000000000000B0b, tokenId: 70564938991660933374592024341600875602376452319261984317470407481576058979585 [7.056e76])
+    │   │   └─ ← [Stop]
+    │   └─ ← [Stop]
+    ├─ [4787] LensHandles::getApproved(70564938991660933374592024341600875602376452319261984317470407481576058979585 [7.056e76]) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000B0b
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000B0b, 0x0000000000000000000000000000000000000B0b) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.47ms (265.34µs CPU time)
+
+Ran 1 test suite in 8.14ms (1.47ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

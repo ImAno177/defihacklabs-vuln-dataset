@@ -1,0 +1,20 @@
+{
+  "incident": "20230606_UN",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x1afa48b74ba7ac0c3c5a2c8b7e24eb71d440846f",
+      "address": "0x1afa48b74ba7ac0c3c5a2c8b7e24eb71d440846f",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer"
+      ],
+      "poc_trace_note": "logs/20230606_UN.log L110-L119: UN::transfer(Pair, ...) executes internal _transfer and private _swapBurn, evidenced by burn from Pair (L112) and Pair::sync() (L113)."
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "ac_code4rena/2023-08-verwa__H7",
+  "safe_id": "ac_code4rena__2023-08-verwa__H7",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2023-08-verwa__H7/LendingLedger_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "checkpoint_lender",
+    "checkpoint_market"
+  ],
+  "poc_trace_note": "Unauthorized attacker calls LendingLedger.checkpoint_lender and LendingLedger.checkpoint_market, advancing lendingMarketBalancesEpoch and lendingMarketTotalBalanceEpoch from 10*WEEK to 12*WEEK and mutating epoch balance mappings (c4logs/ac_code4rena__2023-08-verwa__H7.log:86,97,109,120)."
+}

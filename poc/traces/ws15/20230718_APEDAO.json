@@ -1,0 +1,23 @@
+{
+  "incident": "20230718_APEDAO",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xb47955b5b7eaf49c815ebc389850eb576c460092",
+      "address": "0xb47955b5b7eaf49c815ebc389850eb576c460092",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "goDead",
+        "transfer",
+        "transferFrom",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20230718_APEDAO.log L6220: APEDAO::goDead() is directly called by the attacker, and APEDAO::transfer(...) (L462, L523, L822) executes _transfer."
+    }
+  ],
+  "notes": ""
+}

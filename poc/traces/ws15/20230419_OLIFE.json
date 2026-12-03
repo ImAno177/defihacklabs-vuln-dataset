@@ -1,0 +1,22 @@
+{
+  "incident": "20230419_OLIFE",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xb5a0ce3acd6ec557d39afdcbc93b07a1e1a9e3fa",
+      "address": "0xb5a0ce3acd6ec557d39afdcbc93b07a1e1a9e3fa",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "deliver",
+        "transfer",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20230419_OLIFE.log L225: 0xb5a0Ce3Acd6eC557d39aFDcbC93B07a1e1a9e3fa::deliver(66859267695870000) is called by the attacker."
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,18 @@
+{
+  "incident": "20230630_MyAi",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xdb103fd28ca4b18115f5ce908baaeed7e0f1f101",
+      "address": "0xdb103fd28ca4b18115f5ce908baaeed7e0f1f101",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": ["batchTokenTransfer"],
+      "poc_trace_note": "logs/20230630_MyAi.log L83: MultiSender (0xDb103fd28Ca4B18115F5Ce908baaeed7E0f1f101)::batchTokenTransfer(...) is called by the attacker."
+    }
+  ],
+  "notes": ""
+}

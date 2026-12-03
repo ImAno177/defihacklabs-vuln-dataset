@@ -1,0 +1,21 @@
+{
+  "incident": "20230222_DYNA",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+      "address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "deposit",
+        "redeem"
+      ],
+      "poc_trace_note": "logs/20230222_DYNA.log L111: StakingDYNA (0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9)::deposit(...) and L3539: StakingDYNA::redeem(...) (which calls getInterest internally) are executed by the attacker."
+    }
+  ],
+  "notes": ""
+}

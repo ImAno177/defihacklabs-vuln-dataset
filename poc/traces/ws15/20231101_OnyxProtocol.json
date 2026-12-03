@@ -1,0 +1,33 @@
+{
+  "incident": "20231101_OnyxProtocol",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/ethereum@0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+      "address": "0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "mint(uint256)",
+        "redeem(uint256)",
+        "redeemUnderlying(uint256)",
+        "accrueInterest()",
+        "seize(address,address,uint256)",
+        "getCash()",
+        "totalBorrows()",
+        "totalReserves()",
+        "totalSupply()",
+        "balanceOf(address)",
+        "getAccountSnapshot(address)",
+        "symbol()",
+        "underlying()",
+        "decimals()"
+      ],
+      "poc_trace_note": "logs/20231101_OnyxProtocol.log L253, L379-380: oPEPE (0x5fdbcd61...) executes redeem() and redeemUnderlying() via delegatecall to impl_at_hack 0x9DCb6Bc351AB416f35aeAB1351776E2aD295aBC4."
+    }
+  ],
+  "notes": "PoC passes; both redeem() and redeemUnderlying() are labeled and execute on the proxy/implementation."
+}

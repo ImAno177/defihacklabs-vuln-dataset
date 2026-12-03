@@ -1,0 +1,22 @@
+{
+  "incident": "20230824_GSS",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x37e42b961ae37883bac2fc29207a5f88efa5db66",
+      "address": "0x37e42b961ae37883bac2fc29207a5f88efa5db66",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "transferFrom",
+        "approve"
+      ],
+      "poc_trace_note": "logs/20230824_GSS.log L146 (and L93, L152): attacker calls GSS::transfer(GSS_USDT_POOL, ...) on 0x37e42B961AE37883BAc2fC29207A5F88eFa5db66, which executes internal _transfer and triggers processPair0 -> swapAndDividend0."
+    }
+  ],
+  "notes": ""
+}

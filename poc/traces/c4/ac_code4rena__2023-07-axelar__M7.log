@@ -1,0 +1,132 @@
+### ac_code4rena__2023-07-axelar__M7 start 2026-12-03T14:55:22+00:00
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2023-07-axelar/M7_RemoteAddressValidator/MultisigBase.sol:248:40
+    │
+248 │             if (account == address(0)) revert InvalidSigners();
+    │                                        ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[controlled-delegatecall]: `delegatecall` target is not provably trusted
+    ╭▸ contracts/code4rena/2023-07-axelar/M7_RemoteAddressValidator/RemoteAddressValidator.sol:227:32
+    │
+227 │             (bool success, ) = newImplementation.delegatecall(abi.encodeWithSelector(this.setup.selector, params));
+    │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/controlled-delegatecall
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+    ╭▸ contracts/code4rena/2023-07-axelar/M7_RemoteAddressValidator/RemoteAddressValidator.sol:219:9
+    │
+219 │         address newImplementation,
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/code4rena/2023-07-axelar/M7_RemoteAddressValidator/RemoteAddressValidator.sol:232:9
+    │
+232 │         emit Upgraded(newImplementation);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2023-07-axelar/M7_RemoteAddressValidator/RemoteAddressValidator.sol:274:18
+    │
+274 │             else revert InvalidAddressString();
+    │                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/code4rena/2023-07-axelar/M7_RemoteAddressValidator/RemoteAddressValidator.sol:276:30
+    │
+276 │             addressNumber |= uint160(uint256(stringByte) << ((41 - i) << 2));
+    │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint160' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2023-07-axelar/M7_RemoteAddressValidator/RemoteAddressValidator.sol:102:36
+    │
+102 │         if (owner() != msg.sender) revert NotOwner();
+    │                                    ━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2023-07-axelar/M7_RemoteAddressValidator/RemoteAddressValidator.sol:441:39
+    │
+441 │         if (bytes(chain).length == 0) revert ZeroStringLength();
+    │                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2023-07-axelar/M7_RemoteAddressValidator/RemoteAddressValidator.sol:442:38
+    │
+442 │         if (bytes(addr).length == 0) revert ZeroStringLength();
+    │                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-07-axelar__M7/RemoteAddressValidator_poc.t.sol:RemoteAddressValidatorPocTest
+[PASS] test_onlySigners_reexecutesSameProposalInSameEpoch() (gas: 389514)
+Traces:
+  [435304] RemoteAddressValidatorPocTest::test_onlySigners_reexecutesSameProposalInSameEpoch()
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000101)
+    │   └─ ← [Return]
+    ├─ [73173] MultisigHarness::executeTransfer(0x0000000000000000000000000000000000000999, 1000000000000000000 [1e18])
+    │   └─ ← [Stop]
+    ├─ [2327] MultisigHarness::executionCount() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000102)
+    │   └─ ← [Return]
+    ├─ [135529] MultisigHarness::executeTransfer(0x0000000000000000000000000000000000000999, 1000000000000000000 [1e18])
+    │   ├─ emit MultisigOperationExecuted(operationHash: 0x74d2ed991d652b563b4f7d603d737bd6167643d422e072caae64229332e390b4)
+    │   ├─ [0] 0x0000000000000000000000000000000000000999::receive{value: 1000000000000000000}()
+    │   │   └─ ← [Stop]
+    │   └─ ← [Stop]
+    ├─ [2327] MultisigHarness::executionCount() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::assertEq(1, 1) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(1000000000000000000 [1e18], 1000000000000000000 [1e18]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000103)
+    │   └─ ← [Return]
+    ├─ [73173] MultisigHarness::executeTransfer(0x0000000000000000000000000000000000000999, 1000000000000000000 [1e18])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000104)
+    │   └─ ← [Return]
+    ├─ [93429] MultisigHarness::executeTransfer(0x0000000000000000000000000000000000000999, 1000000000000000000 [1e18])
+    │   ├─ emit MultisigOperationExecuted(operationHash: 0x74d2ed991d652b563b4f7d603d737bd6167643d422e072caae64229332e390b4)
+    │   ├─ [0] 0x0000000000000000000000000000000000000999::receive{value: 1000000000000000000}()
+    │   │   └─ ← [Stop]
+    │   └─ ← [Stop]
+    ├─ [2327] MultisigHarness::executionCount() [staticcall]
+    │   └─ ← [Return] 2
+    ├─ [0] VM::assertEq(2, 2) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(2000000000000000000 [2e18], 2000000000000000000 [2e18]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 939.41µs (326.18µs CPU time)
+
+Ran 1 test suite in 7.74ms (939.41µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

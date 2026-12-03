@@ -1,0 +1,20 @@
+{
+  "incident": "20230601_Cellframenet",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xb4e47c13db187d54839cd1e08422af57e5348fc1",
+      "address": "0xb4e47c13db187d54839cd1e08422af57e5348fc1",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "migrate"
+      ],
+      "poc_trace_note": "logs/20230601_Cellframenet.log L391 (and repeated at L468, L543, ...): LpMigration::migrate(128505254725663051) is directly called by attacker ContractTest inside the flashloan callback."
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,20 @@
+{
+  "incident": "20230907_HCT",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5",
+      "address": "0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "burn"
+      ],
+      "poc_trace_note": "logs/20230907_HCT.log L117+: attacker directly calls HCT::burn(...) on 0x0FDfcfc398Ccc90124a0a41d920d6e2d0bD8CcF5 (174 times), which invokes internal _burn(msg.sender, _value)."
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,216 @@
+### ac_code4rena__2023-06-stader__M11 start 2026-12-03T14:54:14+00:00
+1136 │ ┏                     abi.encodePacked(
+1137 │ ┃                         "AccessControl: account ",
+1138 │ ┃                         StringsUpgradeable.toHexString(account),
+1139 │ ┃                         " is missing role ",
+1140 │ ┃                         StringsUpgradeable.toHexString(uint256(role), 32)
+1141 │ ┃                     )
+     │ ┗━━━━━━━━━━━━━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/encode-packed-collision
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M11_VaultProxy/StaderConfig.sol:1793:75
+     │
+1793 │           (, bytes memory pubkey, , , address withdrawVaultAddress, , , ) = INodeRegistry(nodeRegistry).validatorRegistry(
+     │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+1794 │ ┃             _validatorId
+1795 │ ┃         );
+     │ ┗━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M11_VaultProxy/StaderConfig.sol:1809:74
+     │
+1809 │           (, , , , address withdrawVaultAddress, uint256 operatorId, , ) = INodeRegistry(nodeRegistry).validatorRegistry(
+     │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+1810 │ ┃             _validatorId
+1811 │ ┃         );
+     │ ┗━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M11_VaultProxy/StaderConfig.sol:1815:38
+     │
+1815 │         (, , , , address operator) = INodeRegistry(nodeRegistry).operatorStructById(operatorId);
+     │                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M11_VaultProxy/StaderConfig.sol:1826:56
+     │
+1826 │         (, , , , address withdrawVaultAddress, , , ) = INodeRegistry(nodeRegistry).validatorRegistry(_validatorId);
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M11_VaultProxy/StaderConfig.sol:1838:46
+     │
+1838 │         (, , , , , uint256 operatorId, , ) = INodeRegistry(nodeRegistry).validatorRegistry(_validatorId);
+     │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M11_VaultProxy/StaderConfig.sol:1839:45
+     │
+1839 │         (, , , , address operatorAddress) = INodeRegistry(nodeRegistry).operatorStructById(operatorId);
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M11_VaultProxy/StaderConfig.sol:1850:45
+     │
+1850 │         (, , , , address operatorAddress) = INodeRegistry(nodeRegistry).operatorStructById(_operatorId);
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M11_VaultProxy/StaderConfig.sol:1888:56
+     │
+1888 │         (, , , , address withdrawVaultAddress, , , ) = INodeRegistry(nodeRegistry).validatorRegistry(validatorId);
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-06-stader__M11/VaultProxy_poc.t.sol:VaultProxyPocTest
+[PASS] test_distributeRewards_emptiesVaultAndCausesSlashing() (gas: 232336)
+Traces:
+  [232336] VaultProxyPocTest::test_distributeRewards_emptiesVaultAndCausesSlashing()
+    ├─ [0] VM::assertEq(5000000000000000000 [5e18], 5000000000000000000 [5e18]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [108226] VaultProxy::fallback()
+    │   ├─ [2442] MockStaderEnv::getValidatorWithdrawalVaultImplementation() [staticcall]
+    │   │   └─ ← [Return] ValidatorWithdrawalVault: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   ├─ [74397] ValidatorWithdrawalVault::distributeRewards() [delegatecall]
+    │   │   ├─ [369] VaultProxy::poolId() [staticcall]
+    │   │   │   └─ ← [Return] 1
+    │   │   ├─ [2383] VaultProxy::id() [staticcall]
+    │   │   │   └─ ← [Return] 1
+    │   │   ├─ [404] VaultProxy::staderConfig() [staticcall]
+    │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   ├─ [361] MockStaderEnv::onlyOperatorRole(0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   │   │   └─ ← [Return] false
+    │   │   ├─ [2350] MockStaderEnv::getRewardsThreshold() [staticcall]
+    │   │   │   └─ ← [Return] 8000000000000000000 [8e18]
+    │   │   ├─ [290] MockStaderEnv::getPoolUtils() [staticcall]
+    │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   ├─ [765] MockStaderEnv::calculateRewardShare(1, 5000000000000000000 [5e18]) [staticcall]
+    │   │   │   └─ ← [Return] 2500000000000000000 [2.5e18], 1250000000000000000 [1.25e18], 1250000000000000000 [1.25e18]
+    │   │   ├─ [291] MockStaderEnv::getStakePoolManager() [staticcall]
+    │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   ├─ [187] MockStaderEnv::receiveWithdrawVaultUserShare{value: 2500000000000000000}()
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [2399] MockStaderEnv::getStaderTreasury() [staticcall]
+    │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000007777
+    │   │   ├─ [0] 0x0000000000000000000000000000000000007777::receive{value: 1250000000000000000}()
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [247] MockStaderEnv::getOperatorRewardsCollector() [staticcall]
+    │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   ├─ [290] MockStaderEnv::getPoolUtils() [staticcall]
+    │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   ├─ [430] MockStaderEnv::getNodeRegistry(1) [staticcall]
+    │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   ├─ [1332] MockStaderEnv::validatorRegistry(1) [staticcall]
+    │   │   │   └─ ← [Return] 0, 0xabcd, 0x, 0x, 0x0000000000000000000000000000000000000000, 1, 0, 0
+    │   │   ├─ [2946] MockStaderEnv::operatorStructById(1) [staticcall]
+    │   │   │   └─ ← [Return] true, false, "op", 0x0000000000000000000000000000000000008888, 0x0000000000000000000000000000000000008888
+    │   │   ├─ [322] MockStaderEnv::depositFor{value: 1250000000000000000}(0x0000000000000000000000000000000000008888)
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ emit DistributedRewards(userShare: 2500000000000000000 [2.5e18], operatorShare: 1250000000000000000 [1.25e18], protocolShare: 1250000000000000000 [1.25e18])
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [104253] MockStaderEnv::settle(VaultProxy: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a])
+    │   ├─ [79634] VaultProxy::fallback()
+    │   │   ├─ [2442] MockStaderEnv::getValidatorWithdrawalVaultImplementation() [staticcall]
+    │   │   │   └─ ← [Return] ValidatorWithdrawalVault: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    │   │   ├─ [69359] ValidatorWithdrawalVault::settleFunds() [delegatecall]
+    │   │   │   ├─ [369] VaultProxy::poolId() [staticcall]
+    │   │   │   │   └─ ← [Return] 1
+    │   │   │   ├─ [2383] VaultProxy::id() [staticcall]
+    │   │   │   │   └─ ← [Return] 1
+    │   │   │   ├─ [404] VaultProxy::staderConfig() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [290] MockStaderEnv::getPoolUtils() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [430] MockStaderEnv::getNodeRegistry(1) [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [369] VaultProxy::poolId() [staticcall]
+    │   │   │   │   └─ ← [Return] 1
+    │   │   │   ├─ [404] VaultProxy::staderConfig() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [302] MockStaderEnv::getStakedEthPerNode() [staticcall]
+    │   │   │   │   └─ ← [Return] 32000000000000000000 [3.2e19]
+    │   │   │   ├─ [290] MockStaderEnv::getPoolUtils() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [409] MockStaderEnv::getCollateralETH(1) [staticcall]
+    │   │   │   │   └─ ← [Return] 4000000000000000000 [4e18]
+    │   │   │   ├─ [290] MockStaderEnv::getPoolUtils() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [430] MockStaderEnv::getNodeRegistry(1) [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [1332] MockStaderEnv::validatorRegistry(1) [staticcall]
+    │   │   │   │   └─ ← [Return] 0, 0xabcd, 0x, 0x, 0x0000000000000000000000000000000000000000, 1, 0, 0
+    │   │   │   ├─ [291] MockStaderEnv::getPenaltyContract() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [508] MockStaderEnv::updateTotalPenaltyAmount([0xabcd])
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   ├─ [291] MockStaderEnv::getPenaltyContract() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [2614] MockStaderEnv::totalPenaltyAmount(0xabcd) [staticcall]
+    │   │   │   │   └─ ← [Return] 1000000000000000000 [1e18]
+    │   │   │   ├─ [312] MockStaderEnv::getSDCollateral() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [22544] MockStaderEnv::slashValidatorSD(1, 1)
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   ├─ [291] MockStaderEnv::getPenaltyContract() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [371] MockStaderEnv::markValidatorSettled(1, 1)
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   ├─ [291] MockStaderEnv::getStakePoolManager() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [187] MockStaderEnv::receiveWithdrawVaultUserShare()
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   ├─ [2399] MockStaderEnv::getStaderTreasury() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000007777
+    │   │   │   ├─ [0] 0x0000000000000000000000000000000000007777::fallback()
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   ├─ [247] MockStaderEnv::getOperatorRewardsCollector() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [290] MockStaderEnv::getPoolUtils() [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [430] MockStaderEnv::getNodeRegistry(1) [staticcall]
+    │   │   │   │   └─ ← [Return] MockStaderEnv: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   │   │   ├─ [1332] MockStaderEnv::validatorRegistry(1) [staticcall]
+    │   │   │   │   └─ ← [Return] 0, 0xabcd, 0x, 0x, 0x0000000000000000000000000000000000000000, 1, 0, 0
+    │   │   │   ├─ [2946] MockStaderEnv::operatorStructById(1) [staticcall]
+    │   │   │   │   └─ ← [Return] true, false, "op", 0x0000000000000000000000000000000000008888, 0x0000000000000000000000000000000000008888
+    │   │   │   ├─ [322] MockStaderEnv::depositFor(0x0000000000000000000000000000000000008888)
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   ├─ emit SettledFunds(userShare: 0, operatorShare: 0, protocolShare: 0)
+    │   │   │   └─ ← [Stop]
+    │   │   └─ ← [Return]
+    │   └─ ← [Stop]
+    ├─ [2346] MockStaderEnv::slashed() [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 912.43µs (277.54µs CPU time)
+
+Ran 1 test suite in 8.69ms (912.43µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

@@ -1,0 +1,22 @@
+{
+  "incident": "20230529_FAPEN",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xf3f1abae8bfeca054b330c379794a7bf84988228",
+      "address": "0xf3f1abae8bfeca054b330c379794a7bf84988228",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "unstake",
+        "approve",
+        "transferFrom"
+      ],
+      "poc_trace_note": "logs/20230529_FAPEN.log L79: FAPEN::unstake(9521992386510669) is directly called by attacker ContractTest."
+    }
+  ],
+  "notes": ""
+}

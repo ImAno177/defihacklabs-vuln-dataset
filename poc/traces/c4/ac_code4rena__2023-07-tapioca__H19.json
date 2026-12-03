@@ -1,0 +1,14 @@
+{
+  "sample_id": "ac_code4rena/2023-07-tapioca__H19",
+  "safe_id": "ac_code4rena__2023-07-tapioca__H19",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2023-07-tapioca__H19/TwTAP_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "participate"
+  ],
+  "poc_trace_note": "With block.chainid set to 42161 while HOST_CHAIN_ID is 1, attacker calls TwTAP.participate and mints tokenId 1 (c4logs/ac_code4rena__2023-07-tapioca__H19.log:86,105-120)."
+}

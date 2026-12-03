@@ -1,0 +1,165 @@
+### ac_code4rena__2023-07-pooltogether__H4 start 2026-12-03T14:59:11+00:00
+      │
+10733 │     uint _prizeTokenLiquidity
+      │     ━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2023-07-pooltogether/H4_Vault.sol:10742:5
+      │
+10742 │ ┏     uint reclaimed = _getTierLiquidityToReclaim(
+10743 │ ┃       _numberOfTiers,
+10744 │ ┃       _nextNumberOfTiers,
+10745 │ ┃       _currentPrizeTokenPerShare
+10746 │ ┃     );
+      │ ┗━━━━━┛
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2023-07-pooltogether/H4_Vault.sol:10747:5
+      │
+10747 │     uint computedLiquidity = fromUD60x18_0(deltaPrizeTokensPerShare.mul_1(toUD60x18(totalShares)));
+      │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2023-07-pooltogether/H4_Vault.sol:10748:5
+      │
+10748 │     uint remainder = (_prizeTokenLiquidity - computedLiquidity);
+      │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2023-07-pooltogether/H4_Vault.sol:12828:5
+      │
+12828 │     uint totalPrizes;
+      │     ━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2023-07-pooltogether/H4_Vault.sol:12830:10
+      │
+12830 │     for (uint w = 0; w < _winners.length; w++) {
+      │          ━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2023-07-pooltogether/H4_Vault.sol:12831:7
+      │
+12831 │       uint prizeIndicesLength = _prizeIndices[w].length;
+      │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2023-07-pooltogether/H4_Vault.sol:12832:12
+      │
+12832 │       for (uint p = 0; p < prizeIndicesLength; p++) {
+      │            ━━━━━━━━━━
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+      ╭▸ contracts/code4rena/2023-07-pooltogether/H4_Vault.sol:13270:5
+      │
+13270 │ ┏     uint prizeTotal = _prizePool.claimPrize(
+13271 │ ┃       _winner,
+13272 │ ┃       _tier,
+13273 │ ┃       _prizeIndex,
+      ‡ ┃
+13276 │ ┃       _feeRecipient
+13277 │ ┃     );
+      │ ┗━━━━━┛
+      │
+      ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-07-pooltogether__H4/Vault_poc.t.sol:Vault_poc
+[PASS] test_mintYieldFee_anyoneCanMintToArbitraryRecipient() (gas: 354472)
+Traces:
+  [359272] Vault_poc::test_mintYieldFee_anyoneCanMintToArbitraryRecipient()
+    ├─ [44125] MockYieldVault::setMaxWithdraw(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598], 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000001100)
+    │   └─ ← [Return]
+    ├─ [152869] Vault::liquidate(Vault_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], MockERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 1000000000000000000 [1e18], Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598], 90000000000000000000 [9e19])
+    │   ├─ [2544] MockTwabController::totalSupply(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [2569] MockYieldVault::maxWithdraw(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 100000000000000000000 [1e20]
+    │   ├─ [2302] MockPrizePool::prizeToken() [staticcall]
+    │   │   └─ ← [Return] MockERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    │   ├─ [2559] MockERC20::balanceOf(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [569] MockYieldVault::maxWithdraw(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 100000000000000000000 [1e20]
+    │   ├─ [544] MockTwabController::totalSupply(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [544] MockTwabController::totalSupply(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [569] MockYieldVault::maxWithdraw(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 100000000000000000000 [1e20]
+    │   ├─ [338] MockPrizePool::contributePrizeTokens(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598], 1000000000000000000 [1e18])
+    │   │   └─ ← [Return] 1000000000000000000 [1e18]
+    │   ├─ [559] MockERC20::balanceOf(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [43016] MockTwabController::mint(Vault_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 90000000000000000000 [9e19])
+    │   │   └─ ← [Stop]
+    │   ├─ [544] MockTwabController::totalSupply(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 90000000000000000000 [9e19]
+    │   ├─ [569] MockYieldVault::maxWithdraw(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 100000000000000000000 [1e20]
+    │   ├─ emit RecordedExchangeRate(exchangeRate: 1000000000000000000 [1e18])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: Vault_poc: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 90000000000000000000 [9e19])
+    │   └─ ← [Return] true
+    ├─ [2372] Vault::yieldFeeTotalSupply() [staticcall]
+    │   └─ ← [Return] 10000000000000000000 [1e19]
+    ├─ [6197] Vault::balanceOf(0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   ├─ [2765] MockTwabController::balanceOf(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598], 0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [6197] Vault::balanceOf(0x0000000000000000000000000000000000000FEE) [staticcall]
+    │   ├─ [2765] MockTwabController::balanceOf(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598], 0x0000000000000000000000000000000000000FEE) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [77716] Vault::mintYieldFee(10000000000000000000 [1e19], 0x0000000000000000000000000000000000000Bad)
+    │   ├─ [2544] MockTwabController::totalSupply(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 90000000000000000000 [9e19]
+    │   ├─ [2569] MockYieldVault::maxWithdraw(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 100000000000000000000 [1e20]
+    │   ├─ [25916] MockTwabController::mint(0x0000000000000000000000000000000000000Bad, 10000000000000000000 [1e19])
+    │   │   └─ ← [Stop]
+    │   ├─ [544] MockTwabController::totalSupply(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 100000000000000000000 [1e20]
+    │   ├─ [569] MockYieldVault::maxWithdraw(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   │   └─ ← [Return] 100000000000000000000 [1e20]
+    │   ├─ emit RecordedExchangeRate(exchangeRate: 1000000000000000000 [1e18])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x0000000000000000000000000000000000000Bad, amount: 10000000000000000000 [1e19])
+    │   ├─ emit MintYieldFee(caller: 0x0000000000000000000000000000000000000Bad, recipient: 0x0000000000000000000000000000000000000Bad, shares: 10000000000000000000 [1e19])
+    │   └─ ← [Stop]
+    ├─ [6197] Vault::balanceOf(0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   ├─ [2765] MockTwabController::balanceOf(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598], 0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   │   └─ ← [Return] 10000000000000000000 [1e19]
+    │   └─ ← [Return] 10000000000000000000 [1e19]
+    ├─ [6197] Vault::balanceOf(0x0000000000000000000000000000000000000FEE) [staticcall]
+    │   ├─ [2765] MockTwabController::balanceOf(Vault: [0xa0Cb889707d426A7A386870A03bc70d1b0697598], 0x0000000000000000000000000000000000000FEE) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [2372] Vault::yieldFeeTotalSupply() [staticcall]
+    │   └─ ← [Return] 0
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.50ms (364.22µs CPU time)
+
+Ran 1 test suite in 9.50ms (1.50ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

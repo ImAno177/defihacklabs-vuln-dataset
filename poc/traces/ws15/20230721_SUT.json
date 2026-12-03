@@ -1,0 +1,21 @@
+{
+  "incident": "20230721_SUT",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xf075c5c7ba59208c0b9c41afccd1f60da9ec9c37",
+      "address": "0xf075c5c7ba59208c0b9c41afccd1f60da9ec9c37",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "buyTokens",
+        "tokenPrice"
+      ],
+      "poc_trace_note": "logs/20230721_SUT.log L95: SUTTokenSale::buyTokens{value: 6855184233076263744}(32663166885742087138) is directly called by the attacker, transferring 32.66e18 SUT tokens (L101)."
+    }
+  ],
+  "notes": ""
+}

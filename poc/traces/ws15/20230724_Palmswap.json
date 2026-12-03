@@ -1,0 +1,21 @@
+{
+  "incident": "20230724_Palmswap",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x806f709558cdbba39699fbf323c8fda4e364ac7a",
+      "address": "0x806f709558cdbba39699fbf323c8fda4e364ac7a",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "buyUSDP",
+        "sellUSDP"
+      ],
+      "poc_trace_note": "logs/20230724_Palmswap.log L436 and L804: attacker calls Vault::buyUSDP and Vault::sellUSDP on 0x806f709558CDBBa39699FBf323C8fDA4e364Ac7A, which delegatecall to impl_at_hack 0xEA625E24a40B07F5094B390257f772580E757055 (both also invoke private _validateManager)."
+    }
+  ],
+  "notes": ""
+}

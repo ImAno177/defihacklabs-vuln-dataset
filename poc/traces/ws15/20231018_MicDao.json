@@ -1,0 +1,23 @@
+{
+  "incident": "20231018_MicDao",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xf6876f6ab2637774804b85aecc17b434a2b57168",
+      "address": "0xf6876f6ab2637774804b85aecc17b434a2b57168",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "transferFrom",
+        "approve",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20231018_MicDao.log L132, L163, L195: MicDao::transfer(...) and MicDao::transferFrom(...) execute on 0xf6876f6ab2637774804b85aecc17b434a2b57168, invoking internal _transfer (0xf6876f6ab2637774804b85aecc17b434a2b57168_MicDao.sol L214-221)."
+    }
+  ],
+  "notes": ""
+}

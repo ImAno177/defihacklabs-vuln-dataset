@@ -1,0 +1,21 @@
+{
+  "incident": "20231115_XAI",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x570ce7b89c67200721406525e1848bca6ff5a6f3",
+      "address": "0x570ce7b89c67200721406525e1848bca6ff5a6f3",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "burn(uint256)",
+        "approve(address,uint256)"
+      ],
+      "poc_trace_note": "logs/20231115_XAI.log L122: XAIExploit directly calls XAI::burn(99999999999999999999999995404) on 0x570ce7b89c67200721406525e1848bca6ff5a6f3."
+    }
+  ],
+  "notes": "PoC passes; labeled function burn() is directly called by the attacker."
+}

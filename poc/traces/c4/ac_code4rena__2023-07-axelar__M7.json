@@ -1,0 +1,14 @@
+{
+  "sample_id": "ac_code4rena/2023-07-axelar__M7",
+  "safe_id": "ac_code4rena__2023-07-axelar__M7",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2023-07-axelar__M7/RemoteAddressValidator_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "MultisigBase.onlySigners"
+  ],
+  "poc_trace_note": "After signers s1 and s2 reach threshold 2 and execute a 1 ETH transfer, MultisigBase.onlySigners resets voteCount and hasVoted in the same epoch, allowing s3 and s4 to re-execute the identical proposal a second time (c4logs/ac_code4rena__2023-07-axelar__M7.log:86-125)."
+}

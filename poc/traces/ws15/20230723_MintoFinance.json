@@ -1,0 +1,20 @@
+{
+  "incident": "20230723_MintoFinance",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x0d116ed40831fef8e21ece57c8455ae3b1e4041b",
+      "address": "0x0d116ed40831fef8e21ece57c8455ae3b1e4041b",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "buyTokens"
+      ],
+      "poc_trace_note": "logs/20230723_MintoFinance.log L80-L81: proxy 0xDbF1C56b2aD121Fe705f9b68225378aa6784f3e5::buyTokens(...) is called by the attacker and delegatecalls to sample 0x0D116ed40831FEF8E21EcE57C8455ae3B1e4041B::buyTokens(...)."
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+  "incident": "20231022_OpenLeverage",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887",
+      "address": "0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "initialize",
+        "setImplementation",
+        "a",
+        "admin"
+      ],
+      "poc_trace_note": "logs/20231022_OpenLeverage.log L87-L88: RewardVaultDelegator::initialize(...) is called by the attacker and delegatecalls 0x3D11015d9044cAbBB2504448e37f20d0d56E36F8::initialize(...), taking over admin before calling setImplementation (L98)."
+    }
+  ],
+  "notes": ""
+}

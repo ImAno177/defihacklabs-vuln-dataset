@@ -1,0 +1,24 @@
+{
+  "incident": "20230924_KubSplit",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xc98e183d2e975f0567115cb13af893f0e3c0d0bd",
+      "address": "0xc98e183d2e975f0567115cb13af893f0e3c0d0bd",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "setPair",
+        "transfer",
+        "multiSend",
+        "balanceOf",
+        "decimals"
+      ],
+      "poc_trace_note": "logs/20230924_KubSplit.log L1349: Split::setPair(fakeUSDC: [0xa88D48a4c6D8dD6a166A71CC159A2c588Fa882BB]) is called during the exploit, alongside Split::transfer (L241) and Split::multiSend (L261)."
+    }
+  ],
+  "notes": ""
+}

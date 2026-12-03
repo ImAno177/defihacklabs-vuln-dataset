@@ -1,0 +1,23 @@
+{
+  "incident": "20231008_ZS",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x12b3b6b1055b8ad1ae8f60a0b6c79a9825bcb4bc",
+      "address": "0x12b3b6b1055b8ad1ae8f60a0b6c79a9825bcb4bc",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "destory_pair_amount",
+        "transfer",
+        "balanceOf",
+        "Burnamount"
+      ],
+      "poc_trace_note": "logs/20231008_ZS.log L237: ZS::destory_pair_amount() is called directly by the attacker, and ZS::transfer (L138, L161, L212, L258) executes internal _transfer and isOrLiquidity."
+    }
+  ],
+  "notes": ""
+}

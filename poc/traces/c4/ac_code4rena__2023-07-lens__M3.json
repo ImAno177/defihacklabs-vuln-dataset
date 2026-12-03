@@ -1,0 +1,5 @@
+{"sample_id":"ac_code4rena/2023-07-lens__M3","safe_id":"ac_code4rena__2023-07-lens__M3","agent":"h1","poc_status":"pass","poc_kind":"unit_test",
+ "poc_file":"poc/ac_code4rena__2023-07-lens__M3/FollowNFT_poc.t.sol","source_edits":"",
+ "poc_trace_check":"confirmed",
+ "trace_entry_functions":["FollowNFT::initialize","FollowNFT::follow","FollowNFT::wrap","FollowNFT::approveFollow","FollowNFT::unfollow","FollowNFT::isFollowing","FollowNFT::ownerOf"],
+ "poc_trace_note":"Confirmed that after profile 2 follows via approveFollow on a wrapped token owned by Alice, calling FollowNFT::unfollow(2, bob) reverts with DoesNotHavePermissions() leaving isFollowing(2)==true (c4logs/ac_code4rena__2023-07-lens__M3.log lines 143-156)."}

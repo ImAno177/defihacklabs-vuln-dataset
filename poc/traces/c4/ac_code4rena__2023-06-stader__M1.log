@@ -1,0 +1,120 @@
+### ac_code4rena__2023-06-stader__M1 start 2026-12-03T14:53:08+00:00
+1136 │ ┏                     abi.encodePacked(
+1137 │ ┃                         "AccessControl: account ",
+1138 │ ┃                         StringsUpgradeable.toHexString(account),
+1139 │ ┃                         " is missing role ",
+1140 │ ┃                         StringsUpgradeable.toHexString(uint256(role), 32)
+1141 │ ┃                     )
+     │ ┗━━━━━━━━━━━━━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/encode-packed-collision
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M1_VaultProxy/StaderConfig.sol:1793:75
+     │
+1793 │           (, bytes memory pubkey, , , address withdrawVaultAddress, , , ) = INodeRegistry(nodeRegistry).validatorRegistry(
+     │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+1794 │ ┃             _validatorId
+1795 │ ┃         );
+     │ ┗━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M1_VaultProxy/StaderConfig.sol:1809:74
+     │
+1809 │           (, , , , address withdrawVaultAddress, uint256 operatorId, , ) = INodeRegistry(nodeRegistry).validatorRegistry(
+     │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+1810 │ ┃             _validatorId
+1811 │ ┃         );
+     │ ┗━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M1_VaultProxy/StaderConfig.sol:1815:38
+     │
+1815 │         (, , , , address operator) = INodeRegistry(nodeRegistry).operatorStructById(operatorId);
+     │                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M1_VaultProxy/StaderConfig.sol:1826:56
+     │
+1826 │         (, , , , address withdrawVaultAddress, , , ) = INodeRegistry(nodeRegistry).validatorRegistry(_validatorId);
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M1_VaultProxy/StaderConfig.sol:1838:46
+     │
+1838 │         (, , , , , uint256 operatorId, , ) = INodeRegistry(nodeRegistry).validatorRegistry(_validatorId);
+     │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M1_VaultProxy/StaderConfig.sol:1839:45
+     │
+1839 │         (, , , , address operatorAddress) = INodeRegistry(nodeRegistry).operatorStructById(operatorId);
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M1_VaultProxy/StaderConfig.sol:1850:45
+     │
+1850 │         (, , , , address operatorAddress) = INodeRegistry(nodeRegistry).operatorStructById(_operatorId);
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/code4rena/2023-06-stader/M1_VaultProxy/StaderConfig.sol:1888:56
+     │
+1888 │         (, , , , address withdrawVaultAddress, , , ) = INodeRegistry(nodeRegistry).validatorRegistry(validatorId);
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-06-stader__M1/VaultProxy_poc.t.sol:VaultProxyPocTest
+[PASS] test_updateAdmin_revokesSameAdminRole() (gas: 122991)
+Traces:
+  [127791] VaultProxyPocTest::test_updateAdmin_revokesSameAdminRole()
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000B0b)
+    │   └─ ← [Return]
+    ├─ [36526] MinimalProxy::fallback(0x0000000000000000000000000000000000000B0b)
+    │   ├─ [12618] StaderConfig::updateAdmin(0x0000000000000000000000000000000000000B0b) [delegatecall]
+    │   │   ├─ emit SetAccount(key: 0xdf8b4c520ffe197c5343c6f5aec59570151ef9a492f2c624fd45ddde6135ec42, newAddress: 0x0000000000000000000000000000000000000B0b)
+    │   │   ├─ emit RoleRevoked(role: 0x0000000000000000000000000000000000000000000000000000000000000000, account: 0x0000000000000000000000000000000000000B0b, sender: 0x0000000000000000000000000000000000000B0b)
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return]
+    ├─ [2976] MinimalProxy::fallback() [staticcall]
+    │   ├─ [284] StaderConfig::DEFAULT_ADMIN_ROLE() [delegatecall]
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ [5508] MinimalProxy::fallback(0x0000000000000000000000000000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000B0b) [staticcall]
+    │   ├─ [2810] StaderConfig::hasRole(0x0000000000000000000000000000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000B0b) [delegatecall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000B0b)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [56293] MinimalProxy::fallback(0x000000000000000000000000000000000000cafE)
+    │   ├─ [32345] StaderConfig::updateAdmin(0x000000000000000000000000000000000000cafE) [delegatecall]
+    │   │   └─ ← [Revert] AccessControl: account 0x0000000000000000000000000000000000000b0b is missing role 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   └─ ← [Revert] AccessControl: account 0x0000000000000000000000000000000000000b0b is missing role 0x0000000000000000000000000000000000000000000000000000000000000000
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.08ms (210.36µs CPU time)
+
+Ran 1 test suite in 8.65ms (1.08ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

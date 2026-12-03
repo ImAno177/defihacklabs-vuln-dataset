@@ -1,0 +1,18 @@
+{
+  "incident": "20230711_RodeoFinance",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/arbitrum@0xf3721d8a2c051643e06bf2646762522fa66100da",
+      "address": "0xf3721d8a2c051643e06bf2646762522fa66100da",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": ["latestAnswer", "decimals"],
+      "poc_trace_note": "logs/20230711_RodeoFinance.log L180, L298, L362, L382: 0xf3721d8A2c051643e06BF2646762522FA66100dA::latestAnswer() [staticcall] is executed during the exploit."
+    }
+  ],
+  "notes": ""
+}

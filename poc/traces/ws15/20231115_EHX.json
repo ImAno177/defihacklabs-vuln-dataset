@@ -1,0 +1,21 @@
+{
+  "incident": "20231115_EHX",
+  "agent": "h2",
+  "poc_status": "fail",
+  "fail_reason": "[FAIL: EvmError: Revert] testExploit() (block: 33503911) (gas: 137829956) - OutOfGas / ReentrancySentryOOG in EHX.transfer",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xe1747a23c44f445062078e3c528c9f4c28c50a51",
+      "address": "0xe1747a23c44f445062078e3c528c9f4c28c50a51",
+      "poc_trace_check": "confirmed_partial_trace",
+      "trace_entry_functions": [
+        "transfer(address,uint256)",
+        "balanceOf(address)"
+      ],
+      "poc_trace_note": "logs/20231115_EHX.log L60206-60209: EHX::transfer(EHX_WBNB, ...) executes internal swapETHForTokens(), calling Router::swapExactETHForTokensSupportingFeeOnTransferTokens before running out of gas at L60247-60249."
+    }
+  ],
+  "notes": "PoC fails with OutOfGas/ReentrancySentryOOG after ~137.8M gas, but partial trace confirms EHX::transfer triggers the labeled internal swapETHForTokens()."
+}

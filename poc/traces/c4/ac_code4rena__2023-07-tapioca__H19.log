@@ -1,0 +1,129 @@
+### ac_code4rena__2023-07-tapioca__H19 start 2026-12-03T15:01:36+00:00
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-07-tapioca/H19_TwTAP.sol:5968:84
+     │
+5968 │     function _creditTill(uint16 _srcChainId, address _toAddress, uint _startIndex, uint[] memory _tokenIds) internal returns (uint25…
+     │                                                                                    ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-07-tapioca/H19_TwTAP.sol:5969:9
+     │
+5969 │         uint i = _startIndex;
+     │         ━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-07-tapioca/H19_TwTAP.sol:6000:85
+     │
+6000 │     function _debitFrom(address _from, uint16 _dstChainId, bytes memory _toAddress, uint _tokenId) internal virtual;
+     │                                                                                     ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-07-tapioca/H19_TwTAP.sol:6002:64
+     │
+6002 │     function _creditTo(uint16 _srcChainId, address _toAddress, uint _tokenId) internal virtual;
+     │                                                                ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-07-tapioca/H19_TwTAP.sol:6004:32
+     │
+6004 │     function _toSingletonArray(uint element) internal pure returns (uint[] memory) {
+     │                                ━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-07-tapioca/H19_TwTAP.sol:6004:69
+     │
+6004 │     function _toSingletonArray(uint element) internal pure returns (uint[] memory) {
+     │                                                                     ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-07-tapioca/H19_TwTAP.sol:6005:9
+     │
+6005 │         uint[] memory array = new uint[](1);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-07-tapioca/H19_TwTAP.sol:6021:62
+     │
+6021 │     function _debitFrom(address _from, uint16, bytes memory, uint _tokenId) internal virtual override {
+     │                                                              ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-07-tapioca/H19_TwTAP.sol:6027:52
+     │
+6027 │     function _creditTo(uint16, address _toAddress, uint _tokenId) internal virtual override {
+     │                                                    ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+     ╭▸ contracts/code4rena/2023-07-tapioca/H19_TwTAP.sol:6132:9
+     │
+6132 │         uint _tokenId
+     │         ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-07-tapioca__H19/TwTAP_poc.t.sol:TwTAPPocTest
+[PASS] test_participate_nonHostChainMint() (gas: 477589)
+Traces:
+  [487189] TwTAPPocTest::test_participate_nonHostChainMint()
+    ├─ [284] TwTAP::EPOCH_DURATION() [staticcall]
+    │   └─ ← [Return] 604800 [6.048e5]
+    ├─ [309] TwTAP::HOST_CHAIN_ID() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::assertEq(1, 1) [staticcall]
+    │   └─ ← [Return]
+    ├─ [309] TwTAP::HOST_CHAIN_ID() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [44286] MockTapOFT::mint(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e], 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [0] VM::startPrank(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e])
+    │   └─ ← [Return]
+    ├─ [44278] MockTapOFT::approve(TwTAP: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 100000000000000000000 [1e20])
+    │   └─ ← [Return] true
+    ├─ [344027] TwTAP::participate(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e], 100000000000000000000 [1e20], 604800 [6.048e5])
+    │   ├─ [33740] MockTapOFT::transferFrom(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e], TwTAP: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 100000000000000000000 [1e20])
+    │   │   └─ ← [Return] true
+    │   ├─ emit AMLDivergence(cumulative: 604800 [6.048e5], averageMagnitude: 604800 [6.048e5], totalParticipants: 1)
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e], tokenId: 1)
+    │   ├─ emit Participate(participant: attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e], tapAmount: 100000000000000000000 [1e20], multiplier: 1000000 [1e6])
+    │   └─ ← [Return] 1
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(1, 1) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2362] TwTAP::mintedTWTap() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::assertEq(1, 1) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2625] TwTAP::ownerOf(1) [staticcall]
+    │   └─ ← [Return] attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e]
+    ├─ [0] VM::assertEq(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e], attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.86ms (264.46µs CPU time)
+
+Ran 1 test suite in 8.34ms (1.86ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

@@ -1,0 +1,20 @@
+{
+  "incident": "20230424_Axioma",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x2c25aee99ed08a61e7407a5674bc2d1a72b5d8e3",
+      "address": "0x2c25aee99ed08a61e7407a5674bc2d1a72b5d8e3",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "buyToken"
+      ],
+      "poc_trace_note": "logs/20230424_Axioma.log L85: 0x2C25aEe99ED08A61e7407A5674BC2d1A72B5D8E3::buyToken{value: 32500000000000000000}() is called by the attacker."
+    }
+  ],
+  "notes": ""
+}

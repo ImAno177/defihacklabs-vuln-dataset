@@ -1,0 +1,14 @@
+{
+  "sample_id": "ac_code4rena/2023-07-pooltogether__M6",
+  "safe_id": "ac_code4rena__2023-07-pooltogether__M6",
+  "agent": "h1",
+  "poc_status": "fail",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2023-07-pooltogether__M6/PrizePool_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "mismatch_function",
+  "trace_entry_functions": [
+    "setDrawManager"
+  ],
+  "poc_trace_note": "PrizePool.setDrawManager is protected by if (msg.sender != creator) revert OnlyCreator() (M6_PrizePool.sol:8035-8037); calling setDrawManager as an unauthorized attacker reverted with OnlyCreator() (c4logs/ac_code4rena__2023-07-pooltogether__M6.log:86,108-109)."
+}

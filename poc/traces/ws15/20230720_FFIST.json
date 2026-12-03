@@ -1,0 +1,25 @@
+{
+  "incident": "20230720_FFIST",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x80121da952a74c06adc1d7f85a237089b57af347",
+      "address": "0x80121da952a74c06adc1d7f85a237089b57af347",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "transferFrom",
+        "approve",
+        "balanceOf",
+        "lastAirdropAddress",
+        "decimals"
+      ],
+      "poc_trace_note": "logs/20230720_FFIST.log L168-172: FFIST::transfer(0x06E3..., 0) executes private _airdrop (GoldCoin.sol:290,350-365), emitting self-Transfer(0x7a3A..., 0x7a3A..., 1) and overwriting the pair's FFIST balance to 1 (L186)."
+    }
+  ],
+  "notes": ""
+}

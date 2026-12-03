@@ -1,0 +1,21 @@
+{
+  "incident": "20230513_Bitpaidio",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x9d6d817ea5d4a69ff4c4509bea8f9b2534cec108",
+      "address": "0x9d6d817ea5d4a69ff4c4509bea8f9b2534cec108",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "Lock_Token",
+        "withdraw"
+      ],
+      "poc_trace_note": "logs/20230513_Bitpaidio.log L73, L91, L97: Staking (0x9d6d817ea5d4a69ff4c4509bea8f9b2534cec108)::Lock_Token(1, 0), Lock_Token(1, 219349e18), and withdraw(1) are called directly in the exploit."
+    }
+  ],
+  "notes": ""
+}

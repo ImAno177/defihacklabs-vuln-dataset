@@ -1,0 +1,5 @@
+{"sample_id":"ac_code4rena/2023-07-lens__M8","safe_id":"ac_code4rena__2023-07-lens__M8","agent":"h1","poc_status":"pass","poc_kind":"unit_test",
+ "poc_file":"poc/ac_code4rena__2023-07-lens__M8/LensHandles_poc.t.sol","source_edits":"",
+ "poc_trace_check":"confirmed",
+ "trace_entry_functions":["LensHandles::mintHandle","LensHandles::DANGER__disableTokenGuardian","LensHandles::setApprovalForAll","LensHandles::enableTokenGuardian","LensHandles::approve","LensHandles::getApproved"],
+ "poc_trace_note":"Confirmed that while Alice's Token Guardian is enabled (her own LensHandles::approve reverts with GuardianEnabled()), her approved-for-all operator contract successfully calls LensHandles::approve(bob, tokenId) and sets getApproved(tokenId) == bob (c4logs/ac_code4rena__2023-07-lens__M8.log lines 116-129)."}

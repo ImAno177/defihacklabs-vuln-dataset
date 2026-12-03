@@ -1,0 +1,128 @@
+### ac_code4rena__2023-07-pooltogether__M6 start 2026-12-03T15:01:06+00:00
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-pooltogether/M6_PrizePool.sol:8226:7
+     │
+8226 │       uint152(amount),
+     │       ━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint152' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-pooltogether/M6_PrizePool.sol:8457:12
+     │
+8457 │         : (uint24((_timestamp - _firstDrawOpensAt) / drawPeriodSeconds) + 1);
+     │            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint24' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2023-07-pooltogether/M6_PrizePool.sol:8487:12
+     │
+8487 │     return block.timestamp >= drawClosesAt(drawId + 1);
+     │            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/code4rena/2023-07-pooltogether/M6_PrizePool.sol:8575:5
+     │
+8575 │     balance += (newestObs.available + newestObs.disbursed) - (withdrawalObservation.available + withdrawalObservation.disbursed);
+     │     ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-pooltogether/M6_PrizePool.sol:8592:26
+     │
+8592 │       _totalWithdrawn += uint128(balance);
+     │                          ━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint128' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2023-07-pooltogether/M6_PrizePool.sol:8614:12
+     │
+8614 │     return block.timestamp >= shutdownAt();
+     │            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-pooltogether/M6_PrizePool.sol:8662:29
+     │
+8662 │     uint32 tierPrizeCount = uint32(TierCalculationLib.prizeCount(_tier));
+     │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-07-pooltogether__M6/PrizePool_poc.t.sol:PrizePoolPocTest
+[FAIL: OnlyCreator()] test_setDrawManager_hijack() (gas: 32364)
+Traces:
+  [5647245] PrizePoolPocTest::setUp()
+    ├─ [84371] → new MockTwabController@0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f
+    │   └─ ← [Return] 143 bytes of code
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] prizeToken: [0x2480618f5abCb3e8d551Feba8a72fb276b5CE0B6]
+    ├─ [0] VM::label(prizeToken: [0x2480618f5abCb3e8d551Feba8a72fb276b5CE0B6], "prizeToken")
+    │   └─ ← [Return]
+    ├─ [5517591] VM::deployCode("contracts/code4rena/2023-07-pooltogether/M6_PrizePool.sol:PrizePool", 0x0000000000000000000000002480618f5abcb3e8d551feba8a72fb276b5ce0b60000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f0000000000000000000000002190d584e30f4a2396c1487aa784428f2068cbe800000000000000000000000000000000000000000000000006f05b59d3b200000000000000000000000000000000000000000000000000000000000000015180000000000000000000000000000000000000000000000000000000000002a300000000000000000000000000000000000000000000000000000000000000001e000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001e000000000000000000000000000000000000000000000000000000000000000a)
+    │   ├─ [5483629] → new PrizePool@0x2e234DAe75C793f67A35089C9d99245E1C58470b
+    │   │   ├─ [154] MockTwabController::PERIOD_OFFSET() [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [188] MockTwabController::PERIOD_LENGTH() [staticcall]
+    │   │   │   └─ ← [Return] 86400 [8.64e4]
+    │   │   └─ ← [Return] 22584 bytes of code
+    │   └─ ← [Return] PrizePool: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    └─ ← [Stop]
+
+  [32364] PrizePoolPocTest::test_setDrawManager_hijack()
+    ├─ [0] VM::prank(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e])
+    │   └─ ← [Return]
+    ├─ [22080] PrizePool::setDrawManager(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e])
+    │   └─ ← [Revert] OnlyCreator()
+    └─ ← [Revert] OnlyCreator()
+
+Backtrace:
+  at PrizePool.setDrawManager
+  at PrizePoolPocTest.test_setDrawManager_hijack
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 3.12ms (124.15µs CPU time)
+
+Ran 1 test suite in 10.76ms (3.12ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in poc/ac_code4rena__2023-07-pooltogether__M6/PrizePool_poc.t.sol:PrizePoolPocTest
+[FAIL: OnlyCreator()] test_setDrawManager_hijack() (gas: 32364)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+### test_exit=1

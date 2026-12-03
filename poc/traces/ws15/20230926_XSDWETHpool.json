@@ -1,0 +1,22 @@
+{
+  "incident": "20230926_XSDWETHpool",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xfadda925e10d07430f5d7461689fd90d3d81bb48",
+      "address": "0xfadda925e10d07430f5d7461689fd90d3d81bb48",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "swapXSDForETH",
+        "swapETHForBankX",
+        "receive"
+      ],
+      "poc_trace_note": "logs/20230926_XSDWETHpool.log L91: Router::swapXSDForETH(9840000000000000000, 39566238265722260955438) is called during the exploit, followed by Router::swapETHForBankX at L304."
+    }
+  ],
+  "notes": ""
+}

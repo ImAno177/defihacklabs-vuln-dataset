@@ -1,0 +1,20 @@
+{
+  "incident": "20230731_GYMNET",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x6b869795937dd2b6f4e03d5a0ffd07a8ad8c095b",
+      "address": "0x6b869795937dd2b6f4e03d5a0ffd07a8ad8c095b",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "swapExactTokensForTokensSupportingFeeOnTransferTokens"
+      ],
+      "poc_trace_note": "logs/20230731_GYMNET.log L198-L199: attacker calls GymRouter::swapExactTokensForTokensSupportingFeeOnTransferTokens on 0x6b869795937DD2B6F4E03d5A0Ffd07A8AD8c095B, which delegatecalls to impl_at_hack 0x177DD7202eb9AE5154fDf3006F8aE93DcB3b45e9."
+    }
+  ],
+  "notes": ""
+}

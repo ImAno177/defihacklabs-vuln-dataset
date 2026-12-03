@@ -1,0 +1,25 @@
+{
+  "incident": "20230322_BIGFI",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0xd3d4b46db01c006fb165879f343fc13174a1ceeb",
+      "address": "0xd3d4b46db01c006fb165879f343fc13174a1ceeb",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "burn",
+        "approve",
+        "transfer",
+        "transferFrom",
+        "balanceOf",
+        "totalSupply"
+      ],
+      "poc_trace_note": "logs/20230322_BIGFI.log L118: BIGFI (0xd3d4b46db01c006fb165879f343fc13174a1ceeb)::burn(20999908387034241742894360) is called by the attacker."
+    }
+  ],
+  "notes": ""
+}

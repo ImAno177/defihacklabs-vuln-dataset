@@ -1,0 +1,26 @@
+{
+  "incident": "20230712_WGPT",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x1f415255f7e2a8546559a553e962de7bc60d7942",
+      "address": "0x1f415255f7e2a8546559a553e962de7bc60d7942",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "transferFrom",
+        "transfer",
+        "approve",
+        "isSwap",
+        "burnToken",
+        "burnRate",
+        "balanceOf"
+      ],
+      "poc_trace_note": "logs/20230712_WGPT.log L224: WGPT::transferFrom(WGPTTest, WGPT_BUSDT, ...) is called by the attacker (540 times total), triggering Router::removeLiquidity (L229) and Router::swapTokensForExactTokens (L258) inside sellburnToken."
+    }
+  ],
+  "notes": ""
+}

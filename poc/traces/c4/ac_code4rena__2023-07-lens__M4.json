@@ -1,0 +1,5 @@
+{"sample_id":"ac_code4rena/2023-07-lens__M4","safe_id":"ac_code4rena__2023-07-lens__M4","agent":"h1","poc_status":"pass","poc_kind":"unit_test",
+ "poc_file":"poc/ac_code4rena__2023-07-lens__M4/FollowNFT_poc.t.sol","source_edits":"",
+ "poc_trace_check":"confirmed",
+ "trace_entry_functions":["FollowNFT::initialize","FollowNFT::follow","FollowNFT::wrap","FollowNFT::removeFollower","FollowNFT::burn","FollowNFT::isFollowing","FollowNFT::getFollowerCount"],
+ "poc_trace_note":"Confirmed that while LensHub is paused, FollowNFT::burn and FollowNFT::removeFollower both succeed and unfollow the follower, setting isFollowing to false and getFollowerCount to 0 (c4logs/ac_code4rena__2023-07-lens__M4.log lines 119, 174, 193)."}

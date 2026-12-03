@@ -1,0 +1,27 @@
+{
+  "incident": "20230328_SafeMoon_Hack",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x42981d0bfbaf196529376ee702f2a9eb9092fcb5",
+      "address": "0x42981d0bfbaf196529376ee702f2a9eb9092fcb5",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "burn",
+        "transfer",
+        "approve",
+        "receive",
+        "uniswapV2Router",
+        "uniswapV2Pair",
+        "balanceOf",
+        "decimals"
+      ],
+      "poc_trace_note": "logs/20230328_SafeMoon_Hack.log L483-484 & L492-493: 0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5::burn(...) is called by the attacker and delegatecalls to 0xEb11a0a0beF1AC028B8C2d4CD64138DD5938cA7A::burn(...)."
+    }
+  ],
+  "notes": ""
+}

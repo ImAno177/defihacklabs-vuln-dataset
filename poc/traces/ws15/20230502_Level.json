@@ -1,0 +1,22 @@
+{
+  "incident": "20230502_Level",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x977087422c008233615b572fbc3f209ed300063a",
+      "address": "0x977087422c008233615b572fbc3f209ed300063a",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "claimMultiple",
+        "setReferrer",
+        "updatePoint"
+      ],
+      "poc_trace_note": "logs/20230502_Level.log L8199-8200: LevelReferralControllerV2 (0x977087422c008233615b572fbc3f209ed300063a) delegatecalls impl 0x9f00fbd6c095d2c542687ed5afb68d9c3fb2f464::claimMultiple([13, 13, ...], ContractTest)."
+    }
+  ],
+  "notes": ""
+}

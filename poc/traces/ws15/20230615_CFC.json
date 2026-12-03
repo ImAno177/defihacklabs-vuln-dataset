@@ -1,0 +1,22 @@
+{
+  "incident": "20230615_CFC",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xdd9b223aec6ea56567a62f21ff89585ff125632c",
+      "address": "0xdd9b223aec6ea56567a62f21ff89585ff125632c",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "transferFrom",
+        "approve"
+      ],
+      "poc_trace_note": "logs/20230615_CFC.log L217-L262: CFC::transfer(CakeLP, ...) executes private _transfer and private sync(), evidenced by Transfers from CakeLP (L254-L255) and CakeLP::sync() at L256."
+    }
+  ],
+  "notes": ""
+}

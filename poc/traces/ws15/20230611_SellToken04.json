@@ -1,0 +1,21 @@
+{
+  "incident": "20230611_SellToken04",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x84be9475051a08ee5364fba44de7fe83a5ecc4f1",
+      "address": "0x84be9475051a08ee5364fba44de7fe83a5ecc4f1",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "sendMiner",
+        "setBNB"
+      ],
+      "poc_trace_note": "logs/20230611_SellToken04.log L309: 0x84Be9475051a08ee5364fBA44De7FE83a5eCC4f1::sendMiner(SELLC) is directly called by the attacker after setBNB at L73."
+    }
+  ],
+  "notes": ""
+}

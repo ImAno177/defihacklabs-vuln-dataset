@@ -1,0 +1,22 @@
+{
+  "incident": "20230909_BFCToken",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x595eac4a0ce9b7175a99094680fbe55a774b5464",
+      "address": "0x595eac4a0ce9b7175a99094680fbe55a774b5464",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "transferFrom",
+        "approve"
+      ],
+      "poc_trace_note": "logs/20230909_BFCToken.log L154 (and L127, L172): attacker calls BFC::transfer(BFC, ...) on 0x595eac4A0CE9b7175a99094680fbe55A774B5464, which executes internal _transfer and triggers the fee-swap logic."
+    }
+  ],
+  "notes": ""
+}

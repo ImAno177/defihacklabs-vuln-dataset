@@ -1,0 +1,24 @@
+{
+  "incident": "20230325_DBW",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xbf5baea5113e9eb7009a6680747f2c7569dfc2d6",
+      "address": "0xbf5baea5113e9eb7009a6680747f2c7569dfc2d6",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "getStaticIncome",
+        "pledge_lp",
+        "redemption_lp",
+        "transfer",
+        "approve"
+      ],
+      "poc_trace_note": "logs/20230325_DBW.log L212-213: DBW (0xbf5baea5113e9eb7009a6680747f2c7569dfc2d6)::pledge_lp(...) is called by the attacker and delegatecalls to impl_at_hack 0xb9EA86Ca6EE0b2f4030c26aB54b6C5eb62d5C629::pledge_lp(...)."
+    }
+  ],
+  "notes": ""
+}

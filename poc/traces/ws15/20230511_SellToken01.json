@@ -1,0 +1,21 @@
+{
+  "incident": "20230511_SellToken01",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675",
+      "address": "0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "addLiquidity",
+        "sell"
+      ],
+      "poc_trace_note": "logs/20230511_SellToken01.log L198: StakingRewards (0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675)::addLiquidity(ContractTest, SHITCOIN, 1e18) is called by ContractTest; sell() is also called at L302."
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,18 @@
+{
+  "incident": "20230621_BUNN",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xc54aaecf5fa1b6c007d019a9d14dfb4a77cc3039",
+      "address": "0xc54aaecf5fa1b6c007d019a9d14dfb4a77cc3039",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": ["deliver", "transfer", "balanceOf"],
+      "poc_trace_note": "logs/20230621_BUNN.log L89, L115: 0xc54AAecF5fA1b6c007d019a9d14dFb4a77CC3039::deliver(990000000000) is called twice by the attacker contract."
+    }
+  ],
+  "notes": ""
+}

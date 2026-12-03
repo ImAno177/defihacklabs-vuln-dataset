@@ -1,0 +1,159 @@
+### ac_code4rena__2023-07-lens__M3 start 2026-12-03T14:56:55+00:00
+     │                                                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint160' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-lens/M3_FollowNFT/FollowNFT.sol:4317:69
+     │
+4317 │         _followDataByFollowTokenId[followTokenId].followTimestamp = uint48(block.timestamp);
+     │                                                                     ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint48' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-lens/M3_FollowNFT/FollowNFT.sol:4320:81
+     │
+4320 │             _followDataByFollowTokenId[followTokenId].originalFollowTimestamp = uint48(block.timestamp);
+     │                                                                                 ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint48' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-lens/M3_FollowNFT/FollowNFT.sol:4326:40
+     │
+4326 │                 uint48 mintTimestamp = uint48(StorageLib.getTokenData(followTokenId).mintTimestamp);
+     │                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint48' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-lens/M3_FollowNFT/FollowNFT.sol:4436:32
+     │
+4436 │         uint48 mintTimestamp = uint48(StorageLib.getTokenData(followTokenId).mintTimestamp);
+     │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint48' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2023-07-lens/M3_FollowNFT/FollowNFT.sol:4438:71
+     │
+4438 │         _followDataByFollowTokenId[followTokenId].followerProfileId = uint160(followerProfileId);
+     │                                                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint160' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-07-lens__M3/FollowNFT_poc.t.sol:FollowNFT_poc
+[PASS] test_unfollow_revertsForApproveFollowUser() (gas: 411004)
+Traces:
+  [420604] FollowNFT_poc::test_unfollow_revertsForApproveFollowUser()
+    ├─ [0] VM::prank(MockHub: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   └─ ← [Return]
+    ├─ [94116] SimpleProxy::fallback(1, 0x00000000000000000000000000000000000A11cE, 0)
+    │   ├─ [69923] FollowNFT::follow(1, 0x00000000000000000000000000000000000A11cE, 0) [delegatecall]
+    │   │   └─ ← [Return] 1
+    │   └─ ← [Return] 1
+    ├─ [0] VM::assertEq(1, 1) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::startPrank(0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Return]
+    ├─ [101022] SimpleProxy::fallback(1)
+    │   ├─ [77133] FollowNFT::wrap(1) [delegatecall]
+    │   │   ├─ [2499] MockHub::ownerOf(1) [staticcall]
+    │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000A11cE
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x00000000000000000000000000000000000A11cE, tokenId: 1)
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return]
+    ├─ [55821] SimpleProxy::fallback(2, 1)
+    │   ├─ [31789] FollowNFT::approveFollow(2, 1) [delegatecall]
+    │   │   ├─ [2457] MockHub::exists(2) [staticcall]
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit FollowApproval(followerProfileId: 2, followTokenId: 1)
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return]
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(MockHub: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   └─ ← [Return]
+    ├─ [74737] SimpleProxy::fallback(2, 0x0000000000000000000000000000000000000B0b, 1)
+    │   ├─ [50544] FollowNFT::follow(2, 0x0000000000000000000000000000000000000B0b, 1) [delegatecall]
+    │   │   ├─ [2499] MockHub::ownerOf(2) [staticcall]
+    │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000B0b
+    │   │   ├─ emit FollowApproval(followerProfileId: 0, followTokenId: 1)
+    │   │   ├─ [211] MockHub::emitUnfollowedEvent(1, 100)
+    │   │   │   └─ ← [Stop]
+    │   │   └─ ← [Return] 1
+    │   └─ ← [Return] 1
+    ├─ [5191] SimpleProxy::fallback(2) [staticcall]
+    │   ├─ [2503] FollowNFT::isFollowing(2) [delegatecall]
+    │   │   └─ ← [Return] true
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    ├─ [5353] SimpleProxy::fallback(1) [staticcall]
+    │   ├─ [2665] FollowNFT::ownerOf(1) [delegatecall]
+    │   │   └─ ← [Return] 0x00000000000000000000000000000000000A11cE
+    │   └─ ← [Return] 0x00000000000000000000000000000000000A11cE
+    ├─ [0] VM::assertEq(0x00000000000000000000000000000000000A11cE, 0x00000000000000000000000000000000000A11cE) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(MockHub: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(DoesNotHavePermissions())
+    │   └─ ← [Return]
+    ├─ [34674] SimpleProxy::fallback(2, 0x0000000000000000000000000000000000000B0b)
+    │   ├─ [10626] FollowNFT::unfollow(2, 0x0000000000000000000000000000000000000B0b) [delegatecall]
+    │   │   ├─ [2499] MockHub::ownerOf(2) [staticcall]
+    │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000B0b
+    │   │   └─ ← [Revert] DoesNotHavePermissions()
+    │   └─ ← [Revert] DoesNotHavePermissions()
+    ├─ [5191] SimpleProxy::fallback(2) [staticcall]
+    │   ├─ [2503] FollowNFT::isFollowing(2) [delegatecall]
+    │   │   └─ ← [Return] true
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.75ms (412.75µs CPU time)
+
+Ran 1 test suite in 9.52ms (1.75ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

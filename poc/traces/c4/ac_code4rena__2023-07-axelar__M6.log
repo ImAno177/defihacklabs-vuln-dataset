@@ -1,0 +1,104 @@
+### ac_code4rena__2023-07-axelar__M6 start 2026-12-03T14:54:49+00:00
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2023-07-axelar/M6_RemoteAddressValidator/MultisigBase.sol:248:40
+    │
+248 │             if (account == address(0)) revert InvalidSigners();
+    │                                        ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[controlled-delegatecall]: `delegatecall` target is not provably trusted
+    ╭▸ contracts/code4rena/2023-07-axelar/M6_RemoteAddressValidator/RemoteAddressValidator.sol:227:32
+    │
+227 │             (bool success, ) = newImplementation.delegatecall(abi.encodeWithSelector(this.setup.selector, params));
+    │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/controlled-delegatecall
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+    ╭▸ contracts/code4rena/2023-07-axelar/M6_RemoteAddressValidator/RemoteAddressValidator.sol:219:9
+    │
+219 │         address newImplementation,
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/code4rena/2023-07-axelar/M6_RemoteAddressValidator/RemoteAddressValidator.sol:232:9
+    │
+232 │         emit Upgraded(newImplementation);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2023-07-axelar/M6_RemoteAddressValidator/RemoteAddressValidator.sol:274:18
+    │
+274 │             else revert InvalidAddressString();
+    │                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/code4rena/2023-07-axelar/M6_RemoteAddressValidator/RemoteAddressValidator.sol:276:30
+    │
+276 │             addressNumber |= uint160(uint256(stringByte) << ((41 - i) << 2));
+    │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint160' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2023-07-axelar/M6_RemoteAddressValidator/RemoteAddressValidator.sol:102:36
+    │
+102 │         if (owner() != msg.sender) revert NotOwner();
+    │                                    ━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2023-07-axelar/M6_RemoteAddressValidator/RemoteAddressValidator.sol:441:39
+    │
+441 │         if (bytes(chain).length == 0) revert ZeroStringLength();
+    │                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/code4rena/2023-07-axelar/M6_RemoteAddressValidator/RemoteAddressValidator.sol:442:38
+    │
+442 │         if (bytes(addr).length == 0) revert ZeroStringLength();
+    │                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-07-axelar__M6/RemoteAddressValidator_poc.t.sol:RemoteAddressValidatorPocTest
+[PASS] test_validateSender_acceptsUntrustedChainWithITSAddress() (gas: 35895)
+Traces:
+  [35895] RemoteAddressValidatorPocTest::test_validateSender_acceptsUntrustedChainWithITSAddress()
+    ├─ [2983] RemoteAddressValidator::remoteAddressHashes("untrusted-chain") [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [7587] RemoteAddressValidator::validateSender("untrusted-chain", "0x1111111111111111111111111111111111111111") [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 726.32µs (105.68µs CPU time)
+
+Ran 1 test suite in 7.64ms (726.32µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+### test_exit=0

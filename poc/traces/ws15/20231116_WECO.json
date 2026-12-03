@@ -1,0 +1,20 @@
+{
+  "incident": "20231116_WECO",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xd672b766d66662f5c6fd798a999e1193a7945451",
+      "address": "0xd672b766d66662f5c6fd798a999e1193a7945451",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "deposit(uint256,uint256)"
+      ],
+      "poc_trace_note": "logs/20231116_WECO.log L108, L117: WECOExploit directly calls WECOStaking::deposit(...) on 0xd672b766d66662f5c6fd798a999e1193a7945451 (1462 calls total)."
+    }
+  ],
+  "notes": "PoC passes; labeled function deposit() is directly called by the attacker."
+}

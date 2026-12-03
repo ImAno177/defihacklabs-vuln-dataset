@@ -1,0 +1,21 @@
+{
+  "incident": "20230601_DDCoin",
+  "agent": "h2",
+  "poc_status": "fail",
+  "fail_reason": "EvmError: Revert at MarketPlace::items(381)",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8",
+      "address": "0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8",
+      "poc_trace_check": "confirmed_partial_trace",
+      "trace_entry_functions": [
+        "sellItem",
+        "listItem"
+      ],
+      "poc_trace_note": "logs/20230601_DDCoin.log L225, L274, L323: MarketPlace::sellItem(...) executes repeatedly (approving and transferring BUSDT at L226-L230) before the PoC reverts at MarketPlace::items(381) when all listed items are exhausted."
+    }
+  ],
+  "notes": ""
+}

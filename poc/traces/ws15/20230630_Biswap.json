@@ -1,0 +1,18 @@
+{
+  "incident": "20230630_Biswap",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "ac_helayliu/bsc@0x839b0afd0a0528ea184448e890cbaaffd99c1dbf",
+      "address": "0x839b0afd0a0528ea184448e890cbaaffd99c1dbf",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": ["migrate"],
+      "poc_trace_note": "logs/20230630_Biswap.log L107, L201: 0x839b0AFD0a0528ea184448E890cbaAFFD99C1dbf::migrate(...) is called twice by the attacker."
+    }
+  ],
+  "notes": ""
+}

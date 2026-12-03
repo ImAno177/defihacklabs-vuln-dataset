@@ -1,0 +1,23 @@
+{
+  "incident": "20230720_Utopia",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xb1da08c472567eb0ec19639b1822f578d39f3333",
+      "address": "0xb1da08c472567eb0ec19639b1822f578d39f3333",
+      "poc_trace_check": "confirmed_internal_fn",
+      "trace_entry_functions": [
+        "transfer",
+        "approve",
+        "balanceOf",
+        "lastAirdropAddress"
+      ],
+      "poc_trace_note": "logs/20230720_Utopia.log L167-170: Utopia::transfer(0xFF26..., 1) (via Pair::skim) executes private _airdrop (Utopia.sol:300,327-342), emitting self-Transfer(Pair, Pair, 1) and overwriting Pair's balance to 1 before transferring 1 out (leaving 0 at L186)."
+    }
+  ],
+  "notes": ""
+}

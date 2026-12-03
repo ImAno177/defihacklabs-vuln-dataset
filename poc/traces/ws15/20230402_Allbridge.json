@@ -1,0 +1,37 @@
+{
+  "incident": "20230402_Allbridge",
+  "agent": "h3",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0x179aad597399b9ae078acfe2b746c09117799ca0",
+      "address": "0x179aad597399b9ae078acfe2b746c09117799ca0",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "deposit",
+        "swapFromVUsd",
+        "withdraw",
+        "swapToVUsd",
+        "getY"
+      ],
+      "poc_trace_note": "logs/20230402_Allbridge.log L132, L198, L207, L220: 0x179aaD597399B9ae078acFE2B746C09117799ca0::deposit, swapFromVUsd, withdraw, and swapToVUsd are executed by the attacker."
+    },
+    {
+      "sample_id": "defihacklabs/bsc@0xb19cd6ab3890f18b662904fd7a40c003703d2554",
+      "address": "0xb19cd6ab3890f18b662904fd7a40c003703d2554",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "deposit",
+        "swapToVUsd",
+        "swapFromVUsd",
+        "withdraw",
+        "getY"
+      ],
+      "poc_trace_note": "logs/20230402_Allbridge.log L179, L189, L229, L238: 0xB19Cd6AB3890f18B662904fd7a40C003703d2554::deposit, swapToVUsd, swapFromVUsd, and withdraw are executed by the attacker."
+    }
+  ],
+  "notes": ""
+}

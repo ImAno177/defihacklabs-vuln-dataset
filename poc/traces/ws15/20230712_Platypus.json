@@ -1,0 +1,22 @@
+{
+  "incident": "20230712_Platypus",
+  "agent": "h2",
+  "poc_status": "pass",
+  "fail_reason": "",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/avalanche@0x7e1333a39abed9a5664661957b80ba01d2702b1e",
+      "address": "0x7e1333a39abed9a5664661957b80ba01d2702b1e",
+      "poc_trace_check": "confirmed",
+      "trace_entry_functions": [
+        "withdrawFromOtherAsset",
+        "deposit",
+        "swap"
+      ],
+      "poc_trace_note": "logs/20230712_Platypus.log L274-275: PlatypusPool::withdrawFromOtherAsset(...) delegatecalls into implementation 0x7e1333a39aBeD9A5664661957B80ba01D2702B1E::withdrawFromOtherAsset(...), along with deposit (L106) and swap (L500)."
+    }
+  ],
+  "notes": ""
+}

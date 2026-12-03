@@ -1,0 +1,15 @@
+{
+  "sample_id": "ac_code4rena/2023-06-stader__M11",
+  "safe_id": "ac_code4rena__2023-06-stader__M11",
+  "agent": "h1",
+  "poc_status": "pass",
+  "poc_kind": "unit_test",
+  "poc_file": "poc/ac_code4rena__2023-06-stader__M11/VaultProxy_poc.t.sol",
+  "source_edits": "",
+  "poc_trace_check": "confirmed",
+  "trace_entry_functions": [
+    "ValidatorWithdrawalVault.distributeRewards",
+    "ValidatorWithdrawalVault.settleFunds"
+  ],
+  "poc_trace_note": "An unauthorized attacker calls ValidatorWithdrawalVault.distributeRewards via VaultProxy to drain the 5 ETH vault balance, causing subsequent settleFunds to hit operatorShare < penaltyAmount and call slashValidatorSD (c4logs/ac_code4rena__2023-06-stader__M11.log:86-210)."
+}

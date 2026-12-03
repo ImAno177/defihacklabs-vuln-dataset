@@ -1,0 +1,18 @@
+{
+  "incident": "20230704_BambooIA",
+  "agent": "h2",
+  "poc_status": "fail",
+  "fail_reason": "EvmError: Revert (OutOfGas in testExploit after 5425 iterations at gas 1073720107)",
+  "patched": false,
+  "patch_note": "",
+  "samples": [
+    {
+      "sample_id": "defihacklabs/bsc@0xed56784bc8f2c036f6b0d8e04cb83c253e4a6a94",
+      "address": "0xed56784bc8f2c036f6b0d8e04cb83c253e4a6a94",
+      "poc_trace_check": "confirmed_partial_trace",
+      "trace_entry_functions": ["transfer", "balanceOf"],
+      "poc_trace_note": "logs/20230704_BambooIA.log L147: BAMBOO (0xed56784bc8f2c036f6b0d8e04cb83c253e4a6a94)::transfer(...) is called by the attacker and calls internal _transfer -> updatePool -> pair.sync() before running out of gas."
+    }
+  ],
+  "notes": "PoC loop max=10_000 hits Foundry's default gas limit (~1.07e9) at iteration 5425."
+}
