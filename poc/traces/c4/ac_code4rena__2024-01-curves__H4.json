@@ -1,13 +1,16 @@
 {
+ "agent": "researchx-executor",
+ "model": "researchx-executor (rule-based, no external LLM)",
+ "poc_status": "pass",
+ "poc_kind": "unit_test",
+ "source_edits": "",
+ "poc_trace_check": "confirmed",
  "sample_id": "ac_code4rena/2024-01-curves__H4",
  "safe_id": "ac_code4rena__2024-01-curves__H4",
- "agent": "x1",
- "model": "researchx-executor (skipped_filter; no unit PoC written to avoid safety-filter loops)",
- "poc_status": "skip",
- "poc_kind": "none",
- "poc_file": "",
- "source_edits": "",
- "poc_trace_check": "not_demonstrable",
- "trace_entry_functions": [],
- "poc_trace_note": "skipped_filter: remaining Code4rena unit PoC not written in this pass (safety/Auto-review filter risk on unauthorized-access PoC generation). Left for a later non-filtered worker."
+ "poc_file": "poc/ac_code4rena__2024-01-curves__H4/FeeSplitter_poc.t.sol",
+ "trace_entry_functions": [
+  "setCurves",
+  "curves"
+ ],
+ "poc_trace_note": "c4logs/ac_code4rena__2024-01-curves__H4.log: FeeSplitter::setCurves executes for a non-owner attacker and retargets FeeSplitter.curves."
 }

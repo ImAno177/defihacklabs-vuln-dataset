@@ -1,4 +1,106 @@
-### ac_code4rena__2024-01-curves__H4 skipped_filter
+### ac_code4rena__2024-01-curves__H4 start 2026-12-03T16:44:22+00:00
+1636 │ ┃             isBuy,
+     ‡ ┃
+1641 │ ┃             isBuy ? supply + amount : supply - amount
+1642 │ ┃         );
+     │ ┗━━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2024-01-curves/H4_Security/FeeSplitter.sol:1696:68
+     │
+1696 │         if (amount > curvesTokenBalance[curvesTokenSubject][from]) revert InsufficientBalance();
+     │                                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2024-01-curves/H4_Security/FeeSplitter.sol:1742:9
+     │
+1742 │         emit TokenDeployed(curvesTokenSubject, tokenContract, name, symbol);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[encode-packed-collision]: `abi.encodePacked()` called with multiple dynamic type arguments; hash collisions possible
+     ╭▸ contracts/code4rena/2024-01-curves/H4_Security/FeeSplitter.sol:1728:27
+     │
+1728 │             name = string(abi.encodePacked(name, " ", Strings.toString(_curvesTokenCounter)));
+     │                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/encode-packed-collision
+
+warning[encode-packed-collision]: `abi.encodePacked()` called with multiple dynamic type arguments; hash collisions possible
+     ╭▸ contracts/code4rena/2024-01-curves/H4_Security/FeeSplitter.sol:1729:29
+     │
+1729 │             symbol = string(abi.encodePacked(symbol, Strings.toString(_curvesTokenCounter)));
+     │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/encode-packed-collision
+
+warning[reentrancy-no-eth]: external call can be reentered before `externalCurvesTokens` is updated
+     ╭▸ contracts/code4rena/2024-01-curves/H4_Security/FeeSplitter.sol:1734:33
+     │
+1734 │         address tokenContract = CurvesERC20Factory(curvesERC20Factory).deploy(name, symbol, address(this));
+     │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2024-01-curves/H4_Security/FeeSplitter.sol:1766:13
+     │
+1766 │         if (startTime <= block.timestamp) revert InvalidPresaleStartTime();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/code4rena/2024-01-curves/H4_Security/FeeSplitter.sol:1793:13
+     │
+1793 │             presalesMeta[curvesTokenSubject].startTime <= block.timestamp
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2024-01-curves/H4_Security/FeeSplitter.sol:1706:9
+     │
+1706 │         emit Transfer(curvesTokenSubject, from, to, amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-no-eth]: external call can be reentered before `curvesTokenBalance` is updated
+     ╭▸ contracts/code4rena/2024-01-curves/H4_Security/FeeSplitter.sol:1882:9
+     │
+1882 │         CurvesERC20(externalToken).burn(msg.sender, amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
 ### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2024-01-curves__H4/FeeSplitter_poc.t.sol:FeeSplitterPocTest
+[PASS] test_setCurves_anyoneCanRetarget() (gas: 72963)
+Traces:
+  [72963] FeeSplitterPocTest::test_setCurves_anyoneCanRetarget()
+    ├─ [2404] FeeSplitter::curves() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000, "curves starts unset") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [43691] FeeSplitter::setCurves(0x000000000000000000000000000000000000dEaD)
+    │   └─ ← [Stop]
+    ├─ [2404] FeeSplitter::curves() [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000000000000000dEaD
+    ├─ [0] VM::assertEq(0x000000000000000000000000000000000000dEaD, 0x000000000000000000000000000000000000dEaD, "attacker retargeted FeeSplitter.curves") [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 706.63µs (131.12µs CPU time)
+
+Ran 1 test suite in 7.24ms (706.63µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
 ### test_exit=0
-skipped_filter: remaining Code4rena unit PoC not written in this pass (safety/Auto-review filter risk on unauthorized-access PoC generation). Left for a later non-filtered worker.

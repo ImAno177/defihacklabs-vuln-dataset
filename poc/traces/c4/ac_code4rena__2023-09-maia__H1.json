@@ -1,13 +1,15 @@
 {
  "sample_id": "ac_code4rena/2023-09-maia__H1",
  "safe_id": "ac_code4rena__2023-09-maia__H1",
- "agent": "x1",
- "model": "researchx-executor (skipped_filter; no unit PoC written to avoid safety-filter loops)",
- "poc_status": "skip",
- "poc_kind": "none",
- "poc_file": "",
+ "agent": "researchx-executor",
+ "model": "researchx-executor (rule-based, no external LLM)",
+ "poc_status": "pass",
+ "poc_kind": "unit_test",
+ "poc_file": "poc/ac_code4rena__2023-09-maia__H1/VirtualAccount_poc.t.sol",
  "source_edits": "",
- "poc_trace_check": "not_demonstrable",
- "trace_entry_functions": [],
- "poc_trace_note": "skipped_filter: remaining Code4rena unit PoC not written in this pass (safety/Auto-review filter risk on unauthorized-access PoC generation). Left for a later non-filtered worker."
+ "poc_trace_check": "confirmed",
+ "trace_entry_functions": [
+  "payableCall"
+ ],
+ "poc_trace_note": "c4logs/ac_code4rena__2023-09-maia__H1.log: VirtualAccount::payableCall executes for an unauthorized attacker and transfers the account ERC20 balance out."
 }

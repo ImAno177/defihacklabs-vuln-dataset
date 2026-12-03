@@ -1,4 +1,115 @@
-### ac_code4rena__2024-01-decent__H1 skipped_filter
+### ac_code4rena__2024-01-decent__H1 start 2026-12-03T16:44:23+00:00
+250 │ ┃ …                         div(
+251 │ ┃ …                             // load the bytes from memory
+252 │ ┃ …                             mload(add(_postBytes, 0x20)),
+    ‡ ┃
+258 │ ┃ …                         exp(0x100, sub(32, newlength))
+259 │ ┃ …                     ),
+    │ ┗━━━━━━━━━━━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+    ╭▸ contracts/code4rena/2024-01-decent/H1_DcntEth/DcntEth.sol:305:28
+    │
+305 │                 sstore(sc, mul(div(mload(mc), mask), mask))
+    │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+    ╭▸ contracts/code4rena/2024-01-decent/H1_DcntEth/DcntEth.sol:339:28
+    │
+339 │                 sstore(sc, mul(div(mload(mc), mask), mask))
+    │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+    ╭▸ contracts/code4rena/2024-01-decent/H1_DcntEth/DcntEth.sol:571:34
+    │
+571 │                         fslot := mul(div(fslot, 0x100), 0x100)
+    │                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2024-01-decent/H1_DcntEth/DcntEth.sol:1622:26
+     │
+1622 │     function setPrecrime(address _precrime) external onlyOwner {
+     │                          ━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2024-01-decent/H1_DcntEth/DcntEth.sol:1855:9
+     │
+1855 │         emit SendToChain(_dstChainId, _from, _toAddress, amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/code4rena/2024-01-decent/H1_DcntEth/DcntEth.sol:1896:9
+     │
+1896 │         emit SendToChain(_dstChainId, _from, _toAddress, amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/code4rena/2024-01-decent/H1_DcntEth/DcntEth.sol:1955:16
+     │
+1955 │         return uint64(amountSD);
+     │                ━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+     ╭▸ contracts/code4rena/2024-01-decent/H1_DcntEth/DcntEth.sol:2194:24
+     │
+2194 │     function setRouter(address _router) public {
+     │                        ━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
 ### build_exit=0
+No files changed, compilation skipped
+
+Ran 1 test for poc/ac_code4rena__2024-01-decent__H1/DcntEth_poc.t.sol:DcntEthPocTest
+[PASS] test_setRouter_anyoneCanRetargetAndMint() (gas: 153020)
+Traces:
+  [153020] DcntEthPocTest::test_setRouter_anyoneCanRetargetAndMint()
+    ├─ [2446] DcntEth::router() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000, "router starts unset") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [43757] DcntEth::setRouter(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Stop]
+    ├─ [2446] DcntEth::router() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000Bad
+    ├─ [0] VM::assertEq(0x0000000000000000000000000000000000000Bad, 0x0000000000000000000000000000000000000Bad, "attacker retargeted router") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000Bad)
+    │   └─ ← [Return]
+    ├─ [70222] DcntEth::mint(0x0000000000000000000000000000000000000Bad, 1000000000000000000 [1e18])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x0000000000000000000000000000000000000Bad, amount: 1000000000000000000 [1e18])
+    │   └─ ← [Stop]
+    ├─ [2595] DcntEth::balanceOf(0x0000000000000000000000000000000000000Bad) [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [0] VM::assertEq(1000000000000000000 [1e18], 1000000000000000000 [1e18], "attacker minted via stolen router role") [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 960.44µs (148.76µs CPU time)
+
+Ran 1 test suite in 7.70ms (960.44µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
 ### test_exit=0
-skipped_filter: remaining Code4rena unit PoC not written in this pass (safety/Auto-review filter risk on unauthorized-access PoC generation). Left for a later non-filtered worker.
