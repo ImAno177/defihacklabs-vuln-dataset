@@ -3158,7 +3158,7 @@
       "initialize"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x3d11015d9044cabbb2504448e37f20d0d56e36f8",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -3219,7 +3219,7 @@
       "swapExactTokensForTokens"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0xdab669a83dde77cf0f3836ae3bef0e247e64df67",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -3251,7 +3251,7 @@
       "migrate"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x839b0afd0a0528ea184448e890cbaaffd99c1dbf",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -9587,7 +9587,7 @@
       "initialize"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x904d8c8ac825b70ce893cfdb133899d21e10e8b7",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -14775,7 +14775,7 @@
       "_removeLiquidityViaContract"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0xb12ce0a21f67a9fc3c8ad1c7dbc4b017b7e67319",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -16370,7 +16370,7 @@
       "approveToken"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x27c55a6bd85e79c70c9b2caa003d55a2ece01565",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -16493,7 +16493,7 @@
       "init"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0xe58acb560fc33e283ab70c700a0f2eed0e333e0a",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -17538,7 +17538,7 @@
       "liquidateBorrow"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x85a948fd70b2b415bda93324581fb5fff1293df7",
     "label_conflict": false,
     "audit_status": "fixed"
   },
@@ -18090,7 +18090,7 @@
       "rayDiv"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x3a6d9bf8286a4ada77c15ecf82d4c0c0af95be74",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -19078,7 +19078,7 @@
       "deposit"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0xd377919fa87120584b21279a491f82d5265a139c",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -19237,7 +19237,7 @@
       "approveToken"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x94290106d2a32bc89be9f1c3a3f3394f64578aa6",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -19341,7 +19341,7 @@
       "mint"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0xd68b055fb444d136e3ac4df023f4c42334f06395",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -20267,7 +20267,7 @@
       "redeem"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0xf3a3648bb1da9d3aea107da77e6f5ba9cf313127",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -20850,7 +20850,7 @@
       "withdrawNFT"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x39360ac1239a0b98cb8076d4135d0f72b7fd9909",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -21223,7 +21223,7 @@
       "withdraw"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x4d5b4b9ccf52bbcfe7b71b3038d8577293779e0c",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -23705,7 +23705,7 @@
       "processDepositsAndWithdrawals"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x7d657ddcf7e2a5fd118dc8a6ddc3dc308adc2728",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -24028,7 +24028,7 @@
       "vaultManagementAction"
     ],
     "is_proxy": true,
-    "implementation_at_hack": null,
+    "implementation_at_hack": "0x3ae354d7e49039ccd582f1f3c9e65034ffd17bad",
     "label_conflict": false,
     "audit_status": "ok"
   },
