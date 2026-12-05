@@ -23628,7 +23628,7 @@
     "date": "20261009",
     "dasp_category": "arithmetic",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "integer_overflow",
     "vulnerable_functions": [
       "swap"
     ],
@@ -23825,7 +23825,7 @@
     "date": "20261116",
     "dasp_category": "reentrancy",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "reentrancy+business_logic",
     "vulnerable_functions": [
       "executeFlashLoan"
     ],
