@@ -5650,7 +5650,7 @@
     "date": "20261002",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "shared_unlock_delta_netting",
     "vulnerable_functions": [
       "beforeSwap",
       "reBalance"
@@ -5898,7 +5898,7 @@
     "date": "20260921",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "access_control+arbitrary_call",
     "vulnerable_functions": [
       "_validatePool",
       "swapV3",
@@ -7453,7 +7453,7 @@
     "date": "20260911",
     "dasp_category": "reentrancy",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "reentrancy",
     "vulnerable_functions": [
       "_sellToken",
       "addPoolAndSell"
@@ -8172,7 +8172,7 @@
     "date": "20261109",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "reentrancy+business_logic",
     "vulnerable_functions": [
       "_applyReserveFloorDistribution",
       "_distributeSellTax",
@@ -8366,7 +8366,7 @@
     "date": "20261017",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "unprotected_pool_burn",
     "vulnerable_functions": [
       "mine"
     ],
@@ -8973,7 +8973,7 @@
     "date": "20260929",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "price_manipulation+business_logic",
     "vulnerable_functions": [
       "AddMSNFee",
       "CalcPendingUser",
@@ -9615,7 +9615,7 @@
     "date": "20260802",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "access_control+oracle+price_manipulation",
     "vulnerable_functions": [
       "_getPriceFromPair",
       "claim",
@@ -10387,7 +10387,7 @@
     "date": "20260930",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "price_manipulation",
     "vulnerable_functions": [
       "_processedPoolPrice",
       "deposit"
@@ -10519,7 +10519,7 @@
     "date": "20260930",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "business_logic+price_manipulation",
     "vulnerable_functions": [
       "_transfer",
       "controlburn"
@@ -10745,7 +10745,7 @@
     "date": "20260716",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "price_manipulation+business_logic",
     "vulnerable_functions": [
       "_update"
     ],
@@ -10858,7 +10858,7 @@
     "date": "20261109",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "reentrancy+arbitrary_call",
     "vulnerable_functions": [
       "_distributeReferralBNB",
       "_sendBNB",
@@ -11360,7 +11360,7 @@
     "date": "20261018",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
       "_calculateUserEarningByShares",
       "claimServiceResults"
@@ -11653,7 +11653,7 @@
     "date": "20210728",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
       "emergencyWithdraw"
     ],
@@ -12347,7 +12347,7 @@
     "date": "20261104",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "business_logic+price_manipulation",
     "vulnerable_functions": [
       "_transfer",
       "controlburn"
@@ -13214,7 +13214,7 @@
     "date": "20260911",
     "dasp_category": "reentrancy",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "reentrancy",
     "vulnerable_functions": [
       "burnLP",
       "receive"
@@ -14125,7 +14125,7 @@
     "date": "20260911",
     "dasp_category": "reentrancy",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "reentrancy+business_logic",
     "vulnerable_functions": [
       "_burnSellAgainstPair",
       "_sendBNB",
@@ -14996,7 +14996,7 @@
     "date": "20260728",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "price_manipulation+business_logic",
     "vulnerable_functions": [
       "_transfer",
       "recycle"
@@ -15214,7 +15214,7 @@
     "date": "20260916",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "access_control",
     "vulnerable_functions": [
       "initializeAccount"
     ],
@@ -15279,7 +15279,7 @@
     "date": "20261015",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "price_manipulation",
     "vulnerable_functions": [
       "_buyBack",
       "_closeWindow",
@@ -15729,7 +15729,7 @@
     "date": "20261001",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "access_control+arbitrary_call",
     "vulnerable_functions": [
       "_start",
       "_swap"
@@ -15993,7 +15993,7 @@
     "date": "20261028",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
       "claimMessage"
     ],
@@ -16397,7 +16397,7 @@
     "date": "20260809",
     "dasp_category": "arithmetic",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "precision_loss",
     "vulnerable_functions": [
       "ethFromDefund"
     ],
@@ -17463,7 +17463,7 @@
     "date": "20261017",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "unamortized_idle_block_interest",
     "vulnerable_functions": [
       "_checkFirstAction"
     ],
@@ -17914,7 +17914,7 @@
     "date": "20261118",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "arbitrary_swap_calldata",
     "vulnerable_functions": [
       "_execute",
       "swap"
@@ -18116,7 +18116,7 @@
     "date": "20261006",
     "dasp_category": "arithmetic",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "arithmetic+business_logic",
     "vulnerable_functions": [
       "actualizeFee",
       "calculateNewUnitShares"
@@ -18350,7 +18350,7 @@
     "date": "20261025",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "access_control",
     "vulnerable_functions": [
       "getVotingStatus",
       "initialize"
@@ -18812,7 +18812,7 @@
     "date": "20261008",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
       "claimRewards"
     ],
@@ -19199,7 +19199,7 @@
     "date": "20261024",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "access_control",
     "vulnerable_functions": [
       "applyForSenate",
       "execute",
@@ -20197,7 +20197,7 @@
     "date": "20260930",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "double_counted_deposit_bonus",
     "vulnerable_functions": [
       "deposit"
     ],
@@ -20591,7 +20591,7 @@
     "date": "20261014",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "business_logic+arithmetic",
     "vulnerable_functions": [
       "cancel",
       "release"
@@ -24154,7 +24154,7 @@
     "date": "20260716",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "lack_of_access_control",
     "vulnerable_functions": [
       "updateFundingGrowthAndLiquidityCoefficientInFundingPayment"
     ],
@@ -24378,7 +24378,7 @@
     "date": "20261009",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "business_logic_flaw",
     "vulnerable_functions": [
       "_withdraw",
       "reposition"
@@ -24692,7 +24692,7 @@
     "date": "20260921",
     "dasp_category": "other",
     "vuln_category": "other",
-    "vuln_type": "unknown",
+    "vuln_type": "access_control+arbitrary_call",
     "vulnerable_functions": [
       "_executeInternal",
       "erc20WithTransfersAndExecute"
