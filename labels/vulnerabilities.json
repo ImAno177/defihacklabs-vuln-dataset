@@ -3623,8 +3623,8 @@
     "vulnerable_functions": [
       "init"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x2bbd66fc4898242bdbd2583bbe1d76e8b8f71445",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -4057,8 +4057,8 @@
     "vulnerable_functions": [
       "init"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0xde71b24fe56358cc0adfd6f2e0f6d8ed9e2cf634",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -5803,8 +5803,8 @@
       "deposit",
       "redeemProportional"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0xea7975c2fec1ae9e3058bb5f99d8e26dbc816811",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -15476,8 +15476,8 @@
     "vulnerable_functions": [
       "removeLiquidityWhenKIncreases"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x539d54074e052ae82de4936ae6bb213ab773559e",
     "label_conflict": true,
     "audit_status": "fixed"
   },
@@ -16208,8 +16208,8 @@
     "vulnerable_functions": [
       "flashLoan"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x4cb4e3d9e2032e4561ae93ec4815126371bbd0ce",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -17435,8 +17435,8 @@
       "_additionalCookAction",
       "cook"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x5e70f7acb8ec0231c00220d11c74dc2b23187103",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -17680,8 +17680,8 @@
     "vulnerable_functions": [
       "_msgSender"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x303a41300baeb37a1028af017b17b8a6edc3066a",
     "label_conflict": true,
     "audit_status": "fixed"
   },
@@ -17782,8 +17782,8 @@
       "batch",
       "commitEth"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x364b7e2d5b11b9d2016d232fa271d89d5e6065f1",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -17879,8 +17879,8 @@
       "redeemUnderlying",
       "userBalanceOftoken0"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0xc86d2555f8c360d3c5e8e4364f42c1f2d169330e",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -18355,8 +18355,8 @@
       "getVotingStatus",
       "initialize"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x3b5161078a7218398a6e03df994dad8f30367a69",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -18486,8 +18486,8 @@
     "vulnerable_functions": [
       "borrow"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x2cba6ab6574646badc84f0544d05059e57a5dc42",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -18619,8 +18619,8 @@
       "_call",
       "performOperations"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x45e15d1e4f92f28a916f4f2971ad9adc278e148b",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -18685,8 +18685,8 @@
     "vulnerable_functions": [
       "swapToWETH"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x8aa6b0e10bd6dbaf5159967f92f2e740afe2b4c3",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -18945,8 +18945,8 @@
     "vulnerable_functions": [
       "repayForAll"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0xc4113ae18e0d3213c6a06947a2ffc70ad3517c77",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -20464,8 +20464,8 @@
       "_deposit",
       "deposit"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x44d1c6b94b282c678c95b7f4b18de5a53ea4fa9f",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -21189,8 +21189,8 @@
     "vulnerable_functions": [
       "withdraw"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x317aa10528ff675ef4c358ea6a5b7b5494325733",
     "label_conflict": false,
     "audit_status": "fixed"
   },
@@ -21252,8 +21252,8 @@
     "vulnerable_functions": [
       "borrow"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0x4a9cb5d0b755275fd188f87c0a8df531b0c7c7d2",
     "label_conflict": false,
     "audit_status": "ok"
   },
@@ -24895,8 +24895,8 @@
       "calcPoolOutGivenSingleIn",
       "calcSingleOutGivenPoolIn"
     ],
-    "is_proxy": false,
-    "implementation_at_hack": null,
+    "is_proxy": true,
+    "implementation_at_hack": "0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd",
     "label_conflict": false,
     "audit_status": "ok"
   },

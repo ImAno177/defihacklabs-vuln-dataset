@@ -1,0 +1,5 @@
+sample_id,name,vulnerable_function,signature,selector,facet_at_fork,fork_block,facet_count
+defihacklabs/arbitrum@0x62cf82fb0484af382714cd09296260edc1dc0c6c,DeltaPrime,claimReward,"claimReward(address,uint256[])",0xb2af870a,0xd6002c3f5a53107cb11cc0b8de5f76f61f18cb5d,273278741,37
+defihacklabs/arbitrum@0x62cf82fb0484af382714cd09296260edc1dc0c6c,DeltaPrime,claimReward,"claimReward((address,uint256,address,address,uint256,bytes32[])[])",0x08a766eb,0xd6002c3f5a53107cb11cc0b8de5f76f61f18cb5d,273278741,37
+defihacklabs/ethereum@0x4315990d9eeaffdfafd49958b4851f203fa1126f,Reddio,getRemainingBalance,getRemainingBalance(address),0x001bf8f6,0x47f018dc00307cd48fd71d489d92e550646598de,25912200,7
+defihacklabs/ethereum@0xc1e088fc1323b20bcbee9bd1b9fc9546db5624c5,Beanstalk,emergencyCommit,emergencyCommit(uint32),0x73015684,0xf480ee81a54e21be47aa02d0f9e29985bc7667c4,14595905,14
