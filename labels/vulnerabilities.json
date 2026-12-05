@@ -1035,7 +1035,7 @@
     "date": "",
     "dasp_category": "access_control",
     "vuln_category": "access_control",
-    "vuln_type": "lack_of_ac_protection",
+    "vuln_type": "incorrect_permissions",
     "vulnerable_functions": [
       "restakeToken"
     ],
