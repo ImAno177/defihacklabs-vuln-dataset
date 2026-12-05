@@ -48,7 +48,9 @@ Audit agents: Antigravity `gemini-4-hydrogen-medium` (stream-json, a fresh proce
 
 - [`audit/audit_log.csv`](audit/audit_log.csv): one row per v8 vulnerable row, plus the added rows: status, reason, detail, automated-check flags.
 - [`audit/integrity_v8_before.json`](audit/integrity_v8_before.json), [`audit/integrity_v9_after.json`](audit/integrity_v9_after.json): per-row output of `scripts/audit_pipeline/integrity.py`.
-- [`audit/proxy_check_rpc.csv`](audit/proxy_check_rpc.csv): implementation live at the PoC fork block for the 93 v8 proxy rows.
+- [`audit/proxy_check_rpc.csv`](audit/proxy_check_rpc.csv): implementation live at the fork block for the 93 v8 proxy rows, plus 18 EIP-1167 clones found in RES-20 (`rpc_state=eip1167`, read with `eth_getCode` at the fork block; earlier checks read storage slots only, which are empty for a clone).
+- [`audit/res20_diamond_facets.csv`](audit/res20_diamond_facets.csv): RES-20 EIP-2535 loupe reads (`facets()` at the fork block) that pin `implementation` to the facet routing the labeled function.
+- [`audit/res20_dasp_arbitrary_call_policy.md`](audit/res20_dasp_arbitrary_call_policy.md): the rule behind the `unchecked_low_level_calls` / `access_control` split for arbitrary-call bugs, with the open taxonomy question.
 - [`audit/agent_records/review_records.jsonl`](audit/agent_records/review_records.jsonl), [`audit/agent_records/dedup_records.jsonl`](audit/agent_records/dedup_records.jsonl): review-agent records.
 - [`audit/two_pass/`](audit/two_pass/): blind relabeling batches and records. [`audit/prompts/`](audit/prompts/): the exact prompts.
 - [`audit/audit_decisions.json`](audit/audit_decisions.json): the merged decision per item, as applied by `scripts/audit_pipeline/apply_audit.py`.
