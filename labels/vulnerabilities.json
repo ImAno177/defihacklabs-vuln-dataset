@@ -23111,7 +23111,7 @@
     "date": "20220723",
     "dasp_category": "access_control",
     "vuln_category": "other",
-    "vuln_type": "erc20_uninitialized_governance_torage_collision",
+    "vuln_type": "erc20_uninitialized_governance_storage_collision",
     "vulnerable_functions": [
       "initialize"
     ],
@@ -25088,7 +25088,7 @@
     "incident": "20220723_Audius",
     "date": "20220723",
     "dasp_category": "access_control",
-    "vuln_category": "storage_collision_reinitialization",
+    "vuln_category": "access_control",
     "vuln_type": "access_control",
     "vulnerable_functions": [
       "initialize"
@@ -25119,7 +25119,7 @@
     "incident": "20220710_Omni_NFT",
     "date": "20220710",
     "dasp_category": "reentrancy",
-    "vuln_category": "erc721_reentrancy",
+    "vuln_category": "reentrancy",
     "vuln_type": "reentrancy",
     "vulnerable_functions": [
       "burn"
@@ -25149,8 +25149,8 @@
     "incident": "20230514_landNFT",
     "date": "20230514",
     "dasp_category": "access_control",
-    "vuln_category": "missing_or_misconfigured_access_control",
-    "vuln_type": "Privilege Escalation",
+    "vuln_category": "access_control",
+    "vuln_type": "privilege_escalation",
     "vulnerable_functions": [
       "mint"
     ],
@@ -25212,7 +25212,7 @@
     "incident": "20231101_OnyxProtocol",
     "date": "20231101",
     "dasp_category": "arithmetic",
-    "vuln_category": "precision_loss_truncation",
+    "vuln_category": "arithmetic",
     "vuln_type": "precision_loss",
     "vulnerable_functions": [
       "exchangeRateStoredInternal",
@@ -25246,7 +25246,7 @@
     "incident": "20221001_Thunder_Brawl",
     "date": "20221001",
     "dasp_category": "reentrancy",
-    "vuln_category": "erc721_reentrancy",
+    "vuln_category": "reentrancy",
     "vuln_type": "reentrancy",
     "vulnerable_functions": [
       "reward"
@@ -25277,8 +25277,8 @@
     "incident": "20230227_LaunchZone",
     "date": "20230227",
     "dasp_category": "access_control",
-    "vuln_category": "arbitrary_external_call",
-    "vuln_type": "Access Control",
+    "vuln_category": "arbitrary_call",
+    "vuln_type": "access_control",
     "vulnerable_functions": [
       "swap"
     ],
