@@ -68,8 +68,6 @@ contract CloberDex is BaseTestWithBalanceLog {
     address public weth = 0x4200000000000000000000000000000000000006;
     address public morphoBlue = 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb;
     address public rebalancer = 0x6A0b87D6b74F7D5C92722F6a11714DBeDa9F3895;
-    address public attacker = 0x012Fc6377F1c5CCF6e29967Bce52e3629AaA6025;
-    
     FakeToken fakeToken;
     uint256 public amountToHack;
     uint256 public rebalancerWETH;
@@ -78,6 +76,7 @@ contract CloberDex is BaseTestWithBalanceLog {
     IRebalancer public rebalancerContract;
 
     function setUp() public {
+        attacker = 0x012Fc6377F1c5CCF6e29967Bce52e3629AaA6025;
         // evm_version Requires to be "cancun"
         vm.createSelectFork("base", blocknumToForkFrom);
         deal(address(this), 0);

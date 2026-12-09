@@ -2,9 +2,10 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
+import "forge-std/console.sol";
 
-// @KeyInfo — Vulnerability Disclosure (unpatched, no historical exploit)
-// Protocol      : Saturn Protocol — StakedUSDat (sUSDat) ERC4626 vault
+// @KeyInfo - Vulnerability Disclosure (unpatched, no historical exploit)
+// Protocol      : Saturn Protocol - StakedUSDat (sUSDat) ERC4626 vault
 // Chain         : Ethereum Mainnet
 // TVL at Risk   : ~$35.7M USD (DeFiLlama, 2026-04-14)
 // Severity      : SAT-001 Critical | SAT-002 High
@@ -13,18 +14,18 @@ import "forge-std/Test.sol";
 // Full Report   : https://gist.github.com/sgInnora/b70ad98327649ed4ab976a122f45e485
 // Twitter       : https://x.com/Innora_sg/status/2043979131617194043
 
-// @Vulnerability SAT-001 — Withdrawal Freeze via Arithmetic Underflow
+// @Vulnerability SAT-001 - Withdrawal Freeze via Arithmetic Underflow
 //   convertFromStrc() panics when strcBalance < getUnvestedAmount().
 //   Triggered by processing queued redemptions after distributing rewards
-//   (routine operations — no malicious actor required).
+//   (routine operations - no malicious actor required).
 //   Effect: all withdrawals frozen for up to 30 days (vestingPeriod);
 //   indefinitely if transferInRewards() is called again during the freeze.
 
-// @Vulnerability SAT-002 — PROCESSOR Extracts up to 33.33% per Conversion
+// @Vulnerability SAT-002 - PROCESSOR Extracts up to 33.33% per Conversion
 //   _validateConversion() applies toleranceBps=2000 (20%) independently to
 //   BOTH price and amount checks. Compound effect: 1 - (0.8/1.2) = 33.33%
 //   extraction rate per convertFromUsdat() call.
-//   PROCESSOR_ROLE: 0x09d6e34ce24d54890ff0bc6a090b5f880f8c729f
+//   PROCESSOR_ROLE: 0x09D6E34cE24D54890fF0BC6a090b5f880F8C729f
 
 // @Contracts
 //   sUSDat Proxy : 0xD166337499E176bbC38a1FBd113Ab144e5bd2Df7
@@ -61,7 +62,7 @@ interface ISUSDat {
 contract SaturnProtocol_SAT001 is Test {
     ISUSDat constant SUSDAT    = ISUSDat(0xD166337499E176bbC38a1FBd113Ab144e5bd2Df7);
     address  constant WQ       = 0x4Bc9FEC04F0F95e9b42a3EF18F3C96fB57923D2e;
-    address  constant PROCESSOR = 0x09d6e34ce24d54890ff0bc6a090b5f880f8c729f;
+    address  constant PROCESSOR = 0x09D6E34cE24D54890fF0BC6a090b5f880F8C729f;
 
     function setUp() public {
         vm.createSelectFork("mainnet");
@@ -88,7 +89,7 @@ contract SaturnProtocol_SAT001 is Test {
         vm.prank(PROCESSOR);
         SUSDAT.transferInRewards(REWARD);
 
-        console.log("\n[Step 1] transferInRewards(%s STRC)", REWARD);
+        console.log("[Step 1] transferInRewards(%s STRC)", REWARD);
         console.log("  strcBalance after :", SUSDAT.strcBalance());
         console.log("  vestingAmount     :", SUSDAT.vestingAmount());
         console.log("  getUnvestedAmount :", SUSDAT.getUnvestedAmount());
@@ -102,13 +103,13 @@ contract SaturnProtocol_SAT001 is Test {
 
         uint256 strcAfterBurn = SUSDAT.strcBalance();
         uint256 unvested      = SUSDAT.getUnvestedAmount();
-        console.log("\n[Step 2] burnQueuedShares(%s STRC)", BURN);
+        console.log("[Step 2] burnQueuedShares(%s STRC)", BURN);
         console.log("  strcBalance after :", strcAfterBurn);
         console.log("  getUnvestedAmount :", unvested);
         console.log("  Invariant broken  :", strcAfterBurn < unvested ? "YES" : "NO");
 
-        // ── Step 3: convertFromStrc panics — all withdrawals frozen ─────────
-        console.log("\n[Step 3] convertFromStrc() — should PANIC (0x11)");
+        // ── Step 3: convertFromStrc panics - all withdrawals frozen ─────────
+        console.log("[Step 3] convertFromStrc() - should PANIC (0x11)");
         vm.expectRevert();
         vm.prank(PROCESSOR);
         SUSDAT.convertFromStrc(1, 1, 100e8);
@@ -119,9 +120,9 @@ contract SaturnProtocol_SAT001 is Test {
 
         // ── Step 4: Verify self-healing after vesting period ────────────────
         vm.warp(block.timestamp + vestingPer + 1);
-        console.log("\n[Step 4] After vestingPeriod expires:");
+        console.log("[Step 4] After vestingPeriod expires:");
         console.log("  getUnvestedAmount:", SUSDAT.getUnvestedAmount(), "(should be 0)");
-        console.log("  Freeze lifted — withdrawals can resume");
+        console.log("  Freeze lifted - withdrawals can resume");
     }
 }
 
@@ -195,7 +196,8 @@ contract SaturnProtocol_SAT002_Proof is Test {
         console.log("Min STRC credited :", minStrc / 1e6, "STRC (-20% of expected)");
         console.log("Fair STRC (oracle):", fairStrc / 1e6, "STRC");
         console.log("Shortfall         :", shortfall / 1e6, "STRC = $333,333");
-        console.log("Extraction rate   :", extractionBps, "bps =", extractionBps / 100, "%");
+        console.log("Extraction rate bps:", extractionBps);
+        console.log("Extraction rate pct:", extractionBps / 100);
 
         // 1 - (0.8 / 1.2) = 33.33% = 3333 bps
         assertApproxEqAbs(extractionBps, 3333, 2, "Extraction rate should be ~33.33%");

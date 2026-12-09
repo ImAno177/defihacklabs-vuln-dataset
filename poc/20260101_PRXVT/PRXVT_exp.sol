@@ -39,16 +39,17 @@ contract PrxvtExpTest is BaseTestWithBalanceLog {
     address constant QUOTER = 0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a;
 
     uint24 constant POOL_FEE = 3000;
-    address attacker = makeAddr("attacker");
 
     uint256 FORK_BLOCK = 40_229_653 - 1;
 
     receive() external payable {}
 
     function setUp() public {
+        fundingToken = 0x4200000000000000000000000000000000000006;
+        attacker = makeAddr("attacker");
         vm.createSelectFork("base", FORK_BLOCK);
 	// gas
-        vm.deal(attacker, 2 ether);
+        vm.deal(attacker, 100 ether);
     }
 
     function testExploit() public balanceLog {

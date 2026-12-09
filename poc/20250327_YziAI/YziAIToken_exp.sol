@@ -44,10 +44,10 @@ address constant CAKE_LP = 0xb53C43dEbCdB1055620d17D0d3aE3cc63eCe0919;
 address constant YziAI = 0x7fDfF64Bf87bad52e6430BDa30239bD182389Ee3;
 
 contract YziAIToken_exp is BaseTestWithBalanceLog {
-    address attacker = 0x63FC3fF98De8d5cA900e68E6c6F41a7CA949c453;
     uint256 blocknumToForkFrom = 47_838_545 - 1;
 
     function setUp() public {
+        attacker = 0x63FC3fF98De8d5cA900e68E6c6F41a7CA949c453;
         vm.createSelectFork("bsc", blocknumToForkFrom);
         // Change this to the target token to get token balance of,Keep it address 0 if its ETH that is gotten at the end of the exploit
         // fundingToken = BSC_USD;

@@ -21,11 +21,11 @@ pragma solidity ^0.8.0;
 
 contract AlkemiEarn_exp is BaseTestWithBalanceLog {
     uint256 blocknumToForkFrom = 24626979 - 1;
-    address attacker = makeAddr("attacker");
     address victim = 0x4822D9172e5b76b9Db37B75f5552F9988F98a888;
     IAlkemiEarn victimContract = IAlkemiEarn(victim);
 
     function setUp() public {
+        attacker = makeAddr("attacker");
         vm.createSelectFork("mainnet", blocknumToForkFrom);
     }
 
