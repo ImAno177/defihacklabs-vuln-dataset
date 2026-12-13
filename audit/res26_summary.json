@@ -1,0 +1,29 @@
+{
+ "counts": {
+  "ok": 717,
+  "needs_human_review": 7,
+  "fixed": 21,
+  "ok_after_pass2": 31,
+  "thay_disagreement_flagged": 4
+ },
+ "pass1": {
+  "ok": 717,
+  "unsure": 7,
+  "fix_type": 48,
+  "fix_lines": 7,
+  "both": 1
+ },
+ "type_changes": {
+  "lack_of_ac_protection -> business_logic_flaw": 3,
+  "lack_of_ac_protection -> incorrect_permissions": 2,
+  "price_manipulation -> business_logic_flaw": 2,
+  " -> misconfiguration": 2,
+  "lack_of_ac_protection -> denial_of_service": 1,
+  "lack_of_ac_protection -> insufficient_validation": 1,
+  "arbitrary_swap_calldata -> arbitrary_swap_calldata": 1,
+  "price_manipulation -> lack_of_slippage_protection": 1,
+  "unprotected_role_grant -> insufficient_validation": 1,
+  "arithmetic+flash_loan -> arithmetic": 1,
+  "access_control -> storage_collision": 1
+ }
+}

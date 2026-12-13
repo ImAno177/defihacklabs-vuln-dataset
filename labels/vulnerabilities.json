@@ -830,7 +830,7 @@
     "vulnerabilities": [
       {
         "lines": [
-          9534
+          9559
         ],
         "category": "access_control",
         "path": "contracts/code4rena/2023-01-astaria/M32_PublicVault.sol"
@@ -12498,7 +12498,7 @@
     "vulnerabilities": [
       {
         "lines": [
-          353
+          352
         ],
         "category": "access_control",
         "path": "contracts/bsc/20230601_DDCoin/0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8_Marketplace.sol"
@@ -14432,7 +14432,26 @@
     "vulnerabilities": [
       {
         "lines": [
-          202
+          42,
+          43,
+          44
+        ],
+        "category": "other",
+        "path": "contracts/bsc/20240528_Tradeonorion/0xe9d1d2a27458378dd6c6f0b2c390807aed2217ca_ExchangeWithGenericSwap/implementation_source/contracts/ExchangeWithAtomic.sol"
+      },
+      {
+        "lines": [
+          95,
+          97
+        ],
+        "category": "other",
+        "path": "contracts/bsc/20240528_Tradeonorion/0xe9d1d2a27458378dd6c6f0b2c390807aed2217ca_ExchangeWithGenericSwap/implementation_source/contracts/libs/LibAtomic.sol"
+      },
+      {
+        "lines": [
+          232,
+          233,
+          235
         ],
         "category": "other",
         "path": "contracts/bsc/20240528_Tradeonorion/0xe9d1d2a27458378dd6c6f0b2c390807aed2217ca_ExchangeWithGenericSwap/implementation_source/contracts/libs/MarginalFunctionality.sol"
@@ -14448,7 +14467,9 @@
     "vuln_category": "other",
     "vuln_type": "lending",
     "vulnerable_functions": [
-      "removeLiability"
+      "redeemAtomic",
+      "doRedeemAtomic",
+      "updateLiability"
     ],
     "is_proxy": true,
     "implementation_at_hack": "0xc662cea3d8d6660ca97fb9ff98122da69a199cd8",
@@ -15426,7 +15447,8 @@
       {
         "lines": [
           189,
-          193
+          261,
+          262
         ],
         "category": "other",
         "path": "contracts/ethereum/20241107_ChiSale/0x050163597d9905ba66400f7b3ca8f2ef23df702d_ChiSale.sol"
@@ -17513,11 +17535,6 @@
       {
         "lines": [
           3444,
-          3469,
-          3687,
-          3690,
-          3748,
-          3916,
           3963,
           3971
         ],
@@ -19573,7 +19590,8 @@
       {
         "lines": [
           321,
-          335
+          347,
+          351
         ],
         "category": "access_control",
         "path": "contracts/ethereum/20230617_Pawnfi/0x85018cf6f53c8bbd03c3137e71f4fca226cda92c_ApeStaking/contracts/ApeStaking.sol"
